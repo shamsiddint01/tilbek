@@ -10,6 +10,8 @@ export interface SignInRequest {
 const signInResponseSchema = z.object({
   accessToken: z.string().min(1),
   permissions: z.array(z.string()),
+  username: z.string().optional(),
+  isDemo: z.boolean().optional(),
 })
 
 export type SignInResponse = z.infer<typeof signInResponseSchema>

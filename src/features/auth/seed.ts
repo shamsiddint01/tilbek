@@ -6,64 +6,7 @@ import { Role } from './entities/role.entity';
 import { RolePermission } from './entities/role-permission.entity';
 import { User } from './entities/user.entity';
 import { UserRole } from './entities/user-role.entity';
-
-const requiredPermissions = [
-  ['user', 'create'],
-  ['user', 'get-all'],
-  ['user', 'get-by-id'],
-  ['user', 'update'],
-  ['user', 'delete'],
-  ['user', 'assign-role'],
-  ['user', 'remove-role'],
-  ['user', 'assign-permission'],
-  ['user', 'remove-permission'],
-  ['role', 'create'],
-  ['role', 'get-all'],
-  ['role', 'get-by-id'],
-  ['role', 'update'],
-  ['role', 'delete'],
-  ['role', 'assign-permission'],
-  ['role', 'remove-permission'],
-  ['permission', 'create'],
-  ['permission', 'get-all'],
-  ['permission', 'get-by-id'],
-  ['permission', 'update'],
-  ['permission', 'delete'],
-  ...[
-    'language',
-    'part-of-speech',
-    'relation-rule',
-    'pronunciation-category',
-    'property-category',
-    'property',
-    'domain',
-    'dictionary',
-    'word',
-    'pronunciation',
-    'meaning',
-    'example',
-    'translation',
-    'collocation',
-    'learning-progress',
-    'word-list-category',
-    'word-list',
-    'word-list-item',
-  ].flatMap((resource) =>
-    ['create', 'get-all', 'get-by-id', 'update', 'delete'].map(
-      (action) => [resource, action] as const,
-    ),
-  ),
-  ...[
-    'pos-property-category',
-    'meaning-domain',
-    'meaning-property',
-    'meaning-relation',
-  ].flatMap((resource) =>
-    ['create', 'get-all', 'delete'].map(
-      (action) => [resource, action] as const,
-    ),
-  ),
-] as const;
+import { requiredPermissions } from './required-permissions';
 
 async function seedRbac() {
   const app = await NestFactory.createApplicationContext(AppModule);

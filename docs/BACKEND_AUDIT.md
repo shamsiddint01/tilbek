@@ -24,7 +24,7 @@ Asosiy manbalar: [main.ts](../src/main.ts), [app.module.ts](../src/app.module.ts
 
 `.env.example` quyidagi kalit nomlarini ko‘rsatadi: `NODE_ENV`, `DATABASE_URL`, `JWT_SECRET`, `TYPEORM_SYNCHRONIZE`. Ularning haqiqiy qiymatlari bu auditda ishlatilmagan. TypeORM `DATABASE_URL` talab qiladi; synchronize faqat production bo‘lmaganda va `TYPEORM_SYNCHRONIZE=true` bo‘lganda yoqiladi. Entity/migration glob’lari `dist/` ichiga qaraydi, shuning uchun migration ishga tushirishdan oldin build qilinadi (`db:migrate` skripti shunday qiladi).
 
-RBAC seed scripti `Administrator` roli va kerakli permission’larni yaratadi. `ADMIN_USERNAME` berilsa, u mavjud user’ga administrator rolini biriktiradi; user’ni o‘zi yaratmaydi. Demak, yangi muhitda birinchi admin user’ni bootstrap qilish uchun alohida, xavfsiz provisioning yo‘li kerak. Seed manbasi: [seed.ts](../src/features/auth/seed.ts).
+RBAC seed scripti `Administrator` roli va kerakli permission’larni yaratadi. `ADMIN_USERNAME` berilsa, u mavjud user’ga administrator rolini biriktiradi; user’ni o‘zi yaratmaydi. Lokal namoyish uchun `npm run seed:demo` ikkita demo akkaunt, role/permission va namuna lug‘at ma’lumotlarini yaratadi; production muhitida ishlamaydi. Seed manbasi: [seed-demo.ts](../src/database/seed-demo.ts).
 
 ## Backend va database modeli
 
@@ -84,7 +84,7 @@ Guard’lar va password manbalari: [authentication.guard.ts](../src/core/guards/
 - CORS barcha origin’larga ochiq (`*`). Production’da aniq allowlist va deployment proxy/TLS siyosati talab qilinadi.
 - Ko‘rilgan backend setup’da sign-in yoki boshqa endpoint’lar uchun rate limit/throttling ko‘rinmadi; brute-force himoyasi deploy qatlamida tekshirilsin yoki backend’da alohida qo‘shilsin.
 - JWT 3 soatlik bearer token; refresh/revocation yo‘q. XSS yuzasi va logout semantikasi frontend saqlash strategiyasiga ta’sir qiladi.
-- `user:create` public emas, birinchi admin’ni seed scripti o‘zi yaratmaydi: fresh install bootstrap bo‘shlig‘i.
+- `user:create` public emas; production’da birinchi admin’ni ta’minlash uchun alohida deployment provisioning zarur.
 - Sign-in response’da token va permission’lar bor, ammo profile fetch endpoint’i yo‘q. Client token payload’idan user detail’ni ishonchli tarzda ololmaydi.
 - `UserUpdateDto.firstName` limiti create DTO/entity bilan nomuvofiq (update 64, create/entity 32); `UserUpdateDto.username` 32, create/entity 64. `Role/Permission` va turli DTO’larda ayrim `MaxLength` tekshiruvlari yo‘q yoki entity limitiga mos emas; DB xatosi 400/409 bo‘lishi mumkin.
 - Dictionary resource’larining GET list/detail’lari oddiy entity qaytaradi; relation’lar default yuklanmaydi. Frontend Word Details uchun ko‘p so‘rov yoki client-side “barcha ma’lumotni olib filterlash”ga majbur bo‘lishi mumkin.

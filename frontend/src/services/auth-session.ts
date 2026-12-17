@@ -1,6 +1,8 @@
 export interface AuthSession {
   accessToken: string
   permissions: string[]
+  username?: string
+  isDemo?: boolean
 }
 
 let activeSession: AuthSession | null = null
@@ -13,6 +15,8 @@ export function setAuthSession(session: AuthSession): void {
   activeSession = {
     accessToken: session.accessToken,
     permissions: [...session.permissions],
+    ...(session.username ? { username: session.username } : {}),
+    ...(session.isDemo ? { isDemo: true } : {}),
   }
 }
 
@@ -21,6 +25,8 @@ export function getAuthSession(): AuthSession | null {
     ? {
         accessToken: activeSession.accessToken,
         permissions: [...activeSession.permissions],
+        ...(activeSession.username ? { username: activeSession.username } : {}),
+        ...(activeSession.isDemo ? { isDemo: true } : {}),
       }
     : null
 }

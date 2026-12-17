@@ -15,6 +15,7 @@
     "start:prod": "node dist/main",
     "db:migrate": "npm run build && node dist/database/migrate.js",
     "seed:rbac": "npm run build && node dist/features/auth/seed.js",
+    "seed:demo": "npm run build && node dist/database/seed-demo.js",
     "lint": "oxlint --type-aware src/ test/",
     "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js",
     "test:watch": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --watch",

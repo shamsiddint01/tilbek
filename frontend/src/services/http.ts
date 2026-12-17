@@ -1,4 +1,6 @@
 import { getAccessToken } from './auth-session'
+import { handleDemoRequest } from './demo-api'
+import { isDemoMode } from './demo-mode'
 
 export type ApiRequestOptions = Omit<RequestInit, 'body'> & {
   auth?: 'optional' | 'none'
@@ -90,11 +92,19 @@ async function send(
 
   let response: Response
   try {
-    response = await fetch(`${baseUrl}/${normalizedPath}`, {
-      ...fetchOptions,
-      body: body === undefined ? undefined : JSON.stringify(body),
-      headers,
-    })
+    if (isDemoMode()) {
+      response = handleDemoRequest(
+        normalizedPath,
+        fetchOptions.method ?? 'GET',
+        body,
+      )
+    } else {
+      response = await fetch(`${baseUrl}/${normalizedPath}`, {
+        ...fetchOptions,
+        body: body === undefined ? undefined : JSON.stringify(body),
+        headers,
+      })
+    }
   } catch (error) {
     if (error instanceof Error && error.name === 'AbortError') {
       throw error

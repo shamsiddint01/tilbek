@@ -12,6 +12,7 @@ import { Input } from '../../components/ui/Input'
 import { usePageTitle } from '../../hooks/usePageTitle'
 import pearlMark from '../../assets/pearl.svg'
 import { signIn } from '../../services/auth'
+import { isDemoMode } from '../../services/demo-mode'
 import { ApiError, NetworkError } from '../../services/http'
 
 interface LoginFormValues {
@@ -169,6 +170,10 @@ export function LoginPage() {
               <ArrowRight aria-hidden="true" size={18} />
             </Button>
           </form>
+
+          {isDemoMode() && (
+            <p className="login-demo-credentials">{t('login.demoCredentials')}</p>
+          )}
 
           <div className="login-card__footnote">
             <span aria-hidden="true" className="login-card__footnote-mark">

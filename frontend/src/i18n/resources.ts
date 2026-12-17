@@ -50,6 +50,7 @@ export const resources = {
         usernameRequired: 'Loginni kiriting.',
         passwordRequired: 'Parolni kiriting.',
         footer: 'Til o‘rganish sayohatingiz shu yerdan boshlanadi.',
+        demoCredentials: 'Demo kirishlar: user / 123 va admin / 123',
       },
       dictionary: {
         title: 'Lug‘at',
@@ -347,6 +348,7 @@ export const resources = {
         usernameRequired: 'Enter your username.',
         passwordRequired: 'Enter your password.',
         footer: 'Your language-learning journey starts here.',
+        demoCredentials: 'Demo logins: user / 123 and admin / 123',
       },
       dictionary: {
         title: 'Dictionary',
@@ -644,6 +646,7 @@ export const resources = {
         usernameRequired: 'Введите имя пользователя.',
         passwordRequired: 'Введите пароль.',
         footer: 'Ваш путь к изучению языков начинается здесь.',
+        demoCredentials: 'Демо-входы: user / 123 и admin / 123',
       },
       dictionary: {
         title: 'Словарь',
