@@ -1,6 +1,9 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query'
+import { useEffect } from 'react'
 import type { PropsWithChildren } from 'react'
 import { ApiError, NetworkError } from '../../services/http'
+import i18n, { getStoredLocale } from '../../i18n'
+import { publicApi } from '../../services/public'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -18,9 +21,27 @@ const queryClient = new QueryClient({
   },
 })
 
+/** Applies the platform's default language until the user picks their own. */
+function PlatformLocale() {
+  const { data } = useQuery({
+    queryKey: ['public-settings'],
+    queryFn: ({ signal }) => publicApi.settings(signal),
+    staleTime: 5 * 60_000,
+    retry: false,
+  })
+  const locale = data?.defaultLocale
+  useEffect(() => {
+    if (locale && !getStoredLocale() && i18n.language !== locale) {
+      void i18n.changeLanguage(locale)
+    }
+  }, [locale])
+  return null
+}
+
 export function AppProviders({ children }: PropsWithChildren) {
   return (
     <QueryClientProvider client={queryClient}>
+      <PlatformLocale />
       {children}
     </QueryClientProvider>
   )

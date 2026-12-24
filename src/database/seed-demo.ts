@@ -2,6 +2,8 @@ import { NestFactory } from '@nestjs/core';
 import { DataSource, EntityManager, Repository } from 'typeorm';
 import { AppModule } from '../app.module';
 import { Gender, CefrLevel, LearningStatus } from '../core/database/enums';
+import { additionalVocabulary } from './demo-vocabulary-data';
+import type { VocabularyLevel } from './demo-vocabulary-data';
 import { Dictionary } from '../features/dictionary/entities/dictionary.entity';
 import { Example } from '../features/dictionary/entities/example.entity';
 import { Meaning } from '../features/dictionary/entities/meaning.entity';
@@ -14,7 +16,11 @@ import { Role } from '../features/auth/entities/role.entity';
 import { RolePermission } from '../features/auth/entities/role-permission.entity';
 import { UserRole } from '../features/auth/entities/user-role.entity';
 import { hashPassword } from '../features/auth/user/password';
-import { requiredPermissions } from '../features/auth/required-permissions';
+import {
+  requiredPermissions,
+  superAdminOnlyPermissions,
+} from '../features/auth/required-permissions';
+import { SUPER_ADMIN_ROLE } from '../features/admin/admin-roles';
 import { UserWordProgress } from '../features/learning/entities/user-word-progress.entity';
 import { WordList } from '../features/learning/entities/word-list.entity';
 import { WordListCategory } from '../features/learning/entities/word-list-category.entity';
@@ -113,6 +119,17 @@ const learnerPermissionKeys = new Set([
   'word-list-item:delete',
 ]);
 
+// Administrative data is never readable by learners, even via "get-all".
+const adminOnlyResources = new Set([
+  'user',
+  'role',
+  'permission',
+  'audit-log',
+  'setting',
+  'admin-panel',
+  'admin',
+]);
+
 const learnerReadResources = new Set([
   'dictionary',
   'word',
@@ -141,7 +158,7 @@ async function seedDemo() {
       const rolePermissions = manager.getRepository(RolePermission);
       const userRoles = manager.getRepository(UserRole);
 
-      const [learnerUser, adminUser] = await Promise.all([
+      const [learnerUser, adminUser, superAdminUser] = await Promise.all([
         ensureUser(users, {
           username: 'user',
           firstName: 'Demo',
@@ -154,6 +171,12 @@ async function seedDemo() {
           lastName: 'Admin',
           phoneNumber: '+998900000002',
         }),
+        ensureUser(users, {
+          username: 'superadmin',
+          firstName: 'Demo',
+          lastName: 'Super Admin',
+          phoneNumber: '+998900000003',
+        }),
       ]);
 
       const learnerRole = await ensureRole(roles, 'Learner', 'Demo learner access');
@@ -162,9 +185,17 @@ async function seedDemo() {
         'Administrator',
         'Full access for the local demo',
       );
+      const superAdminRole = await ensureRole(
+        roles,
+        SUPER_ADMIN_ROLE,
+        'Complete system-level access',
+      );
       const permissionMap = new Map<string, Permission>();
 
-      for (const [resource, action] of requiredPermissions) {
+      for (const [resource, action] of [
+        ...requiredPermissions,
+        ...superAdminOnlyPermissions,
+      ]) {
         let permission = await permissions.findOneBy({ resource, action });
         if (!permission) {
           permission = await permissions.save(
@@ -181,7 +212,13 @@ async function seedDemo() {
           throw new Error(`Missing demo permission ${key}.`);
         }
         await ensureRolePermission(rolePermissions, adminRole.id, permission.id);
-        if (
+        if (adminOnlyResources.has(resource)) {
+          // Also revokes grants made by earlier versions of this seed.
+          await rolePermissions.delete({
+            roleId: learnerRole.id,
+            permissionId: permission.id,
+          });
+        } else if (
           action === 'get-all' ||
           learnerPermissionKeys.has(key) ||
           (action === 'get-by-id' && learnerReadResources.has(resource))
@@ -192,6 +229,10 @@ async function seedDemo() {
 
       await ensureUserRole(userRoles, learnerUser.id, learnerRole.id);
       await ensureUserRole(userRoles, adminUser.id, adminRole.id);
+      for (const permission of permissionMap.values()) {
+        await ensureRolePermission(rolePermissions, superAdminRole.id, permission.id);
+      }
+      await ensureUserRole(userRoles, superAdminUser.id, superAdminRole.id);
 
       const english = await ensureLanguage(
         manager.getRepository(Language),
@@ -207,7 +248,7 @@ async function seedDemo() {
       );
       const partOfSpeechRepository = manager.getRepository(PartOfSpeech);
       const partOfSpeechIds = new Map<string, number>();
-      for (const title of ['noun', 'verb', 'adjective']) {
+      for (const title of ['noun', 'verb', 'adjective', 'unknown']) {
         const partOfSpeech = await ensurePartOfSpeech(
           partOfSpeechRepository,
           english.id,
@@ -216,11 +257,19 @@ async function seedDemo() {
         partOfSpeechIds.set(title, partOfSpeech.id);
       }
 
-      const dictionary = await ensureDictionary(
-        manager.getRepository(Dictionary),
-        english.id,
-        uzbek.id,
-      );
+      const dictionaryRepository = manager.getRepository(Dictionary);
+      const dictionaryByLevel = new Map<CefrLevel, Dictionary>();
+      for (const level of Object.values(CefrLevel)) {
+        dictionaryByLevel.set(
+          level,
+          await ensureDictionary(
+            dictionaryRepository,
+            english.id,
+            uzbek.id,
+            level,
+          ),
+        );
+      }
       const pronunciationCategory = await ensurePronunciationCategory(
         manager.getRepository(PronunciationCategory),
         english.id,
@@ -230,9 +279,41 @@ async function seedDemo() {
       const translationRepository = manager.getRepository(Translation);
       const exampleRepository = manager.getRepository(Example);
       const pronunciationRepository = manager.getRepository(Pronunciation);
-      const seededWords: Word[] = [];
+      const starterWords: Word[] = [];
+      const levelByKey: Record<VocabularyLevel, CefrLevel> = {
+        a1: CefrLevel.a1,
+        a2: CefrLevel.a2,
+        b1: CefrLevel.b1,
+        b2: CefrLevel.b2,
+        c1: CefrLevel.c1,
+        c2: CefrLevel.c2,
+      };
+      const vocabularyToSeed = [
+        ...demoVocabulary,
+        ...additionalVocabulary.map((item) => ({
+          value: item.word,
+          partOfSpeech: 'unknown',
+          translation: item.translation,
+          meaning: item.translation,
+          cefrLevel: levelByKey[item.level],
+          example: null,
+          pronunciation: item.pronunciation,
+        })),
+      ];
+      const statuses = [
+        LearningStatus.mastered,
+        LearningStatus.learning,
+        LearningStatus.mastered,
+        LearningStatus.new,
+        LearningStatus.learning,
+        LearningStatus.mastered,
+      ];
 
-      for (const [index, item] of demoVocabulary.entries()) {
+      for (const [index, item] of vocabularyToSeed.entries()) {
+        const dictionary = dictionaryByLevel.get(item.cefrLevel);
+        if (!dictionary) {
+          throw new Error(`Missing demo dictionary for ${item.cefrLevel}.`);
+        }
         const partOfSpeechId = partOfSpeechIds.get(item.partOfSpeech);
         if (!partOfSpeechId) {
           throw new Error(`Missing demo part of speech: ${item.partOfSpeech}.`);
@@ -243,7 +324,9 @@ async function seedDemo() {
           partOfSpeechId,
           item.value,
         );
-        seededWords.push(word);
+        if (index < demoVocabulary.length) {
+          starterWords.push(word);
+        }
 
         const meaning = await ensureMeaning(
           meaningRepository,
@@ -258,52 +341,62 @@ async function seedDemo() {
           meaning.id,
           item.translation,
         );
-        await ensureExample(exampleRepository, meaning.id, item.example);
-        await ensurePronunciation(
-          pronunciationRepository,
-          word.id,
-          pronunciationCategory.id,
-          item.pronunciation,
-        );
+        if (item.example) {
+          await ensureExample(exampleRepository, meaning.id, item.example);
+        }
+        if (item.pronunciation) {
+          await ensurePronunciation(
+            pronunciationRepository,
+            word.id,
+            pronunciationCategory.id,
+            item.pronunciation,
+          );
+        }
 
-        const statuses = [
-          LearningStatus.mastered,
-          LearningStatus.learning,
-          LearningStatus.mastered,
-          LearningStatus.new,
-          LearningStatus.learning,
-          LearningStatus.mastered,
-        ];
-        await ensureProgress(
-          manager.getRepository(UserWordProgress),
-          learnerUser.id,
-          word.id,
-          statuses[index % statuses.length],
-        );
-        await ensureProgress(
-          manager.getRepository(UserWordProgress),
-          adminUser.id,
-          word.id,
-          index < 2 ? statuses[index] : LearningStatus.new,
-        );
+        if (index < demoVocabulary.length) {
+          await ensureProgress(
+            manager.getRepository(UserWordProgress),
+            learnerUser.id,
+            word.id,
+            statuses[index % statuses.length],
+          );
+          await ensureProgress(
+            manager.getRepository(UserWordProgress),
+            adminUser.id,
+            word.id,
+            index < 2 ? statuses[index] : LearningStatus.new,
+          );
+        }
       }
 
-      dictionary.wordCount = seededWords.length;
-      await manager.getRepository(Dictionary).save(dictionary);
+      for (const dictionary of dictionaryByLevel.values()) {
+        dictionary.wordCount = await wordRepository.count({
+          where: { dictionaryId: dictionary.id },
+        });
+        await dictionaryRepository.save(dictionary);
+      }
 
+      const a1Dictionary = dictionaryByLevel.get(CefrLevel.a1);
+      if (!a1Dictionary) {
+        throw new Error('Missing A1 demo dictionary.');
+      }
+      // Word lists live in the A1 dictionary, so only A1 words may go in them.
+      const a1StarterWords = starterWords.filter(
+        (word) => word.dictionaryId === a1Dictionary.id,
+      );
       for (const [userIndex, user] of [learnerUser, adminUser].entries()) {
         await ensureUserWordLists(
           manager,
           user.id,
-          dictionary.id,
-          seededWords,
+          a1Dictionary.id,
+          a1StarterWords,
           userIndex,
         );
       }
     });
 
-    console.info('Demo accounts and vocabulary data are ready.');
-    console.info('Logins: user / 123, admin / 123.');
+    console.info('Demo accounts and 1,008 words across six CEFR dictionaries are ready.');
+    console.info('Logins: user / 123, admin / 123, superadmin / 123.');
   } finally {
     await app.close();
   }
@@ -410,20 +503,49 @@ async function ensureDictionary(
   repository: Repository<Dictionary>,
   sourceLanguageId: number,
   targetLanguageId: number,
+  level: CefrLevel,
 ): Promise<Dictionary> {
-  let dictionary = await repository.findOneBy({ title: 'English — Uzbek' });
+  const title = `English — Uzbek ${level.toUpperCase()}`;
+  let dictionary = await repository.findOneBy({ title });
+  if (level === CefrLevel.a1) {
+    const legacyDictionary = await repository.findOneBy({
+      title: 'English — Uzbek',
+    });
+    if (
+      dictionary &&
+      legacyDictionary &&
+      dictionary.id !== legacyDictionary.id
+    ) {
+      throw new Error(
+        'Both legacy and A1 demo dictionaries exist; refusing to orphan existing words.',
+      );
+    }
+    if (!dictionary && legacyDictionary) {
+      dictionary = legacyDictionary;
+    }
+  }
+
   if (!dictionary) {
     dictionary = repository.create({
-      title: 'English — Uzbek',
-      description: 'Demo vocabulary for English learners',
+      title,
+      description:
+        'Temporary CEFR demo vocabulary; levels and machine translations are unverified.',
       sourceLanguageId,
       targetLanguageId,
       wordCount: 0,
       isActive: true,
     });
-    dictionary = await repository.save(dictionary);
+  } else {
+    Object.assign(dictionary, {
+      title,
+      description:
+        'Temporary CEFR demo vocabulary; levels and machine translations are unverified.',
+      sourceLanguageId,
+      targetLanguageId,
+      isActive: true,
+    });
   }
-  return dictionary;
+  return repository.save(dictionary);
 }
 
 async function ensurePronunciationCategory(

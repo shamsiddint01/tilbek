@@ -20,6 +20,10 @@ export const requiredPermissions = [
   ['permission', 'get-by-id'],
   ['permission', 'update'],
   ['permission', 'delete'],
+  ['user', 'update-status'],
+  ['admin-panel', 'view'],
+  ['audit-log', 'get-all'],
+  ['setting', 'get-all'],
   ...[
     'language',
     'part-of-speech',
@@ -55,3 +59,13 @@ export const requiredPermissions = [
     ),
   ),
 ] as const
+
+/**
+ * System-level permissions that only the Super Admin role receives from the
+ * seed scripts. Ordinary administrators never get them by default, and the
+ * admin policy refuses to let them grant these to anyone.
+ */
+export const superAdminOnlyPermissions = [
+  ['setting', 'update'],
+  ['admin', 'manage'],
+] as const;

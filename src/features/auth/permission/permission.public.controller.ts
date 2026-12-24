@@ -10,6 +10,7 @@ import {
   ParseIntPipe,
   Patch,
   Post,
+  Req,
 } from "@nestjs/common";
 import { PermissionCreateDto } from "./dtos/permission.create.dto";
 import { Permission } from "../entities/permission.entity";
@@ -21,7 +22,15 @@ import { RolePermission } from "../entities/role-permission.entity";
 import { Requires } from "../../../core/decorators/requires.decorator";
 import { UserRole } from "../entities/user-role.entity";
 import { UserPermission } from "../entities/user-permission.entity";
-import { Cache } from "@nestjs/cache-manager";
+import { AccessService } from "../../admin/access.service";
+import { AdminPolicyService } from "../../admin/admin-policy.service";
+import { AuditLogService } from "../../admin/audit-log.service";
+import { AuditAction } from "../../admin/audit-actions";
+import {
+  getRequestContext,
+  RequestContext,
+} from "../../admin/request-context";
+import type { AuthenticatedRequest } from "../../admin/request-context";
 import {
   ApiBadRequestResponse,
   ApiBearerAuth,
@@ -43,14 +52,33 @@ import {
 @ApiUnauthorizedResponse({ description: "Kirish tokeni yo‘q yoki noto‘g‘ri." })
 @ApiForbiddenResponse({ description: "Amalni bajarish uchun ruxsat yo‘q." })
 export class PermissionPublicController {
-  constructor(private cache: Cache) {}
+  constructor(
+    private access: AccessService,
+    private policy: AdminPolicyService,
+    private audit: AuditLogService,
+  ) {}
+
+  /** Permission definitions are system-level: only a Super Admin edits them. */
+  private async assertSuperAdmin(context: RequestContext) {
+    if (context.actorId !== null) {
+      await this.policy.assertSuperAdmin(
+        context.actorId,
+        "Only a Super Admin can change permission definitions.",
+      );
+    }
+  }
 
   @Post("create")
   @Requires("permission:create")
   @ApiOperation({ summary: "Yangi ruxsat yaratish" })
   @ApiCreatedResponse({ type: PermissionListDto })
   @ApiConflictResponse({ description: "Bu ruxsat allaqachon mavjud." })
-  async create(@Body() payload: PermissionCreateDto) {
+  async create(
+    @Body() payload: PermissionCreateDto,
+    @Req() request?: AuthenticatedRequest,
+  ) {
+    const context = getRequestContext(request);
+    await this.assertSuperAdmin(context);
     const alreadyExists = await Permission.existsBy({
       resource: ILike(payload.resource),
       action: ILike(payload.action),
@@ -67,6 +95,13 @@ export class PermissionPublicController {
       description: payload.description ?? null,
     });
     await Permission.save(newPermission);
+    await this.audit.record({
+      action: AuditAction.permissionCreate,
+      context,
+      targetType: "permission",
+      targetId: newPermission.id,
+      targetLabel: `${newPermission.resource}:${newPermission.action}`,
+    });
     return newPermission;
   }
 
@@ -89,11 +124,15 @@ export class PermissionPublicController {
   async update(
     @Param("id", ParseIntPipe) id: number,
     @Body() payload: PermissionUpdateDto,
+    @Req() request?: AuthenticatedRequest,
   ) {
+    const context = getRequestContext(request);
+    await this.assertSuperAdmin(context);
     const permission = await Permission.findOneBy({ id });
     if (!permission) {
       throw new NotFoundException("Permission with given id does not exist.");
     }
+    const previousKey = `${permission.resource}:${permission.action}`;
 
     permission.resource = payload.resource ?? permission.resource;
     permission.action = payload.action ?? permission.action;
@@ -115,6 +154,14 @@ export class PermissionPublicController {
 
     await Permission.save(permission);
     await this.clearPermissionsCache(permission.id);
+    await this.audit.record({
+      action: AuditAction.permissionUpdate,
+      context,
+      targetType: "permission",
+      targetId: permission.id,
+      targetLabel: `${permission.resource}:${permission.action}`,
+      metadata: { from: previousKey },
+    });
 
     return permission;
   }
@@ -140,7 +187,12 @@ export class PermissionPublicController {
   @ApiParam({ name: "id", type: Number, example: 1 })
   @ApiOkResponse({ description: "Ruxsat o‘chirildi." })
   @ApiNotFoundResponse({ description: "Ruxsat topilmadi." })
-  async delete(@Param("id", ParseIntPipe) id: number) {
+  async delete(
+    @Param("id", ParseIntPipe) id: number,
+    @Req() request?: AuthenticatedRequest,
+  ) {
+    const context = getRequestContext(request);
+    await this.assertSuperAdmin(context);
     const permission = await Permission.findOneBy({ id });
     if (!permission) {
       throw new NotFoundException("Permission with given id does not exist.");
@@ -157,6 +209,13 @@ export class PermissionPublicController {
     }
 
     await Permission.remove(permission);
+    await this.audit.record({
+      action: AuditAction.permissionDelete,
+      context,
+      targetType: "permission",
+      targetId: id,
+      targetLabel: `${permission.resource}:${permission.action}`,
+    });
   }
 
   private async clearPermissionsCache(permissionId: number) {
@@ -170,7 +229,7 @@ export class PermissionPublicController {
       ...directPermissions.map(({ userId }) => userId),
     ]);
     await Promise.all(
-      [...userIds].map((userId) => this.cache.del(`permissions:${userId}`)),
+      [...userIds].map((userId) => this.access.invalidate(userId)),
     );
   }
 }

@@ -1,9 +1,10 @@
-import { Cache } from '@nestjs/cache-manager';
 import { ExecutionContext } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { Permission } from '../../features/auth/entities/permission.entity';
 import { UserPermission } from '../../features/auth/entities/user-permission.entity';
 import { AuthorizationGuard } from './authorization.guard';
+import { UserRole } from '../../features/auth/entities/user-role.entity';
+import { fakeServices } from '../../../test/admin-fakes';
 import { RequiresKey } from '../decorators/requires.decorator';
 
 describe('AuthorizationGuard', () => {
@@ -20,17 +21,21 @@ describe('AuthorizationGuard', () => {
     } as ExecutionContext;
     const getAllAndMerge = jest.fn().mockReturnValue(['user:get-all']);
     const reflector = { getAllAndMerge } as Reflector;
-    const cache = {
-      get: jest.fn().mockResolvedValue(undefined),
-      set: jest.fn().mockResolvedValue(undefined),
-    } as Cache;
+    const { cache, access, settingsService } = fakeServices({
+      'status:7': 'active',
+    });
     const permission = Object.assign(new Permission(), {
       resource: 'user',
       action: 'get-all',
     });
     jest.spyOn(Permission, 'find').mockResolvedValue([permission]);
+    jest.spyOn(UserRole, 'find').mockResolvedValue([]);
     jest.spyOn(UserPermission, 'find').mockResolvedValue([]);
-    const guard = new AuthorizationGuard(reflector, cache);
+    const guard = new AuthorizationGuard(
+      reflector,
+      access,
+      settingsService,
+    );
 
     await expect(guard.canActivate(context)).resolves.toBe(true);
     expect(cache.set).toHaveBeenCalledWith(
@@ -55,11 +60,15 @@ describe('AuthorizationGuard', () => {
       getAllAndMerge: jest.fn().mockReturnValue(['user:delete']),
     } as Reflector;
     const permissionFind = jest.spyOn(Permission, 'find').mockResolvedValue([]);
-    const cache = {
-      get: jest.fn().mockResolvedValue(new Set(['user:get-all'])),
-      set: jest.fn(),
-    } as Cache;
-    const guard = new AuthorizationGuard(reflector, cache);
+    const { access, settingsService } = fakeServices({
+      'status:7': 'active',
+      'permissions:7': new Set(['user:get-all']),
+    });
+    const guard = new AuthorizationGuard(
+      reflector,
+      access,
+      settingsService,
+    );
 
     await expect(guard.canActivate(context)).resolves.toBe(false);
     expect(permissionFind).not.toHaveBeenCalled();
@@ -82,6 +91,7 @@ describe('AuthorizationGuard', () => {
         action: 'get-all',
       }),
     ]);
+    jest.spyOn(UserRole, 'find').mockResolvedValue([]);
     jest.spyOn(UserPermission, 'find').mockResolvedValue([
       Object.assign(new UserPermission(), {
         isAllowed: false,
@@ -91,13 +101,62 @@ describe('AuthorizationGuard', () => {
         }),
       }),
     ]);
-    const cache = {
-      get: jest.fn().mockResolvedValue(undefined),
-      set: jest.fn().mockResolvedValue(undefined),
-    } as Cache;
-    const guard = new AuthorizationGuard(reflector, cache);
+    const { cache, access, settingsService } = fakeServices({
+      'status:7': 'active',
+    });
+    const guard = new AuthorizationGuard(
+      reflector,
+      access,
+      settingsService,
+    );
 
     await expect(guard.canActivate(context)).resolves.toBe(false);
     expect(cache.set).toHaveBeenCalledWith('permissions:7', new Set());
+  });
+
+  function check(
+    required: string[],
+    cached: Record<string, unknown>,
+    platform: object = {},
+  ) {
+    const { access, settingsService } = fakeServices(cached, { platform });
+    const context = {
+      getHandler: jest.fn(),
+      getClass: jest.fn(),
+      switchToHttp: () => ({ getRequest: () => ({ user: { id: 7 } }) }),
+    } as unknown as ExecutionContext;
+    const reflector = {
+      getAllAndMerge: jest.fn().mockReturnValue(required),
+    } as unknown as Reflector;
+    return new AuthorizationGuard(reflector, access, settingsService).canActivate(context);
+  }
+
+  it('lets a Super Admin through any permission check', async () => {
+    await expect(
+      check(['anything:at-all'], {
+        'status:7': 'active',
+        'permissions:7': new Set(['*']),
+      }),
+    ).resolves.toBe(true);
+  });
+
+  it.each([
+    ['suspended', 403],
+    ['inactive', 403],
+    ['missing', 401],
+  ])('rejects a valid token when the account is %s', async (status, code) => {
+    await expect(
+      check([], { 'status:7': status, 'permissions:7': new Set(['*']) }),
+    ).rejects.toMatchObject({ status: code });
+  });
+
+  it('allows only Super Admins during maintenance', async () => {
+    const on = { maintenanceMode: true };
+    await expect(
+      check([], { 'status:7': 'active', 'permissions:7': new Set() }, on),
+    ).rejects.toMatchObject({ status: 503 });
+    await expect(
+      check([], { 'status:7': 'active', 'permissions:7': new Set(['*']) }, on),
+    ).resolves.toBe(true);
   });
 });

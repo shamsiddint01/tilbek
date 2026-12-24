@@ -200,7 +200,7 @@ export function AdministrationPage() {
             {filteredUsers.map((user) => (
               <div className="admin-user-row" key={user.id}>
                 <div className="admin-user-identity">
-                  <span className="profile-menu__avatar"><Users aria-hidden="true" size={16} /></span>
+                  <span className="user-avatar"><Users aria-hidden="true" size={16} /></span>
                   <span>
                     {user.firstName} {user.lastName}
                     <small>{user.username}</small>

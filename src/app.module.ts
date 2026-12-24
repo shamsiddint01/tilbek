@@ -12,6 +12,8 @@ import { CacheModule } from '@nestjs/cache-manager';
 import { LanguageModule } from './features/language/language.module';
 import { DictionaryModule } from './features/dictionary/dictionary.module';
 import { LearningModule } from './features/learning/learning.module';
+import { GameModule } from './features/game/game.module';
+import { AdminModule } from './features/admin/admin.module';
 
 @Module({
   imports: [
@@ -31,10 +33,12 @@ import { LearningModule } from './features/learning/learning.module';
       isGlobal: true,
       ttl: 1000 * 60 * 30, // 30 minutes
     }),
+    AdminModule,
     AuthModule,
     LanguageModule,
     DictionaryModule,
     LearningModule,
+    GameModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: AuthenticationGuard },

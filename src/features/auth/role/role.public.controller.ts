@@ -10,6 +10,7 @@ import {
   ParseIntPipe,
   Patch,
   Post,
+  Req,
 } from "@nestjs/common";
 import { RoleCreateDto } from "./dtos/role.create.dto";
 import { Role } from "../entities/role.entity";
@@ -22,7 +23,14 @@ import { Requires } from "../../../core/decorators/requires.decorator";
 import { RolePermissionDto } from "./dtos/role.permission.dto";
 import { Permission } from "../entities/permission.entity";
 import { RolePermission } from "../entities/role-permission.entity";
-import { Cache } from "@nestjs/cache-manager";
+import { AccessService } from "../../admin/access.service";
+import { AdminPolicyService } from "../../admin/admin-policy.service";
+import { AuditLogService } from "../../admin/audit-log.service";
+import { AuditAction } from "../../admin/audit-actions";
+import {
+  getRequestContext,
+} from "../../admin/request-context";
+import type { AuthenticatedRequest } from "../../admin/request-context";
 import { handleDatabaseError } from "../../../core/database/database-error";
 import {
   ApiBadRequestResponse,
@@ -45,14 +53,29 @@ import {
 @ApiUnauthorizedResponse({ description: "Kirish tokeni yo‘q yoki noto‘g‘ri." })
 @ApiForbiddenResponse({ description: "Amalni bajarish uchun ruxsat yo‘q." })
 export class RolePublicController {
-  constructor(private cache: Cache) {}
+  constructor(
+    private access: AccessService,
+    private policy: AdminPolicyService,
+    private audit: AuditLogService,
+  ) {}
 
   @Post("create")
   @Requires("role:create")
   @ApiOperation({ summary: "Yangi rol yaratish" })
   @ApiCreatedResponse({ type: RoleListDto, description: "Rol yaratildi." })
   @ApiConflictResponse({ description: "Bu nomdagi rol mavjud." })
-  async create(@Body() payload: RoleCreateDto) {
+  async create(
+    @Body() payload: RoleCreateDto,
+    @Req() request?: AuthenticatedRequest,
+  ) {
+    const context = getRequestContext(request);
+    if (context.actorId !== null) {
+      await this.policy.assertCanModifyRole(
+        context.actorId,
+        Object.assign(new Role(), { title: payload.title }),
+        "permissions",
+      );
+    }
     const alreadyExists = await Role.existsBy({ title: ILike(payload.title) });
     if (alreadyExists) {
       throw new ConflictException("Role with given title already exists.");
@@ -67,6 +90,13 @@ export class RolePublicController {
     } catch (error) {
       handleDatabaseError(error);
     }
+    await this.audit.record({
+      action: AuditAction.roleCreate,
+      context,
+      targetType: "role",
+      targetId: newRole.id,
+      targetLabel: newRole.title,
+    });
     return newRole;
   }
 
@@ -104,10 +134,24 @@ export class RolePublicController {
   async update(
     @Param("id", ParseIntPipe) id: number,
     @Body() payload: RoleUpdateDto,
+    @Req() request?: AuthenticatedRequest,
   ) {
+    const context = getRequestContext(request);
     const role = await Role.findOneBy({ id });
     if (!role) {
       throw new NotFoundException("Role with given id does not exist.");
+    }
+    const previous = { title: role.title, description: role.description };
+    if (context.actorId !== null) {
+      await this.policy.assertCanModifyRole(context.actorId, role, "update");
+      if (payload.title !== undefined) {
+        // Renaming a role into an administrator role is an escalation too.
+        await this.policy.assertCanModifyRole(
+          context.actorId,
+          Object.assign(new Role(), { title: payload.title }),
+          "permissions",
+        );
+      }
     }
 
     role.title = payload.title ?? role.title;
@@ -127,6 +171,18 @@ export class RolePublicController {
     } catch (error) {
       handleDatabaseError(error);
     }
+    await this.clearPermissionsCache(role.id);
+    await this.audit.record({
+      action: AuditAction.roleUpdate,
+      context,
+      targetType: "role",
+      targetId: role.id,
+      targetLabel: role.title,
+      metadata: {
+        from: previous,
+        to: { title: role.title, description: role.description },
+      },
+    });
 
     return role;
   }
@@ -137,10 +193,17 @@ export class RolePublicController {
   @ApiParam({ name: "id", type: Number, example: 1 })
   @ApiOkResponse({ description: "Rol o‘chirildi." })
   @ApiNotFoundResponse({ description: "Rol topilmadi." })
-  async delete(@Param("id", ParseIntPipe) id: number) {
+  async delete(
+    @Param("id", ParseIntPipe) id: number,
+    @Req() request?: AuthenticatedRequest,
+  ) {
+    const context = getRequestContext(request);
     const role = await Role.findOneBy({ id });
     if (!role) {
       throw new NotFoundException("Role with given id does not exist.");
+    }
+    if (context.actorId !== null) {
+      await this.policy.assertCanModifyRole(context.actorId, role, "delete");
     }
 
     const isUsed = await UserRole.existsBy({ roleId: role.id });
@@ -149,6 +212,13 @@ export class RolePublicController {
     }
 
     await Role.remove(role);
+    await this.audit.record({
+      action: AuditAction.roleDelete,
+      context,
+      targetType: "role",
+      targetId: id,
+      targetLabel: role.title,
+    });
   }
 
   @Get("get-permissions/:id")
@@ -182,17 +252,24 @@ export class RolePublicController {
   async assignPermission(
     @Param("id", ParseIntPipe) id: number,
     @Body() payload: RolePermissionDto,
+    @Req() request?: AuthenticatedRequest,
   ) {
-    const roleExists = await Role.existsBy({ id });
-    if (!roleExists) {
+    const context = getRequestContext(request);
+    const role = await Role.findOneBy({ id });
+    if (!role) {
       throw new NotFoundException("Role with given id does not exist.");
     }
 
-    const permissionExists = await Permission.existsBy({
+    const permission = await Permission.findOneBy({
       id: payload.permissionId,
     });
-    if (!permissionExists) {
+    if (!permission) {
       throw new NotFoundException("Permission with given id does not exist.");
+    }
+    const permissionKey = `${permission.resource}:${permission.action}`;
+    if (context.actorId !== null) {
+      await this.policy.assertCanModifyRole(context.actorId, role, "permissions");
+      await this.policy.assertCanGrantPermission(context.actorId, permissionKey);
     }
 
     const alreadyAssigned = await RolePermission.existsBy({
@@ -216,6 +293,14 @@ export class RolePublicController {
       handleDatabaseError(error);
     }
     await this.clearPermissionsCache(id);
+    await this.audit.record({
+      action: AuditAction.rolePermissionAssign,
+      context,
+      targetType: "role",
+      targetId: id,
+      targetLabel: role.title,
+      metadata: { permission: permissionKey },
+    });
     return { roleId: id, permissionId: payload.permissionId };
   }
 
@@ -229,24 +314,43 @@ export class RolePublicController {
   async removePermission(
     @Param("id", ParseIntPipe) id: number,
     @Param("permissionId", ParseIntPipe) permissionId: number,
+    @Req() request?: AuthenticatedRequest,
   ) {
-    const rolePermission = await RolePermission.findOneBy({
-      roleId: id,
-      permissionId,
+    const context = getRequestContext(request);
+    const rolePermission = await RolePermission.findOne({
+      where: { roleId: id, permissionId },
+      relations: { role: true, permission: true },
     });
     if (!rolePermission) {
       throw new NotFoundException("Role permission assignment does not exist.");
     }
+    if (context.actorId !== null) {
+      await this.policy.assertCanModifyRole(
+        context.actorId,
+        rolePermission.role,
+        "permissions",
+      );
+    }
 
     await RolePermission.remove(rolePermission);
     await this.clearPermissionsCache(id);
+    await this.audit.record({
+      action: AuditAction.rolePermissionRemove,
+      context,
+      targetType: "role",
+      targetId: id,
+      targetLabel: rolePermission.role.title,
+      metadata: {
+        permission: `${rolePermission.permission.resource}:${rolePermission.permission.action}`,
+      },
+    });
   }
 
   private async clearPermissionsCache(roleId: number) {
     const userRoles = await UserRole.findBy({ roleId });
     await Promise.all(
       [...new Set(userRoles.map(({ userId }) => userId))].map((userId) =>
-        this.cache.del(`permissions:${userId}`),
+        this.access.invalidate(userId),
       ),
     );
   }

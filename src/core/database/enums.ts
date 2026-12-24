@@ -34,3 +34,9 @@ export enum LearningStatus {
   learning = 'learning',
   mastered = 'mastered',
 }
+
+export enum UserStatus {
+  active = 'active',
+  inactive = 'inactive',
+  suspended = 'suspended',
+}

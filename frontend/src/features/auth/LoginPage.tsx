@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import { ArrowRight, Eye, EyeOff, KeyRound, Sparkles, UserRound } from 'lucide-react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { z } from 'zod'
 import { Button } from '../../components/ui/Button'
 import { GlassCard } from '../../components/ui/GlassCard'
@@ -14,6 +14,7 @@ import pearlMark from '../../assets/pearl.svg'
 import { signIn } from '../../services/auth'
 import { isDemoMode } from '../../services/demo-mode'
 import { ApiError, NetworkError } from '../../services/http'
+import { publicApi } from '../../services/public'
 
 interface LoginFormValues {
   username: string
@@ -26,6 +27,14 @@ export function LoginPage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const signInMutation = useMutation({ mutationFn: signIn })
+  const [searchParams] = useSearchParams()
+  const sessionExpired = searchParams.get('expired') === '1'
+  const publicSettings = useQuery({
+    queryKey: ['public-settings'],
+    queryFn: ({ signal }) => publicApi.settings(signal),
+    staleTime: 5 * 60_000,
+    retry: false,
+  })
   usePageTitle(t('login.title'))
 
   const schema = useMemo(
@@ -67,7 +76,17 @@ export function LoginPage() {
       } else if (error instanceof ApiError && error.status === 400) {
         setLoginError(t('login.invalidRequest'))
       } else if (error instanceof ApiError && error.status === 403) {
-        setLoginError(t('login.forbidden'))
+        setLoginError(
+          /suspended/i.test(error.message)
+            ? t('account.login.suspended')
+            : /inactive/i.test(error.message)
+              ? t('account.login.inactive')
+              : t('login.forbidden'),
+        )
+      } else if (error instanceof ApiError && error.status === 429) {
+        setLoginError(t('account.login.locked'))
+      } else if (error instanceof ApiError && error.status === 503) {
+        setLoginError(error.message || t('account.login.maintenance'))
       } else if (error instanceof ApiError && error.status >= 500) {
         setLoginError(t('login.serverError'))
       } else {
@@ -113,6 +132,15 @@ export function LoginPage() {
             <h2>{t('login.title')}</h2>
             <p className="login-card__subtitle">{t('login.subtitle')}</p>
           </div>
+
+          {sessionExpired && !loginError && (
+            <p className="login-notice" role="status">{t('account.login.expired')}</p>
+          )}
+          {publicSettings.data?.maintenanceMode && (
+            <p className="login-notice login-notice--error" role="status">
+              {publicSettings.data.maintenanceMessage || t('account.login.maintenance')}
+            </p>
+          )}
 
           <form
             className="login-form"
@@ -170,6 +198,19 @@ export function LoginPage() {
               <ArrowRight aria-hidden="true" size={18} />
             </Button>
           </form>
+
+          {publicSettings.data?.registrationEnabled && (
+            <p className="login-register">
+              {t('account.register.prompt')} <Link to="/register">{t('account.register.link')}</Link>
+            </p>
+          )}
+
+          {publicSettings.data?.supportEmail && (
+            <p className="login-register">
+              {t('account.login.support')}{' '}
+              <a href={`mailto:${publicSettings.data.supportEmail}`}>{publicSettings.data.supportEmail}</a>
+            </p>
+          )}
 
           {isDemoMode() && (
             <p className="login-demo-credentials">{t('login.demoCredentials')}</p>

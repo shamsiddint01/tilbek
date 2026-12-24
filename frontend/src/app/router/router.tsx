@@ -7,12 +7,13 @@ import {
   DictionaryPage,
   HelpPage,
   LoginPage,
-  AdministrationPage,
+  NinjaGamePage,
+  RegisterPage,
   ActivityPage,
-  ProfilePage,
   ProgressPage,
   ReviewPlannerPage,
   TrainerPage,
+  TranslatorPage,
   VocabularyPage,
 } from './RoutePages'
 
@@ -26,6 +27,14 @@ export const router = createBrowserRouter([
     ),
   },
   {
+    path: '/register',
+    element: (
+      <Suspense fallback={<RouteLoading />}>
+        <RegisterPage />
+      </Suspense>
+    ),
+  },
+  {
     path: '/',
     element: (
       <Suspense fallback={<RouteLoading />}>
@@ -33,12 +42,20 @@ export const router = createBrowserRouter([
       </Suspense>
     ),
     children: [
-      { index: true, element: <Navigate to="/dictionary" replace /> },
+      { index: true, element: <Navigate to="/dashboard" replace /> },
       {
         path: 'dashboard',
         element: (
           <Suspense fallback={<RouteLoading />}>
             <DashboardPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'translator',
+        element: (
+          <Suspense fallback={<RouteLoading />}>
+            <TranslatorPage />
           </Suspense>
         ),
       },
@@ -75,10 +92,26 @@ export const router = createBrowserRouter([
         ),
       },
       {
+        path: 'statistics',
+        element: (
+          <Suspense fallback={<RouteLoading />}>
+            <ProgressPage />
+          </Suspense>
+        ),
+      },
+      {
         path: 'trainer',
         element: (
           <Suspense fallback={<RouteLoading />}>
             <TrainerPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'game',
+        element: (
+          <Suspense fallback={<RouteLoading />}>
+            <NinjaGamePage />
           </Suspense>
         ),
       },
@@ -99,22 +132,6 @@ export const router = createBrowserRouter([
         ),
       },
       {
-        path: 'profile',
-        element: (
-          <Suspense fallback={<RouteLoading />}>
-            <ProfilePage />
-          </Suspense>
-        ),
-      },
-      {
-        path: 'admin',
-        element: (
-          <Suspense fallback={<RouteLoading />}>
-            <AdministrationPage />
-          </Suspense>
-        ),
-      },
-      {
         path: 'help',
         element: (
           <Suspense fallback={<RouteLoading />}>
@@ -126,6 +143,6 @@ export const router = createBrowserRouter([
   },
   {
     path: '*',
-    element: <Navigate to="/dictionary" replace />,
+    element: <Navigate to="/dashboard" replace />,
   },
 ])

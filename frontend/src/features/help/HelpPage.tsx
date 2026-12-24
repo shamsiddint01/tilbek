@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, CircleHelp, Layers3, UserRound } from 'lucide-react'
+import { ArrowRight, BookOpen, CircleHelp, Layers3 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { PageHeading } from '../../components/layout/PageHeading'
@@ -9,7 +9,6 @@ const guides = [
   { key: 'dictionary', icon: BookOpen, to: '/dictionary' },
   { key: 'progress', icon: CircleHelp, to: '/progress' },
   { key: 'collections', icon: Layers3, to: '/vocabulary' },
-  { key: 'account', icon: UserRound, to: '/profile' },
 ] as const
 
 export function HelpPage() {

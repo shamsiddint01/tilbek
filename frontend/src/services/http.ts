@@ -1,10 +1,12 @@
-import { getAccessToken } from './auth-session'
+import { clearAuthSession, getAccessToken } from './auth-session'
 import { handleDemoRequest } from './demo-api'
 import { isDemoMode } from './demo-mode'
 
 export type ApiRequestOptions = Omit<RequestInit, 'body'> & {
   auth?: 'optional' | 'none'
   body?: unknown
+  /** Always call the real API, even when the demo stub is enabled. */
+  live?: boolean
 }
 
 export class ApiError extends Error {
@@ -73,7 +75,7 @@ async function send(
   path: string,
   options: ApiRequestOptions = {},
 ): Promise<Response> {
-  const { auth = 'optional', body, ...fetchOptions } = options
+  const { auth = 'optional', body, live = false, ...fetchOptions } = options
   const baseUrl = API_BASE_URL.replace(/\/+$/, '')
   const normalizedPath = path.replace(/^\/+/, '')
   const headers = new Headers(fetchOptions.headers)
@@ -92,8 +94,8 @@ async function send(
 
   let response: Response
   try {
-    if (isDemoMode()) {
-      response = handleDemoRequest(
+    if (isDemoMode() && !live) {
+      response = await handleDemoRequest(
         normalizedPath,
         fetchOptions.method ?? 'GET',
         body,
@@ -116,6 +118,13 @@ async function send(
   }
 
   if (!response.ok) {
+    // An expired or revoked session: drop it and send the user to sign in.
+    if (response.status === 401 && accessToken && typeof window !== 'undefined') {
+      clearAuthSession()
+      if (window.location.pathname !== '/login') {
+        window.location.assign('/login?expired=1')
+      }
+    }
     throw await createApiError(response)
   }
 

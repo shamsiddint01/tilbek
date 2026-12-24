@@ -1,15 +1,19 @@
 import {
   Body,
-  ConflictException,
   Controller,
   Delete,
+  ForbiddenException,
   Get,
   HttpCode,
+  HttpException,
+  HttpStatus,
   NotFoundException,
   Param,
   ParseIntPipe,
   Patch,
   Post,
+  Req,
+  ServiceUnavailableException,
   UnauthorizedException,
 } from "@nestjs/common";
 import { User } from "../entities/user.entity";
@@ -35,15 +39,23 @@ import { UserUpdateDto } from "./dtos/user.update.dto";
 import { UserListDto } from "./dtos/user.list.dto";
 import { UserRoleDto } from "./dtos/user.role.dto";
 import { UserPermissionDto } from "./dtos/user.permission.dto";
-import { UserRole } from "../entities/user-role.entity";
 import { UserPermission } from "../entities/user-permission.entity";
-import { Role } from "../entities/role.entity";
-import { ILike, Not } from "typeorm";
+import { UserRole } from "../entities/user-role.entity";
 import { plainToInstance } from "class-transformer";
 import { Requires } from "../../../core/decorators/requires.decorator";
-import { Cache } from "@nestjs/cache-manager";
 import { hashPassword, isHashedPassword, verifyPassword } from "./password";
 import { handleDatabaseError } from "../../../core/database/database-error";
+import { UserStatus } from "../../../core/database/enums";
+import { AccessService } from "../../admin/access.service";
+import { AdminPolicyService } from "../../admin/admin-policy.service";
+import { AdminUsersService } from "../../admin/admin-users.service";
+import { AuditLogService } from "../../admin/audit-log.service";
+import { AuditAction } from "../../admin/audit-actions";
+import { SettingsService } from "../../admin/settings.service";
+import {
+  getRequestContext,
+} from "../../admin/request-context";
+import type { AuthenticatedRequest } from "../../admin/request-context";
 
 export class UserSignInDto {
   @ApiProperty({ example: "ada.lovelace" })
@@ -65,7 +77,11 @@ export class UserSignInDto {
 export class UserPublicController {
   constructor(
     private jwt: JwtService,
-    private cache: Cache,
+    private access: AccessService,
+    private users: AdminUsersService,
+    private policy: AdminPolicyService,
+    private audit: AuditLogService,
+    private settings: SettingsService,
   ) {}
 
   @Post("create")
@@ -79,30 +95,12 @@ export class UserPublicController {
     description: "Foydalanuvchi yaratildi.",
   })
   @ApiConflictResponse({ description: "Bu nomdagi foydalanuvchi mavjud." })
-  async create(@Body() payload: UserCreateDto) {
-    const alreadyExists = await User.existsBy({
-      username: ILike(payload.username),
-    });
-    if (alreadyExists) {
-      throw new ConflictException("User with given username already exists.");
-    }
-
-    const user = User.create({
-      firstName: payload.firstName,
-      lastName: payload.lastName,
-      username: payload.username,
-      profileImage: payload.profileImage ?? null,
-      gender: payload.gender,
-      birthDate: payload.birthDate,
-      password: await hashPassword(payload.password),
-      phoneNumber: payload.phoneNumber,
-    });
-    try {
-      await User.save(user);
-    } catch (error) {
-      handleDatabaseError(error);
-    }
-    return this.toUserListDto(user);
+  async create(
+    @Body() payload: UserCreateDto,
+    @Req() request?: AuthenticatedRequest,
+  ) {
+    const view = await this.users.create(payload, getRequestContext(request));
+    return this.toUserListDto(view as unknown as User);
   }
 
   @Get("get-all")
@@ -148,41 +146,10 @@ export class UserPublicController {
   async update(
     @Param("id", ParseIntPipe) id: number,
     @Body() payload: UserUpdateDto,
+    @Req() request?: AuthenticatedRequest,
   ) {
-    const user = await User.findOneBy({ id });
-    if (!user) {
-      throw new NotFoundException("User with given id does not exist.");
-    }
-
-    if (payload.username) {
-      const alreadyExists = await User.existsBy({
-        id: Not(user.id),
-        username: ILike(payload.username),
-      });
-      if (alreadyExists) {
-        throw new ConflictException("User with given username already exists.");
-      }
-    }
-
-    user.firstName = payload.firstName ?? user.firstName;
-    user.lastName = payload.lastName ?? user.lastName;
-    user.username = payload.username ?? user.username;
-    if (payload.profileImage !== undefined) {
-      user.profileImage = payload.profileImage;
-    }
-    user.gender = payload.gender ?? user.gender;
-    user.birthDate = payload.birthDate ?? user.birthDate;
-    user.phoneNumber = payload.phoneNumber ?? user.phoneNumber;
-    if (payload.password) {
-      user.password = await hashPassword(payload.password);
-    }
-
-    try {
-      await User.save(user);
-    } catch (error) {
-      handleDatabaseError(error);
-    }
-    return this.toUserListDto(user);
+    const view = await this.users.update(id, payload, getRequestContext(request));
+    return this.toUserListDto(view as unknown as User);
   }
 
   @Delete("delete/:id")
@@ -194,14 +161,11 @@ export class UserPublicController {
   @ApiParam({ name: "id", type: Number, example: 1 })
   @ApiOkResponse({ description: "Foydalanuvchi o‘chirildi." })
   @ApiNotFoundResponse({ description: "Foydalanuvchi topilmadi." })
-  async delete(@Param("id", ParseIntPipe) id: number) {
-    const user = await User.findOneBy({ id });
-    if (!user) {
-      throw new NotFoundException("User with given id does not exist.");
-    }
-
-    await User.remove(user);
-    await this.cache.del(`permissions:${user.id}`);
+  async delete(
+    @Param("id", ParseIntPipe) id: number,
+    @Req() request?: AuthenticatedRequest,
+  ) {
+    await this.users.delete(id, getRequestContext(request));
   }
 
   @Post("assign-role/:id")
@@ -220,34 +184,9 @@ export class UserPublicController {
   async assignRole(
     @Param("id", ParseIntPipe) id: number,
     @Body() payload: UserRoleDto,
+    @Req() request?: AuthenticatedRequest,
   ) {
-    const userExists = await User.existsBy({ id });
-    if (!userExists) {
-      throw new NotFoundException("User with given id does not exist.");
-    }
-
-    const roleExists = await Role.existsBy({ id: payload.roleId });
-    if (!roleExists) {
-      throw new NotFoundException("Role with given id does not exist.");
-    }
-
-    const alreadyAssigned = await UserRole.existsBy({
-      userId: id,
-      roleId: payload.roleId,
-    });
-    if (alreadyAssigned) {
-      throw new ConflictException("Role is already assigned to this user.");
-    }
-
-    try {
-      await UserRole.save(
-        UserRole.create({ userId: id, roleId: payload.roleId }),
-      );
-    } catch (error) {
-      handleDatabaseError(error);
-    }
-    await this.cache.del(`permissions:${id}`);
-    return { userId: id, roleId: payload.roleId };
+    return this.users.addRole(id, payload.roleId, getRequestContext(request));
   }
 
   @Delete("remove-role/:id/:roleId")
@@ -263,14 +202,9 @@ export class UserPublicController {
   async removeRole(
     @Param("id", ParseIntPipe) id: number,
     @Param("roleId", ParseIntPipe) roleId: number,
+    @Req() request?: AuthenticatedRequest,
   ) {
-    const userRole = await UserRole.findOneBy({ userId: id, roleId });
-    if (!userRole) {
-      throw new NotFoundException("User role assignment does not exist.");
-    }
-
-    await UserRole.remove(userRole);
-    await this.cache.del(`permissions:${id}`);
+    await this.users.removeRole(id, roleId, getRequestContext(request));
   }
 
   @Get("get-roles/:id")
@@ -332,17 +266,25 @@ export class UserPublicController {
   async assignPermission(
     @Param("id", ParseIntPipe) id: number,
     @Body() payload: UserPermissionDto,
+    @Req() request?: AuthenticatedRequest,
   ) {
-    const userExists = await User.existsBy({ id });
-    if (!userExists) {
+    const context = getRequestContext(request);
+    const user = await User.findOneBy({ id });
+    if (!user) {
       throw new NotFoundException("User with given id does not exist.");
     }
 
-    const permissionExists = await Permission.existsBy({
-      id: payload.permissionId,
-    });
-    if (!permissionExists) {
+    const permission = await Permission.findOneBy({ id: payload.permissionId });
+    if (!permission) {
       throw new NotFoundException("Permission with given id does not exist.");
+    }
+    const permissionKey = `${permission.resource}:${permission.action}`;
+    if (context.actorId !== null) {
+      // Admins can't widen their own access or grant what they don't hold.
+      await this.policy.assertCanManageAccount(context.actorId, id);
+      if (payload.isAllowed) {
+        await this.policy.assertCanGrantPermission(context.actorId, permissionKey);
+      }
     }
 
     let userPermission = await UserPermission.findOneBy({
@@ -364,7 +306,15 @@ export class UserPublicController {
     } catch (error) {
       handleDatabaseError(error);
     }
-    await this.cache.del(`permissions:${id}`);
+    await this.access.invalidate(id);
+    await this.audit.record({
+      action: AuditAction.userPermissionAssign,
+      context,
+      targetType: "user",
+      targetId: id,
+      targetLabel: user.username,
+      metadata: { permission: permissionKey, isAllowed: payload.isAllowed },
+    });
     return {
       userId: id,
       permissionId: payload.permissionId,
@@ -385,17 +335,40 @@ export class UserPublicController {
   async removePermission(
     @Param("id", ParseIntPipe) id: number,
     @Param("permissionId", ParseIntPipe) permissionId: number,
+    @Req() request?: AuthenticatedRequest,
   ) {
-    const userPermission = await UserPermission.findOneBy({
-      userId: id,
-      permissionId,
+    const context = getRequestContext(request);
+    const userPermission = await UserPermission.findOne({
+      where: { userId: id, permissionId },
+      relations: { permission: true, user: true },
     });
     if (!userPermission) {
       throw new NotFoundException("User permission override does not exist.");
     }
+    if (context.actorId !== null) {
+      await this.policy.assertCanManageAccount(context.actorId, id);
+      // Removing a deny override grants access, so it is checked like a grant.
+      if (!userPermission.isAllowed) {
+        await this.policy.assertCanGrantPermission(
+          context.actorId,
+          `${userPermission.permission.resource}:${userPermission.permission.action}`,
+        );
+      }
+    }
 
     await UserPermission.remove(userPermission);
-    await this.cache.del(`permissions:${id}`);
+    await this.access.invalidate(id);
+    await this.audit.record({
+      action: AuditAction.userPermissionRemove,
+      context,
+      targetType: "user",
+      targetId: id,
+      targetLabel: userPermission.user?.username ?? null,
+      metadata: {
+        permission: `${userPermission.permission.resource}:${userPermission.permission.action}`,
+        wasAllowed: userPermission.isAllowed,
+      },
+    });
   }
 
   @Post("sign-in")
@@ -405,55 +378,124 @@ export class UserPublicController {
   @ApiOkResponse({
     description: "Kirish muvaffaqiyatli.",
     schema: {
-      example: { accessToken: "<JWT token>", permissions: ["user:get-all"] },
+      example: {
+        accessToken: "<JWT token>",
+        permissions: ["user:get-all"],
+        username: "ada",
+        isSuperAdmin: false,
+      },
     },
   })
   @ApiUnauthorizedResponse({ description: "Login yoki parol noto‘g‘ri." })
-  async signIn(@Body() payload: UserSignInDto) {
-    const user = await User.findOneBy({ username: payload.login });
-    if (!user) {
+  async signIn(
+    @Body() payload: UserSignInDto,
+    @Req() request?: AuthenticatedRequest,
+  ) {
+    const context = { ...getRequestContext(request), actorId: null };
+    const login = payload.login.trim();
+    const security = await this.settings.get("security");
+    const user = await User.findOneBy({ username: login });
+    const target = user
+      ? { targetType: "user", targetId: user.id, targetLabel: user.username }
+      : { targetType: "user", targetLabel: login };
+
+    if (security.maxFailedLoginAttempts > 0) {
+      const windowStart = new Date(Date.now() - security.lockoutMinutes * 60_000);
+      // A successful login resets the counter.
+      const since =
+        user?.lastLoginAt && user.lastLoginAt > windowStart
+          ? user.lastLoginAt
+          : windowStart;
+      const failures = await this.audit.countFailedLogins(login, since);
+      if (failures >= security.maxFailedLoginAttempts) {
+        await this.audit.record({
+          action: AuditAction.loginBlocked,
+          context,
+          actorUsername: login,
+          success: false,
+          ...target,
+          metadata: { reason: "too_many_attempts", failures },
+        });
+        throw new HttpException(
+          `Too many failed sign-in attempts. Try again in ${security.lockoutMinutes} minutes.`,
+          HttpStatus.TOO_MANY_REQUESTS,
+        );
+      }
+    }
+
+    const passwordMatches = !user
+      ? false
+      : isHashedPassword(user.password)
+        ? await verifyPassword(payload.password, user.password)
+        : user.password === payload.password;
+    if (!user || !passwordMatches) {
+      await this.audit.record({
+        action: AuditAction.loginFailure,
+        context,
+        actorUsername: login,
+        success: false,
+        ...target,
+        metadata: { reason: user ? "wrong_password" : "unknown_user" },
+      });
       throw new UnauthorizedException("Wrong login or password.");
     }
 
-    const passwordMatches = isHashedPassword(user.password)
-      ? await verifyPassword(payload.password, user.password)
-      : user.password === payload.password;
-    if (!passwordMatches) {
-      throw new UnauthorizedException("Wrong login or password.");
+    const blockedContext = { ...context, actorId: user.id };
+    if (user.status !== UserStatus.active) {
+      await this.audit.record({
+        action: AuditAction.loginBlocked,
+        context: blockedContext,
+        success: false,
+        ...target,
+        metadata: { reason: `account_${user.status}` },
+      });
+      throw new ForbiddenException(
+        user.status === UserStatus.suspended
+          ? "Your account is suspended."
+          : "Your account is inactive.",
+      );
+    }
+
+    const access = await this.access.getAccess(user.id);
+    const platform = await this.settings.get("platform");
+    if (platform.maintenanceMode && !access.isSuperAdmin) {
+      await this.audit.record({
+        action: AuditAction.loginBlocked,
+        context: blockedContext,
+        success: false,
+        ...target,
+        metadata: { reason: "maintenance" },
+      });
+      throw new ServiceUnavailableException(
+        platform.maintenanceMessage || "The platform is under maintenance.",
+      );
     }
 
     if (!isHashedPassword(user.password)) {
       user.password = await hashPassword(payload.password);
-      await User.save(user);
     }
+    user.lastLoginAt = new Date();
+    await User.save(user);
 
-    const jwtPayload = { id: user.id };
-    const accessToken = await this.jwt.signAsync(jwtPayload);
-
-    const rolePermissions = await Permission.find({
-      where: { roles: { role: { users: { userId: user.id } } } },
-    });
-
-    const permissions = new Set(
-      rolePermissions.map((x) => `${x.resource}:${x.action}`),
+    const accessToken = await this.jwt.signAsync(
+      { id: user.id },
+      { expiresIn: `${security.sessionHours}h` },
     );
-    const userOverrides = await UserPermission.find({
-      where: { userId: user.id },
-      relations: { permission: true },
+    await this.audit.record({
+      action: AuditAction.loginSuccess,
+      context: blockedContext,
+      ...target,
     });
-    for (const override of userOverrides) {
-      const key = `${override.permission.resource}:${override.permission.action}`;
-      if (override.isAllowed) {
-        permissions.add(key);
-      } else {
-        permissions.delete(key);
-      }
-    }
 
-    return { accessToken: accessToken, permissions: [...permissions] };
+    return {
+      accessToken,
+      permissions: await this.access.listEffectivePermissions(user.id),
+      username: user.username,
+      isSuperAdmin: access.isSuperAdmin,
+    };
   }
 
-  private toUserListDto(users: User | User[]) {
+  private toUserListDto<T extends User | User[]>(users: T) {
     return plainToInstance(UserListDto, users, {
       excludeExtraneousValues: true,
     });

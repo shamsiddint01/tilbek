@@ -1,13 +1,15 @@
 import {
   BaseEntity,
   Column,
+  CreateDateColumn,
   Entity,
   OneToMany,
   PrimaryGeneratedColumn,
+  UpdateDateColumn,
 } from 'typeorm';
 import { UserRole } from './user-role.entity';
 import { UserPermission } from './user-permission.entity';
-import { Gender } from '../../../core/database/enums';
+import { Gender, UserStatus } from '../../../core/database/enums';
 import { UserWordProgress } from '../../learning/entities/user-word-progress.entity';
 import { WordListCategory } from '../../learning/entities/word-list-category.entity';
 
@@ -44,6 +46,34 @@ export class User extends BaseEntity {
 
   @Column({ name: 'phone_number', type: 'varchar', length: 32 })
   phoneNumber: string;
+
+  @Column({
+    type: 'enum',
+    enum: UserStatus,
+    enumName: 'userStatus',
+    default: UserStatus.active,
+  })
+  status: UserStatus;
+
+  @Column({
+    name: 'status_reason',
+    type: 'varchar',
+    length: 256,
+    nullable: true,
+  })
+  statusReason: string | null;
+
+  @Column({ name: 'status_changed_at', type: 'timestamptz', nullable: true })
+  statusChangedAt: Date | null;
+
+  @Column({ name: 'last_login_at', type: 'timestamptz', nullable: true })
+  lastLoginAt: Date | null;
+
+  @CreateDateColumn({ name: 'created_at', type: 'timestamptz' })
+  createdAt: Date;
+
+  @UpdateDateColumn({ name: 'updated_at', type: 'timestamptz' })
+  updatedAt: Date;
 
   @OneToMany(() => UserRole, (userRole) => userRole.user)
   roles: UserRole[];

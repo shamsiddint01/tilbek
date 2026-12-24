@@ -1,4 +1,4 @@
-import { Cache } from '@nestjs/cache-manager';
+import { fakeServices } from '../../../../test/admin-fakes';
 import { Permission } from '../entities/permission.entity';
 import { RolePermission } from '../entities/role-permission.entity';
 import { UserRole } from '../entities/user-role.entity';
@@ -27,8 +27,8 @@ describe('PermissionPublicController', () => {
       .spyOn(UserRole, 'findBy')
       .mockResolvedValue([Object.assign(new UserRole(), { userId: 7 })]);
     jest.spyOn(UserPermission, 'findBy').mockResolvedValue([]);
-    const cache = { del: jest.fn().mockResolvedValue(undefined) } as Cache;
-    const controller = new PermissionPublicController(cache);
+    const { cache, access, policy, auditService } = fakeServices();
+    const controller = new PermissionPublicController(access, policy, auditService);
 
     await controller.update(4, { resource: 'user', action: 'get-by-id' });
 
@@ -51,8 +51,8 @@ describe('PermissionPublicController', () => {
       .mockResolvedValue([
         Object.assign(new UserPermission(), { userId: 8, permissionId: 4 }),
       ]);
-    const cache = { del: jest.fn().mockResolvedValue(undefined) } as Cache;
-    const controller = new PermissionPublicController(cache);
+    const { cache, access, policy, auditService } = fakeServices();
+    const controller = new PermissionPublicController(access, policy, auditService);
 
     await controller.update(4, { resource: 'user', action: 'get-by-id' });
 

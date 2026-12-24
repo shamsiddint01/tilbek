@@ -1,6 +1,6 @@
 import { Expose } from "class-transformer";
 import { ApiProperty } from "@nestjs/swagger";
-import { Gender } from "../../../../core/database/enums";
+import { Gender, UserStatus } from "../../../../core/database/enums";
 
 export class UserListDto {
   @Expose()
@@ -34,4 +34,16 @@ export class UserListDto {
   @Expose()
   @ApiProperty({ example: "+998901234567" })
   phoneNumber: string;
+
+  @Expose()
+  @ApiProperty({ enum: UserStatus, example: UserStatus.active })
+  status: UserStatus;
+
+  @Expose()
+  @ApiProperty({ example: "2026-12-22T10:00:00.000Z" })
+  createdAt: Date;
+
+  @Expose()
+  @ApiProperty({ nullable: true, example: null })
+  lastLoginAt: Date | null;
 }

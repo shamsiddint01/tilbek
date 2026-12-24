@@ -5,19 +5,67 @@ export interface AuthSession {
   isDemo?: boolean
 }
 
-let activeSession: AuthSession | null = null
+const SESSION_STORAGE_KEY = 'blackpearl.auth-session'
+
+function isAuthSession(value: unknown): value is AuthSession {
+  if (typeof value !== 'object' || value === null) return false
+  if (!('accessToken' in value) || typeof value.accessToken !== 'string') {
+    return false
+  }
+  if (
+    !('permissions' in value) ||
+    !Array.isArray(value.permissions) ||
+    !value.permissions.every((permission) => typeof permission === 'string')
+  ) {
+    return false
+  }
+  if ('username' in value && typeof value.username !== 'string') return false
+  if ('isDemo' in value && typeof value.isDemo !== 'boolean') return false
+  return value.accessToken.length > 0
+}
+
+function readStoredSession(): AuthSession | null {
+  if (typeof window === 'undefined') return null
+
+  const storedSession = window.sessionStorage.getItem(SESSION_STORAGE_KEY)
+  if (!storedSession) return null
+
+  let parsedSession: unknown
+  try {
+    parsedSession = JSON.parse(storedSession)
+  } catch (error) {
+    if (!(error instanceof SyntaxError)) throw error
+    window.sessionStorage.removeItem(SESSION_STORAGE_KEY)
+    return null
+  }
+
+  if (!isAuthSession(parsedSession)) {
+    window.sessionStorage.removeItem(SESSION_STORAGE_KEY)
+    return null
+  }
+  return parsedSession
+}
+
+let activeSession: AuthSession | null = readStoredSession()
 
 export function getAccessToken(): string | null {
   return activeSession?.accessToken ?? null
 }
 
 export function setAuthSession(session: AuthSession): void {
-  activeSession = {
+  const nextSession: AuthSession = {
     accessToken: session.accessToken,
     permissions: [...session.permissions],
     ...(session.username ? { username: session.username } : {}),
     ...(session.isDemo ? { isDemo: true } : {}),
   }
+  if (typeof window !== 'undefined') {
+    window.sessionStorage.setItem(
+      SESSION_STORAGE_KEY,
+      JSON.stringify(nextSession),
+    )
+  }
+  activeSession = nextSession
 }
 
 export function getAuthSession(): AuthSession | null {
@@ -32,5 +80,8 @@ export function getAuthSession(): AuthSession | null {
 }
 
 export function clearAuthSession(): void {
+  if (typeof window !== 'undefined') {
+    window.sessionStorage.removeItem(SESSION_STORAGE_KEY)
+  }
   activeSession = null
 }

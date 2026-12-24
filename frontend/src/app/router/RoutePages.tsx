@@ -30,6 +30,12 @@ export const TrainerPage = lazy(() =>
   })),
 )
 
+export const NinjaGamePage = lazy(() =>
+  import('../../features/game/NinjaGamePage').then((module) => ({
+    default: module.NinjaGamePage,
+  })),
+)
+
 export const HelpPage = lazy(() =>
   import('../../features/help/HelpPage').then((module) => ({
     default: module.HelpPage,
@@ -48,6 +54,12 @@ export const DictionaryPage = lazy(() =>
   })),
 )
 
+export const TranslatorPage = lazy(() =>
+  import('../../features/translator/TranslatorPage').then((module) => ({
+    default: module.TranslatorPage,
+  })),
+)
+
 export const VocabularyPage = lazy(() =>
   import('../../features/vocabulary/VocabularyPage').then((module) => ({
     default: module.VocabularyPage,
@@ -60,8 +72,8 @@ export const ProgressPage = lazy(() =>
   })),
 )
 
-export const ProfilePage = lazy(() =>
-  import('../../features/profile/ProfilePage').then((module) => ({
-    default: module.ProfilePage,
+export const RegisterPage = lazy(() =>
+  import('../../features/auth/RegisterPage').then((module) => ({
+    default: module.RegisterPage,
   })),
 )

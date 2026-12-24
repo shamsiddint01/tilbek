@@ -1,41 +1,41 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import {
   Activity,
-  Brain,
+  ArrowLeftRight,
   BookOpen,
   Bookmark,
-  CalendarDays,
-  ChevronDown,
-  Heart,
-  History,
-  LifeBuoy,
+  Gamepad2,
   LayoutDashboard,
+  LogOut,
   Menu,
   Search,
-  ShieldCheck,
-  UserRound,
   X,
 } from 'lucide-react'
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import {
+  Link,
+  Navigate,
+  NavLink,
+  Outlet,
+  useLocation,
+  useNavigate,
+} from 'react-router-dom'
 import type { LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import pearlMark from '../../assets/pearl.svg'
 import { isSupportedLocale } from '../../types'
-import { getAuthSession } from '../../services/auth-session'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { clearAuthSession, getAuthSession } from '../../services/auth-session'
+import { publicApi } from '../../services/public'
+import { chooseLocale } from '../../i18n'
 import { Select } from '../ui/Select'
 
 type NavigationKey =
   | 'dashboard'
   | 'dictionary'
   | 'vocabulary'
-  | 'progress'
-  | 'profile'
-  | 'admin'
-  | 'help'
-  | 'trainer'
-  | 'reviews'
-  | 'activity'
-  | 'favorites'
+  | 'statistics'
+  | 'translator'
+  | 'game'
 
 interface NavigationItem {
   to: string
@@ -45,26 +45,15 @@ interface NavigationItem {
 
 const navigationItems: NavigationItem[] = [
   { to: '/dashboard', label: 'dashboard', icon: LayoutDashboard },
+  { to: '/translator', label: 'translator', icon: ArrowLeftRight },
   { to: '/dictionary', label: 'dictionary', icon: BookOpen },
-  { to: '/progress', label: 'progress', icon: Activity },
-  { to: '/trainer', label: 'trainer', icon: Brain },
-  { to: '/reviews', label: 'reviews', icon: CalendarDays },
   { to: '/vocabulary', label: 'vocabulary', icon: Bookmark },
-  { to: '/activity', label: 'activity', icon: History },
-  { to: '/favorites', label: 'favorites', icon: Heart },
-  { to: '/profile', label: 'profile', icon: UserRound },
-  { to: '/help', label: 'help', icon: LifeBuoy },
+  { to: '/statistics', label: 'statistics', icon: Activity },
+  { to: '/game', label: 'game', icon: Gamepad2 },
 ]
-
-const administrationItem: NavigationItem = {
-  to: '/admin',
-  label: 'admin',
-  icon: ShieldCheck,
-}
 
 export function AppLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [profileMenuOpen, setProfileMenuOpen] = useState(false)
   const { i18n, t } = useTranslation()
   const location = useLocation()
   const navigate = useNavigate()
@@ -74,18 +63,29 @@ export function AppLayout() {
       : ''
   const activeLocale = i18n.resolvedLanguage ?? i18n.language
   const currentLocale = isSupportedLocale(activeLocale) ? activeLocale : 'uz'
-  const permissions = getAuthSession()?.permissions ?? []
-  const visibleNavigation = permissions.includes('user:get-all')
-    ? [
-        ...navigationItems.slice(0, -2),
-        administrationItem,
-        ...navigationItems.slice(-2),
-      ]
-    : navigationItems
+  const session = getAuthSession()
+  const queryClient = useQueryClient()
+  const publicSettings = useQuery({
+    queryKey: ['public-settings'],
+    queryFn: ({ signal }) => publicApi.settings(signal),
+    staleTime: 5 * 60_000,
+    retry: false,
+  })
+  const appName = publicSettings.data?.appName || t('brand')
+
+  function signOut() {
+    clearAuthSession()
+    queryClient.clear()
+    navigate('/login', { replace: true })
+  }
 
   useEffect(() => {
     document.documentElement.lang = currentLocale
   }, [currentLocale])
+
+  if (!session) {
+    return <Navigate replace to="/login" />
+  }
 
   function submitSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -95,13 +95,12 @@ export function AppLayout() {
 
   function changeLanguage(value: string) {
     if (isSupportedLocale(value)) {
-      void i18n.changeLanguage(value)
+      chooseLocale(value)
     }
   }
 
   function closeMenus() {
     setMobileMenuOpen(false)
-    setProfileMenuOpen(false)
   }
 
   return (
@@ -124,18 +123,18 @@ export function AppLayout() {
           aria-label={t('brand')}
           className="brand-lockup"
           onClick={closeMenus}
-          to="/dictionary"
+          to="/dashboard"
         >
           <img alt="" className="brand-lockup__mark" height="40" src={pearlMark} width="40" />
           <span className="brand-lockup__text">
-            <strong>{t('brand')}</strong>
+            <strong>{appName}</strong>
             <span>{t('brandTagline')}</span>
           </span>
         </Link>
 
         <p className="sidebar__section-label">{t('layout.workspace')}</p>
         <nav className="sidebar__nav">
-          {visibleNavigation.map(({ icon: Icon, label, to }) => (
+          {navigationItems.map(({ icon: Icon, label, to }) => (
             <NavLink
               className={({ isActive }) =>
                 `nav-link${isActive ? ' nav-link--active' : ''}`
@@ -209,39 +208,15 @@ export function AppLayout() {
                 value={currentLocale}
               />
             </div>
-
-            <div className="profile-menu">
-              <button
-                aria-expanded={profileMenuOpen}
-                aria-haspopup="menu"
-                aria-label={t('layout.openProfileMenu')}
-                className="profile-menu__trigger"
-                onClick={() => setProfileMenuOpen((isOpen) => !isOpen)}
-                type="button"
-              >
-                <span aria-hidden="true" className="profile-menu__avatar">
-                  <UserRound size={18} />
-                </span>
-                <ChevronDown
-                  aria-hidden="true"
-                  className={profileMenuOpen ? 'chevron--open' : ''}
-                  size={15}
-                />
-              </button>
-              {profileMenuOpen && (
-                <div className="profile-menu__popover" role="menu">
-                  <NavLink
-                    className="profile-menu__item"
-                    onClick={() => setProfileMenuOpen(false)}
-                    role="menuitem"
-                    to="/profile"
-                  >
-                    <UserRound aria-hidden="true" size={16} />
-                    <span>{t('layout.profileSettings')}</span>
-                  </NavLink>
-                </div>
-              )}
-            </div>
+            <button
+              aria-label={t('account.signOut')}
+              className="icon-button topbar__signout"
+              onClick={signOut}
+              title={session.username ? `${t('account.signOut')} (@${session.username})` : t('account.signOut')}
+              type="button"
+            >
+              <LogOut aria-hidden="true" size={18} />
+            </button>
           </div>
         </header>
 

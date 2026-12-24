@@ -1,5 +1,61 @@
 import { getAuthSession } from './auth-session'
 
+const vocabularyLevels = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'] as const
+const gameScoresStorageKey = 'blackpearl.demo-game-scores'
+const dictionaryIdByLevel = {
+  a1: 1,
+  a2: 2,
+  b1: 3,
+  b2: 4,
+  c1: 5,
+  c2: 6,
+}
+
+interface DemoDictionary {
+  id: number
+  title: string
+  description: string | null
+  sourceLanguageId: number
+  targetLanguageId: number
+  wordCount: number
+  isActive: boolean
+}
+
+interface DemoWord {
+  id: number
+  dictionaryId: number
+  partOfSpeechId: number
+  value: string
+  normalizedValue: string
+}
+
+interface DemoMeaning {
+  id: number
+  wordId: number
+  shortValue: string | null
+  value: string
+  notes: string | null
+  cefrLevel: string | null
+  position: number
+}
+
+interface DemoTranslation {
+  id: number
+  wordId: number
+  meaningId: number
+  value: string
+  notes: string | null
+  position: number
+}
+
+interface DemoPronunciation {
+  id: number
+  wordId: number
+  categoryId: number
+  value: string
+  audio: string | null
+}
+
 const userPermissions = [
   'dictionary:get-all',
   'word:get-all',
@@ -72,104 +128,192 @@ const demoUsers = [
   },
 ]
 
-const dictionaries = [
+const starterVocabulary = [
   {
-    id: 1,
-    title: 'English — Uzbek',
-    description: 'Demo vocabulary for English learners',
-    sourceLanguageId: 1,
-    targetLanguageId: 2,
-    wordCount: 8,
-    isActive: true,
+    word: 'apple',
+    partOfSpeech: 'noun',
+    translation: 'olma',
+    meaning: 'meva',
+    level: 'a1',
+    example: 'I eat an apple every day.',
+    pronunciation: '/ˈæp.əl/',
   },
-]
+  {
+    word: 'book',
+    partOfSpeech: 'noun',
+    translation: 'kitob',
+    meaning: 'kitob',
+    level: 'a1',
+    example: 'This book is very interesting.',
+    pronunciation: '/bʊk/',
+  },
+  {
+    word: 'bright',
+    partOfSpeech: 'adjective',
+    translation: 'yorqin',
+    meaning: 'yorqin; aqlli',
+    level: 'a2',
+    example: 'She has a bright smile.',
+    pronunciation: '/braɪt/',
+  },
+  {
+    word: 'friend',
+    partOfSpeech: 'noun',
+    translation: 'do‘st',
+    meaning: 'do‘st',
+    level: 'a1',
+    example: 'My friend lives nearby.',
+    pronunciation: '/frend/',
+  },
+  {
+    word: 'learn',
+    partOfSpeech: 'verb',
+    translation: 'o‘rganmoq',
+    meaning: 'o‘rganmoq',
+    level: 'a1',
+    example: 'We learn English together.',
+    pronunciation: '/lɜːn/',
+  },
+  {
+    word: 'morning',
+    partOfSpeech: 'noun',
+    translation: 'ertalab',
+    meaning: 'ertalab',
+    level: 'a1',
+    example: 'Good morning, everyone!',
+    pronunciation: '/ˈmɔː.nɪŋ/',
+  },
+  {
+    word: 'peaceful',
+    partOfSpeech: 'adjective',
+    translation: 'tinch',
+    meaning: 'tinch; osoyishta',
+    level: 'a2',
+    example: 'The village is peaceful.',
+    pronunciation: '/ˈpiːs.fəl/',
+  },
+  {
+    word: 'travel',
+    partOfSpeech: 'verb',
+    translation: 'sayohat qilmoq',
+    meaning: 'sayohat qilmoq',
+    level: 'a2',
+    example: 'They travel by train.',
+    pronunciation: '/ˈtræv.əl/',
+  },
+] as const
 
-const words = [
-  ['apple', 'noun'],
-  ['book', 'noun'],
-  ['bright', 'adjective'],
-  ['friend', 'noun'],
-  ['learn', 'verb'],
-  ['morning', 'noun'],
-  ['peaceful', 'adjective'],
-  ['travel', 'verb'],
-].map(([value, partOfSpeech], index) => ({
+const words: DemoWord[] = starterVocabulary.map((item, index) => ({
   id: index + 1,
-  dictionaryId: 1,
-  partOfSpeechId: partOfSpeech === 'noun' ? 1 : partOfSpeech === 'verb' ? 2 : 3,
-  value,
-  normalizedValue: value,
+  dictionaryId: dictionaryIdByLevel[item.level],
+  partOfSpeechId:
+    item.partOfSpeech === 'noun'
+      ? 1
+      : item.partOfSpeech === 'verb'
+        ? 2
+        : 3,
+  value: item.word,
+  normalizedValue: item.word,
 }))
 
-const meanings = [
-  ['meva', 'a1'],
-  ['kitob', 'a1'],
-  ['yorqin; aqlli', 'a2'],
-  ['do‘st', 'a1'],
-  ['o‘rganmoq', 'a1'],
-  ['ertalab', 'a1'],
-  ['tinch; osoyishta', 'a2'],
-  ['sayohat qilmoq', 'a2'],
-].map(([value, cefrLevel], index) => ({
+const dictionaries: DemoDictionary[] = vocabularyLevels.map((level) => ({
+  id: dictionaryIdByLevel[level],
+  title: `English — Uzbek ${level.toUpperCase()}`,
+  description:
+    'Temporary CEFR vocabulary; levels are approximate and machine translations are unverified.',
+  sourceLanguageId: 1,
+  targetLanguageId: 2,
+  wordCount: starterVocabulary.filter(
+    (item) => dictionaryIdByLevel[item.level] === dictionaryIdByLevel[level],
+  ).length,
+  isActive: true,
+}))
+
+const meanings: DemoMeaning[] = starterVocabulary.map((item, index) => ({
   id: index + 1,
   wordId: index + 1,
-  shortValue: value.split(';')[0],
-  value: `${words[index].value} — ${value}`,
+  shortValue: item.meaning.split(';')[0],
+  value: `${item.word} — ${item.meaning}`,
   notes: null,
-  cefrLevel,
+  cefrLevel: item.level,
   position: 1,
 }))
 
-const translations = [
-  'olma',
-  'kitob',
-  'yorqin',
-  'do‘st',
-  'o‘rganmoq',
-  'ertalab',
-  'tinch',
-  'sayohat qilmoq',
-].map((value, index) => ({
+const translations: DemoTranslation[] = starterVocabulary.map((item, index) => ({
   id: index + 1,
   wordId: index + 1,
   meaningId: index + 1,
-  value,
+  value: item.translation,
   notes: null,
   position: 1,
 }))
 
-const examples = [
-  'I eat an apple every day.',
-  'This book is very interesting.',
-  'She has a bright smile.',
-  'My friend lives nearby.',
-  'We learn English together.',
-  'Good morning, everyone!',
-  'The village is peaceful.',
-  'They travel by train.',
-].map((value, index) => ({
+const examples = starterVocabulary.map((item, index) => ({
   id: index + 1,
   meaningId: index + 1,
-  value,
+  value: item.example,
   usage: 'Everyday English',
 }))
 
-const pronunciations = [
-  '/ˈæp.əl/',
-  '/bʊk/',
-  '/braɪt/',
-  '/frend/',
-  '/lɜːn/',
-  '/ˈmɔː.nɪŋ/',
-  '/ˈpiːs.fəl/',
-  '/ˈtræv.əl/',
-].map((value, index) => ({
+const pronunciations: DemoPronunciation[] = starterVocabulary.map((item, index) => ({
   id: index + 1,
   wordId: index + 1,
   categoryId: 1,
-  value,
+  value: item.pronunciation,
   audio: null,
 }))
+
+let demoVocabularyLoaded: Promise<void> | undefined
+
+function ensureDemoVocabularyLoaded(): Promise<void> {
+  demoVocabularyLoaded ??= (async () => {
+    const { additionalVocabulary } = await import(
+      '../../../src/database/demo-vocabulary-data'
+    )
+    for (const [index, item] of additionalVocabulary.entries()) {
+      const id = starterVocabulary.length + index + 1
+      words.push({
+        id,
+        dictionaryId: dictionaryIdByLevel[item.level],
+        partOfSpeechId: 4,
+        value: item.word,
+        normalizedValue: item.word,
+      })
+      meanings.push({
+        id,
+        wordId: id,
+        shortValue: null,
+        value: item.translation,
+        notes: null,
+        cefrLevel: item.level,
+        position: 1,
+      })
+      translations.push({
+        id,
+        wordId: id,
+        meaningId: id,
+        value: item.translation,
+        notes: null,
+        position: 1,
+      })
+      pronunciations.push({
+        id,
+        wordId: id,
+        categoryId: 1,
+        value: item.pronunciation,
+        audio: null,
+      })
+    }
+
+    for (const dictionary of dictionaries) {
+      dictionary.wordCount = words.filter(
+        (word) => word.dictionaryId === dictionary.id,
+      ).length
+    }
+  })()
+
+  return demoVocabularyLoaded
+}
 
 interface DemoProgress {
   userId: number
@@ -205,6 +349,15 @@ interface DemoListItem {
   position: number
 }
 
+interface DemoGameScore {
+  id: number
+  userId: number
+  username: string
+  completedJumps: number
+  score: number
+  createdAt: string
+}
+
 let progress: DemoProgress[] = [
   { userId: 1, wordId: 1, status: 'mastered' },
   { userId: 1, wordId: 2, status: 'learning' },
@@ -215,6 +368,9 @@ let progress: DemoProgress[] = [
   { userId: 2, wordId: 1, status: 'mastered' },
   { userId: 2, wordId: 2, status: 'learning' },
 ]
+
+let gameScores: DemoGameScore[] | null = null
+let nextGameScoreId = 1
 
 let categories: DemoCategory[] = demoUsers.map((_, index) => ({
   id: index + 1,
@@ -273,6 +429,67 @@ function record(value: unknown): Record<string, unknown> {
     : {}
 }
 
+function isDemoGameScore(value: unknown): value is DemoGameScore {
+  const score = record(value)
+  return (
+    Number.isInteger(score.id) &&
+    Number.isInteger(score.userId) &&
+    Number.isInteger(score.completedJumps) &&
+    Number.isInteger(score.score) &&
+    typeof score.username === 'string' &&
+    typeof score.createdAt === 'string' &&
+    !Number.isNaN(Date.parse(score.createdAt))
+  )
+}
+
+function loadDemoGameScores(): DemoGameScore[] {
+  if (gameScores !== null) return gameScores
+  if (typeof window === 'undefined') {
+    throw new Error('Demo game scores require browser storage.')
+  }
+
+  const stored = window.localStorage.getItem(gameScoresStorageKey)
+  if (!stored) {
+    gameScores = []
+    return gameScores
+  }
+
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(stored) as unknown
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      throw new Error('Stored demo game leaderboard data is invalid.', {
+        cause: error,
+      })
+    }
+    throw error
+  }
+
+  if (
+    !Array.isArray(parsed) ||
+    !parsed.every(isDemoGameScore)
+  ) {
+    throw new Error('Stored demo game leaderboard data is invalid.')
+  }
+
+  gameScores = parsed
+  nextGameScoreId =
+    Math.max(0, ...gameScores.map((entry) => entry.id)) + 1
+  return gameScores
+}
+
+function sortDemoGameScores(
+  scores: readonly DemoGameScore[],
+): DemoGameScore[] {
+  return [...scores].sort(
+    (left, right) =>
+      right.completedJumps - left.completedJumps ||
+      right.score - left.score ||
+      left.createdAt.localeCompare(right.createdAt),
+  )
+}
+
 function activeUserId(): number {
   return getAuthSession()?.username === 'admin' ? 2 : 1
 }
@@ -305,11 +522,11 @@ function userIdForPath(path: string): number | undefined {
   return match ? Number(match[1]) : undefined
 }
 
-export function handleDemoRequest(
+export async function handleDemoRequest(
   pathWithQuery: string,
   method: string,
   body: unknown,
-): Response {
+): Promise<Response> {
   const [path, query = ''] = pathWithQuery.replace(/^\/+/, '').split('?')
   const params = new URLSearchParams(query)
   const payload = record(body)
@@ -337,7 +554,22 @@ export function handleDemoRequest(
     return response({ message: 'Sign in to use the demo.' }, 401)
   }
 
+  await ensureDemoVocabularyLoaded()
+
   if (method === 'GET') {
+    if (path === 'v1/game/leaderboard') {
+      return response(
+        sortDemoGameScores(loadDemoGameScores())
+          .slice(0, 10)
+          .map((entry) => ({
+            id: entry.id,
+            username: entry.username,
+            completedJumps: entry.completedJumps,
+            score: entry.score,
+            createdAt: entry.createdAt,
+          })),
+      )
+    }
     if (path === 'v1/dictionaries') return response(dictionaries)
     if (path === 'v1/words') return response(words)
     if (path === 'v1/meanings') return response(meanings)
@@ -380,6 +612,47 @@ export function handleDemoRequest(
     if (userId !== undefined && path.startsWith('v1/users/get-permissions/')) {
       return response([])
     }
+  }
+
+  if (path === 'v1/game/leaderboard' && method === 'POST') {
+    const completedJumps = Number(payload.completedJumps)
+    if (
+      !Number.isInteger(completedJumps) ||
+      completedJumps < 1 ||
+      completedJumps > 120
+    ) {
+      return response({ message: 'Invalid completed jump count.' }, 400)
+    }
+    const userId = activeUserId()
+    const user = demoUsers.find((item) => item.id === userId)
+    if (!user) return response({ message: 'User not found.' }, 404)
+    const entry: DemoGameScore = {
+      id: nextGameScoreId++,
+      userId,
+      username: user.username,
+      completedJumps,
+      score: completedJumps * 100,
+      createdAt: new Date().toISOString(),
+    }
+    const updatedScores = sortDemoGameScores([
+      ...loadDemoGameScores(),
+      entry,
+    ]).slice(0, 100)
+    window.localStorage.setItem(
+      gameScoresStorageKey,
+      JSON.stringify(updatedScores),
+    )
+    gameScores = updatedScores
+    return response(
+      {
+        id: entry.id,
+        username: entry.username,
+        completedJumps: entry.completedJumps,
+        score: entry.score,
+        createdAt: entry.createdAt,
+      },
+      201,
+    )
   }
 
   if (path === 'v1/learning/progress' && method === 'POST') {

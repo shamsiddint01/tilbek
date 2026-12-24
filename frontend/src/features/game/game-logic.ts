@@ -1,0 +1,207 @@
+import type { NinjaVocabularyPair } from './game-data'
+
+export const GAME_DURATION_SECONDS = 30
+export const POINTS_PER_CORRECT_ANSWER = 100
+
+export type Planet = 'earth' | 'mars' | 'saturn' | 'galaxy'
+export type GameStatus = 'ready' | 'playing' | 'game-over'
+export type GamePhase = 'idle' | 'jumping'
+export type GameFeedback = 'correct' | 'incorrect' | null
+
+export interface NinjaGameState {
+  status: GameStatus
+  phase: GamePhase
+  deck: readonly NinjaVocabularyPair[]
+  currentIndex: number
+  completedWords: readonly NinjaVocabularyPair[]
+  score: number
+  mistakes: number
+  hintLevel: number
+  feedback: GameFeedback
+  planetTransition: boolean
+  timeExpired: boolean
+}
+
+export type NinjaGameAction =
+  | { type: 'start'; deck: readonly NinjaVocabularyPair[] }
+  | { type: 'answer'; answer: string }
+  | { type: 'time-expired' }
+  | {
+      type: 'jump-finished'
+      nextDeck?: readonly NinjaVocabularyPair[]
+    }
+  | { type: 'reset' }
+
+export const initialNinjaGameState: NinjaGameState = {
+  status: 'ready',
+  phase: 'idle',
+  deck: [],
+  currentIndex: 0,
+  completedWords: [],
+  score: 0,
+  mistakes: 0,
+  hintLevel: 0,
+  feedback: null,
+  planetTransition: false,
+  timeExpired: false,
+}
+
+export function shuffleVocabulary<T>(words: readonly T[]): T[] {
+  const shuffled = [...words]
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1))
+    ;[shuffled[index], shuffled[swapIndex]] = [
+      shuffled[swapIndex],
+      shuffled[index],
+    ]
+  }
+  return shuffled
+}
+
+export function normalizeAnswer(answer: string): string {
+  return answer
+    .normalize('NFKC')
+    .trim()
+    .replace(/\s+/g, ' ')
+    .toLocaleLowerCase('en-US')
+}
+
+export function isCorrectAnswer(
+  word: NinjaVocabularyPair,
+  answer: string,
+): boolean {
+  const normalized = normalizeAnswer(answer)
+  if (!normalized) return false
+  return [word.english, ...(word.acceptedAnswers ?? [])].some(
+    (candidate) => normalizeAnswer(candidate) === normalized,
+  )
+}
+
+export function getCurrentWord(
+  state: NinjaGameState,
+): NinjaVocabularyPair | undefined {
+  return state.deck[state.currentIndex]
+}
+
+export function getPlanetForProgress(progress: number): Planet {
+  const planetIndex = Math.min(Math.floor(progress / 5), 3)
+  return (['earth', 'mars', 'saturn', 'galaxy'] as const)[planetIndex]
+}
+
+export function getAnswerHint(word: string, hintLevel: number): string {
+  let revealed = hintLevel
+  return [...word.toLocaleUpperCase('en-US')]
+    .map((character) => {
+      if (character === ' ') return ' '
+      if (revealed > 0) {
+        revealed -= 1
+        return character
+      }
+      return '_'
+    })
+    .join(' ')
+}
+
+export function ninjaGameReducer(
+  state: NinjaGameState,
+  action: NinjaGameAction,
+): NinjaGameState {
+  switch (action.type) {
+    case 'start':
+      return action.deck.length > 0
+        ? {
+            ...initialNinjaGameState,
+            status: 'playing',
+            deck: action.deck,
+          }
+        : { ...initialNinjaGameState, status: 'game-over' }
+    case 'answer': {
+      const currentWord = getCurrentWord(state)
+      if (
+        state.status !== 'playing' ||
+        state.phase !== 'idle' ||
+        !currentWord
+      ) {
+        return state
+      }
+
+      if (!isCorrectAnswer(currentWord, action.answer)) {
+        const answerLength = [...currentWord.english.replace(/\s/g, '')].length
+        return {
+          ...state,
+          mistakes: state.mistakes + 1,
+          hintLevel: Math.min(state.hintLevel + 1, Math.max(1, answerLength - 1)),
+          feedback: 'incorrect',
+        }
+      }
+
+      const completedWords = [...state.completedWords, currentWord]
+      return {
+        ...state,
+        completedWords,
+        score: state.score + POINTS_PER_CORRECT_ANSWER,
+        phase: 'jumping',
+        feedback: 'correct',
+        hintLevel: 0,
+        planetTransition: false,
+      }
+    }
+    case 'time-expired':
+      if (state.status !== 'playing' || state.timeExpired) return state
+      return state.phase === 'jumping'
+        ? { ...state, timeExpired: true }
+        : {
+            ...state,
+            status: 'game-over',
+            feedback: null,
+            planetTransition: false,
+            timeExpired: true,
+          }
+    case 'jump-finished': {
+      if (state.phase !== 'jumping') return state
+      if (state.timeExpired) {
+        return {
+          ...state,
+          status: 'game-over',
+          phase: 'idle',
+          feedback: null,
+          planetTransition: false,
+        }
+      }
+
+      const nextIndex = state.currentIndex + 1
+      const planetTransition = state.completedWords.length % 5 === 0
+      if (nextIndex < state.deck.length) {
+        return {
+          ...state,
+          currentIndex: nextIndex,
+          phase: 'idle',
+          feedback: null,
+          hintLevel: 0,
+          planetTransition,
+        }
+      }
+
+      if (action.nextDeck?.length) {
+        return {
+          ...state,
+          deck: action.nextDeck,
+          currentIndex: 0,
+          phase: 'idle',
+          feedback: null,
+          hintLevel: 0,
+          planetTransition,
+        }
+      }
+
+      return {
+        ...state,
+        status: 'game-over',
+        phase: 'idle',
+        planetTransition: false,
+      }
+    }
+    case 'reset':
+      return initialNinjaGameState
+  }
+}
