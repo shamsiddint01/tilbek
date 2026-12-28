@@ -15,7 +15,7 @@ import { Select } from '../../components/ui/Select'
 import { Loading } from '../../components/ui/Loading'
 import { usePageTitle } from '../../hooks/usePageTitle'
 import { getAuthSession } from '../../services/auth-session'
-import { listDictionaries, listWords } from '../../services/dictionary'
+import { listDictionaries } from '../../services/dictionary'
 import {
   createWordList,
   createWordListCategory,
@@ -61,16 +61,7 @@ export function VocabularyPage() {
   })
   const itemsQuery = useQuery({
     queryKey: ['word-list-items', selectedListId],
-    queryFn: async ({ signal }) => {
-      if (selectedListId === null) return { items: [], words: [] }
-      const [items, words] = await Promise.all([
-        listWordListItems(selectedListId, signal),
-        permissions.includes('word:get-all')
-          ? listWords(signal)
-          : Promise.resolve([]),
-      ])
-      return { items, words }
-    },
+    queryFn: ({ signal }) => listWordListItems(selectedListId!, signal),
     enabled:
       selectedListId !== null &&
       permissions.includes('word-list-item:get-all'),
@@ -256,7 +247,6 @@ export function VocabularyPage() {
         <section aria-label={t('vocabulary.lists')} className="collection-grid">
           {visibleLists.map((list) => (
             <GlassCard className="collection-card" key={list.id}>
-              <span className="collection-card__icon"><Bookmark aria-hidden="true" size={18} /></span>
               <div className="collection-card__body">
                 <span className="collection-card__category">
                   {list.category?.title ?? t('vocabulary.uncategorized')}
@@ -351,7 +341,7 @@ export function VocabularyPage() {
         )}
         {itemsQuery.isSuccess && (
           <div className="collection-detail">
-            {itemsQuery.data.items.length === 0 ? (
+            {itemsQuery.data.length === 0 ? (
               <EmptyState
                 description={t('vocabulary.emptyList')}
                 icon={<Bookmark size={23} />}
@@ -359,20 +349,16 @@ export function VocabularyPage() {
               />
             ) : (
               <div className="collection-word-list">
-                {itemsQuery.data.items.map((item) => {
-                  const word = itemsQuery.data.words.find(
-                    (entry) => entry.id === item.wordId,
-                  )
-                  return (
+                {itemsQuery.data.map((item) => (
                     <div className="collection-word-row" key={item.wordId}>
                       <span className="collection-word-row__position">
                         {item.position}
                       </span>
-                      <span>{word?.value ?? t('vocabulary.wordById', { id: item.wordId })}</span>
+                      <span>{item.word}</span>
                       {canRemoveWord && (
                         <button
                           aria-label={t('vocabulary.removeWord', {
-                            word: word?.value ?? item.wordId,
+                            word: item.word,
                           })}
                           className="icon-button admin-delete"
                           onClick={() => setDeleteTarget({
@@ -386,8 +372,7 @@ export function VocabularyPage() {
                         </button>
                       )}
                     </div>
-                  )
-                })}
+                ))}
               </div>
             )}
             {canDeleteList && selectedListId !== null && (

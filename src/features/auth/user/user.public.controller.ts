@@ -15,6 +15,7 @@ import {
   Req,
   ServiceUnavailableException,
   UnauthorizedException,
+  UseGuards,
 } from "@nestjs/common";
 import { User } from "../entities/user.entity";
 import { JwtService } from "@nestjs/jwt";
@@ -32,6 +33,7 @@ import {
   ApiTags,
   ApiUnauthorizedResponse,
 } from "@nestjs/swagger";
+import { Throttle, ThrottlerGuard } from "@nestjs/throttler";
 import { IsString, MaxLength, MinLength } from "class-validator";
 import { Permission } from "../entities/permission.entity";
 import { UserCreateDto } from "./dtos/user.create.dto";
@@ -56,6 +58,8 @@ import {
   getRequestContext,
 } from "../../admin/request-context";
 import type { AuthenticatedRequest } from "../../admin/request-context";
+
+const UNKNOWN_USER_HASH = `scrypt$${"0".repeat(32)}$${"0".repeat(64)}`;
 
 export class UserSignInDto {
   @ApiProperty({ example: "ada.lovelace" })
@@ -372,6 +376,9 @@ export class UserPublicController {
   }
 
   @Post("sign-in")
+  // Per address and minute, on top of the lock on one account in Settings.
+  @UseGuards(ThrottlerGuard)
+  @Throttle({ default: { limit: 30, ttl: 60_000 } })
   @HttpCode(200)
   @ApiTags("Auth")
   @ApiOperation({ summary: "Foydalanuvchi tizimga kirishi" })
@@ -423,8 +430,9 @@ export class UserPublicController {
       }
     }
 
+    // An unknown name takes as long as a wrong password, so names can't be guessed.
     const passwordMatches = !user
-      ? false
+      ? await verifyPassword(payload.password, UNKNOWN_USER_HASH).then(() => false)
       : isHashedPassword(user.password)
         ? await verifyPassword(payload.password, user.password)
         : user.password === payload.password;

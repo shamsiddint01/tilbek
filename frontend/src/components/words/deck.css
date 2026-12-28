@@ -1,0 +1,123 @@
+/* A stack of word cards. */
+.deck {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 420px;
+  place-items: center;
+  padding: 44px 16px 72px;
+  background: var(--color-surface-strong);
+}
+
+.deck__cards {
+  position: relative;
+  width: 224px;
+  height: 296px;
+  /* The stack leans to the right, so its middle does too. */
+  margin-right: 84px;
+}
+
+.deck__card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: hidden;
+  flex-direction: column;
+  border-radius: 14px;
+  box-shadow: 0 10px 26px rgb(13 12 50 / 0.24);
+  color: #fff;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.deck__card.is-top {
+  cursor: grab;
+}
+
+.deck__card--indigo { background: var(--silk-deep); }
+.deck__card--saffron { background: var(--silk-saffron); color: var(--indigo-ink); }
+.deck__card--turquoise { background: #077a78; }
+.deck__card--pomegranate { background: #cf3420; }
+
+.deck__card .word-picture {
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  pointer-events: none;
+}
+
+.deck__text {
+  display: grid;
+  margin-top: auto;
+  padding: 14px 18px 18px;
+  gap: 2px;
+}
+
+.deck__text:first-child {
+  margin-block: auto;
+}
+
+.deck__text b {
+  font-family: var(--font-display);
+  font-size: 50px;
+  font-weight: 850;
+  line-height: 0.95;
+  overflow-wrap: anywhere;
+}
+
+.deck__text .is-long {
+  font-size: 34px;
+}
+
+.deck__text:first-child b {
+  font-size: 58px;
+}
+
+.deck__text:first-child .is-long {
+  font-size: 40px;
+}
+
+.deck__text span {
+  font-size: 18px;
+}
+
+.deck__next {
+  position: absolute;
+  z-index: 1;
+  bottom: 14px;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  gap: 8px;
+}
+
+.deck__next:hover {
+  background: var(--color-surface);
+}
+
+@media (max-width: 860px) {
+  .deck {
+    min-height: 330px;
+    padding: 34px 16px 62px;
+  }
+
+  .deck__cards {
+    width: 168px;
+    height: 222px;
+  }
+
+  .deck__text { padding: 10px 14px 13px; }
+  .deck__text b { font-size: 38px; }
+  .deck__text .is-long { font-size: 27px; }
+  .deck__text:first-child b { font-size: 44px; }
+  .deck__text:first-child .is-long { font-size: 31px; }
+}

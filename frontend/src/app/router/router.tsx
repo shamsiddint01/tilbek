@@ -1,20 +1,27 @@
 import { Suspense } from 'react'
 import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { AppLayout } from '../../components/layout/AppLayout'
+import { turnPages } from './page-turn'
 import { RouteLoading } from './RouteLoading'
 import {
   DashboardPage,
   DictionaryPage,
+  FriendsPage,
+  GamesPage,
   HelpPage,
+  LearnPage,
+  LettersGame,
   LoginPage,
   NinjaGamePage,
+  PairsGame,
   RegisterPage,
-  ActivityPage,
+  ProfilePage,
   ProgressPage,
-  ReviewPlannerPage,
-  TrainerPage,
+  ReviewPage,
+  SearchGame,
   TranslatorPage,
   VocabularyPage,
+  WelcomePage,
 } from './RoutePages'
 
 export const router = createBrowserRouter([
@@ -38,11 +45,18 @@ export const router = createBrowserRouter([
     path: '/',
     element: (
       <Suspense fallback={<RouteLoading />}>
+        <WelcomePage />
+      </Suspense>
+    ),
+  },
+  {
+    path: '/',
+    element: (
+      <Suspense fallback={<RouteLoading />}>
         <AppLayout />
       </Suspense>
     ),
     children: [
-      { index: true, element: <Navigate to="/dashboard" replace /> },
       {
         path: 'dashboard',
         element: (
@@ -58,6 +72,18 @@ export const router = createBrowserRouter([
             <TranslatorPage />
           </Suspense>
         ),
+      },
+      {
+        path: 'learn',
+        element: (
+          <Suspense fallback={<RouteLoading />}>
+            <LearnPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'silk',
+        element: <Navigate to="/dashboard" replace />,
       },
       {
         path: 'dictionary',
@@ -101,14 +127,42 @@ export const router = createBrowserRouter([
       },
       {
         path: 'trainer',
+        element: <Navigate to="/games" replace />,
+      },
+      {
+        path: 'games',
         element: (
           <Suspense fallback={<RouteLoading />}>
-            <TrainerPage />
+            <GamesPage />
           </Suspense>
         ),
       },
       {
-        path: 'game',
+        path: 'games/pairs',
+        element: (
+          <Suspense fallback={<RouteLoading />}>
+            <PairsGame />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'games/letters',
+        element: (
+          <Suspense fallback={<RouteLoading />}>
+            <LettersGame />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'games/search',
+        element: (
+          <Suspense fallback={<RouteLoading />}>
+            <SearchGame />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'games/stars',
         element: (
           <Suspense fallback={<RouteLoading />}>
             <NinjaGamePage />
@@ -116,18 +170,38 @@ export const router = createBrowserRouter([
         ),
       },
       {
+        path: 'games/friends',
+        element: (
+          <Suspense fallback={<RouteLoading />}>
+            <FriendsPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'games/ninja',
+        element: <Navigate to="/games/stars" replace />,
+      },
+      {
+        path: 'game',
+        element: <Navigate to="/games/stars" replace />,
+      },
+      {
         path: 'reviews',
         element: (
           <Suspense fallback={<RouteLoading />}>
-            <ReviewPlannerPage />
+            <ReviewPage />
           </Suspense>
         ),
       },
       {
         path: 'activity',
+        element: <Navigate to="/statistics" replace />,
+      },
+      {
+        path: 'profile',
         element: (
           <Suspense fallback={<RouteLoading />}>
-            <ActivityPage />
+            <ProfilePage />
           </Suspense>
         ),
       },
@@ -146,3 +220,5 @@ export const router = createBrowserRouter([
     element: <Navigate to="/dashboard" replace />,
   },
 ])
+
+turnPages(router)

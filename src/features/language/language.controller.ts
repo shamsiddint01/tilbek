@@ -7,8 +7,10 @@ import {
   ParseIntPipe,
   Patch,
   Post,
+  UseInterceptors,
 } from "@nestjs/common";
 import { Requires } from "../../core/decorators/requires.decorator";
+import { ContentAuditInterceptor } from "../admin/content-audit.interceptor";
 import { Domain } from "./entities/domain.entity";
 import { Language } from "./entities/language.entity";
 import { PartOfSpeech } from "./entities/part-of-speech.entity";
@@ -49,6 +51,7 @@ import {
 } from "@nestjs/swagger";
 
 @Controller("v1")
+@UseInterceptors(ContentAuditInterceptor)
 @ApiTags("Language")
 @ApiBearerAuth("bearer")
 @ApiBadRequestResponse({ description: "So‘rov ma’lumotlari noto‘g‘ri." })

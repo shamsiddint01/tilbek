@@ -1,6 +1,12 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { BookOpen, Check, ChevronRight, Search, Volume2 } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import {
+  keepPreviousData,
+  useInfiniteQuery,
+  useQuery,
+} from '@tanstack/react-query'
+import { BookOpen, Search } from 'lucide-react'
+import * as m from 'motion/react-m'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
+import type { CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router-dom'
 import { Button } from '../../components/ui/Button'
@@ -11,236 +17,87 @@ import { GlassCard } from '../../components/ui/GlassCard'
 import { Input } from '../../components/ui/Input'
 import { Loading } from '../../components/ui/Loading'
 import { Select } from '../../components/ui/Select'
-import { SpeakerButton } from '../../components/ui/SpeakerButton'
 import { usePageTitle } from '../../hooks/usePageTitle'
 import { getAuthSession } from '../../services/auth-session'
 import {
   listDictionaries,
-  listExamples,
-  listMeanings,
-  listPronunciations,
-  listTranslations,
-  listWords,
+  searchWords,
 } from '../../services/dictionary'
-import type { WordResponse } from '../../services/dictionary'
-import {
-  listProgress,
-  saveProgress,
-  updateProgress,
-} from '../../services/progress'
-import type { LearningStatus } from '../../services/progress'
-import { addWordListItem, listWordLists } from '../../services/vocabulary'
+import { WordActions } from './WordActions'
+import { WordEntry } from './WordEntry'
+import { WordIdeas } from './WordIdeas'
+import { canReadWordDetails, useWordDetails } from './word-details'
+
+/** The word list and the entry stack below this width. */
+const stackedLayout = '(max-width: 720px)'
 
 export function DictionaryPage() {
   const { t } = useTranslation()
   const [searchParams, setSearchParams] = useSearchParams()
-  const [selectedListId, setSelectedListId] = useState('')
-  const queryClient = useQueryClient()
+  const entryRef = useRef<HTMLDivElement>(null)
+  const permissions = getAuthSession()?.permissions ?? []
+  const canReadDetails = canReadWordDetails()
   const search = searchParams.get('search') ?? ''
-  const session = getAuthSession()
-  const permissions = session?.permissions ?? []
+  const dictionaryId = searchParams.get('dictionaryId') ?? ''
+  const q = search.trim()
+  // The field keeps its own text, because the address updates too slowly to
+  // type into. Text typed here goes to the address after a short pause; a
+  // search made elsewhere (the top bar, the back button) comes from it.
+  const [text, setText] = useState(search)
+  const [sentSearch, setSentSearch] = useState(search)
+  const [seenSearch, setSeenSearch] = useState(search)
+  if (search !== seenSearch) {
+    setSeenSearch(search)
+    if (search !== sentSearch) {
+      setSentSearch(search)
+      setText(search)
+    }
+  }
   usePageTitle(t('dictionary.title'))
 
-  const wordsQuery = useQuery({
-    queryKey: ['dictionary-words'],
-    queryFn: ({ signal }) => listWords(signal),
-  })
   const dictionariesQuery = useQuery({
     queryKey: ['dictionaries'],
     queryFn: ({ signal }) => listDictionaries(signal),
   })
-
-  const progressQuery = useQuery({
-    queryKey: ['learning-progress'],
-    queryFn: ({ signal }) => listProgress(signal),
-    enabled: permissions.includes('learning-progress:get-all'),
+  const wordsQuery = useInfiniteQuery({
+    queryKey: ['word-search', q, dictionaryId],
+    queryFn: ({ pageParam, signal }) =>
+      searchWords({ q, dictionaryId, page: pageParam }, signal),
+    initialPageParam: 1,
+    getNextPageParam: ({ page, pageSize, total }) =>
+      page * pageSize < total ? page + 1 : undefined,
+    placeholderData: keepPreviousData,
   })
-  const listsQuery = useQuery({
-    queryKey: ['word-lists'],
-    queryFn: ({ signal }) => listWordLists(undefined, signal),
-    enabled:
-      permissions.includes('word-list:get-all') &&
-      permissions.includes('word-list-item:create'),
-  })
+  const words = wordsQuery.data?.pages.flatMap((page) => page.items) ?? []
+  const total = wordsQuery.data?.pages[0]?.total ?? 0
 
-  const saveProgressMutation = useMutation({
-    mutationFn: async ({
-      status,
-      word,
-    }: {
-      status: 'new' | 'learning' | 'mastered'
-      word: WordResponse
-    }) => {
-      const current = progressQuery.data?.find((item) => item.wordId === word.id)
-      return current
-        ? updateProgress(word.id, { status })
-        : saveProgress({ wordId: word.id, status })
-    },
-    onSuccess: async () => {
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ['learning-progress'] }),
-        queryClient.invalidateQueries({ queryKey: ['dashboard-overview'] }),
-      ])
-    },
-  })
-  const addToListMutation = useMutation({
-    mutationFn: ({ listId, wordId }: { listId: number; wordId: number }) =>
-      addWordListItem(listId, { wordId }),
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ['word-lists'] })
-    },
-  })
+  // An opened word wins; otherwise a search shows its best match.
+  const openedId = Number(searchParams.get('word')) || undefined
+  const selectedId = openedId ?? (q ? words[0]?.id : undefined)
+  const detailsQuery = useWordDetails(selectedId)
 
-  const detailsPermissions = [
-    'meaning:get-all',
-    'translation:get-all',
-    'example:get-all',
-    'pronunciation:get-all',
-  ]
-  const canLoadDetails = detailsPermissions.some((permission) =>
-    permissions.includes(permission),
-  )
-
-  const detailsQuery = useQuery({
-    queryKey: ['dictionary-details', canLoadDetails],
-    queryFn: async ({ signal }) => {
-      const [meanings, translations, examples, pronunciations] =
-        await Promise.all([
-          permissions.includes('meaning:get-all') ? listMeanings(signal) : [],
-          permissions.includes('translation:get-all')
-            ? listTranslations(signal)
-            : [],
-          permissions.includes('example:get-all') ? listExamples(signal) : [],
-          permissions.includes('pronunciation:get-all')
-            ? listPronunciations(signal)
-            : [],
-        ])
-      return { meanings, translations, examples, pronunciations }
-    },
-    enabled: canLoadDetails && wordsQuery.isSuccess,
-  })
-
-  const results = useMemo(() => {
-    const allWords = wordsQuery.data ?? []
-    const selectedDictionaryId = searchParams.get('dictionaryId')
-    const dictionaryWords = selectedDictionaryId
-      ? allWords.filter(
-          (word) => String(word.dictionaryId) === selectedDictionaryId,
-        )
-      : allWords
-    const normalizedSearch = search.trim().toLocaleLowerCase()
-    if (!normalizedSearch) return dictionaryWords
-    return dictionaryWords.filter((word) =>
-      `${word.value} ${word.normalizedValue}`
-        .toLocaleLowerCase()
-        .includes(normalizedSearch),
-    )
-  }, [search, searchParams, wordsQuery.data])
-
-  const selectedWord =
-    search && results.length > 0
-      ? results.find(
-          (word) =>
-            word.value.toLocaleLowerCase() === search.toLocaleLowerCase(),
-        ) ?? results[0]
-      : undefined
-  const levelByWordId = useMemo(() => {
-    const levels = new Map<number, string>()
-    for (const meaning of detailsQuery.data?.meanings ?? []) {
-      if (meaning.cefrLevel && !levels.has(meaning.wordId)) {
-        levels.set(meaning.wordId, meaning.cefrLevel)
-      }
-    }
-    return levels
-  }, [detailsQuery.data?.meanings])
-  const pronunciationByWordId = useMemo(() => {
-    const pronunciations = new Map<number, string>()
-    for (const pronunciation of detailsQuery.data?.pronunciations ?? []) {
-      if (!pronunciations.has(pronunciation.wordId)) {
-        pronunciations.set(pronunciation.wordId, pronunciation.value)
-      }
-    }
-    return pronunciations
-  }, [detailsQuery.data?.pronunciations])
-  const currentProgress = selectedWord
-    ? progressQuery.data?.find((item) => item.wordId === selectedWord.id)
-    : undefined
-  const selectedMeanings =
-    detailsQuery.data?.meanings.filter(
-      (meaning) => meaning.wordId === selectedWord?.id,
-    ) ?? []
-  const selectedLevel = selectedWord
-    ? levelByWordId.get(selectedWord.id)
-    : undefined
-  const meaningIds = new Set(selectedMeanings.map((meaning) => meaning.id))
-  const translations =
-    detailsQuery.data?.translations.filter(
-      (translation) =>
-        translation.wordId === selectedWord?.id &&
-        meaningIds.has(translation.meaningId),
-    ) ?? []
-  const examples =
-    detailsQuery.data?.examples.filter((example) =>
-      meaningIds.has(example.meaningId),
-    ) ?? []
-  const pronunciations =
-    detailsQuery.data?.pronunciations.filter(
-      (pronunciation) => pronunciation.wordId === selectedWord?.id,
-    ) ?? []
-  const canUpdateProgress =
-    permissions.includes('learning-progress:get-all') &&
-    (permissions.includes('learning-progress:create') ||
-      permissions.includes('learning-progress:update'))
-  const canAddToList =
-    permissions.includes('word-list:get-all') &&
-    permissions.includes('word-list-item:create')
-
-  function updateSearch(value: string) {
+  function updateParams(changes: Record<string, string>) {
     const next = new URLSearchParams(searchParams)
-    if (value) next.set('search', value)
-    else next.delete('search')
-    setSearchParams(next, { replace: true })
+    setSentSearch(text)
+    for (const [key, value] of Object.entries({ search: text, ...changes })) {
+      if (value) next.set(key, value)
+      else next.delete(key)
+    }
+    setSearchParams(next, { replace: !changes.word })
   }
 
-  function updateDictionaryFilter(value: string) {
-    const next = new URLSearchParams(searchParams)
-    if (value) next.set('dictionaryId', value)
-    else next.delete('dictionaryId')
-    setSearchParams(next, { replace: true })
-  }
+  const sendText = useEffectEvent(() => updateParams({ word: '' }))
+  useEffect(() => {
+    if (text === sentSearch) return
+    const timer = window.setTimeout(sendText, 200)
+    return () => window.clearTimeout(timer)
+  }, [sentSearch, text])
 
-  function setSelectedWord(word: WordResponse) {
-    saveProgressMutation.reset()
-    addToListMutation.reset()
-    updateSearch(word.value)
-  }
-
-  if (wordsQuery.isPending || dictionariesQuery.isPending) {
-    return <Loading label={t('common.loading')} />
-  }
-
-  if (wordsQuery.isError || dictionariesQuery.isError) {
-    return (
-      <div className="page-stack">
-        <PageHeading description={t('dictionary.subtitle')} title={t('dictionary.title')} />
-        <GlassCard className="content-card">
-          <ErrorState
-            description={
-              wordsQuery.error?.message ??
-              dictionariesQuery.error?.message ??
-              t('common.loadError')
-            }
-            onRetry={() => {
-              void Promise.all([
-                wordsQuery.refetch(),
-                dictionariesQuery.refetch(),
-              ])
-            }}
-            title={t('common.loadError')}
-          />
-        </GlassCard>
-      </div>
-    )
+  function openWord(wordId: number) {
+    updateParams({ word: String(wordId) })
+    if (window.matchMedia(stackedLayout).matches) {
+      entryRef.current?.scrollIntoView({ block: 'start' })
+    }
   }
 
   return (
@@ -251,292 +108,130 @@ export function DictionaryPage() {
       />
       <section className="dictionary-layout">
         <GlassCard className="dictionary-results">
-          <Input
-            aria-label={t('dictionary.searchLabel')}
-            label={t('dictionary.searchLabel')}
-            leadingIcon={<Search size={18} />}
-            onChange={(event) => updateSearch(event.target.value)}
-            placeholder={t('dictionary.searchPlaceholder')}
-            type="search"
-            value={search}
-          />
-          <Select
-            label={t('dictionary.levelFilter')}
-            onChange={(event) => updateDictionaryFilter(event.target.value)}
-            options={[
-              { value: '', label: t('dictionary.allLevels') },
-              ...(dictionariesQuery.data ?? []).map((dictionary) => ({
-                value: String(dictionary.id),
-                label: dictionary.title,
-              })),
-            ]}
-            value={searchParams.get('dictionaryId') ?? ''}
-          />
-          <p className="data-note">{t('dictionary.demoVocabularyNote')}</p>
-          <div className="results-caption">
-            <span>{t('dictionary.results')}</span>
-            <span className="count-badge">{results.length}</span>
+          <div className="word-search">
+            <Input
+              label={t('dictionary.searchLabel')}
+              leadingIcon={<Search size={18} />}
+              onChange={(event) => setText(event.target.value)}
+              placeholder={t('dictionary.searchPlaceholder')}
+              type="search"
+              value={text}
+            />
+            <Select
+              label={t('dictionary.levelFilter')}
+              onChange={(event) =>
+                updateParams({ dictionaryId: event.target.value, word: '' })
+              }
+              options={[
+                { value: '', label: t('dictionary.allLevels') },
+                ...(dictionariesQuery.data ?? []).map((dictionary) => ({
+                  value: String(dictionary.id),
+                  label: dictionary.title,
+                })),
+              ]}
+              value={dictionaryId}
+            />
           </div>
-          {results.length === 0 ? (
+
+          {wordsQuery.isPending ? (
+            <Loading label={t('common.loading')} />
+          ) : wordsQuery.isError ? (
+            <ErrorState
+              description={wordsQuery.error.message}
+              onRetry={() => void wordsQuery.refetch()}
+              title={t('common.loadError')}
+            />
+          ) : words.length === 0 ? (
             <EmptyState
               description={
-                wordsQuery.data.length === 0
-                  ? t('dictionary.noWords')
-                  : t('dictionary.noResults')
+                q || dictionaryId
+                  ? t('dictionary.noResults')
+                  : t('dictionary.noWords')
               }
               icon={<BookOpen size={24} />}
               title={t('dictionary.emptyTitle')}
             />
           ) : (
-            <div className="word-list">
-              {results.map((word) => {
-                const isSelected = selectedWord?.id === word.id
-                const status = progressQuery.data?.find(
-                  (item) => item.wordId === word.id,
-                )?.status
-                const pronunciation = pronunciationByWordId.get(word.id)
-                const level = levelByWordId.get(word.id)
-                return (
-                  <div
-                    className={`word-row${isSelected ? ' word-row--active' : ''}`}
-                    key={word.id}
-                  >
+            <>
+              <p aria-live="polite" className="word-count">
+                {t('word.shown', { shown: words.length, total })}
+              </p>
+              <m.ul className="word-results" layoutScroll>
+                {words.map((word, index) => (
+                  <li key={word.id} style={{ '--index': Math.min(index % 30, 14) } as CSSProperties}>
                     <button
-                      aria-pressed={isSelected}
-                      className="word-row__select"
-                      onClick={() => setSelectedWord(word)}
+                      aria-current={word.id === selectedId || undefined}
+                      onClick={() => openWord(word.id)}
                       type="button"
                     >
-                      <span className="word-row__icon">
-                        <BookOpen size={17} />
-                      </span>
-                      <span className="word-row__main">
-                        <strong>{word.value}</strong>
-                        <small>
-                          {pronunciation ??
-                            t('dictionary.pronunciationUnavailable')}
-                        </small>
-                      </span>
-                      {level && (
-                        <span className="level-badge">{level.toUpperCase()}</span>
+                      {word.id === selectedId && (
+                        <m.span
+                          aria-hidden="true"
+                          className="word-results__marker"
+                          layoutId="open-word"
+                          transition={{ damping: 30, stiffness: 340, type: 'spring' }}
+                        />
                       )}
-                      {status && (
-                        <span className={`status-dot status-dot--${status}`} />
-                      )}
-                      <ChevronRight aria-hidden="true" size={16} />
+                      <strong>{word.value}</strong>
+                      <span>{word.pronunciation}</span>
+                      <small>{word.cefrLevel?.toUpperCase()}</small>
                     </button>
-                    <SpeakerButton
-                      label={t('common.playPronunciation', { word: word.value })}
-                      unavailableLabel={t('common.speechUnavailable')}
-                      word={word.value}
-                    />
-                  </div>
-                )
-              })}
-            </div>
-          )}
-        </GlassCard>
-
-        <GlassCard className="word-detail">
-          {selectedWord ? (
-            <>
-              <div className="word-detail__top">
-                <span className="detail-eyebrow">{t('dictionary.wordDetails')}</span>
-                <span className="word-id">#{selectedWord.id}</span>
-              </div>
-              <div className="word-detail__title-row">
-                <h2>{selectedWord.value}</h2>
-                {selectedLevel && (
-                  <span className="level-badge">
-                    {selectedLevel.toUpperCase()}
-                  </span>
+                  </li>
+                ))}
+                {wordsQuery.hasNextPage && (
+                  <li>
+                    <Button
+                      className="word-results__more"
+                      loading={wordsQuery.isFetchingNextPage}
+                      onClick={() => void wordsQuery.fetchNextPage()}
+                      type="button"
+                      variant="secondary"
+                    >
+                      {t('word.loadMore')}
+                    </Button>
+                  </li>
                 )}
-                <SpeakerButton
-                  label={t('common.playPronunciation', {
-                    word: selectedWord.value,
-                  })}
-                  unavailableLabel={t('common.speechUnavailable')}
-                  word={selectedWord.value}
-                />
-              </div>
-              <p className="word-detail__normalized">
-                {selectedWord.normalizedValue}
-              </p>
-              <div className="word-meta">
-                <span>
-                  {t('dictionary.dictionaryId', {
-                    id: selectedWord.dictionaryId,
-                  })}
-                </span>
-                <span>
-                  {t('dictionary.partOfSpeechId', {
-                    id: selectedWord.partOfSpeechId,
-                  })}
-                </span>
-              </div>
-
-              {canLoadDetails && detailsQuery.isPending && (
-                <Loading label={t('common.loading')} />
-              )}
-              {!canLoadDetails && (
-                <p className="detail-unavailable">
-                  {t('dictionary.detailsUnavailable')}
-                </p>
-              )}
-              {detailsQuery.isError && (
-                <ErrorState
-                  description={detailsQuery.error.message}
-                  onRetry={() => void detailsQuery.refetch()}
-                  title={t('common.loadError')}
-                />
-              )}
-              {selectedMeanings.length > 0 && (
-                <div className="detail-section">
-                  <h3>{t('dictionary.meanings')}</h3>
-                  {selectedMeanings.map((meaning) => {
-                    const meaningTranslations = translations.filter(
-                      (item) => item.meaningId === meaning.id,
-                    )
-                    const translationValues = new Set(
-                      meaningTranslations.map((item) => item.value),
-                    )
-                    return (
-                      <article className="meaning-item" key={meaning.id}>
-                        {meaning.shortValue &&
-                          !translationValues.has(meaning.shortValue) && (
-                            <strong>{meaning.shortValue}</strong>
-                          )}
-                        {!translationValues.has(meaning.value) && (
-                          <p>{meaning.value}</p>
-                        )}
-                        {meaning.cefrLevel && (
-                          <span className="level-badge">
-                            {meaning.cefrLevel.toUpperCase()}
-                          </span>
-                        )}
-                        {meaningTranslations.map((item) => (
-                          <span className="translation-chip" key={item.id}>
-                            {item.value}
-                          </span>
-                        ))}
-                        {examples
-                          .filter((item) => item.meaningId === meaning.id)
-                          .map((item) => (
-                            <blockquote key={item.id}>
-                              “{item.value}” <small>{item.usage}</small>
-                            </blockquote>
-                          ))}
-                      </article>
-                    )
-                  })}
-                </div>
-              )}
-
-              {canLoadDetails &&
-                !detailsQuery.isPending &&
-                !detailsQuery.isError && (
-                  <div className="detail-section">
-                    <h3>
-                      <Volume2 aria-hidden="true" size={15} />
-                      {t('dictionary.pronunciation')}
-                    </h3>
-                    <div className="pronunciation-list">
-                      {pronunciations.length > 0 ? (
-                        pronunciations.map((item) => (
-                          <span key={item.id}>{item.value}</span>
-                        ))
-                      ) : (
-                        <span>
-                          {t('dictionary.pronunciationUnavailable')}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                )}
-
-              {canUpdateProgress && (
-                <div className="detail-progress">
-                  <span>{t('dictionary.learningStatus')}</span>
-                  <select
-                    aria-label={t('dictionary.learningStatus')}
-                    disabled={saveProgressMutation.isPending || progressQuery.isPending}
-                    onChange={(event) => {
-                      if (isLearningStatus(event.target.value)) {
-                        saveProgressMutation.mutate({
-                          status: event.target.value,
-                          word: selectedWord,
-                        })
-                      }
-                    }}
-                    value={currentProgress?.status ?? ''}
-                  >
-                    <option disabled value="">{t('dictionary.setStatus')}</option>
-                    <option value="new">{t('dashboard.status.new')}</option>
-                    <option value="learning">{t('dashboard.status.learning')}</option>
-                    <option value="mastered">{t('dashboard.status.mastered')}</option>
-                  </select>
-                </div>
-              )}
-              {saveProgressMutation.isError && (
-                <p className="inline-error" role="alert">
-                  {saveProgressMutation.error.message}
-                </p>
-              )}
-              {saveProgressMutation.isSuccess && (
-                <p className="inline-success"><Check size={15} /> {t('dictionary.progressSaved')}</p>
-              )}
-              {canAddToList && (
-                <div className="detail-progress">
-                  <Select
-                    label={t('dictionary.addToList')}
-                    onChange={(event) => setSelectedListId(event.target.value)}
-                    options={(listsQuery.data ?? []).map((list) => ({
-                      value: String(list.id),
-                      label: list.title,
-                    }))}
-                    placeholder={t('dictionary.chooseList')}
-                    value={selectedListId}
-                  />
-                  <Button
-                    disabled={!selectedListId || addToListMutation.isPending}
-                    loading={addToListMutation.isPending}
-                    onClick={() => {
-                      if (selectedListId) {
-                        addToListMutation.mutate({
-                          listId: Number(selectedListId),
-                          wordId: selectedWord.id,
-                        })
-                      }
-                    }}
-                    type="button"
-                    variant="secondary"
-                  >
-                    {t('dictionary.saveToList')}
-                  </Button>
-                </div>
-              )}
-              {addToListMutation.isError && (
-                <p className="inline-error" role="alert">
-                  {addToListMutation.error.message}
-                </p>
-              )}
-              {addToListMutation.isSuccess && (
-                <p className="inline-success"><Check size={15} /> {t('dictionary.listSaved')}</p>
-              )}
+              </m.ul>
             </>
-          ) : (
-            <EmptyState
-              description={t('dictionary.selectWord')}
-              icon={<Search size={24} />}
-              title={t('dictionary.detailEmpty')}
-            />
           )}
+          <p className="word-source-note">
+            {t('dictionary.demoVocabularyNote')}
+          </p>
         </GlassCard>
+
+        <div className="entry-column" ref={entryRef}>
+          <GlassCard className="entry-card">
+            {selectedId === undefined ? (
+              <WordIdeas onSelect={openWord} />
+            ) : !canReadDetails ? (
+              <p className="detail-unavailable">
+                {t('dictionary.detailsUnavailable')}
+              </p>
+            ) : detailsQuery.isPending ? (
+              <Loading label={t('common.loading')} />
+            ) : detailsQuery.isError ? (
+              <ErrorState
+                description={detailsQuery.error.message}
+                onRetry={() => void detailsQuery.refetch()}
+                title={t('common.loadError')}
+              />
+            ) : (
+              <>
+                <WordEntry
+                  key={`entry-${detailsQuery.data.id}`}
+                  onSelectWord={openWord}
+                  word={detailsQuery.data}
+                />
+                <WordActions
+                  key={selectedId}
+                  permissions={permissions}
+                  wordId={selectedId}
+                />
+              </>
+            )}
+          </GlassCard>
+        </div>
       </section>
     </div>
   )
-}
-
-function isLearningStatus(value: string): value is LearningStatus {
-  return value === 'new' || value === 'learning' || value === 'mastered'
 }

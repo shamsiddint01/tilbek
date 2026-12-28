@@ -1,4 +1,14 @@
+import { normalizeValue } from '../../../src/core/database/normalize-value'
+import { demoWordDetails } from '../../../src/database/demo-word-details-data'
+import { isTranslation, reviewChoices } from '../../../src/features/learning/review-choices'
+import { nextInterval } from '../../../src/features/learning/review-intervals'
 import { getAuthSession } from './auth-session'
+import { addDemoReview, demoActivity } from './demo-activity'
+import type {
+  WordDetailsResponse,
+  WordRelation,
+  WordSearchPage,
+} from './dictionary'
 
 const vocabularyLevels = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'] as const
 const gameScoresStorageKey = 'blackpearl.demo-game-scores'
@@ -59,6 +69,7 @@ interface DemoPronunciation {
 const userPermissions = [
   'dictionary:get-all',
   'word:get-all',
+  'word:get-by-id',
   'meaning:get-all',
   'translation:get-all',
   'example:get-all',
@@ -78,6 +89,11 @@ const userPermissions = [
   'word-list-item:create',
   'word-list-item:update',
   'word-list-item:delete',
+  'collocation:get-all',
+  'meaning-phrase:get-all',
+  'meaning-domain:get-all',
+  'meaning-property:get-all',
+  'meaning-relation:get-all',
 ]
 
 const administratorPermissions = [
@@ -104,6 +120,9 @@ const administratorPermissions = [
   'permission:update',
   'permission:delete',
 ]
+
+/** Demo passwords changed on the profile page; the rest are `123`. */
+const demoPasswords = new Map<string, string>()
 
 const demoUsers = [
   {
@@ -248,7 +267,12 @@ const translations: DemoTranslation[] = starterVocabulary.map((item, index) => (
   position: 1,
 }))
 
-const examples = starterVocabulary.map((item, index) => ({
+const examples: {
+  id: number
+  meaningId: number
+  value: string
+  usage: string
+}[] = starterVocabulary.map((item, index) => ({
   id: index + 1,
   meaningId: index + 1,
   value: item.example,
@@ -263,39 +287,72 @@ const pronunciations: DemoPronunciation[] = starterVocabulary.map((item, index) 
   audio: null,
 }))
 
+const partOfSpeechTitles = [
+  'noun',
+  'verb',
+  'adjective',
+  'unknown',
+  'adverb',
+  'pronoun',
+  'determiner',
+  'preposition',
+  'conjunction',
+  'interjection',
+  'number',
+]
+
 let demoVocabularyLoaded: Promise<void> | undefined
 
 function ensureDemoVocabularyLoaded(): Promise<void> {
   demoVocabularyLoaded ??= (async () => {
-    const { additionalVocabulary } = await import(
-      '../../../src/database/demo-vocabulary-data'
+    const [{ additionalVocabulary }, { wordContent }] = await Promise.all([
+      import('../../../src/database/demo-vocabulary-data'),
+      import('../../../src/database/word-content-data'),
+    ])
+    const contentByWord = new Map(
+      wordContent.map((item) => [`${item.level}:${normalizeValue(item.word)}`, item]),
     )
+    let translationId = translations.length
     for (const [index, item] of additionalVocabulary.entries()) {
       const id = starterVocabulary.length + index + 1
+      const content = contentByWord.get(`${item.level}:${normalizeValue(item.word)}`)
       words.push({
         id,
         dictionaryId: dictionaryIdByLevel[item.level],
-        partOfSpeechId: 4,
-        value: item.word,
-        normalizedValue: item.word,
+        partOfSpeechId:
+          partOfSpeechTitles.indexOf(content?.partOfSpeech ?? 'unknown') + 1,
+        value: content?.word ?? item.word,
+        normalizedValue: normalizeValue(item.word),
       })
       meanings.push({
         id,
         wordId: id,
         shortValue: null,
-        value: item.translation,
+        value: content?.definition ?? item.translation,
         notes: null,
         cefrLevel: item.level,
         position: 1,
       })
-      translations.push({
-        id,
-        wordId: id,
-        meaningId: id,
-        value: item.translation,
-        notes: null,
-        position: 1,
-      })
+      for (const [position, value] of (
+        content?.translations ?? [item.translation]
+      ).entries()) {
+        translations.push({
+          id: ++translationId,
+          wordId: id,
+          meaningId: id,
+          value,
+          notes: null,
+          position: position + 1,
+        })
+      }
+      if (content) {
+        examples.push({
+          id,
+          meaningId: id,
+          value: content.example,
+          usage: 'Everyday English',
+        })
+      }
       pronunciations.push({
         id,
         wordId: id,
@@ -315,10 +372,236 @@ function ensureDemoVocabularyLoaded(): Promise<void> {
   return demoVocabularyLoaded
 }
 
+
+/** The API names the word in each row. */
+function withWord<T extends { wordId: number }>(rows: T[]) {
+  return rows.map((row) => ({
+    ...row,
+    word: words.find((word) => word.id === row.wordId)?.value ?? '',
+  }))
+}
+
+function searchDemoWords(params: URLSearchParams): WordSearchPage {
+  const term = normalizeValue(params.get('search') ?? '')
+  const dictionaryId = params.get('dictionaryId')
+  const page = Number(params.get('page') ?? 1)
+  const pageSize = Number(params.get('pageSize') ?? 20)
+  const cefrLevel = params.get('cefrLevel')
+  const progressFilter = params.get('progress')
+  const levelOf = (word: DemoWord) =>
+    meanings.find((item) => item.wordId === word.id)?.cefrLevel ?? null
+  const startsInside = (value: string) =>
+    value.startsWith(term) || value.includes(` ${term}`)
+  const hasProgress = (word: DemoWord) => {
+    const status = progress.find(
+      (item) => item.wordId === word.id && item.userId === activeUserId(),
+    )?.status
+    return progressFilter === 'none' ? !status : status === 'learning' || status === 'mastered'
+  }
+  const order = params.has('random') ? new Map(words.map((word) => [word.id, Math.random()])) : null
+  const rank = (value: string) =>
+    value === term ? 0 : value.startsWith(term) ? 1 : 2
+  const matches = words
+    .filter(
+      (word) =>
+        (startsInside(word.normalizedValue) ||
+          translations.some(
+            (item) =>
+              item.wordId === word.id &&
+              startsInside(normalizeValue(item.value)),
+          )) &&
+        (!dictionaryId || String(word.dictionaryId) === dictionaryId) &&
+        (!cefrLevel || levelOf(word) === cefrLevel) &&
+        (!progressFilter || hasProgress(word)),
+    )
+    .sort(
+      (left, right) =>
+        (order ? order.get(left.id)! - order.get(right.id)! : 0) ||
+        rank(left.normalizedValue) - rank(right.normalizedValue) ||
+        left.normalizedValue.localeCompare(right.normalizedValue),
+    )
+  return {
+    items: matches.slice((page - 1) * pageSize, page * pageSize).map((word) => ({
+      id: word.id,
+      dictionaryId: word.dictionaryId,
+      value: word.value,
+      definition: meanings.find((item) => item.wordId === word.id)?.value ?? null,
+      cefrLevel: levelOf(word),
+      translations: translations.filter((item) => item.wordId === word.id),
+      pronunciation:
+        pronunciations.find((item) => item.wordId === word.id)?.value ?? null,
+    })),
+    total: matches.length,
+    page,
+    pageSize,
+  }
+}
+
+function demoRelations(word: DemoWord): WordRelation[] {
+  const link = (
+    direction: WordRelation['direction'],
+    relationType: string,
+    value: string,
+  ): WordRelation[] => {
+    const other = words.find(
+      (item) =>
+        item.value === value && item.dictionaryId === word.dictionaryId,
+    )
+    return other
+      ? [
+          {
+            direction,
+            relationType,
+            meaningId: other.id,
+            wordId: other.id,
+            word: value,
+          },
+        ]
+      : []
+  }
+  const saved = demoWordDetails[word.value]?.relation
+  return [
+    ...(saved ? link('outgoing', saved[0], saved[1]) : []),
+    ...Object.entries(demoWordDetails).flatMap(([value, { relation }]) =>
+      relation?.[1] === word.value
+        ? link('incoming', relation[0], value)
+        : [],
+    ),
+  ]
+}
+
+function getDemoWordDetails(word: DemoWord): WordDetailsResponse {
+  const details = demoWordDetails[word.value]
+  const noted = (values: readonly string[]) =>
+    values.map((value, index) => ({ id: index + 1, value, notes: null }))
+  return {
+    id: word.id,
+    value: word.value,
+    normalizedValue: word.normalizedValue,
+    dictionary: {
+      id: word.dictionaryId,
+      title:
+        dictionaries.find((item) => item.id === word.dictionaryId)?.title ?? '',
+      sourceLanguage: { shortCode: 'en', isRtl: false },
+      targetLanguage: { shortCode: 'uz', isRtl: false },
+    },
+    partOfSpeech: {
+      id: word.partOfSpeechId,
+      title: partOfSpeechTitles[word.partOfSpeechId - 1],
+      shortTitle: null,
+    },
+    pronunciations: pronunciations
+      .filter((item) => item.wordId === word.id)
+      .map(({ audio, id, value }) => ({ id, value, audio, category: { title: 'IPA' } })),
+    meanings: meanings
+      .filter((item) => item.wordId === word.id)
+      .map((meaning) => ({
+        id: meaning.id,
+        shortValue: meaning.shortValue,
+        value: meaning.value,
+        notes: meaning.notes,
+        cefrLevel: meaning.cefrLevel,
+        position: meaning.position,
+        translations: translations.filter(
+          (item) => item.meaningId === meaning.id,
+        ),
+        examples: examples.filter((item) => item.meaningId === meaning.id),
+        collocations: noted(details?.collocations ?? []),
+        phrases: details?.phrase
+          ? [{ id: 1, value: details.phrase[0], notes: details.phrase[1] }]
+          : [],
+        domains: details
+          ? [
+              {
+                id: 1,
+                title: details.domain[0],
+                parent: details.domain[1]
+                  ? { title: details.domain[1] }
+                  : null,
+              },
+            ]
+          : [],
+        properties: details
+          ? [{ id: 1, category: { title: details.property[0] }, value: details.property[1] }]
+          : [],
+        relations: demoRelations(word),
+      })),
+  }
+}
+
 interface DemoProgress {
   userId: number
   wordId: number
   status: 'new' | 'learning' | 'mastered'
+  reviewStep: number
+  nextReviewAt: string | null
+}
+
+function isDue(item: DemoProgress): boolean {
+  return item.nextReviewAt
+    ? new Date(item.nextReviewAt) <= new Date()
+    : item.status !== 'mastered'
+}
+
+const demoTranslations = (word: (typeof words)[number]) =>
+  getDemoWordDetails(word).meanings.flatMap((meaning) =>
+    meaning.translations.map((entry) => entry.value))
+
+function listDemoReviews() {
+  const mine = progress.filter((item) => item.userId === activeUserId())
+  const due = mine
+    .filter(isDue)
+    .sort((a, b) =>
+      (a.nextReviewAt ?? '9').localeCompare(b.nextReviewAt ?? '9') || a.wordId - b.wordId)
+  const planned = mine
+    .filter((item) => item.nextReviewAt && !isDue(item))
+    .map((item) => item.nextReviewAt ?? '')
+    .sort()
+  return {
+    dueCount: due.length,
+    nextReviewAt: planned[0] ?? null,
+    items: due.slice(0, 20).flatMap((item) => {
+      const word = words.find((entry) => entry.id === item.wordId)
+      if (!word) return []
+      const details = getDemoWordDetails(word)
+      return [{
+        wordId: word.id,
+        daysIfCorrect: nextInterval(item.reviewStep, true).days,
+        word: word.value,
+        sourceLanguage: 'en',
+        targetLanguage: 'uz',
+        partOfSpeech: details.partOfSpeech.title,
+        pronunciation: details.pronunciations[0]?.value ?? null,
+        audio: null,
+        choices: reviewChoices(
+          demoTranslations(word),
+          words.filter((other) => other.id !== word.id).map(demoTranslations),
+        ),
+        meanings: details.meanings.map((meaning) => ({
+          id: meaning.id,
+          definition: meaning.value,
+          translations: meaning.translations.map((entry) => entry.value),
+          example: meaning.examples[0]?.value ?? null,
+        })),
+      }]
+    }),
+  }
+}
+
+function answerDemoReview(item: DemoProgress, isCorrect: boolean) {
+  if (!isDue(item)) return
+  addDemoReview(item.userId, {
+    wordId: item.wordId,
+    reviewStep: item.reviewStep,
+    isCorrect,
+  })
+  const { days, reviewStep } = nextInterval(item.reviewStep, isCorrect)
+  item.reviewStep = reviewStep
+  item.status = isCorrect ? 'mastered' : 'learning'
+  const next = new Date()
+  next.setHours(0, 0, 0, 0)
+  next.setDate(next.getDate() + days)
+  item.nextReviewAt = next.toISOString()
 }
 
 interface DemoCategory {
@@ -358,7 +641,7 @@ interface DemoGameScore {
   createdAt: string
 }
 
-let progress: DemoProgress[] = [
+const demoStatuses: Pick<DemoProgress, 'userId' | 'wordId' | 'status'>[] = [
   { userId: 1, wordId: 1, status: 'mastered' },
   { userId: 1, wordId: 2, status: 'learning' },
   { userId: 1, wordId: 3, status: 'mastered' },
@@ -368,6 +651,12 @@ let progress: DemoProgress[] = [
   { userId: 2, wordId: 1, status: 'mastered' },
   { userId: 2, wordId: 2, status: 'learning' },
 ]
+
+let progress: DemoProgress[] = demoStatuses.map((item) => ({
+  ...item,
+  reviewStep: 0,
+  nextReviewAt: null,
+}))
 
 let gameScores: DemoGameScore[] | null = null
 let nextGameScoreId = 1
@@ -494,10 +783,6 @@ function activeUserId(): number {
   return getAuthSession()?.username === 'admin' ? 2 : 1
 }
 
-function isLearningStatus(value: unknown): value is DemoProgress['status'] {
-  return value === 'new' || value === 'learning' || value === 'mastered'
-}
-
 function categoryForUser(userId: number): DemoCategory[] {
   return categories.filter((category) => category.userId === userId)
 }
@@ -536,7 +821,7 @@ export async function handleDemoRequest(
     const login = typeof payload.login === 'string' ? payload.login.trim() : ''
     const password = payload.password
     const user = demoUsers.find((item) => item.username === login)
-    if (!user || password !== '123') {
+    if (!user || password !== (demoPasswords.get(login) ?? '123')) {
       return response({ message: 'Wrong login or password.' }, 401)
     }
     return response({
@@ -552,6 +837,24 @@ export async function handleDemoRequest(
 
   if (!session?.isDemo) {
     return response({ message: 'Sign in to use the demo.' }, 401)
+  }
+
+  if (path === 'v1/profile' || path === 'v1/profile/password') {
+    const user = demoUsers.find((item) => item.username === session.username)
+    if (!user) return response({ message: 'User not found.' }, 404)
+    if (path === 'v1/profile/password') {
+      if (payload.currentPassword !== (demoPasswords.get(user.username) ?? '123')) {
+        return response({ message: 'The current password is wrong.' }, 403)
+      }
+      demoPasswords.set(user.username, String(payload.newPassword))
+      return response(null)
+    }
+    if (method === 'PATCH') {
+      for (const key of ['firstName', 'lastName', 'gender', 'birthDate', 'phoneNumber'] as const) {
+        if (typeof payload[key] === 'string') user[key] = payload[key]
+      }
+    }
+    return response({ ...user, createdAt: '2026-12-01T09:00:00.000Z', minPasswordLength: 8 })
   }
 
   await ensureDemoVocabularyLoaded()
@@ -572,13 +875,38 @@ export async function handleDemoRequest(
     }
     if (path === 'v1/dictionaries') return response(dictionaries)
     if (path === 'v1/words') return response(words)
+    if (path === 'v1/words/search') return response(searchDemoWords(params))
+    const detailsMatch = path.match(/^v1\/words\/(\d+)\/details$/)
+    if (detailsMatch) {
+      const word = words.find((item) => item.id === Number(detailsMatch[1]))
+      return word
+        ? response(getDemoWordDetails(word))
+        : response({ message: 'Word not found.' }, 404)
+    }
     if (path === 'v1/meanings') return response(meanings)
     if (path === 'v1/translations') return response(translations)
     if (path === 'v1/examples') return response(examples)
     if (path === 'v1/pronunciations') return response(pronunciations)
     if (path === 'v1/learning/progress') {
-      return response(progress.filter((item) => item.userId === activeUserId()))
+      return response(
+        withWord(progress.filter((item) => item.userId === activeUserId())),
+      )
     }
+    if (path === 'v1/learning/activity') {
+      const userId = activeUserId()
+      const tracked = progress.filter((item) => item.userId === userId)
+      return response(
+        demoActivity(userId, new Set(tracked.map((item) => item.wordId)), (id) => {
+          const word = words.find((entry) => entry.id === id)
+          const details = word && getDemoWordDetails(word)
+          return {
+            word: word?.value ?? `#${id}`,
+            translation: details?.meanings[0]?.translations[0]?.value ?? null,
+          }
+        }),
+      )
+    }
+    if (path === 'v1/learning/reviews') return response(listDemoReviews())
     if (path === 'v1/word-list-categories') {
       return response(categoryForUser(activeUserId()))
     }
@@ -593,7 +921,7 @@ export async function handleDemoRequest(
     }
     const listId = listIdForPath(path)
     if (listId !== undefined && path.endsWith('/items')) {
-      return response(listItems.filter((item) => item.wordListId === listId))
+      return response(withWord(listItems.filter((item) => item.wordListId === listId)))
     }
     if (path === 'v1/users/get-all') {
       return session.permissions.includes('user:get-all')
@@ -657,43 +985,44 @@ export async function handleDemoRequest(
 
   if (path === 'v1/learning/progress' && method === 'POST') {
     const wordId = Number(payload.wordId)
-    const status = payload.status
     if (!words.some((word) => word.id === wordId)) {
       return response({ message: 'Word not found.' }, 404)
     }
-    if (!isLearningStatus(status)) {
-      return response({ message: 'Invalid learning status.' }, 400)
+    const saved = progress.find(
+      (entry) => entry.userId === activeUserId() && entry.wordId === wordId,
+    )
+    if (saved) return response(saved, 201)
+    const item: DemoProgress = {
+      userId: activeUserId(),
+      wordId,
+      status: 'new',
+      reviewStep: 0,
+      nextReviewAt: null,
     }
-    const item = { userId: activeUserId(), wordId, status }
-    progress = [
-      ...progress.filter(
-        (entry) => entry.userId !== item.userId || entry.wordId !== wordId,
-      ),
-      item,
-    ]
+    progress = [...progress, item]
     return response(item, 201)
   }
 
+  if (path === 'v1/learning/reviews' && method === 'POST') {
+    const item = progress.find(
+      (entry) =>
+        entry.userId === activeUserId() && entry.wordId === payload.wordId,
+    )
+    const word = words.find((entry) => entry.id === payload.wordId)
+    if (!item || !word) return response({ message: 'Progress not found.' }, 404)
+    const isCorrect = isTranslation(String(payload.answer), demoTranslations(word))
+    answerDemoReview(item, isCorrect)
+    return response({ ...item, isCorrect }, 201)
+  }
+
   const progressMatch = path.match(/^v1\/learning\/progress\/(\d+)$/)
-  if (progressMatch && (method === 'PATCH' || method === 'DELETE')) {
+  if (progressMatch && method === 'DELETE') {
     const wordId = Number(progressMatch[1])
     const userId = activeUserId()
-    if (method === 'DELETE') {
-      progress = progress.filter(
-        (item) => item.userId !== userId || item.wordId !== wordId,
-      )
-      return response(null)
-    }
-    const status = payload.status
-    const item = progress.find(
-      (entry) => entry.userId === userId && entry.wordId === wordId,
+    progress = progress.filter(
+      (item) => item.userId !== userId || item.wordId !== wordId,
     )
-    if (!item) return response({ message: 'Progress not found.' }, 404)
-    if (!isLearningStatus(status)) {
-      return response({ message: 'Invalid learning status.' }, 400)
-    }
-    item.status = status
-    return response(item)
+    return response(null)
   }
 
   if (path === 'v1/word-list-categories' && method === 'POST') {

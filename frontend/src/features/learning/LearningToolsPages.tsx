@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { Activity, CalendarDays, Clock3, RotateCcw } from 'lucide-react'
+import { Activity, Clock3, RotateCcw } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { PageHeading } from '../../components/layout/PageHeading'
@@ -11,52 +11,6 @@ import { StatCard } from '../../components/ui/StatCard'
 import { usePageTitle } from '../../hooks/usePageTitle'
 import { listWords } from '../../services/dictionary'
 import { listProgress } from '../../services/progress'
-
-export function ReviewPlannerPage() {
-  const { t } = useTranslation()
-  usePageTitle(t('reviews.title'))
-  const snapshot = useLearningSnapshot()
-
-  if (snapshot.isPending) return <Loading label={t('common.loading')} />
-  if (snapshot.error) {
-    return (
-      <FeatureLoadError
-        description={snapshot.error.message}
-        onRetry={snapshot.retry}
-        title={t('reviews.title')}
-      />
-    )
-  }
-  const { progress } = snapshot.data
-  const learningCount = progress.filter((item) => item.status === 'learning').length
-  const newCount = progress.filter((item) => item.status === 'new').length
-
-  return (
-    <div className="page-stack">
-      <PageHeading description={t('reviews.subtitle')} title={t('reviews.title')} />
-      <section className="review-summary">
-        <GlassCard className="review-summary__metric">
-          <span className="stat-card__icon stat-card__icon--blue"><RotateCcw aria-hidden="true" size={18} /></span>
-          <p>{t('reviews.learning')}</p>
-          <strong>{learningCount}</strong>
-        </GlassCard>
-        <GlassCard className="review-summary__metric">
-          <span className="stat-card__icon stat-card__icon--cyan"><Clock3 aria-hidden="true" size={18} /></span>
-          <p>{t('reviews.new')}</p>
-          <strong>{newCount}</strong>
-        </GlassCard>
-      </section>
-      <GlassCard className="content-card review-empty">
-        <EmptyState
-          description={t('reviews.missingApi')}
-          icon={<CalendarDays size={25} />}
-          title={t('reviews.noSchedule')}
-        />
-        <Link className="text-link" to="/progress">{t('reviews.viewStatuses')}</Link>
-      </GlassCard>
-    </div>
-  )
-}
 
 export function ActivityPage() {
   const { t } = useTranslation()

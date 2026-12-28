@@ -12,21 +12,9 @@ export const AdministrationPage = lazy(() =>
   })),
 )
 
-export const ActivityPage = lazy(() =>
-  import('../../features/learning/LearningToolsPages').then((module) => ({
-    default: module.ActivityPage,
-  })),
-)
-
-export const ReviewPlannerPage = lazy(() =>
-  import('../../features/learning/LearningToolsPages').then((module) => ({
-    default: module.ReviewPlannerPage,
-  })),
-)
-
-export const TrainerPage = lazy(() =>
-  import('../../features/trainer/TrainerPage').then((module) => ({
-    default: module.TrainerPage,
+export const ReviewPage = lazy(() =>
+  import('../../features/reviews/ReviewPage').then((module) => ({
+    default: module.ReviewPage,
   })),
 )
 
@@ -75,5 +63,53 @@ export const ProgressPage = lazy(() =>
 export const RegisterPage = lazy(() =>
   import('../../features/auth/RegisterPage').then((module) => ({
     default: module.RegisterPage,
+  })),
+)
+
+export const ProfilePage = lazy(() =>
+  import('../../features/profile/ProfilePage').then((module) => ({
+    default: module.ProfilePage,
+  })),
+)
+
+export const WelcomePage = lazy(() =>
+  import('../../features/welcome/WelcomePage').then((module) => ({
+    default: module.WelcomePage,
+  })),
+)
+
+export const LearnPage = lazy(() =>
+  import('../../features/dashboard/FirstWords').then((module) => ({
+    default: module.FirstWords,
+  })),
+)
+
+export const GamesPage = lazy(() =>
+  import('../../features/games/GamesPage').then((module) => ({
+    default: module.GamesPage,
+  })),
+)
+
+export const PairsGame = lazy(() =>
+  import('../../features/games/PairsGame').then((module) => ({
+    default: module.PairsGame,
+  })),
+)
+
+export const LettersGame = lazy(() =>
+  import('../../features/games/LettersGame').then((module) => ({
+    default: module.LettersGame,
+  })),
+)
+
+export const SearchGame = lazy(() =>
+  import('../../features/games/SearchGame').then((module) => ({
+    default: module.SearchGame,
+  })),
+)
+
+export const FriendsPage = lazy(() =>
+  import('../../features/games/friends/FriendsPage').then((module) => ({
+    default: module.FriendsPage,
   })),
 )

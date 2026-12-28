@@ -64,7 +64,6 @@ export function RegisterPage() {
         <GlassCard className="login-card">
           <div className="login-card__heading">
             <img alt="" className="login-card__mark" height="40" src={pearlMark} width="40" />
-            <p className="eyebrow">{settings.data?.appName ?? t('brand')}</p>
             <h2>{t('account.register.title')}</h2>
             <p className="login-card__subtitle">{t('account.register.subtitle')}</p>
           </div>

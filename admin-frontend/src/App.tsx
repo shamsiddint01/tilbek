@@ -11,6 +11,8 @@ import { ApiError, NetworkError } from './services/http'
 const Overview = lazy(() => import('./pages/AdminOverviewPage').then((m) => ({ default: m.AdminOverviewPage })))
 const UsersPage = lazy(() => import('./pages/AdminUsersPage').then((m) => ({ default: m.AdminUsersPage })))
 const UserDetail = lazy(() => import('./pages/AdminUserDetailPage').then((m) => ({ default: m.AdminUserDetailPage })))
+const WordsPage = lazy(() => import('./pages/AdminWordsPage').then((m) => ({ default: m.AdminWordsPage })))
+const WordPage = lazy(() => import('./pages/AdminWordPage').then((m) => ({ default: m.AdminWordPage })))
 const Administrators = lazy(() => import('./pages/AdminAdministratorsPage').then((m) => ({ default: m.AdminAdministratorsPage })))
 const Roles = lazy(() => import('./pages/AdminRolesPage').then((m) => ({ default: m.AdminRolesPage })))
 const AuditLogs = lazy(() => import('./pages/AdminAuditLogsPage').then((m) => ({ default: m.AdminAuditLogsPage })))
@@ -23,6 +25,8 @@ const router = createBrowserRouter([
     element: <AdminShell />,
     children: [
       { index: true, element: <Overview /> },
+      { path: 'words', element: <WordsPage /> },
+      { path: 'words/:id', element: <WordPage /> },
       { path: 'users', element: <UsersPage /> },
       { path: 'users/:id', element: <UserDetail /> },
       { path: 'administrators', element: <Administrators /> },

@@ -1,29 +1,12 @@
-import type {
-  MeaningResponse,
-  TranslationResponse,
-  WordResponse,
-} from '../../services/dictionary'
-import type { ProgressResponse } from '../../services/progress'
-import type { NinjaVocabularyPair } from './game-data'
+import { searchWords } from '../../services/dictionary'
+import type { WordSearchItem, WordSearchOptions } from '../../services/dictionary'
 import { shuffleVocabulary } from './game-logic'
+import type { ChoiceWord } from './game-logic'
 
 export const gameCefrLevels = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'] as const
 
 export type GameCefrLevel = (typeof gameCefrLevels)[number]
 export type GameCefrFilter = GameCefrLevel | 'all'
-
-export interface NinjaVocabularyCatalog {
-  words: readonly WordResponse[]
-  translations: readonly TranslationResponse[]
-  meanings: readonly MeaningResponse[]
-  progress: readonly ProgressResponse[]
-}
-
-interface CatalogEntry {
-  pair: NinjaVocabularyPair
-  wordId: number
-  level?: GameCefrLevel
-}
 
 function isGameCefrLevel(level: string): level is GameCefrLevel {
   return gameCefrLevels.some((candidate) => candidate === level)
@@ -33,115 +16,60 @@ export function isGameCefrFilter(value: string): value is GameCefrFilter {
   return value === 'all' || isGameCefrLevel(value)
 }
 
-function getCatalogEntries(
-  catalog: NinjaVocabularyCatalog,
-): CatalogEntry[] {
-  const translationByWordId = new Map<number, string>()
-  for (const translation of [...catalog.translations].sort(
-    (left, right) => left.position - right.position,
-  )) {
-    const value = translation.value.trim()
-    if (value && !translationByWordId.has(translation.wordId)) {
-      translationByWordId.set(translation.wordId, value)
-    }
-  }
-
-  const levelByWordId = new Map<number, GameCefrLevel>()
-  for (const meaning of [...catalog.meanings].sort(
-    (left, right) => left.position - right.position,
-  )) {
-    const level = meaning.cefrLevel?.trim().toLowerCase()
-    if (
-      level &&
-      isGameCefrLevel(level) &&
-      !levelByWordId.has(meaning.wordId)
-    ) {
-      levelByWordId.set(meaning.wordId, level)
-    }
-  }
-
-  return catalog.words.flatMap((word) => {
-    const english = word.value.trim()
-    const uzbek = translationByWordId.get(word.id)
-    if (!english || !uzbek) return []
-
-    return [
-      {
-        pair: {
-          id: String(word.id),
-          uzbek,
-          english,
-        },
-        wordId: word.id,
-        level: levelByWordId.get(word.id),
-      },
-    ]
-  })
+export interface GameVocabulary {
+  /** The words to translate. */
+  words: ChoiceWord[]
+  /** These words and more of the same level, for the wrong answers. */
+  pool: ChoiceWord[]
 }
 
-function getUniqueWords(entries: readonly CatalogEntry[]): CatalogEntry[] {
-  const seen = new Set<string>()
-  return entries.filter(({ pair }) => {
-    const key = pair.english
-      .normalize('NFKC')
-      .trim()
-      .toLocaleLowerCase('en-US')
-    if (seen.has(key)) return false
-    seen.add(key)
-    return true
-  })
-}
+/** Enough words to find three wrong answers for each one. */
+const smallestPool = 24
 
-export function selectNinjaGameVocabulary(
-  catalog: NinjaVocabularyCatalog,
+/** Words the learner already works on come first; others of the same level fill the rest. */
+export async function loadNinjaGameVocabulary(
   wordCount: number,
   levelFilter: GameCefrFilter,
-): NinjaVocabularyPair[] {
-  const entries = getCatalogEntries(catalog)
-  const usedWordIds = new Set(
-    catalog.progress
-      .filter(
-        ({ status }) => status === 'learning' || status === 'mastered',
-      )
-      .map(({ wordId }) => wordId),
-  )
-  const usedEntries = getUniqueWords(
-    entries.filter(
-      ({ level, wordId }) =>
-        usedWordIds.has(wordId) &&
-        (levelFilter === 'all' || level === levelFilter),
-    ),
-  )
-  const selectedUsed = shuffleVocabulary(usedEntries).slice(0, wordCount)
-  const selectedIds = new Set(selectedUsed.map(({ wordId }) => wordId))
-  const fallbackLevels =
-    levelFilter === 'all'
-      ? [...new Set(usedEntries.flatMap(({ level }) => (level ? [level] : [])))]
-      : [levelFilter]
-  const targetFallbackLevels = fallbackLevels.length > 0 ? fallbackLevels : ['a1']
-  const selectedKeys = new Set(
-    selectedUsed.map(({ pair }) =>
-      pair.english.normalize('NFKC').trim().toLocaleLowerCase('en-US'),
-    ),
-  )
-  const fallbackEntries = getUniqueWords(
-    entries.filter(
-      ({ level, pair, wordId }) =>
-        level !== undefined &&
-        targetFallbackLevels.includes(level) &&
-        !selectedIds.has(wordId) &&
-        !selectedKeys.has(
-          pair.english.normalize('NFKC').trim().toLocaleLowerCase('en-US'),
-        ),
-    ),
-  )
-  const selectedFallback = shuffleVocabulary(fallbackEntries).slice(
-    0,
-    Math.max(0, wordCount - selectedUsed.length),
-  )
+  signal?: AbortSignal,
+): Promise<GameVocabulary> {
+  // A few extra, because a word can be in more than one dictionary.
+  const pick = async (options: WordSearchOptions) =>
+    (await searchWords({ ...options, random: true, pageSize: Math.min(100, Math.max(40, wordCount * 2)) }, signal))
+      .items
+  const pool = new Map<string, ChoiceWord>()
+  const add = (words: WordSearchItem[]) => {
+    for (const word of words) {
+      const english = word.value.trim()
+      const uzbek = word.translations[0]?.value.trim()
+      const key = english.normalize('NFKC').toLocaleLowerCase('en-US')
+      if (!english || !uzbek) continue
+      const translations = word.translations.map(({ value }) => value)
+      const known = pool.get(key)
+      if (known) {
+        pool.set(key, { ...known, translations: [...known.translations, ...translations] })
+      } else {
+        pool.set(key, { id: String(word.id), uzbek, english, translations })
+      }
+    }
+  }
 
-  return shuffleVocabulary([
-    ...selectedUsed.map(({ pair }) => pair),
-    ...selectedFallback.map(({ pair }) => pair),
-  ])
+  const practised = await pick({
+    progress: 'practised',
+    cefrLevel: levelFilter === 'all' ? undefined : levelFilter,
+  })
+  add(practised)
+  if (pool.size < Math.max(wordCount, smallestPool)) {
+    const levels =
+      levelFilter === 'all'
+        ? new Set(practised.flatMap(({ cefrLevel }) => cefrLevel ?? []))
+        : new Set([levelFilter])
+    const others = await Promise.all(
+      [...(levels.size > 0 ? levels : ['a1'])].map((cefrLevel) => pick({ cefrLevel })),
+    )
+    add(shuffleVocabulary(others.flat()))
+  }
+  const found = Math.min(wordCount, pool.size)
+  if (pool.size < smallestPool) add(await pick({}))
+  const all = [...pool.values()]
+  return { words: all.slice(0, found), pool: all }
 }

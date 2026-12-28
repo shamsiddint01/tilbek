@@ -5,30 +5,30 @@ export const POINTS_PER_CORRECT_ANSWER = 100
 
 export type Planet = 'earth' | 'mars' | 'saturn' | 'galaxy'
 export type GameStatus = 'ready' | 'playing' | 'game-over'
-export type GamePhase = 'idle' | 'jumping'
+/** After a wrong answer the right one stays on screen for a moment: 'missed'. */
+export type GamePhase = 'idle' | 'jumping' | 'missed'
 export type GameFeedback = 'correct' | 'incorrect' | null
 
 export interface NinjaGameState {
   status: GameStatus
   phase: GamePhase
-  deck: readonly NinjaVocabularyPair[]
+  deck: readonly ChoicePair[]
   currentIndex: number
   completedWords: readonly NinjaVocabularyPair[]
   score: number
   mistakes: number
-  hintLevel: number
   feedback: GameFeedback
   planetTransition: boolean
   timeExpired: boolean
 }
 
 export type NinjaGameAction =
-  | { type: 'start'; deck: readonly NinjaVocabularyPair[] }
+  | { type: 'start'; deck: readonly ChoicePair[] }
   | { type: 'answer'; answer: string }
   | { type: 'time-expired' }
   | {
-      type: 'jump-finished'
-      nextDeck?: readonly NinjaVocabularyPair[]
+      type: 'next-word'
+      nextDeck?: readonly ChoicePair[]
     }
   | { type: 'reset' }
 
@@ -40,7 +40,6 @@ export const initialNinjaGameState: NinjaGameState = {
   completedWords: [],
   score: 0,
   mistakes: 0,
-  hintLevel: 0,
   feedback: null,
   planetTransition: false,
   timeExpired: false,
@@ -79,27 +78,13 @@ export function isCorrectAnswer(
 
 export function getCurrentWord(
   state: NinjaGameState,
-): NinjaVocabularyPair | undefined {
+): ChoicePair | undefined {
   return state.deck[state.currentIndex]
 }
 
 export function getPlanetForProgress(progress: number): Planet {
   const planetIndex = Math.min(Math.floor(progress / 5), 3)
   return (['earth', 'mars', 'saturn', 'galaxy'] as const)[planetIndex]
-}
-
-export function getAnswerHint(word: string, hintLevel: number): string {
-  let revealed = hintLevel
-  return [...word.toLocaleUpperCase('en-US')]
-    .map((character) => {
-      if (character === ' ') return ' '
-      if (revealed > 0) {
-        revealed -= 1
-        return character
-      }
-      return '_'
-    })
-    .join(' ')
 }
 
 export function ninjaGameReducer(
@@ -126,11 +111,11 @@ export function ninjaGameReducer(
       }
 
       if (!isCorrectAnswer(currentWord, action.answer)) {
-        const answerLength = [...currentWord.english.replace(/\s/g, '')].length
         return {
           ...state,
           mistakes: state.mistakes + 1,
-          hintLevel: Math.min(state.hintLevel + 1, Math.max(1, answerLength - 1)),
+          phase: 'missed',
+          planetTransition: false,
           feedback: 'incorrect',
         }
       }
@@ -142,8 +127,7 @@ export function ninjaGameReducer(
         score: state.score + POINTS_PER_CORRECT_ANSWER,
         phase: 'jumping',
         feedback: 'correct',
-        hintLevel: 0,
-        planetTransition: false,
+              planetTransition: false,
       }
     }
     case 'time-expired':
@@ -157,8 +141,8 @@ export function ninjaGameReducer(
             planetTransition: false,
             timeExpired: true,
           }
-    case 'jump-finished': {
-      if (state.phase !== 'jumping') return state
+    case 'next-word': {
+      if (state.phase === 'idle') return state
       if (state.timeExpired) {
         return {
           ...state,
@@ -170,15 +154,15 @@ export function ninjaGameReducer(
       }
 
       const nextIndex = state.currentIndex + 1
-      const planetTransition = state.completedWords.length % 5 === 0
+      const planetTransition =
+        state.phase === 'jumping' && state.completedWords.length % 5 === 0
       if (nextIndex < state.deck.length) {
         return {
           ...state,
           currentIndex: nextIndex,
           phase: 'idle',
           feedback: null,
-          hintLevel: 0,
-          planetTransition,
+                  planetTransition,
         }
       }
 
@@ -189,8 +173,7 @@ export function ninjaGameReducer(
           currentIndex: 0,
           phase: 'idle',
           feedback: null,
-          hintLevel: 0,
-          planetTransition,
+                  planetTransition,
         }
       }
 
@@ -204,4 +187,48 @@ export function ninjaGameReducer(
     case 'reset':
       return initialNinjaGameState
   }
+}
+
+/** A word with every translation it has, so that no wrong answer is also right. */
+export interface ChoiceWord extends NinjaVocabularyPair {
+  translations: readonly string[]
+}
+
+export interface ChoicePair extends NinjaVocabularyPair {
+  /** The right English word among up to three wrong ones. */
+  choices: readonly string[]
+}
+
+const meanings = (word: ChoiceWord) =>
+  word.translations.flatMap((value) =>
+    value.split(/[,;/]/).map(normalizeAnswer).filter(Boolean),
+  )
+
+/** Shuffles the words and gives each one its answers. */
+export function dealWords(
+  words: readonly ChoiceWord[],
+  pool: readonly ChoiceWord[],
+): ChoicePair[] {
+  return shuffleVocabulary(words).map((word) => {
+    const own = new Set(meanings(word))
+    const seen = new Set([normalizeAnswer(word.english)])
+    const wrong = shuffleVocabulary(pool).filter((other) => {
+      const english = normalizeAnswer(other.english)
+      if (seen.has(english) || meanings(other).some((value) => own.has(value))) {
+        return false
+      }
+      seen.add(english)
+      return true
+    })
+    // Verbs among verbs, so that the form does not give the answer away.
+    const isVerb = ({ uzbek }: ChoiceWord) => normalizeAnswer(uzbek).endsWith('moq')
+    const alike = wrong.filter((other) => isVerb(other) === isVerb(word))
+    const rest = wrong.filter((other) => isVerb(other) !== isVerb(word))
+    return {
+      ...word,
+      choices: shuffleVocabulary([word, ...[...alike, ...rest].slice(0, 3)]).map(
+        ({ english }) => english,
+      ),
+    }
+  })
 }

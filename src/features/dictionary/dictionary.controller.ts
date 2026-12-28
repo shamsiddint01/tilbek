@@ -8,14 +8,20 @@ import {
   ParseIntPipe,
   Patch,
   Post,
+  Query,
+  Req,
+  UseInterceptors,
 } from "@nestjs/common";
+import type { Request } from "express";
 import { ThesaurusRelationType } from "../../core/database/enums";
 import { Requires } from "../../core/decorators/requires.decorator";
+import { ContentAuditInterceptor } from "../admin/content-audit.interceptor";
 import { Collocation } from "./entities/collocation.entity";
 import { Dictionary } from "./entities/dictionary.entity";
 import { Example } from "./entities/example.entity";
 import { Meaning } from "./entities/meaning.entity";
 import { MeaningDomain } from "./entities/meaning-domain.entity";
+import { MeaningPhrase } from "./entities/meaning-phrase.entity";
 import { MeaningProperty } from "./entities/meaning-property.entity";
 import { MeaningRelation } from "./entities/meaning-relation.entity";
 import { Pronunciation } from "./entities/pronunciation.entity";
@@ -26,6 +32,7 @@ import {
   CreateDictionaryDto,
   CreateExampleDto,
   CreateMeaningDto,
+  CreateMeaningPhraseDto,
   CreatePronunciationDto,
   CreateTranslationDto,
   CreateWordDto,
@@ -36,9 +43,11 @@ import {
   UpdateDictionaryDto,
   UpdateExampleDto,
   UpdateMeaningDto,
+  UpdateMeaningPhraseDto,
   UpdatePronunciationDto,
   UpdateTranslationDto,
   UpdateWordDto,
+  WordSearchQueryDto,
 } from "./dtos/dictionary.dto";
 import { DictionaryService } from "./dictionary.service";
 import {
@@ -55,6 +64,7 @@ import {
 } from "@nestjs/swagger";
 
 @Controller("v1")
+@UseInterceptors(ContentAuditInterceptor)
 @ApiTags("Dictionary")
 @ApiBearerAuth("bearer")
 @ApiBadRequestResponse({ description: "So‘rov ma’lumotlari noto‘g‘ri." })
@@ -127,6 +137,44 @@ export class DictionaryController {
     return this.service.list(Word);
   }
 
+  // Declared before "words/:id" so that "search" is not read as an ID.
+  @Get("words/search")
+  @Requires("word:get-all", "translation:get-all")
+  @ApiOperation({ summary: "So‘zlarni qidirish va sahifalab olish" })
+  @ApiOkResponse({
+    description: "`{ items, total, page, pageSize }` ko‘rinishidagi natija.",
+  })
+  searchWords(
+    @Query() query: WordSearchQueryDto,
+    @Req() request: Request & { user: { id: number } },
+  ) {
+    return this.service.searchWords(query, request.user.id);
+  }
+
+  @Get("words/:id/details")
+  @Requires(
+    "word:get-by-id",
+    "pronunciation:get-all",
+    "meaning:get-all",
+    "example:get-all",
+    "translation:get-all",
+    "collocation:get-all",
+    "meaning-phrase:get-all",
+    "meaning-domain:get-all",
+    "meaning-property:get-all",
+    "meaning-relation:get-all",
+  )
+  @ApiOperation({ summary: "So‘zning barcha ma’lumotlarini birga olish" })
+  @ApiParam({ name: "id", type: Number, example: 1 })
+  @ApiOkResponse({
+    description:
+      "So‘z, talaffuzlar va ma’nolar: misollar, tarjimalar, birikmalar, iboralar, sohalar, xususiyatlar, aloqalar.",
+  })
+  @ApiNotFoundResponse({ description: "So‘z topilmadi." })
+  getWordDetails(@Param("id", ParseIntPipe) id: number) {
+    return this.service.getWordDetails(id);
+  }
+
   @Get("words/:id")
   @Requires("word:get-by-id")
   @ApiOperation({ summary: "ID bo‘yicha so‘zni olish" })
@@ -156,7 +204,7 @@ export class DictionaryController {
   @ApiParam({ name: "id", type: Number, example: 1 })
   @ApiOkResponse({ description: "So‘z o‘chirildi." })
   deleteWord(@Param("id", ParseIntPipe) id: number) {
-    return this.service.delete(Word, id, "Word");
+    return this.service.deleteWord(id);
   }
 
   @Post("pronunciations")
@@ -252,7 +300,7 @@ export class DictionaryController {
   @ApiParam({ name: "id", type: Number, example: 1 })
   @ApiOkResponse({ description: "Ma’no o‘chirildi." })
   deleteMeaning(@Param("id", ParseIntPipe) id: number) {
-    return this.service.delete(Meaning, id, "Meaning");
+    return this.service.deleteMeaning(id);
   }
 
   @Post("examples")
@@ -397,6 +445,54 @@ export class DictionaryController {
   @ApiOkResponse({ description: "Birlik qo‘llanishi o‘chirildi." })
   deleteCollocation(@Param("id", ParseIntPipe) id: number) {
     return this.service.delete(Collocation, id, "Collocation");
+  }
+
+  @Post("meaning-phrases")
+  @Requires("meaning-phrase:create")
+  @ApiOperation({ summary: "Ma’noga tegishli ibora yaratish" })
+  @ApiCreatedResponse({ description: "Ibora yaratildi." })
+  createMeaningPhrase(@Body() dto: CreateMeaningPhraseDto) {
+    return this.service.createMeaningPhrase(dto);
+  }
+
+  @Get("meaning-phrases")
+  @Requires("meaning-phrase:get-all")
+  @ApiOperation({ summary: "Barcha iboralarni olish" })
+  @ApiOkResponse({ description: "Iboralar ro‘yxati." })
+  listMeaningPhrases() {
+    return this.service.list(MeaningPhrase);
+  }
+
+  @Get("meaning-phrases/:id")
+  @Requires("meaning-phrase:get-by-id")
+  @ApiOperation({ summary: "ID bo‘yicha iborani olish" })
+  @ApiParam({ name: "id", type: Number, example: 1 })
+  @ApiOkResponse({ description: "Ibora ma’lumotlari." })
+  @ApiNotFoundResponse({ description: "Ibora topilmadi." })
+  getMeaningPhrase(@Param("id", ParseIntPipe) id: number) {
+    return this.service.get(MeaningPhrase, id, "Meaning phrase");
+  }
+
+  @Patch("meaning-phrases/:id")
+  @Requires("meaning-phrase:update")
+  @ApiOperation({ summary: "Iborani yangilash" })
+  @ApiParam({ name: "id", type: Number, example: 1 })
+  @ApiOkResponse({ description: "Ibora yangilandi." })
+  @ApiNotFoundResponse({ description: "Ibora topilmadi." })
+  updateMeaningPhrase(
+    @Param("id", ParseIntPipe) id: number,
+    @Body() dto: UpdateMeaningPhraseDto,
+  ) {
+    return this.service.updateMeaningPhrase(id, dto);
+  }
+
+  @Delete("meaning-phrases/:id")
+  @Requires("meaning-phrase:delete")
+  @ApiOperation({ summary: "Iborani o‘chirish" })
+  @ApiParam({ name: "id", type: Number, example: 1 })
+  @ApiOkResponse({ description: "Ibora o‘chirildi." })
+  deleteMeaningPhrase(@Param("id", ParseIntPipe) id: number) {
+    return this.service.delete(MeaningPhrase, id, "Meaning phrase");
   }
 
   @Post("meanings/:meaningId/domains")

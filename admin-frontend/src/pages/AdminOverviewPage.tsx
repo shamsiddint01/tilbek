@@ -174,7 +174,7 @@ function Overview() {
               <span className="sa-bars__label">
                 <span>{t('sa.overview.statusBreakdown')}</span>
                 <span>
-                  {t('sa.status.inactive')}: {stats.inactiveUsers} · {t('sa.status.suspended')}: {stats.suspendedUsers}
+                  {t('sa.status.inactive')}: {stats.inactiveUsers}, {t('sa.status.suspended')}: {stats.suspendedUsers}
                 </span>
               </span>
             </li>
@@ -224,7 +224,7 @@ function Overview() {
                     <strong>{actionLabel(entry.action)}</strong>
                     <span className="sa-muted">
                       {entry.actorUsername ? `@${entry.actorUsername}` : t('sa.audit.system')}
-                      {entry.targetLabel ? ` → ${entry.targetLabel}` : ''} · {fmt.ago(entry.createdAt)}
+                      {entry.targetLabel ? `, ${entry.targetLabel}` : ''}, {fmt.ago(entry.createdAt)}
                     </span>
                   </span>
                 </li>

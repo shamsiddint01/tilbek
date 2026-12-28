@@ -1,20 +1,32 @@
 import { useMemo, useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { ArrowRight, Eye, EyeOff, KeyRound, Sparkles, UserRound } from 'lucide-react'
+import { Eye, EyeOff, KeyRound, UserRound } from 'lucide-react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { z } from 'zod'
 import { Button } from '../../components/ui/Button'
+import { Snow } from '../../components/snow/Snow.tsx'
+import { SnowToggle } from '../../components/snow/SnowToggle'
+import { WordDeck } from '../../components/words/WordDeck'
 import { GlassCard } from '../../components/ui/GlassCard'
 import { Input } from '../../components/ui/Input'
 import { usePageTitle } from '../../hooks/usePageTitle'
+import { ThemeToggle } from '../../theme/ThemeToggle'
 import pearlMark from '../../assets/pearl.svg'
 import { signIn } from '../../services/auth'
 import { isDemoMode } from '../../services/demo-mode'
 import { ApiError, NetworkError } from '../../services/http'
 import { publicApi } from '../../services/public'
+
+const deckWords = [
+  { word: 'apple', translation: 'olma' },
+  { word: 'butterfly', translation: 'kapalak' },
+  { word: 'football', translation: 'futbol' },
+  { word: 'cloud', translation: 'bulut' },
+  { word: 'cheese', translation: 'pishloq' },
+].map((card, id) => ({ ...card, id }))
 
 interface LoginFormValues {
   username: string
@@ -26,6 +38,7 @@ export function LoginPage() {
   const [loginError, setLoginError] = useState<string | null>(null)
   const { t } = useTranslation()
   const navigate = useNavigate()
+  const { state } = useLocation() as { state: { from?: string } | null }
   const signInMutation = useMutation({ mutationFn: signIn })
   const [searchParams] = useSearchParams()
   const sessionExpired = searchParams.get('expired') === '1'
@@ -67,7 +80,7 @@ export function LoginPage() {
         login: values.username.trim(),
         password: values.password,
       })
-      navigate('/dictionary', { replace: true })
+      navigate(state?.from ?? '/dashboard', { replace: true })
     } catch (error) {
       if (error instanceof NetworkError) {
         setLoginError(t('login.networkError'))
@@ -97,38 +110,26 @@ export function LoginPage() {
 
   return (
     <main className="login-page">
-      <div aria-hidden="true" className="login-page__ambient login-page__ambient--one" />
-      <div aria-hidden="true" className="login-page__ambient login-page__ambient--two" />
-
+      <div className="login-tools">
+        <SnowToggle />
+        <ThemeToggle />
+      </div>
       <section className="login-intro">
-        <Link aria-label={t('brand')} className="brand-lockup login-brand" to="/login">
+        <Snow />
+        <Link aria-label={t('brand')} className="brand-lockup login-brand" to="/">
           <img alt="" className="brand-lockup__mark" height="42" src={pearlMark} width="42" />
           <span className="brand-lockup__text">
             <strong>{t('brand')}</strong>
             <span>{t('brandTagline')}</span>
           </span>
         </Link>
-
-        <div className="login-intro__message">
-          <div aria-hidden="true" className="login-intro__symbol">
-            <Sparkles size={25} strokeWidth={1.6} />
-          </div>
-          <p className="login-intro__eyebrow">{t('login.eyebrow')}</p>
-          <h1>{t('login.trustNote')}</h1>
-          <p className="login-intro__footer">{t('login.footer')}</p>
-        </div>
-
-        <div aria-hidden="true" className="login-orbit login-orbit--outer">
-          <span className="login-orbit__pearl" />
-        </div>
-        <div aria-hidden="true" className="login-orbit login-orbit--inner" />
+        <p className="login-words">{t('atlas.loginWords')}</p>
+        <WordDeck words={deckWords} />
       </section>
 
       <div className="login-form-wrap">
         <GlassCard className="login-card">
           <div className="login-card__heading">
-            <img alt="" className="login-card__mark" height="40" src={pearlMark} width="40" />
-            <p className="eyebrow">{t('login.eyebrow')}</p>
             <h2>{t('login.title')}</h2>
             <p className="login-card__subtitle">{t('login.subtitle')}</p>
           </div>
@@ -195,7 +196,6 @@ export function LoginPage() {
               type="submit"
             >
               <span>{isSubmitting ? t('login.submitting') : t('login.submit')}</span>
-              <ArrowRight aria-hidden="true" size={18} />
             </Button>
           </form>
 
@@ -215,13 +215,6 @@ export function LoginPage() {
           {isDemoMode() && (
             <p className="login-demo-credentials">{t('login.demoCredentials')}</p>
           )}
-
-          <div className="login-card__footnote">
-            <span aria-hidden="true" className="login-card__footnote-mark">
-              <Sparkles size={14} />
-            </span>
-            <span>{t('layout.preview')}</span>
-          </div>
         </GlassCard>
       </div>
     </main>

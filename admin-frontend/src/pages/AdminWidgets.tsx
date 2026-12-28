@@ -165,7 +165,7 @@ export function LineChart({
   const area = coords.length
     ? `${line} L${coords.at(-1)!.x.toFixed(1)},${pad.top + innerH} L${pad.left},${pad.top + innerH} Z`
     : ''
-  const ticks = [0, Math.round(max / 2), max]
+  const ticks = [...new Set([0, Math.round(max / 2), max])]
   const labelEvery = Math.max(1, Math.ceil(points.length / 6))
 
   return (
@@ -225,7 +225,7 @@ export function BarChart({
     <figure className="sa-chart-figure">
       <svg aria-label={label} className="sa-chart" role="img" viewBox={`0 0 ${width} ${height}`}>
         <title>{label}</title>
-        {[0, Math.round(max / 2), max].map((tick) => {
+        {[...new Set([0, Math.round(max / 2), max])].map((tick) => {
           const y = pad.top + innerH - (tick / max) * innerH
           return (
             <g key={tick}>

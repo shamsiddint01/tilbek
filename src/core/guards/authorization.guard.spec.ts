@@ -5,7 +5,7 @@ import { UserPermission } from '../../features/auth/entities/user-permission.ent
 import { AuthorizationGuard } from './authorization.guard';
 import { UserRole } from '../../features/auth/entities/user-role.entity';
 import { fakeServices } from '../../../test/admin-fakes';
-import { RequiresKey } from '../decorators/requires.decorator';
+import { Requires, RequiresKey } from '../decorators/requires.decorator';
 
 describe('AuthorizationGuard', () => {
   afterEach(() => {
@@ -157,6 +157,34 @@ describe('AuthorizationGuard', () => {
     ).rejects.toMatchObject({ status: 503 });
     await expect(
       check([], { 'status:7': 'active', 'permissions:7': new Set(['*']) }, on),
+    ).resolves.toBe(true);
+  });
+
+  it('needs every permission when a route lists several', async () => {
+    class Controller {
+      @Requires('word:get-by-id', 'meaning:get-all')
+      details() {}
+    }
+    const context = {
+      getHandler: () => Controller.prototype.details,
+      getClass: () => Controller,
+      switchToHttp: () => ({
+        getRequest: () => ({ user: { id: 7 } }),
+      }),
+    } as unknown as ExecutionContext;
+    const guardFor = (permissions: string[]) => {
+      const { access, settingsService } = fakeServices({
+        'status:7': 'active',
+        'permissions:7': new Set(permissions),
+      });
+      return new AuthorizationGuard(new Reflector(), access, settingsService);
+    };
+
+    await expect(
+      guardFor(['word:get-by-id']).canActivate(context),
+    ).resolves.toBe(false);
+    await expect(
+      guardFor(['word:get-by-id', 'meaning:get-all']).canActivate(context),
     ).resolves.toBe(true);
   });
 });

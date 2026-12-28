@@ -3,12 +3,15 @@ import { initReactI18next } from 'react-i18next'
 import { adminEn } from './admin-en'
 import { adminRu } from './admin-ru'
 import { adminUz } from './admin-uz'
+import { atlas } from './atlas'
 import { base } from './base'
+import { logs } from './logs'
+import { words } from './words'
 
 const resources = {
-  uz: { translation: { ...base.uz, sa: adminUz } },
-  en: { translation: { ...base.en, sa: adminEn } },
-  ru: { translation: { ...base.ru, sa: adminRu } },
+  uz: { translation: { ...base.uz, sa: adminUz, words: words.uz, logs: logs.uz, atlas: atlas.uz } },
+  en: { translation: { ...base.en, sa: adminEn, words: words.en, logs: logs.en, atlas: atlas.en } },
+  ru: { translation: { ...base.ru, sa: adminRu, words: words.ru, logs: logs.ru, atlas: atlas.ru } },
 }
 
 const localeStorageKey = 'blackpearl.locale'

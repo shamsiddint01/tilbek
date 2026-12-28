@@ -15,6 +15,7 @@ import { MeaningRelation } from './meaning-relation.entity';
 import { Translation } from './translation.entity';
 import { Word } from './word.entity';
 import { Collocation } from './collocation.entity';
+import { MeaningPhrase } from './meaning-phrase.entity';
 
 @Entity('meanings')
 export class Meaning extends BaseEntity {
@@ -72,4 +73,7 @@ export class Meaning extends BaseEntity {
 
   @OneToMany(() => Collocation, (collocation) => collocation.meaning)
   collocations: Collocation[];
+
+  @OneToMany(() => MeaningPhrase, (phrase) => phrase.meaning)
+  phrases: MeaningPhrase[];
 }

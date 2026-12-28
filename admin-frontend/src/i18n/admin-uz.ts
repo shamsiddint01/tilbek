@@ -1,7 +1,7 @@
 import type { adminEn } from './admin-en'
 
 export const adminUz: typeof adminEn = {
-  eyebrow: 'TIZIM BOSHQARUVI',
+  eyebrow: 'Tizim boshqaruvi',
   title: 'Super Admin paneli',
   sections: 'Boshqaruv bo‘limlari',
   signedInAsSuper: 'Super Admin',
@@ -10,6 +10,7 @@ export const adminUz: typeof adminEn = {
   maintenanceActive: 'Texnik ishlar rejimi',
   tabs: {
     overview: 'Umumiy ko‘rinish',
+    words: 'So‘zlar',
     users: 'Foydalanuvchilar',
     administrators: 'Administratorlar',
     roles: 'Rollar va ruxsatlar',
@@ -56,10 +57,10 @@ export const adminUz: typeof adminEn = {
     logins24h: 'Kirishlar (24 soat)', transactions: 'Tranzaksiyalar va daromad', notApplicable: 'Yo‘q',
     notApplicableHint: 'BlackPearl’da hozircha to‘lovlar yo‘q', newThisWeek: 'Oxirgi 7 kunda +{{count}}',
     signedInThisWeek: 'Bu hafta {{count}} kishi kirdi', superAdmins: 'Super Adminlar: {{count}}',
-    failedLogins: 'Muvaffaqiyatsiz: {{count}}', userGrowth: 'Foydalanuvchilar o‘sishi', last30Days: 'OXIRGI 30 KUN',
+    failedLogins: 'Muvaffaqiyatsiz: {{count}}', userGrowth: 'Foydalanuvchilar o‘sishi', last30Days: 'Oxirgi 30 kun',
     growthNote: 'Oxirgi 30 kunda {{count}} ta yangi ro‘yxatdan o‘tish.', notifications: 'Bildirishnomalar',
-    now: 'HOZIR', systemActivity: 'Tizim faolligi', last14Days: 'OXIRGI 14 KUN', succeeded: 'Muvaffaqiyatli',
-    failed: 'Muvaffaqiyatsiz', usersByRole: 'Rollar bo‘yicha', distribution: 'TAQSIMOT',
+    now: 'Hozir', systemActivity: 'Tizim faolligi', last14Days: 'Oxirgi 14 kun', succeeded: 'Muvaffaqiyatli',
+    failed: 'Muvaffaqiyatsiz', usersByRole: 'Rollar bo‘yicha', distribution: 'Taqsimot',
     statusBreakdown: 'Faol emas', recentRegistrations: 'So‘nggi ro‘yxatdan o‘tganlar',
     recentActivity: 'So‘nggi faollik', viewAll: 'Barchasi', generatedAt: 'Jonli ma’lumot · {{time}} holatiga',
   },

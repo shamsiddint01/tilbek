@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { KeyRound, LayoutDashboard, LogOut, Menu, ScrollText, Settings2, ShieldCheck, Users, X } from 'lucide-react'
+import { BookOpen, KeyRound, LayoutDashboard, LogOut, Menu, ScrollText, Settings2, ShieldCheck, Users, X } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { Suspense, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -13,10 +13,13 @@ import { chooseLocale } from '../i18n'
 import { useAdminAccess, useErrorMessage } from '../pages/admin-utils'
 import { publicApi } from '../services/admin'
 import { clearAuthSession, getAuthSession } from '../services/auth-session'
+import { Atlas } from '../theme/Atlas'
+import { ThemeToggle } from '../theme/ThemeToggle'
 import { isSupportedLocale } from '../types'
 
 const sections = [
   { to: '/', label: 'overview', icon: LayoutDashboard, permission: 'admin-panel:view' },
+  { to: '/words', label: 'words', icon: BookOpen, permission: 'word:get-all' },
   { to: '/users', label: 'users', icon: Users, permission: 'user:get-all' },
   { to: '/administrators', label: 'administrators', icon: ShieldCheck, permission: 'user:get-all' },
   { to: '/roles', label: 'roles', icon: KeyRound, permission: 'role:get-all' },
@@ -110,6 +113,9 @@ function Shell() {
             </NavLink>
           ))}
         </nav>
+        <div className="sidebar__selvedge">
+          <Atlas repeat={48} word={settings.data?.appName || t('brand')} />
+        </div>
       </aside>
 
       <div className="app-main">
@@ -127,7 +133,7 @@ function Shell() {
             </button>
             <span className={`sa-role-pill${isSuperAdmin ? ' sa-role-pill--super' : ''}`}>
               {isSuperAdmin ? t('sa.signedInAsSuper') : t('sa.signedInAsAdmin')}
-              {me ? ` · @${me.username}` : ''}
+              {me ? `, @${me.username}` : ''}
             </span>
           </div>
           <div className="topbar__actions">
@@ -147,6 +153,7 @@ function Shell() {
                 value={locale}
               />
             </div>
+            <ThemeToggle />
             <button aria-label={t('sa.signOut')} className="icon-button" onClick={signOut} title={t('sa.signOut')} type="button">
               <LogOut aria-hidden="true" size={18} />
             </button>

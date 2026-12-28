@@ -1,14 +1,14 @@
-import { ArrowRight, BookOpen, CircleHelp, Layers3 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { PageHeading } from '../../components/layout/PageHeading'
 import { GlassCard } from '../../components/ui/GlassCard'
+import { photoCredits, photoLicence } from '../../components/words/word-pictures'
 import { usePageTitle } from '../../hooks/usePageTitle'
 
 const guides = [
-  { key: 'dictionary', icon: BookOpen, to: '/dictionary' },
-  { key: 'progress', icon: CircleHelp, to: '/progress' },
-  { key: 'collections', icon: Layers3, to: '/vocabulary' },
+  { key: 'dictionary', to: '/dictionary' },
+  { key: 'progress', to: '/statistics' },
+  { key: 'collections', to: '/vocabulary' },
 ] as const
 
 export function HelpPage() {
@@ -19,28 +19,19 @@ export function HelpPage() {
     <div className="page-stack">
       <PageHeading description={t('help.subtitle')} title={t('help.title')} />
 
-      <section aria-label={t('help.gettingStarted')} className="help-grid">
-        {guides.map(({ icon: Icon, key, to }, index) => (
-          <GlassCard className="help-card" key={key}>
-            <span className="help-card__number">{String(index + 1).padStart(2, '0')}</span>
-            <span className="help-card__icon"><Icon aria-hidden="true" size={19} /></span>
-            <h2>{t(`help.guides.${key}.title`)}</h2>
-            <p>{t(`help.guides.${key}.description`)}</p>
-            <Link className="text-link" to={to}>
-              {t('help.open')} <ArrowRight aria-hidden="true" size={15} />
-            </Link>
-          </GlassCard>
-        ))}
-      </section>
+      <GlassCard>
+        <ul aria-label={t('help.gettingStarted')} className="help-guides">
+          {guides.map(({ key, to }) => (
+            <li key={key}>
+              <Link to={to}>{t(`help.guides.${key}.title`)}</Link>
+              <p>{t(`help.guides.${key}.description`)}</p>
+            </li>
+          ))}
+        </ul>
+      </GlassCard>
 
       <GlassCard className="help-faq">
-        <div className="panel-heading">
-          <div>
-            <p className="panel-eyebrow">{t('help.support')}</p>
-            <h2>{t('help.faqTitle')}</h2>
-          </div>
-          <CircleHelp aria-hidden="true" className="help-faq__symbol" size={20} />
-        </div>
+        <h2>{t('help.faqTitle')}</h2>
         <div className="faq-list">
           {(['search', 'meaning', 'progress', 'favorites', 'password', 'support'] as const).map((item) => (
             <details className="faq-item" key={item}>
@@ -48,6 +39,21 @@ export function HelpPage() {
               <p>{t(`help.faq.${item}.answer`)}</p>
             </details>
           ))}
+          <details className="faq-item">
+            <summary>{t('habit.photosQuestion')}</summary>
+            <p>
+              {t('habit.photosAnswer')}{' '}
+              <a href={photoLicence} rel="noreferrer" target="_blank">CC BY 2.0</a>
+            </p>
+            <ul className="photo-credits">
+              {photoCredits.map(({ author, source, word }) => (
+                <li key={word}>
+                  <b lang="en">{word}</b>
+                  <a href={source} rel="noreferrer" target="_blank">{author}</a>
+                </li>
+              ))}
+            </ul>
+          </details>
         </div>
       </GlassCard>
     </div>

@@ -5,12 +5,19 @@ import {
   JoinColumn,
   ManyToOne,
   PrimaryGeneratedColumn,
+  Unique,
 } from 'typeorm';
 import { ThesaurusRelationType } from '../../../core/database/enums';
 import { Language } from './language.entity';
 import { PartOfSpeech } from './part-of-speech.entity';
 
 @Entity('relation_rules')
+@Unique('uq_relation_rules_language_pos_type', [
+  'languageId',
+  'sourcePartOfSpeechId',
+  'targetPartOfSpeechId',
+  'relationType',
+])
 export class RelationRule extends BaseEntity {
   @PrimaryGeneratedColumn({ type: 'int' })
   id: number;

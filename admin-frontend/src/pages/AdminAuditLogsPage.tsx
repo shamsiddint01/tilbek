@@ -2,7 +2,7 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { ChevronDown, ScrollText, Search } from 'lucide-react'
 import { Fragment, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { Button } from '../components/ui/Button'
 import { EmptyState } from '../components/ui/EmptyState'
 import { ErrorState } from '../components/ui/ErrorState'
@@ -15,7 +15,8 @@ import { adminApi } from '../services/admin'
 import type { AuditLogParams } from '../services/admin'
 import { RequirePermission } from '../layout/RequirePermission'
 import { Pagination } from './AdminWidgets'
-import { useActionLabel, useDebounced, useErrorMessage, useFormatters } from './admin-utils'
+import { isContentAction, useActionLabel, useAdminAccess, useDebounced, useErrorMessage, useFormatters } from './admin-utils'
+import { ContentChange } from './ContentChange'
 
 const KEYS = ['search', 'action', 'actorId', 'targetType', 'targetId', 'success', 'from', 'to', 'page'] as const
 
@@ -32,6 +33,9 @@ function AuditLogs() {
   const fmt = useFormatters()
   const errorMessage = useErrorMessage()
   const actionLabel = useActionLabel()
+  const { can } = useAdminAccess()
+  // A word without any log entries yet is named by the page that linked here.
+  const linkedWord = (useLocation().state as { word?: string } | null)?.word
   const [searchParams, setSearchParams] = useSearchParams()
   const params: AuditLogParams = {}
   for (const key of KEYS) {
@@ -119,6 +123,13 @@ function AuditLogs() {
           </p>
         )}
 
+        {params.targetType === 'word' && params.targetId && (
+          <p className="sa-notice">
+            {t('logs.filteredByWord', { name: linkedWord ?? logsQuery.data?.items[0]?.targetLabel ?? `#${params.targetId}` })}{' '}
+            <button className="sa-link" onClick={() => update({ targetType: undefined, targetId: undefined })} type="button">{t('sa.filters.clear')}</button>
+          </p>
+        )}
+
         {logsQuery.isPending ? (
           <Loading label={t('common.loading')} />
         ) : logsQuery.isError ? (
@@ -164,7 +175,11 @@ function AuditLogs() {
                             <code className="sa-code-hint">{entry.action}</code>
                           </td>
                           <td data-label={t('sa.audit.target')}>
-                            {entry.targetLabel ?? entry.targetId ?? '—'}
+                            {entry.targetType === 'word' && entry.targetId && entry.action !== 'word.delete' && can('word:get-by-id') ? (
+                              <Link className="sa-link" to={`/words/${entry.targetId}`}>{entry.targetLabel ?? entry.targetId}</Link>
+                            ) : (
+                              entry.targetLabel ?? entry.targetId ?? '—'
+                            )}
                             {entry.targetType && <span className="sa-muted"> · {entry.targetType}</span>}
                           </td>
                           <td data-label={t('sa.audit.result')}>
@@ -191,7 +206,11 @@ function AuditLogs() {
                         {open && (
                           <tr className="sa-row-details">
                             <td colSpan={7}>
-                              <pre>{JSON.stringify(entry.metadata, null, 2)}</pre>
+                              {isContentAction(entry.action) ? (
+                                <ContentChange metadata={entry.metadata} />
+                              ) : (
+                                <pre>{JSON.stringify(entry.metadata, null, 2)}</pre>
+                              )}
                               {entry.userAgent && <p className="sa-muted">{entry.userAgent}</p>}
                             </td>
                           </tr>

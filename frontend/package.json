@@ -12,10 +12,13 @@
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/sofia-sans": "^6.0.0",
+    "@fontsource-variable/sofia-sans-extra-condensed": "^6.0.0",
     "@hookform/resolvers": "^7.0.12",
     "@tanstack/react-query": "^5.108.6",
     "i18next": "^27.2.11",
     "lucide-react": "^1.88.0",
+    "motion": "^15.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.93.0",

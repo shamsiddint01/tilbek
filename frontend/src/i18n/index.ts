@@ -1,12 +1,20 @@
 import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
 import { account } from './account'
+import { activity } from './activity'
+import { atlas } from './atlas'
+import { games } from './games'
+import { habit } from './habit'
+import { profile } from './profile'
 import { resources as baseResources } from './resources'
+import { review } from './review'
+import { welcome } from './welcome'
+import { word } from './word'
 
 const resources = {
-  uz: { translation: { ...baseResources.uz.translation, account: account.uz } },
-  en: { translation: { ...baseResources.en.translation, account: account.en } },
-  ru: { translation: { ...baseResources.ru.translation, account: account.ru } },
+  uz: { translation: { ...baseResources.uz.translation, account: account.uz, word: word.uz, review: review.uz, activity: activity.uz, atlas: atlas.uz, profile: profile.uz, welcome: welcome.uz, habit: habit.uz, games: games.uz } },
+  en: { translation: { ...baseResources.en.translation, account: account.en, word: word.en, review: review.en, activity: activity.en, atlas: atlas.en, profile: profile.en, welcome: welcome.en, habit: habit.en, games: games.en } },
+  ru: { translation: { ...baseResources.ru.translation, account: account.ru, word: word.ru, review: review.ru, activity: activity.ru, atlas: atlas.ru, profile: profile.ru, welcome: welcome.ru, habit: habit.ru, games: games.ru } },
 }
 
 const localeStorageKey = 'blackpearl.locale'

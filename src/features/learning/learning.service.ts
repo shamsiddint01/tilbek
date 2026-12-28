@@ -24,10 +24,12 @@ import {
 export class LearningService {
   constructor(private readonly dataSource: DataSource) {}
 
+  /** Each row carries its word, so that pages need not load the dictionary. */
   async listProgress(userId: number) {
-    return this.dataSource
+    const rows = await this.dataSource
       .getRepository(UserWordProgress)
-      .find({ where: { userId } });
+      .find({ where: { userId }, relations: { word: true } });
+    return rows.map((row) => ({ ...row, word: row.word.value }));
   }
 
   async getProgress(userId: number, wordId: number) {
@@ -40,32 +42,19 @@ export class LearningService {
     return progress;
   }
 
-  async saveProgress(userId: number, wordId: number, status?: LearningStatus) {
+  /** Adds a word as new. Only the daily review changes the status later. */
+  async saveProgress(userId: number, wordId: number) {
     const repository = this.dataSource.getRepository(UserWordProgress);
-    let progress = await repository.findOneBy({ userId, wordId });
-    if (progress) {
-      if (status !== undefined) {
-        progress.status = status;
-      }
-    } else {
-      progress = repository.create({
-        userId,
-        wordId,
-        status: status ?? LearningStatus.new,
-      });
-    }
+    const progress = await repository.findOneBy({ userId, wordId });
+    if (progress) return progress;
 
     try {
-      return await repository.save(progress);
+      return await repository.save(
+        repository.create({ userId, wordId, status: LearningStatus.new }),
+      );
     } catch (error) {
       handleDatabaseError(error);
     }
-  }
-
-  async updateProgress(userId: number, wordId: number, status: LearningStatus) {
-    const progress = await this.getProgress(userId, wordId);
-    progress.status = status;
-    return this.dataSource.getRepository(UserWordProgress).save(progress);
   }
 
   async removeProgress(userId: number, wordId: number) {
@@ -204,9 +193,10 @@ export class LearningService {
 
   async listWordListItems(userId: number, wordListId: number) {
     await this.getWordList(userId, wordListId);
-    return this.dataSource
+    const items = await this.dataSource
       .getRepository(WordListItem)
-      .find({ where: { wordListId } });
+      .find({ where: { wordListId }, relations: { word: true } });
+    return items.map((item) => ({ ...item, word: item.word.value }));
   }
 
   async getWordListItem(userId: number, wordListId: number, wordId: number) {

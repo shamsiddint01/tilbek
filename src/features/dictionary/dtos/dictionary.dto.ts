@@ -2,13 +2,16 @@ import { ApiProperty, ApiPropertyOptional, PartialType } from "@nestjs/swagger";
 import {
   IsBoolean,
   IsEnum,
+  IsIn,
   IsInt,
   IsOptional,
   IsString,
+  Max,
   MaxLength,
   Min,
   MinLength,
 } from "class-validator";
+import { Type } from "class-transformer";
 import { CefrLevel, ThesaurusRelationType } from "../../../core/database/enums";
 
 export class CreateDictionaryDto {
@@ -63,6 +66,68 @@ export class CreateWordDto {
 }
 
 export class UpdateWordDto extends PartialType(CreateWordDto) {}
+
+export class WordSearchQueryDto {
+  @ApiPropertyOptional({
+    description: "So‘z yoki tarjimaning boshlanishi.",
+    example: "boo",
+  })
+  @IsOptional()
+  @IsString()
+  @MaxLength(128)
+  search?: string;
+
+  @ApiPropertyOptional({ example: 1 })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  dictionaryId?: number;
+
+  @ApiPropertyOptional({ example: 1 })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  partOfSpeechId?: number;
+
+  @ApiPropertyOptional({ enum: CefrLevel })
+  @IsOptional()
+  @IsEnum(CefrLevel)
+  cefrLevel?: CefrLevel;
+
+  @ApiPropertyOptional({ minimum: 1, default: 1 })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  page?: number;
+
+  @ApiPropertyOptional({
+    enum: ["none", "practised"],
+    description:
+      "`none`: foydalanuvchi hali boshlamagan so‘zlar; `practised`: o‘rganilayotgan yoki o‘zlashtirilganlar.",
+  })
+  @IsOptional()
+  @IsIn(["none", "practised"])
+  progress?: "none" | "practised";
+
+  @ApiPropertyOptional({
+    enum: ["true"],
+    description: "Natijani tasodifiy tartibda qaytaradi.",
+  })
+  @IsOptional()
+  @IsIn(["true"])
+  random?: "true";
+
+  @ApiPropertyOptional({ minimum: 1, maximum: 100, default: 20 })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(100)
+  pageSize?: number;
+}
 
 export class CreatePronunciationDto {
   @IsInt()
@@ -213,6 +278,37 @@ export class CreateCollocationDto {
 
 export class UpdateCollocationDto extends PartialType(CreateCollocationDto) {}
 
+export class CreateMeaningPhraseDto {
+  @IsInt()
+  @Min(1)
+  @ApiProperty({ example: 1 })
+  meaningId: number;
+
+  @IsString()
+  @MinLength(1)
+  @MaxLength(256)
+  @ApiProperty({ example: "by the book" })
+  value: string;
+
+  @IsOptional()
+  @IsString()
+  @ApiPropertyOptional({
+    nullable: true,
+    example: "Strictly following the rules.",
+  })
+  notes?: string | null;
+
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @ApiPropertyOptional({ default: 1, example: 1 })
+  position?: number;
+}
+
+export class UpdateMeaningPhraseDto extends PartialType(
+  CreateMeaningPhraseDto,
+) {}
+
 export class MeaningDomainDto {
   @IsInt()
   @Min(1)
@@ -230,13 +326,13 @@ export class MeaningPropertyDto {
 export class MeaningRelationDto {
   @IsInt()
   @Min(1)
+  @ApiProperty({ example: 2 })
+  targetMeaningId: number;
+
+  @IsEnum(ThesaurusRelationType)
   @ApiProperty({
     enum: ThesaurusRelationType,
     example: ThesaurusRelationType.synonym,
   })
-  targetMeaningId: number;
-
-  @IsEnum(ThesaurusRelationType)
-  @ApiProperty({ enum: ThesaurusRelationType })
   relationType: ThesaurusRelationType;
 }

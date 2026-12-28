@@ -1,84 +1,68 @@
 import { useQuery } from '@tanstack/react-query'
-import {
-  ArrowRight,
-  BookOpen,
-  Bookmark,
-  Check,
-  CircleHelp,
-  Clock3,
-  GraduationCap,
-  Layers3,
-} from 'lucide-react'
+import * as m from 'motion/react-m'
 import { useEffect, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
+import { PageHeading } from '../../components/layout/PageHeading'
+import { CountUp } from '../../components/motion/CountUp'
+import { PopText } from '../../components/motion/PopText'
+import { Snow } from '../../components/snow/Snow.tsx'
+import { SnowCap } from '../../components/snow/SnowCap'
+import { Snowman } from '../../components/snow/Snowman'
 import { ErrorState } from '../../components/ui/ErrorState'
 import { GlassCard } from '../../components/ui/GlassCard'
 import { Loading } from '../../components/ui/Loading'
 import { usePageTitle } from '../../hooks/usePageTitle'
 import { getAuthSession } from '../../services/auth-session'
-import { listWords } from '../../services/dictionary'
+import { searchWords } from '../../services/dictionary'
 import { listProgress } from '../../services/progress'
+import type { LearningStatus } from '../../services/progress'
+import { WordDeck } from '../../components/words/WordDeck'
+import { WordPicture } from '../../components/words/WordCloth'
+import { byPicture } from '../../components/words/word-pictures'
+import { cn } from '../../lib/cn'
+import { formatLongDate } from '../../lib/calendar'
+import { useReviews } from '../reviews/use-reviews'
+import { FirstWords } from './FirstWords'
+import { WordOfDay } from './WordOfDay'
+import { ThisWeek } from './ThisWeek'
 
-function formatDashboardDate(locale?: string) {
-  const now = new Date()
-  if (locale?.startsWith('uz')) {
-    const weekdays = [
-      'yakshanba',
-      'dushanba',
-      'seshanba',
-      'chorshanba',
-      'payshanba',
-      'juma',
-      'shanba',
-    ]
-    const months = [
-      'yanvar',
-      'fevral',
-      'mart',
-      'aprel',
-      'may',
-      'iyun',
-      'iyul',
-      'avgust',
-      'sentabr',
-      'oktabr',
-      'noyabr',
-      'dekabr',
-    ]
-    return `${weekdays[now.getDay()]}, ${now.getDate()}-${months[now.getMonth()]}`
-  }
-
-  return new Intl.DateTimeFormat(locale, {
-    weekday: 'long',
-    month: 'long',
-    day: 'numeric',
-  }).format(now)
-}
+/** Cards that fit next to the heading. */
+const deckSize = 5
 
 export function DashboardPage() {
   const { i18n, t } = useTranslation()
   usePageTitle(t('dashboard.title'))
   const [date, setDate] = useState(() =>
-    formatDashboardDate(i18n.resolvedLanguage),
+    formatLongDate(new Date(), i18n.resolvedLanguage),
   )
-  const canReadProgress =
-    getAuthSession()?.permissions.includes('learning-progress:get-all') ?? false
+  const permissions = getAuthSession()?.permissions ?? []
+  const canReadProgress = permissions.includes('learning-progress:get-all')
+  const canSaveProgress = permissions.includes('learning-progress:create')
+
+  const reviews = useReviews()
+  const dueCount = reviews.data?.dueCount ?? 0
 
   const overview = useQuery({
     queryKey: ['dashboard-overview'],
     queryFn: async ({ signal }) => {
-      const [words, progress] = await Promise.all([
-        listWords(signal),
-        canReadProgress ? listProgress(signal) : Promise.resolve(null),
+      const progress = canReadProgress ? 'none' : undefined
+      const [notStarted, easy, tracked] = await Promise.all([
+        searchWords({ progress, pageSize: 1 }, signal),
+        searchWords({ progress, cefrLevel: 'a1', random: true, pageSize: 1 }, signal),
+        canReadProgress ? listProgress(signal) : Promise.resolve([]),
       ])
-      return { words, progress }
+      return {
+        notStarted: notStarted.total,
+        suggestion: easy.items[0] ?? notStarted.items[0],
+        progress: tracked,
+      }
     },
   })
 
   useEffect(() => {
-    const updateDate = (language: string) => setDate(formatDashboardDate(language))
+    const updateDate = (language: string) => setDate(formatLongDate(new Date(), language))
     i18n.on('languageChanged', updateDate)
     return () => i18n.off('languageChanged', updateDate)
   }, [i18n])
@@ -90,12 +74,7 @@ export function DashboardPage() {
   if (overview.isError) {
     return (
       <div className="page-stack">
-        <div className="dashboard-heading">
-          <div>
-            <p className="dashboard-date">{date}</p>
-            <h1 className="dashboard-greeting">{t('dashboard.greeting')}</h1>
-          </div>
-        </div>
+        <PageHeading description={date} title={t('dashboard.greeting')} />
         <GlassCard className="content-card">
           <ErrorState
             description={overview.error.message}
@@ -107,237 +86,156 @@ export function DashboardPage() {
     )
   }
 
-  const { words } = overview.data
-  const progress = overview.data.progress ?? []
-  const hasProgressAccess = overview.data.progress !== null
-  const statusByWord = new Map(progress.map(({ status, wordId }) => [wordId, status]))
-  const mastered = progress.filter((item) => item.status === 'mastered').length
-  const learning = progress.filter((item) => item.status === 'learning').length
-  const newWords = progress.filter((item) => item.status === 'new').length
-  const untracked = hasProgressAccess
-    ? Math.max(0, words.length - progress.length)
-    : null
-  const masteredPercent = hasProgressAccess && words.length
-    ? Math.round((mastered / words.length) * 100)
-    : hasProgressAccess
-      ? 0
-      : null
-  const nextWord =
-    (hasProgressAccess
-      ? words.find((word) => statusByWord.get(word.id) === 'learning')
-      : undefined) ??
-    words.find((word) => statusByWord.get(word.id) === 'new') ??
-    words.find((word) => !statusByWord.has(word.id)) ??
-    words[0]
-  const nextWordHref = nextWord
-    ? `/dictionary?search=${encodeURIComponent(nextWord.value)}`
-    : '/dictionary'
+  const canLearn = canReadProgress && canSaveProgress
+  const { notStarted, progress, suggestion } = overview.data
+  if (canLearn && progress.length === 0) return <FirstWords first />
 
-  const stats = [
-    { key: 'totalWords', value: words.length, icon: BookOpen },
-    { key: 'mastered', value: hasProgressAccess ? mastered : null, icon: Check },
-    { key: 'learning', value: hasProgressAccess ? learning : null, icon: GraduationCap },
-    {
-      key: 'newWords',
-      value: untracked === null ? null : newWords + untracked,
-      icon: Clock3,
-    },
+  const count = (status: LearningStatus) =>
+    progress.filter((item) => item.status === status).length
+  const shares = [
+    { key: 'mastered', value: count('mastered') },
+    { key: 'learning', value: count('learning') },
+    { key: 'new', value: count('new') },
+    { key: 'unstarted', value: notStarted },
   ] as const
+  const inProgress = progress
+    .filter(({ status }) => status !== 'mastered')
+    .sort((a, b) => Number(b.status === 'learning') - Number(a.status === 'learning'))
+
+  const nextWord = inProgress[0]?.word ?? suggestion?.value ?? progress[0]?.word
+  const heroWord = nextWord
+  const due = reviews.data?.items ?? []
+  const deckWords = (due.length > 0 ? due : inProgress.length > 0 ? inProgress : progress)
+    .slice(0, deckSize)
+    .map(({ word, wordId }) => ({ id: wordId, word }))
+  if (deckWords.length === 0 && suggestion) {
+    deckWords.push({ id: suggestion.id, word: suggestion.value })
+  }
+  const wordLink = (word?: string) =>
+    word ? `/dictionary?search=${encodeURIComponent(word)}` : '/dictionary'
+
+  const heading = dueCount > 0
+    ? t('review.due', { count: dueCount })
+    : canLearn
+      ? t('habit.caughtUp')
+      : heroWord
+        ? t('atlas.learnNext', { word: heroWord })
+        : t('dashboard.greeting')
 
   return (
-    <div className="page-stack dashboard-page">
-      <header className="dashboard-heading">
-        <div>
-          <p className="dashboard-date">{date}</p>
-          <h1 className="dashboard-greeting">{t('dashboard.greeting')}</h1>
-          <p className="dashboard-subtitle">{t('dashboard.subtitle')}</p>
-        </div>
-        <Link className="dashboard-heading-link" to="/statistics">
-          {t('dashboard.openStatistics')}
-          <ArrowRight aria-hidden="true" size={16} />
-        </Link>
-      </header>
-
-      <div className="dashboard-content-grid">
-        <main className="dashboard-main-column">
-          <section aria-label={t('dashboard.overview')} className="dashboard-feature-grid">
-            <GlassCard className="dashboard-resume-card">
-              <span className="dashboard-card-kicker">{t('dashboard.continueLearning')}</span>
-              <div aria-hidden="true" className="dashboard-resume-art">
-                <BookOpen size={42} strokeWidth={1.2} />
-              </div>
-              <div className="dashboard-resume-copy">
-                <h2>
-                  {nextWord ? nextWord.value : t('dashboard.noNextWord')}
-                </h2>
-                <p>
-                  {nextWord && hasProgressAccess
-                    ? t('dashboard.nextWordStatus', {
-                        status: t(
-                          `dashboard.status.${statusByWord.get(nextWord.id) ?? 'unstarted'}`,
-                        ),
-                      })
-                    : nextWord
-                      ? t('dashboard.availableWord')
-                    : t('dashboard.noWords')}
-                </p>
-                <Link className="dashboard-action-link" to={nextWordHref}>
-                  {t('dashboard.openDictionary')}
-                  <ArrowRight aria-hidden="true" size={16} />
+    <div className="page-stack">
+      <GlassCard className="home-hero">
+        <div className="home-hero__text">
+          <Snow />
+          <p>{date}</p>
+          <div>
+            <h1><PopText by="word" key={dueCount} text={heading} /></h1>
+            <p>
+              {t(
+                dueCount > 0
+                  ? 'review.dashboardHint'
+                  : canLearn
+                    ? 'habit.caughtUpHint'
+                    : 'atlas.learnNextHint',
+              )}
+            </p>
+            <div className="home-hero__actions">
+              {dueCount > 0 && (
+                <Link className="button button--primary" to="/reviews">
+                  <SnowCap />
+                  {t('review.start')}
                 </Link>
-              </div>
-            </GlassCard>
-
-            <GlassCard className="dashboard-goal-card">
-              <div
-                aria-label={
-                  masteredPercent === null
-                    ? t('dashboard.progressUnavailable')
-                    : t('dashboard.masteredPercent', {
-                        percent: masteredPercent,
-                      })
-                }
-                className="dashboard-progress-ring"
-                role="img"
-                style={
-                  {
-                    '--progress': `${masteredPercent ?? 0}%`,
-                  } as CSSProperties
-                }
+              )}
+              {dueCount === 0 && (
+                <Link
+                  className="button button--primary"
+                  to={canLearn ? '/learn' : wordLink(heroWord)}
+                >
+                  <SnowCap />
+                  {t(canLearn ? 'habit.newWords' : 'atlas.openWord')}
+                </Link>
+              )}
+              <Link
+                className="button button--secondary"
+                to={dueCount > 0 && canLearn ? '/learn' : canLearn ? '/games' : '/dictionary'}
               >
-                <div>
-                  <strong>
-                    {masteredPercent === null ? '—' : `${masteredPercent}%`}
-                  </strong>
-                  <span>
-                    {hasProgressAccess
-                      ? t('dashboard.mastered')
-                      : t('dashboard.progressUnavailable')}
-                  </span>
+                {t(dueCount > 0 && canLearn ? 'habit.newWords' : canLearn ? 'games.nav' : 'dashboard.openDictionary')}
+              </Link>
+            </div>
+          </div>
+        </div>
+        <Snowman />
+        {deckWords.length > 0 && !reviews.isPending && <WordDeck words={deckWords} />}
+      </GlassCard>
+
+      {canReadProgress && (
+        <div className="home-pair">
+          <GlassCard className="home-section">
+            <div className="home-section__head">
+              <h2>{t('dashboard.vocabularyProgress')}</h2>
+              <Link to="/statistics">{t('dashboard.openStatistics')}</Link>
+            </div>
+            <div aria-hidden="true" className="home-bar">
+              {shares.map(({ key, value }) =>
+                value > 0 ? (
+                  <span className={`is-${key}`} key={key} style={{ '--share': value } as CSSProperties} />
+                ) : null,
+              )}
+            </div>
+            <dl className="home-legend">
+              {shares.map(({ key, value }) => (
+                <div key={key}>
+                  <dt>
+                    <i aria-hidden="true" className={`is-${key}`} />
+                    {t(`dashboard.status.${key}`)}
+                  </dt>
+                  <dd><CountUp value={value} /></dd>
                 </div>
-              </div>
-              <div className="dashboard-goal-copy">
-                <span className="dashboard-card-kicker">
-                  {t('dashboard.learningSummary')}
-                </span>
-                <h2>{t('dashboard.vocabularyProgress')}</h2>
-                <p>{t('dashboard.masteredCount', {
-                  mastered: hasProgressAccess ? mastered : '—',
-                  total: words.length,
-                })}</p>
-              </div>
-            </GlassCard>
-          </section>
-
-          <GlassCard className="dashboard-plan-card">
-            <div className="dashboard-section-heading">
-              <div>
-                <span className="dashboard-card-kicker">{t('dashboard.workspace')}</span>
-                <h2>{t('dashboard.quickActions')}</h2>
-              </div>
-              <span className="dashboard-count">
-                {t('dashboard.trackedWords', {
-                  count: hasProgressAccess ? progress.length : '—',
-                })}
-              </span>
-            </div>
-            <div className="dashboard-action-grid">
-              <Link className="dashboard-action-card" to="/translator">
-                <span className="dashboard-action-icon">
-                  <GraduationCap aria-hidden="true" size={21} />
-                </span>
-                <strong>{t('nav.translator')}</strong>
-                <span>{t('dashboard.actionTranslator')}</span>
-                <span className="dashboard-action-start">
-                  {t('dashboard.start')}
-                  <ArrowRight aria-hidden="true" size={14} />
-                </span>
-              </Link>
-              <Link className="dashboard-action-card" to="/dictionary">
-                <span className="dashboard-action-icon">
-                  <BookOpen aria-hidden="true" size={21} />
-                </span>
-                <strong>{t('nav.dictionary')}</strong>
-                <span>{t('dashboard.actionDictionary')}</span>
-                <span className="dashboard-action-start">
-                  {t('dashboard.start')}
-                  <ArrowRight aria-hidden="true" size={14} />
-                </span>
-              </Link>
-              <Link className="dashboard-action-card" to="/vocabulary">
-                <span className="dashboard-action-icon">
-                  <Bookmark aria-hidden="true" size={21} />
-                </span>
-                <strong>{t('nav.vocabulary')}</strong>
-                <span>{t('dashboard.actionVocabulary')}</span>
-                <span className="dashboard-action-start">
-                  {t('dashboard.start')}
-                  <ArrowRight aria-hidden="true" size={14} />
-                </span>
-              </Link>
-            </div>
+              ))}
+            </dl>
           </GlassCard>
+          <ThisWeek />
+        </div>
+      )}
 
-          <section aria-label={t('dashboard.overview')} className="dashboard-stat-grid">
-            {stats.map(({ icon: Icon, key, value }) => (
-              <GlassCard className="dashboard-stat-card" key={key}>
-                <span className="dashboard-stat-icon">
-                  <Icon aria-hidden="true" size={20} />
-                </span>
-                <strong>
-                  {value === null
-                    ? '—'
-                    : value.toLocaleString(i18n.resolvedLanguage)}
-                </strong>
-                <span>{t(`dashboard.${key}`)}</span>
-              </GlassCard>
-            ))}
-          </section>
-          <p className="data-note">{t('dashboard.dataNote')}</p>
-        </main>
+      <WordOfDay canAdd={canSaveProgress} tracked={new Set(progress.map(({ wordId }) => wordId))} />
 
-        <aside aria-label={t('dashboard.learningSummary')} className="dashboard-rail">
-          <GlassCard className="dashboard-rail-card">
-            <div className="dashboard-rail-heading">
-              <span className="dashboard-action-icon">
-                <Layers3 aria-hidden="true" size={19} />
-              </span>
-              <h2>{t('dashboard.learningSummary')}</h2>
-            </div>
-            <div className="dashboard-status-list">
-              <div>
-                <span>{t('dashboard.status.learning')}</span>
-                <strong>{hasProgressAccess ? learning : '—'}</strong>
-              </div>
-              <div>
-                <span>{t('dashboard.status.new')}</span>
-                <strong>{hasProgressAccess ? newWords : '—'}</strong>
-              </div>
-              <div>
-                <span>{t('dashboard.status.unstarted')}</span>
-                <strong>{untracked ?? '—'}</strong>
-              </div>
-            </div>
-            <Link className="dashboard-action-link" to="/statistics">
-              {t('dashboard.viewProgress')}
-              <ArrowRight aria-hidden="true" size={15} />
-            </Link>
-          </GlassCard>
-
-          <GlassCard className="dashboard-rail-card dashboard-rail-focus">
-            <span className="dashboard-action-icon">
-              <CircleHelp aria-hidden="true" size={19} />
-            </span>
-            <span className="dashboard-card-kicker">{t('dashboard.nextStep')}</span>
-            <h2>{t('dashboard.focusTitle')}</h2>
-            <p>{t('dashboard.focusDescription')}</p>
-            <Link className="dashboard-action-link" to={nextWordHref}>
-              {t('dashboard.openDictionary')}
-              <ArrowRight aria-hidden="true" size={15} />
-            </Link>
-          </GlassCard>
-        </aside>
-      </div>
+      {canReadProgress && (
+        <GlassCard className="home-section">
+          <div className="home-section__head">
+            <h2>{t('atlas.yourWords')}</h2>
+            <Link to="/vocabulary">{t('nav.vocabulary')}</Link>
+          </div>
+          <p>{t(inProgress.length ? 'atlas.yourWordsHint' : 'atlas.noneYet')}</p>
+          {inProgress.length > 0 && (
+            byPicture(inProgress.slice(0, 12), ({ word }) => word).map((words, plain) =>
+              words.length > 0 && (
+                <ul className={cn('home-words', plain > 0 && 'home-words--plain')} key={plain}>
+                  {words.map(({ status, word, wordId }, index) => (
+                    <m.li
+                      initial={{ opacity: 0, rotate: index % 2 ? 4 : -4, y: 34 }}
+                      key={wordId}
+                      transition={{ damping: 16, delay: index * 0.06, stiffness: 190, type: 'spring' }}
+                      viewport={{ amount: 0.3, once: true }}
+                      whileInView={{ opacity: 1, rotate: 0, y: 0 }}
+                    >
+                      <Link to={wordLink(word)}>
+                        {!plain && (
+                          <span className="home-words__picture">
+                            <WordPicture word={word} />
+                          </span>
+                        )}
+                        <strong>{word}</strong>
+                        <small>{t(`dashboard.status.${status}`)}</small>
+                      </Link>
+                    </m.li>
+                  ))}
+                </ul>
+              ),
+            )
+          )}
+        </GlassCard>
+      )}
     </div>
   )
 }

@@ -1,0 +1,187 @@
+/* The admin site's own pages in the Atlas look. */
+
+.admin-login {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  place-items: stretch;
+  padding: 0;
+}
+
+.admin-login__cloth {
+  position: relative;
+}
+
+.admin-login__cloth .atlas {
+  position: absolute;
+  inset: 0;
+}
+
+.admin-login .login-card {
+  place-self: center;
+  width: min(100% - 40px, 430px);
+}
+
+@media (max-width: 720px) {
+  .admin-login {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 180px 1fr;
+  }
+
+  .admin-login .login-card {
+    place-self: start center;
+    margin-block: 34px;
+  }
+}
+
+/* Overview: the five counts are one ruled strip, not five boxes. */
+.sa-stat-grid {
+  gap: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.sa-stat-grid .stat-card,
+.sa-stat-grid .stat-card:hover {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  padding: 22px 20px;
+  transform: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.sa-stat-grid .stat-card__icon,
+.panel-icon {
+  display: none;
+}
+
+.sa-stat-grid .stat-card > p {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.sa-stat-grid .stat-card > strong {
+  margin: 6px 0;
+  font-family: var(--font-display);
+  font-size: 60px;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 0.95;
+}
+
+.stat-card__caption {
+  position: static;
+}
+
+.panel-heading {
+  margin-bottom: 14px;
+}
+
+.panel-heading h2,
+.sa-card__head h2 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.panel-eyebrow {
+  margin: 2px 0 0;
+  font-weight: 400;
+}
+
+.sa-chart__line {
+  stroke: var(--color-accent);
+}
+
+.sa-chart__dot,
+.sa-chart__bar {
+  fill: var(--color-accent);
+}
+
+.sa-chart__bar--alt {
+  fill: var(--color-danger);
+}
+
+.sa-chart__area {
+  fill: color-mix(in srgb, var(--color-accent) 14%, transparent);
+}
+
+.sa-bars__track {
+  height: 10px;
+  border-radius: 0;
+  background: var(--color-surface-strong);
+}
+
+.sa-table {
+  font-size: 16px;
+}
+
+.sa-table th {
+  color: var(--color-text);
+  font-weight: 650;
+}
+
+.sa-role-pill {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 16px;
+}
+
+.sa-chip {
+  border-radius: 3px;
+}
+
+.sa-avatar {
+  border: 0;
+  border-radius: 4px;
+  background: var(--color-surface-strong);
+}
+
+.wd-cloth {
+  height: 120px;
+  margin: -22px -22px 22px;
+}
+
+.wd-head {
+  overflow: hidden;
+  padding: 22px;
+}
+
+.sa-card .wd-word h2 {
+  font-family: var(--font-display);
+  font-size: 64px;
+  font-weight: 850;
+  letter-spacing: 0;
+  line-height: 0.95;
+}
+
+@media (max-width: 720px) {
+  .sa-role-pill {
+    display: none;
+  }
+
+  .sa-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-login .login-tools {
+    top: 10px;
+    right: 10px;
+    border-radius: 6px;
+    background: var(--color-page);
+  }
+}
+
+.sa-filters > *,
+.input-control__input[type="date"] {
+  min-width: 0;
+}

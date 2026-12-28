@@ -12,6 +12,8 @@ import { usePageTitle } from '../hooks/usePageTitle'
 import { publicApi } from '../services/admin'
 import { NotAdministratorError, signIn } from '../services/auth'
 import { getAuthSession } from '../services/auth-session'
+import { Atlas } from '../theme/Atlas'
+import { ThemeToggle } from '../theme/ThemeToggle'
 import { ApiError, NetworkError } from '../services/http'
 
 function errorKey(error: unknown) {
@@ -57,10 +59,15 @@ export function LoginPage() {
 
   return (
     <main className="admin-login">
+      <div className="login-tools">
+        <ThemeToggle />
+      </div>
+      <div className="admin-login__cloth">
+        <Atlas repeat={260} word={settings.data?.appName ?? t('brand')} />
+      </div>
       <GlassCard className="login-card">
         <div className="login-card__heading">
           <img alt="" className="login-card__mark" height="40" src={pearlMark} width="40" />
-          <p className="eyebrow">{settings.data?.appName ?? t('brand')}</p>
           <h1>{t('login.title')}</h1>
           <p className="login-card__subtitle">{t('login.subtitle')}</p>
         </div>

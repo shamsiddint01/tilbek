@@ -1,3 +1,5 @@
+import type { ContentResource } from './content-snapshots';
+
 export const AuditAction = {
   loginSuccess: 'auth.login.success',
   loginFailure: 'auth.login.failure',
@@ -23,4 +25,10 @@ export const AuditAction = {
   accessDenied: 'security.access.denied',
 } as const;
 
-export type AuditActionName = (typeof AuditAction)[keyof typeof AuditAction];
+/** Changes to words and to the lists they are built from. */
+export type ContentAuditActionName =
+  `${ContentResource}.${'create' | 'update' | 'delete'}`;
+
+export type AuditActionName =
+  | (typeof AuditAction)[keyof typeof AuditAction]
+  | ContentAuditActionName;

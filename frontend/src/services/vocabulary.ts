@@ -131,7 +131,7 @@ export function deleteWordList(id: number): Promise<void> {
 export function listWordListItems(
   listId: number,
   signal?: AbortSignal,
-): Promise<WordListItemResponse[]> {
+): Promise<(WordListItemResponse & { word: string })[]> {
   return requestJson(`/v1/word-lists/${listId}/items`, { signal })
 }
 

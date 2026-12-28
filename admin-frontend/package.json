@@ -12,6 +12,8 @@
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/sofia-sans": "^6.0.0",
+    "@fontsource-variable/sofia-sans-extra-condensed": "^6.0.0",
     "@tanstack/react-query": "^5.108.6",
     "i18next": "^27.2.11",
     "lucide-react": "^1.88.0",

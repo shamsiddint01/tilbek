@@ -1,0 +1,71 @@
+# Runs the whole site on one server. See deploy/GO-ONLINE.md.
+name: tilbek
+
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    init: true
+    environment:
+      DATABASE_URL: postgresql://tilbek:${POSTGRES_PASSWORD:?Set it in .env}@db:5432/tilbek
+      JWT_SECRET: ${JWT_SECRET:?Set it in .env}
+      ADMIN_HOST: ${ADMIN_HOST:-}
+      TRUST_PROXY: 1
+      SETUP_ADMIN_USERNAME: ${SETUP_ADMIN_USERNAME:-}
+      SETUP_ADMIN_PASSWORD: ${SETUP_ADMIN_PASSWORD:-}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tilbek
+      POSTGRES_DB: tilbek
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set it in .env}
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tilbek -d tilbek -h 127.0.0.1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Gets the https certificates by itself and renews them.
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SITE_ADDRESSES: ${SITE_HOST:?Set it in .env}${ADMIN_HOST:+, ${ADMIN_HOST}}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+    depends_on:
+      - app
+
+  # One copy of the database a day in ./backups, kept for 14 days.
+  backup:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    init: true
+    environment:
+      PGHOST: db
+      PGUSER: tilbek
+      PGDATABASE: tilbek
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set it in .env}
+    volumes:
+      - ./backups:/backups
+      - ./deploy/backup.sh:/backup.sh:ro
+    command: ["sh", "/backup.sh"]
+    depends_on:
+      # The first copy is made once the words are in.
+      app:
+        condition: service_healthy
+
+volumes:
+  database:
+  certificates:

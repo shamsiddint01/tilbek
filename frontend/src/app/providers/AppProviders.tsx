@@ -1,4 +1,5 @@
 import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query'
+import { LazyMotion, MotionConfig } from 'motion/react'
 import { useEffect } from 'react'
 import type { PropsWithChildren } from 'react'
 import { ApiError, NetworkError } from '../../services/http'
@@ -38,11 +39,15 @@ function PlatformLocale() {
   return null
 }
 
+const motionFeatures = () => import('./motion-features').then((module) => module.default)
+
 export function AppProviders({ children }: PropsWithChildren) {
   return (
     <QueryClientProvider client={queryClient}>
       <PlatformLocale />
-      {children}
+      <LazyMotion features={motionFeatures} strict>
+        <MotionConfig reducedMotion="user">{children}</MotionConfig>
+      </LazyMotion>
     </QueryClientProvider>
   )
 }

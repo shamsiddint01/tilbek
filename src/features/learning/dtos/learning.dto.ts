@@ -1,34 +1,59 @@
 import { ApiProperty, ApiPropertyOptional, PartialType } from "@nestjs/swagger";
+import { Type } from "class-transformer";
 import {
-  IsEnum,
   IsInt,
+  IsNotEmpty,
   IsOptional,
   IsString,
+  Max,
   MaxLength,
   Min,
   MinLength,
 } from "class-validator";
-import { LearningStatus } from "../../../core/database/enums";
 
 export class SaveProgressDto {
   @IsInt()
   @Min(1)
   @ApiProperty({ example: 1 })
   wordId: number;
-
-  @IsOptional()
-  @IsEnum(LearningStatus)
-  @ApiPropertyOptional({
-    enum: LearningStatus,
-    example: LearningStatus.learning,
-  })
-  status?: LearningStatus;
 }
 
-export class UpdateProgressDto {
-  @IsEnum(LearningStatus)
-  @ApiProperty({ enum: LearningStatus, example: LearningStatus.mastered })
-  status: LearningStatus;
+export class ReviewQueryDto {
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(50)
+  @ApiPropertyOptional({ example: 20, default: 20 })
+  limit?: number;
+}
+
+export class ActivityQueryDto {
+  @IsOptional()
+  @IsString()
+  @MaxLength(64)
+  @ApiPropertyOptional({ example: 'Asia/Samarkand', default: 'UTC' })
+  timeZone?: string;
+}
+
+export class AnswerReviewDto {
+  @IsInt()
+  @Min(1)
+  @ApiProperty({ example: 1 })
+  wordId: number;
+
+  /** The translation the learner chose. The server decides if it is right. */
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(512)
+  @ApiProperty({ example: 'do‘st' })
+  answer: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(64)
+  @ApiPropertyOptional({ example: 'Asia/Samarkand', default: 'UTC' })
+  timeZone?: string;
 }
 
 export class CreateWordListCategoryDto {

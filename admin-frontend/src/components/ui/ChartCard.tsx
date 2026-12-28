@@ -22,8 +22,8 @@ export function ChartCard({
     <GlassCard className={`dashboard-panel ${className}`}>
       <div className="panel-heading">
         <div>
-          <p className="panel-eyebrow">{eyebrow}</p>
           <h2>{title}</h2>
+          <p className="panel-eyebrow">{eyebrow}</p>
         </div>
         {icon && (
           <span className={`panel-icon${tone === 'cyan' ? ' panel-icon--cyan' : ''}`}>

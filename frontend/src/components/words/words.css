@@ -1,0 +1,232 @@
+/* Photos of nouns and moving drawings of adjectives. */
+
+.word-picture {
+  display: block;
+  object-fit: cover;
+}
+
+.scene--indigo { background: var(--silk-indigo); }
+.scene--saffron { background: var(--silk-saffron); }
+.scene--turquoise { background: var(--silk-turquoise); }
+.scene--pomegranate { background: var(--silk-pomegranate); }
+.scene--white { background: #fbfaff; }
+
+.scene {
+  overflow: hidden;
+}
+
+.s-indigo { fill: var(--silk-deep); }
+.s-saffron { fill: var(--silk-saffron); }
+.s-turquoise { fill: var(--silk-turquoise); }
+.s-pomegranate { fill: var(--silk-pomegranate); }
+.s-white { fill: #fbfaff; }
+.s-ink { fill: var(--indigo-ink); }
+.s-raw { fill: #c5cae6; }
+.s-mud { fill: #8a5a2b; }
+
+.s-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 4.5;
+}
+
+.s-line--thin { stroke-width: 2.5; }
+.s-line--thick { stroke-width: 9; }
+.s-line--ink { stroke: var(--indigo-ink); }
+.s-line--white { stroke: #fbfaff; }
+.s-line--raw { stroke: #c5cae6; }
+.s-line--indigo { stroke: var(--silk-deep); }
+.s-line--saffron { stroke: var(--silk-saffron); }
+.s-line--turquoise { stroke: var(--silk-turquoise); }
+.s-line--pomegranate { stroke: var(--silk-pomegranate); }
+
+.s-ride {
+  offset-path: path("M-12 58C16 58 22 92 58 92a30 30 0 1 0-26-30C32 92 90 92 132 52");
+  offset-distance: 30%;
+}
+
+/* Parts drawn around their own zero point grow and turn from there. */
+.s-grow, .s-drift, .s-turn, .s-beat, .s-vanish { transform-origin: 0 0; }
+.s-shake, .s-nod, .s-yawn, .s-blink, .s-splat, .s-fall { transform-box: fill-box; transform-origin: center; }
+.s-fall { transform-origin: bottom; }
+.s-tail { transform-origin: 80px 98px; }
+.s-rock { transform-origin: 57px 92px; }
+.s-balance { transform-origin: 60px 36px; }
+.s-light { transform-origin: 7px 0; }
+.s-light--2 { transform-origin: 113px 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .s-shake { animation: s-shake 2.4s ease-in-out infinite; }
+  .s-steam { animation: s-steam 2.4s ease-out infinite; }
+  .s-hop { animation: s-hop 1.8s ease-in-out infinite; }
+  .s-grow { animation: s-grow 3.6s ease-in-out infinite; }
+  .s-drift { animation: s-drift 3.6s ease-in-out infinite; }
+  .s-tail { animation: s-swing 2.4s ease-in-out infinite; }
+  .s-blink { animation: s-blink 4s infinite; }
+  .s-nod { animation: s-nod 5s ease-in-out infinite; }
+  .s-yawn { animation: s-yawn 5s ease-in-out infinite; }
+  .s-turn { animation: s-turn 16s linear infinite; }
+  .s-beat { animation: s-beat 1.8s ease-in-out infinite; }
+  .s-fall { animation: s-fall 4s ease-in-out infinite; }
+  .s-draw { stroke-dasharray: 1; animation: s-draw 3.6s ease-out infinite; }
+  .s-climb { animation: s-climb 4.5s infinite; }
+  .s-splat { animation: s-splat 4s infinite; }
+  .s-splat--2 { animation-name: s-splat-2; }
+  .s-splat--3 { animation-name: s-splat-3; }
+  .s-vanish { animation: s-vanish 4s ease-in infinite; }
+  .s-ride { animation: s-ride 3.6s cubic-bezier(0.5, 0.1, 0.6, 0.9) infinite; }
+  .s-stack { animation: s-stack 5s backwards infinite; }
+  .s-balance { animation: s-balance 5s ease-in-out infinite; }
+  .s-light { animation: s-swing 4s ease-in-out infinite; }
+  .s-light--2 { animation-direction: reverse; }
+  .s-dash { animation: s-dash 500ms linear infinite; }
+  .s-rush { animation: s-rush 700ms linear infinite; }
+  .s-rattle { animation: s-rattle 300ms steps(2) infinite; }
+  .s-rock { animation: s-rock 5s ease-in-out infinite; }
+  .s-wave { animation: s-wave 5s linear infinite; }
+}
+
+@keyframes s-shake {
+  0%, 40%, 100% { transform: none; }
+  45%, 55%, 65% { transform: translateX(-3px) rotate(-2deg); }
+  50%, 60%, 70% { transform: translateX(3px) rotate(2deg); }
+}
+@keyframes s-steam {
+  0% { opacity: 0; transform: translateY(8px); }
+  40% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-8px); }
+}
+@keyframes s-hop {
+  0%, 50%, 100% { transform: none; }
+  25% { transform: translateY(-9px); }
+}
+@keyframes s-grow {
+  0%, 100% { transform: scale(0.55); }
+  45%, 75% { transform: scale(1); }
+}
+@keyframes s-drift {
+  0%, 100% { transform: translateX(8px); }
+  50% { transform: translateX(-8px); }
+}
+@keyframes s-swing {
+  0%, 100% { transform: rotate(-7deg); }
+  50% { transform: rotate(9deg); }
+}
+@keyframes s-blink {
+  0%, 44%, 50%, 100% { transform: none; }
+  47% { transform: scaleY(0.1); }
+}
+@keyframes s-nod {
+  0%, 60%, 100% { transform: none; }
+  80% { transform: translateY(7px) rotate(7deg); }
+}
+@keyframes s-yawn {
+  0%, 60%, 100% { transform: scale(1, 0.25); }
+  20%, 40% { transform: none; }
+}
+@keyframes s-turn {
+  to { transform: rotate(360deg); }
+}
+@keyframes s-beat {
+  0%, 60%, 100% { transform: none; }
+  30% { transform: scale(1.14); }
+}
+@keyframes s-fall {
+  0%, 100% { transform: scaleY(2); }
+  50%, 75% { transform: scaleY(0.35); }
+}
+@keyframes s-draw {
+  0% { stroke-dashoffset: 1; }
+  30%, 92% { opacity: 1; stroke-dashoffset: 0; }
+  100% { opacity: 0; stroke-dashoffset: 0; }
+}
+@keyframes s-climb {
+  0%, 100% { transform: translate(-34px, 21px) rotate(-90deg); animation-timing-function: cubic-bezier(0.2, 0.5, 0.4, 1); }
+  60% { transform: translate(18px, -11px) rotate(45deg); animation-timing-function: ease-in-out; }
+  68% { transform: translate(17px, -10.500px) rotate(42deg); animation-timing-function: ease-in; }
+  90% { transform: translate(-34px, 21px) rotate(-90deg); }
+}
+.s-climb { transform-box: fill-box; transform-origin: center; }
+@keyframes s-splat {
+  0%, 10% { transform: scale(0); }
+  14%, 100% { transform: none; }
+}
+@keyframes s-splat-2 {
+  0%, 28% { transform: scale(0); }
+  32%, 100% { transform: none; }
+}
+@keyframes s-splat-3 {
+  0%, 44% { transform: scale(0); }
+  48%, 100% { transform: none; }
+}
+@keyframes s-vanish {
+  0% { opacity: 0; transform: none; }
+  12%, 35% { opacity: 1; transform: none; }
+  90%, 100% { opacity: 0; transform: scale(0.1); }
+}
+@keyframes s-ride {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+@keyframes s-stack {
+  0% { opacity: 0; transform: translateY(-26px); }
+  7%, 80% { opacity: 1; transform: none; }
+  86%, 100% { opacity: 0; transform: none; }
+}
+@keyframes s-balance {
+  0%, 60%, 100% { transform: none; }
+  12% { transform: rotate(13deg); }
+  26% { transform: rotate(-9deg); }
+  38% { transform: rotate(5deg); }
+  50% { transform: rotate(-2deg); }
+}
+@keyframes s-dash {
+  to { transform: translateX(-40px); }
+}
+@keyframes s-rush {
+  from { opacity: 1; transform: translateX(12px); }
+  to { opacity: 0; transform: translateX(-24px); }
+}
+@keyframes s-rattle {
+  to { transform: translateY(1.500px); }
+}
+@keyframes s-rock {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+@keyframes s-wave {
+  to { transform: translateX(-40px); }
+}
+
+/* The picture sewn onto the silk once the answer is known. */
+.cloth-patch {
+  position: relative;
+  height: 100%;
+}
+
+.cloth-patch > .word-picture {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: 68%;
+  max-height: 76%;
+  margin: auto;
+  aspect-ratio: 1;
+  border: 7px solid var(--color-surface);
+}
+
+.cloth-patch > .scene {
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cloth-patch > .word-picture {
+    animation: patch-on 260ms cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+}
+
+@keyframes patch-on {
+  from { opacity: 0; transform: scale(0.86); }
+}

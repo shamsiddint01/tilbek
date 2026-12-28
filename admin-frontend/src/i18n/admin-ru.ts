@@ -1,7 +1,7 @@
 import type { adminEn } from './admin-en'
 
 export const adminRu: typeof adminEn = {
-  eyebrow: 'АДМИНИСТРИРОВАНИЕ',
+  eyebrow: 'Администрирование',
   title: 'Панель Super Admin',
   sections: 'Разделы администрирования',
   signedInAsSuper: 'Super Admin',
@@ -10,6 +10,7 @@ export const adminRu: typeof adminEn = {
   maintenanceActive: 'Режим обслуживания',
   tabs: {
     overview: 'Обзор',
+    words: 'Слова',
     users: 'Пользователи',
     administrators: 'Администраторы',
     roles: 'Роли и права',
@@ -56,10 +57,10 @@ export const adminRu: typeof adminEn = {
     logins24h: 'Входы (24 ч)', transactions: 'Транзакции и доход', notApplicable: 'Нет',
     notApplicableHint: 'В BlackPearl пока нет платежей', newThisWeek: '+{{count}} за 7 дней',
     signedInThisWeek: 'Входили на этой неделе: {{count}}', superAdmins: 'Super Admin: {{count}}',
-    failedLogins: 'Неудачных: {{count}}', userGrowth: 'Рост пользователей', last30Days: 'ПОСЛЕДНИЕ 30 ДНЕЙ',
+    failedLogins: 'Неудачных: {{count}}', userGrowth: 'Рост пользователей', last30Days: 'Последние 30 дней',
     growthNote: 'Новых регистраций за 30 дней: {{count}}.', notifications: 'Уведомления',
-    now: 'СЕЙЧАС', systemActivity: 'Активность системы', last14Days: 'ПОСЛЕДНИЕ 14 ДНЕЙ', succeeded: 'Успешно',
-    failed: 'С ошибкой', usersByRole: 'Пользователи по ролям', distribution: 'РАСПРЕДЕЛЕНИЕ',
+    now: 'Сейчас', systemActivity: 'Активность системы', last14Days: 'Последние 14 дней', succeeded: 'Успешно',
+    failed: 'С ошибкой', usersByRole: 'Пользователи по ролям', distribution: 'Распределение',
     statusBreakdown: 'Не активны', recentRegistrations: 'Новые регистрации',
     recentActivity: 'Последние действия', viewAll: 'Все', generatedAt: 'Актуальные данные · {{time}}',
   },

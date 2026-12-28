@@ -3,7 +3,7 @@
 ## Umumiy qoidalar
 
 - Base URL: `http://<host>:8888/api`; route’lar `/v1/...` bilan davom etadi.
-- Ushbu audit controller’larda jami 127 ta method-route handler’ni aniqladi.
+- Ushbu audit controller’larda jami 164 ta method-route handler’ni aniqladi.
 - Swagger UI: `/api/docs`.
 - Himoyalangan endpoint’lar: `Authorization: Bearer <accessToken>` va route’da ko‘rsatilgan `resource:action` permission. `401` token yo‘q/noto‘g‘ri, `403` permission yo‘q, `400` validation/business-rule, `404` topilmadi, `409` duplicate/conflict holatlarida kutiladi.
 - Public deb faqat `POST /api/v1/users/sign-in` tasdiqlangan. Qolgan jadvaldagi endpoint’lar `Requires` permission bilan himoyalangan.
@@ -17,6 +17,9 @@
 | Method va endpoint | Auth / permission | Request | Success response |
 |---|---|---|---|
 | `POST /api/v1/users/sign-in` | Public | `{ login: string, password: string }` | `200 { accessToken: string, permissions: string[] }`; noto‘g‘ri login/parol `401`. |
+| `GET /api/v1/profile` | Kirgan foydalanuvchi | — | O‘z profili va `minPasswordLength`; token yo‘q bo‘lsa `401`. |
+| `PATCH /api/v1/profile` | Kirgan foydalanuvchi | Partial `firstName`, `lastName`, `gender`, `birthDate`, `phoneNumber` | Yangilangan profil; boshqa field yuborilsa `400`. |
+| `POST /api/v1/profile/password` | Kirgan foydalanuvchi | `{ currentPassword, newPassword }` | `204`; joriy parol noto‘g‘ri `403`, yangi parol mos emas `400`, juda ko‘p urinish `429`. |
 | `POST /api/v1/users/create` | `user:create` | `UserCreateDto`: `firstName`, `lastName`, `username`, `gender`, `birthDate`, `password`, `phoneNumber`; optional `profileImage` | `201 UserListDto`; duplicate username `409`. Bu public signup emas. |
 | `GET /api/v1/users/get-all` | `user:get-all` | — | `UserListDto[]` |
 | `GET /api/v1/users/get-by-id/:id` | `user:get-by-id` | `id` path | `UserListDto`; missing `404`. |
@@ -95,8 +98,28 @@ Quyidagi resurslar bir xil CRUD yo‘l shakliga ega; har bir resurs uchun to‘l
 | Examples | `/api/v1/examples` / `/api/v1/examples` / `/api/v1/examples/:id` / `/api/v1/examples/:id` / `/api/v1/examples/:id` | `CreateExampleDto`: `meaningId`, `value`, `usage` |
 | Translations | `/api/v1/translations` / `/api/v1/translations` / `/api/v1/translations/:id` / `/api/v1/translations/:id` / `/api/v1/translations/:id` | `CreateTranslationDto`: `dictionaryId`, `wordId`, `meaningId`, `value`; optional `notes`, `position` |
 | Collocations | `/api/v1/collocations` / `/api/v1/collocations` / `/api/v1/collocations/:id` / `/api/v1/collocations/:id` / `/api/v1/collocations/:id` | `CreateCollocationDto`: `meaningId`, `value`; optional `notes`, `position` |
+| Meaning phrases | `/api/v1/meaning-phrases` / `/api/v1/meaning-phrases` / `/api/v1/meaning-phrases/:id` / `/api/v1/meaning-phrases/:id` / `/api/v1/meaning-phrases/:id` | `CreateMeaningPhraseDto`: `meaningId`, `value`; optional `notes`, `position` |
 
 Har bir resurs qatoridagi besh route’ning permission tartibi: `POST` uchun `resource:create`, list `GET` uchun `resource:get-all`, detail `GET` uchun `resource:get-by-id`, `PATCH` uchun `resource:update`, `DELETE` uchun `resource:delete`. Masalan, `GET /api/v1/words` `word:get-all` talab qiladi. `cefrLevel`: `a1`, `a2`, `b1`, `b2`, `c1`, `c2`.
+
+O‘chirish va tahrirlash qoidalari:
+
+- `DELETE /api/v1/words/:id` so‘zni barcha ma’nolari, tarjimalari, talaffuzlari va boshqa mazmuni bilan bitta tranzaksiyada o‘chiradi. So‘z o‘quvchilarning progressi yoki ro‘yxatlarida bo‘lsa, `409` qaytadi.
+- `DELETE /api/v1/meanings/:id` ma’noni tarjimalari, misollari, iboralari va bog‘lanishlari bilan o‘chiradi.
+- `PATCH /api/v1/words/:id` orqali `partOfSpeechId` faqat ma’nolarda xususiyat va bog‘lanish bo‘lmasa o‘zgaradi, aks holda `409`.
+
+Lug‘at va til resurslaridagi har bir muvaffaqiyatli yaratish, yangilash va o‘chirish audit jurnaliga yoziladi: `action` permission nomidan olinadi (masalan, `translation.update`), so‘zga tegishli hamma narsa `targetType: word` va so‘z `id`si bilan saqlanadi, `metadata` esa eski va yangi qiymatlarni ko‘rsatadi. Bitta so‘z tarixi: `GET /api/v1/admin/audit-logs?targetType=word&targetId=<id>`.
+
+Admin panelda bu amallar `admin-frontend` ichidagi `/words` va `/words/:id` sahifalarida bajariladi.
+
+So‘z qidirish va to‘liq ma’lumot:
+
+| Method va endpoint | Auth / request | Response |
+|---|---|---|
+| `GET /api/v1/words/search` | `word:get-all` va `translation:get-all`; query: `search` (so‘z yoki tarjimadagi istalgan so‘zning boshlanishi), `progress` (`none` yoki `practised`), `random=true`, `dictionaryId`, `partOfSpeechId`, `cefrLevel`, `page` (1), `pageSize` (20, ko‘pi 100) | `{ items, total, page, pageSize }`; har bir so‘zda `partOfSpeech`, `translations`, `definition`, `cefrLevel` va `pronunciation` bor; aniq moslik birinchi |
+| `GET /api/v1/words/:id/details` | `word:get-by-id` va `pronunciation`, `meaning`, `example`, `translation`, `collocation`, `meaning-phrase`, `meaning-domain`, `meaning-property`, `meaning-relation` uchun `get-all` | So‘z, `dictionary`, `partOfSpeech`, `pronunciations`, `meanings[]` (`examples`, `translations`, `collocations`, `phrases`, `domains`, `properties`, `relations`) |
+
+`relations[]` elementi: `direction` (`outgoing` yoki `incoming`), `relationType`, `meaningId`, `meaning`, `wordId`, `word`.
 
 Meaning bog‘lanish endpoint’lari:
 
@@ -118,11 +141,13 @@ Barcha endpoint’lar bearer token va quyidagi permission’ni talab qiladi. Ser
 
 | Method va endpoint | Permission | Request | Response |
 |---|---|---|---|
-| `GET /api/v1/learning/progress` | `learning-progress:get-all` | — | Joriy user’ning progress entity[] |
+| `GET /api/v1/learning/progress` | `learning-progress:get-all` | — | Joriy user’ning progress entity[], har birida `word` (matn) |
 | `GET /api/v1/learning/progress/:wordId` | `learning-progress:get-by-id` | `wordId` path | Progress entity; topilmasa `404` |
-| `POST /api/v1/learning/progress` | `learning-progress:create` | `{ wordId, status? }` | 201 progress; mavjud bo‘lsa upsert/update xulqi |
-| `PATCH /api/v1/learning/progress/:wordId` | `learning-progress:update` | `{ status }` | Progress entity; yo‘q bo‘lsa `404` |
+| `POST /api/v1/learning/progress` | `learning-progress:create` | `{ wordId }` | 201 progress, holati `new`; so‘z avval qo‘shilgan bo‘lsa o‘zgarmaydi. Holatni qo‘lda tanlab bo‘lmaydi |
 | `DELETE /api/v1/learning/progress/:wordId` | `learning-progress:delete` | `wordId` path | Body yo‘q; yo‘q bo‘lsa `404` |
+| `GET /api/v1/learning/reviews` | `learning-progress`, `word`, `meaning`, `translation`, `example`, `pronunciation` uchun `get-all` | Query `limit` (20, ko‘pi 50) | `{ dueCount, nextReviewAt, items[] }`: hozir takrorlanadigan so‘zlar, eng eskisi birinchi. Har birida `choices[]`: bitta to‘g‘ri va uchtagacha noto‘g‘ri tarjima |
+| `GET /api/v1/learning/activity` | `learning-progress`, `word`, `meaning`, `translation` uchun `get-all` | Query `timeZone` (UTC) | `{ currentStreak, longestStreak, days[], forgotten[] }`: besh hafta, dushanbadan bugungacha. Takrorlanadigan so‘z bo‘lmagan kun (`free`) ketma-ketlikni uzmaydi |
+| `POST /api/v1/learning/reviews` | `learning-progress:update` | `{ wordId, answer, timeZone? }` | Progress entity va `isCorrect`. Javobni server tekshiradi, faqat birinchi urinish hisoblanadi. To‘g‘ri bo‘lsa `mastered` va keyingi sana 1, 3, 7, 14, 30, 60 kundan keyin; xato bo‘lsa `learning` va ertaga. Muddati kelmagan so‘z o‘zgarmaydi |
 | `POST /api/v1/word-list-categories` | `word-list-category:create` | `CreateWordListCategoryDto`: `dictionaryId`, `title`; optional/null `parentId`, `description`, `position` | 201 category entity |
 | `GET /api/v1/word-list-categories` | `word-list-category:get-all` | — | Joriy user category[] |
 | `GET /api/v1/word-list-categories/:id` | `word-list-category:get-by-id` | `id` path | Category; topilmasa `404` |
@@ -134,12 +159,27 @@ Barcha endpoint’lar bearer token va quyidagi permission’ni talab qiladi. Ser
 | `PATCH /api/v1/word-lists/:id` | `word-list:update` | Partial create DTO | List entity |
 | `DELETE /api/v1/word-lists/:id` | `word-list:delete` | `id` path | Body yo‘q |
 | `POST /api/v1/word-lists/:id/items` | `word-list-item:create` | `{ wordId, position? }` | 201 item entity; word list dictionary’iga tegishli bo‘lishi shart |
-| `GET /api/v1/word-lists/:id/items` | `word-list-item:get-all` | `id` path | Item[] (word relation avtomatik yuklanmaydi) |
+| `GET /api/v1/word-lists/:id/items` | `word-list-item:get-all` | `id` path | Item[], har birida `word` (matn) |
 | `GET /api/v1/word-lists/:id/items/:wordId` | `word-list-item:get-by-id` | path IDs | Item entity |
 | `PATCH /api/v1/word-lists/:id/items/:wordId` | `word-list-item:update` | `{ position: positive integer }` | Item entity |
 | `DELETE /api/v1/word-lists/:id/items/:wordId` | `word-list-item:delete` | path IDs | Body yo‘q |
 
 `LearningStatus` enum: `new`, `learning`, `mastered`. List/category/item DTO’larida `position` positive integer. Kategoriya/list va progress response’lari entity’larning camelCase field’laridan iborat; created/updated timestamp’lar schema’da yo‘q.
+
+## O‘yinlar
+
+| Method va endpoint | Auth / permission | Request | Success response |
+|---|---|---|---|
+| `GET /api/v1/game/leaderboard` | Public | — | Ninja o‘yinining eng yaxshi 10 ta natijasi |
+| `POST /api/v1/game/leaderboard` | Kirgan foydalanuvchi | `{ completedJumps: 1..120 }` | Saqlangan natija |
+| `POST /api/v1/game/rooms` | `word:get-all`, `translation:get-all` | optional `level` (`a1`..`c2`) | `201` o‘yin holati va 5 belgili `code` |
+| `POST /api/v1/game/rooms/:code/join` | shu permissionlar | — | O‘yin holati; kod yo‘q `404`, boshlangan yoki to‘lgan `409` |
+| `GET /api/v1/game/rooms/:code` | shu permissionlar | — | O‘yin holati; qo‘shilmagan kishiga `403`. Frontend sekundiga bir marta so‘raydi. |
+| `POST /api/v1/game/rooms/:code/start` | faqat o‘yinni ochgan kishi | — | O‘yin holati |
+| `POST /api/v1/game/rooms/:code/answer` | o‘yinchi | `{ questionIndex, choice: 0..3 }` | O‘yin holati; kechikkan javob `409` |
+| `DELETE /api/v1/game/rooms/:code/players/me` | o‘yinchi | — | `204` |
+
+Do‘stlar bilan o‘yin server xotirasida turadi (jadval yo‘q): server qayta ishga tushsa, ochiq o‘yinlar yopiladi. O‘yinlar so‘z holatini o‘zgartirmaydi.
 
 ## Frontend sahifalari bo‘yicha mavjud API qamrovi
 
@@ -148,9 +188,9 @@ Barcha endpoint’lar bearer token va quyidagi permission’ni talab qiladi. Ser
 | Sign In | `POST /api/v1/users/sign-in` | Refresh, logout/revoke va profile fetch yo‘q. |
 | Create Account | Public endpoint yo‘q | `POST /api/v1/users/create` `user:create` talab qiladi; anonymous registration sifatida ishlatib bo‘lmaydi. |
 | Password Recovery | Yo‘q | Recovery/request, token verification, reset/change API yo‘q. |
-| Dictionary Search | `GET /api/v1/dictionaries`, `GET /api/v1/words` — ikkalasi ham permission bilan | Query search, dictionary selector/filter, pagination va anonymous read yo‘q. `GET /words` barcha so‘zlarni beradi. |
-| Word Details | `GET /api/v1/words/:id`; alohida meanings, pronunciations, examples, translations, collocations, relations, domains/properties collection/detail API’lari | Word ID bo‘yicha child filter yoki composite detail API yo‘q; list’larni olib client-side bog‘lash mumkin emas, chunki filters yo‘q. |
-| My Vocabulary | progress va category/list/item endpoint’lari (`/learning/progress`, `/word-list-categories`, `/word-lists`) | “barcha saqlangan so‘zlar” yoki count/stat summary endpoint’i yo‘q; so‘zlar item list response’ida relation sifatida kelmaydi. |
+| Dictionary Search | `GET /api/v1/dictionaries`, `GET /api/v1/words/search` — ikkalasi ham permission bilan | Anonymous read yo‘q. |
+| Word Details | `GET /api/v1/words/:id/details` | — |
+| My Vocabulary | progress va category/list/item endpoint’lari (`/learning/progress`, `/word-list-categories`, `/word-lists`) | “barcha saqlangan so‘zlar” yoki count/stat summary endpoint’i yo‘q. |
 | Learning Progress | progress GET/POST/PATCH/DELETE | Dashboard summary, daily streak, review due, quiz/session endpoint’lari yo‘q. |
 | Profile & Settings | Admin user GET/PATCH endpoint’lari bor | Oddiy current user uchun `/me`, self profile update, locale/preferences va password-change yo‘q. Admin endpoint’larni self-service sifatida ishlatmang. |
 | Mobile Home | Mavjud list/progress API’larni qayta ishlatish mumkin | Dashboard aggregatsiyasi va public search yo‘q; client ko‘p va hajmi cheklanmagan collection so‘rovlariga tayanib qoladi. |

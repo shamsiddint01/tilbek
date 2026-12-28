@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useReducer, useRef, useState } from 'react'
-import type { FormEvent, KeyboardEvent, RefObject } from 'react'
+import { useEffect, useEffectEvent, useMemo, useReducer, useRef, useState } from 'react'
+import type { RefObject } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import {
   ArrowRight,
@@ -17,36 +17,35 @@ import { Select } from '../../components/ui/Select'
 import { usePageTitle } from '../../hooks/usePageTitle'
 import { getAuthSession } from '../../services/auth-session'
 import {
-  listMeanings,
-  listTranslations,
-  listWords,
-} from '../../services/dictionary'
-import {
   listNinjaLeaderboard,
   recordNinjaGameScore,
 } from '../../services/game'
 import type { NinjaLeaderboardEntry } from '../../services/game'
-import { listProgress } from '../../services/progress'
+import { Celebrate } from '../../components/motion/Celebrate'
+import { CountUp } from '../../components/motion/CountUp'
+import { NinjaAnswers } from './NinjaAnswers'
 import { NinjaScene } from './NinjaScene'
 import {
   GAME_DURATION_SECONDS,
-  getAnswerHint,
+  dealWords,
   getCurrentWord,
   getPlanetForProgress,
   initialNinjaGameState,
   isCorrectAnswer,
   ninjaGameReducer,
-  shuffleVocabulary,
 } from './game-logic'
 import {
   gameCefrLevels,
   isGameCefrFilter,
-  selectNinjaGameVocabulary,
+  loadNinjaGameVocabulary,
 } from './game-vocabulary'
 import type { GameCefrFilter } from './game-vocabulary'
 import { playGameSound } from './game-audio'
+import './ninja.css'
 
 const jumpAnimationDuration = 650
+/** Time to read the right answer after a wrong one. */
+const missedDuration = 1500
 const gameWordCountOptions = [10, 20, 30, 50, 100] as const
 const gameDurationOptions = [15, 30, 45, 60, 90] as const
 
@@ -61,7 +60,7 @@ export function NinjaGamePage() {
     ninjaGameReducer,
     initialNinjaGameState,
   )
-  const [answer, setAnswer] = useState('')
+  const [chosen, setChosen] = useState<string | null>(null)
   const [muted, setMuted] = useState(false)
   const [timeLeft, setTimeLeft] = useState(durationSeconds)
   const [leaderboard, setLeaderboard] = useState<NinjaLeaderboardEntry[]>([])
@@ -70,7 +69,7 @@ export function NinjaGamePage() {
   const [leaderboardError, setLeaderboardError] = useState('')
   const [scoreSaveError, setScoreSaveError] = useState('')
   const [savingScore, setSavingScore] = useState(false)
-  const answerInputRef = useRef<HTMLInputElement | null>(null)
+  const hudRef = useRef<HTMLDivElement | null>(null)
   const audioContextRef = useRef<AudioContext | null>(null)
   const mutedRef = useRef(muted)
   const mountedRef = useRef(true)
@@ -101,34 +100,12 @@ export function NinjaGamePage() {
   usePageTitle(t('game.title'))
 
   const vocabularyQuery = useQuery({
-    queryKey: ['ninja-game-vocabulary', session?.username],
+    queryKey: ['ninja-game-vocabulary', session?.username, wordCount, levelFilter],
     enabled: canLoadVocabulary,
-    queryFn: async ({ signal }) => {
-      const [words, translations, meanings, progress] = await Promise.all([
-        listWords(signal),
-        listTranslations(signal),
-        listMeanings(signal),
-        listProgress(signal),
-      ])
-      return { words, translations, meanings, progress }
-    },
+    queryFn: ({ signal }) => loadNinjaGameVocabulary(wordCount, levelFilter, signal),
   })
-
-  const gameDeck = useMemo(
-    () =>
-      vocabularyQuery.data
-        ? selectNinjaGameVocabulary(
-            vocabularyQuery.data,
-            wordCount,
-            levelFilter,
-          )
-        : [],
-    [levelFilter, vocabularyQuery.data, wordCount],
-  )
-
-  const answerHint = currentWord
-    ? getAnswerHint(currentWord.english, game.hintLevel)
-    : ''
+  const vocabulary = vocabularyQuery.data
+  const gameDeck = vocabulary?.words ?? []
 
   const progressPercent = useMemo(
     () => Math.min((elapsedSeconds / durationSeconds) * 100, 100),
@@ -157,6 +134,11 @@ export function NinjaGamePage() {
     }
   }, [])
 
+  // The settings close when a game starts: bring the time, the word and its answers into view.
+  useEffect(() => {
+    if (game.status === 'playing') hudRef.current?.scrollIntoView({ block: 'start' })
+  }, [game.status])
+
   useEffect(() => {
     mutedRef.current = muted
   }, [muted])
@@ -173,12 +155,6 @@ export function NinjaGamePage() {
       playSound(audioContextRef, 'transition')
     }
   }, [game.planetTransition, muted])
-
-  useEffect(() => {
-    if (game.status === 'playing' && game.phase === 'idle') {
-      answerInputRef.current?.focus({ preventScroll: true })
-    }
-  }, [game.currentIndex, game.mistakes, game.phase, game.status])
 
   useEffect(() => {
     if (game.status !== 'game-over' || finishSoundPlayedRef.current) return
@@ -209,19 +185,28 @@ export function NinjaGamePage() {
     return () => window.clearInterval(timer)
   }, [gameDurationMs, game.status])
 
-  useEffect(() => {
-    if (game.phase !== 'jumping') return
+  const showNextWord = useEffectEvent(() => {
+    const needsNewDeck = game.currentIndex + 1 >= game.deck.length
+    setChosen(null)
+    dispatch({
+      type: 'next-word',
+      nextDeck:
+        needsNewDeck && vocabulary
+          ? dealWords(vocabulary.words, vocabulary.pool)
+          : undefined,
+    })
+  })
 
-    const timer = window.setTimeout(() => {
-      const needsNewDeck = game.currentIndex + 1 >= game.deck.length
-      dispatch({
-        type: 'jump-finished',
-        nextDeck: needsNewDeck ? shuffleVocabulary(game.deck) : undefined,
-      })
-    }, jumpAnimationDuration)
+  useEffect(() => {
+    if (game.status !== 'playing' || game.phase === 'idle') return
+
+    const timer = window.setTimeout(
+      () => showNextWord(),
+      game.phase === 'jumping' ? jumpAnimationDuration : missedDuration,
+    )
 
     return () => window.clearTimeout(timer)
-  }, [game.currentIndex, game.deck, game.phase])
+  }, [game.phase, game.status])
 
   useEffect(() => {
     if (
@@ -264,66 +249,32 @@ export function NinjaGamePage() {
   )
 
   function startGame() {
-    if (!canLoadVocabulary || gameDeck.length === 0) return
+    if (!canLoadVocabulary || !vocabulary || gameDeck.length === 0) return
     startedAtRef.current = Date.now()
     timeExpiredRef.current = false
     finishSoundPlayedRef.current = false
     submittedRunRef.current = false
     setTimeLeft(durationSeconds)
-    setAnswer('')
+    setChosen(null)
     setScoreSaveError('')
-    dispatch({ type: 'start', deck: shuffleVocabulary(gameDeck) })
+    dispatch({ type: 'start', deck: dealWords(vocabulary.words, vocabulary.pool) })
   }
 
-  function submitAnswer(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
+  function chooseAnswer(choice: string) {
     if (!currentWord || game.status !== 'playing' || game.phase !== 'idle') {
       return
     }
 
-    const correct = isCorrectAnswer(currentWord, answer)
-    setAnswer('')
-    if (correct) {
-      if (!muted) {
+    setChosen(choice)
+    if (!muted) {
+      if (isCorrectAnswer(currentWord, choice)) {
         playSound(audioContextRef, 'correct')
         playSound(audioContextRef, 'jump')
+      } else {
+        playSound(audioContextRef, 'incorrect')
       }
-    } else if (!muted) {
-      playSound(audioContextRef, 'incorrect')
     }
-    dispatch({ type: 'answer', answer })
-  }
-
-  function handleGameKeyDown(event: KeyboardEvent<HTMLElement>) {
-    if (
-      game.status !== 'playing' ||
-      game.phase !== 'idle' ||
-      event.altKey ||
-      event.ctrlKey ||
-      event.metaKey
-    ) {
-      return
-    }
-
-    const target = event.target
-    if (
-      target instanceof HTMLInputElement ||
-      target instanceof HTMLTextAreaElement ||
-      target instanceof HTMLSelectElement ||
-      (target instanceof HTMLElement && target.isContentEditable)
-    ) {
-      return
-    }
-
-    if (event.key.length === 1) {
-      event.preventDefault()
-      answerInputRef.current?.focus({ preventScroll: true })
-      setAnswer((current) => current + event.key)
-    } else if (event.key === 'Backspace') {
-      event.preventDefault()
-      answerInputRef.current?.focus({ preventScroll: true })
-      setAnswer((current) => current.slice(0, -1))
-    }
+    dispatch({ type: 'answer', answer: choice })
   }
 
   const planetLabel = t(`game.planets.${planet}`)
@@ -337,7 +288,6 @@ export function NinjaGamePage() {
       <section
         aria-label={t('game.challenge')}
         className="ninja-game-panel"
-        onKeyDown={handleGameKeyDown}
       >
         <header className="ninja-game-header">
           <div className="ninja-game-header__title">
@@ -464,11 +414,11 @@ export function NinjaGamePage() {
           </section>
         )}
 
-        <div className="ninja-game-hud">
+        <div className="ninja-game-hud" ref={hudRef}>
           <div className="ninja-game-hud__stats">
             <div className="ninja-hud-stat">
               <span>{t('game.height')}</span>
-              <strong>{progress}</strong>
+              <strong><span className="ninja-hud-pop" key={progress}>{progress}</span></strong>
             </div>
             <div className="ninja-hud-stat">
               <span>{t('game.timeLeft')}</span>
@@ -478,7 +428,7 @@ export function NinjaGamePage() {
             </div>
             <div className="ninja-hud-stat">
               <span>{t('game.score')}</span>
-              <strong>{game.score.toLocaleString()}</strong>
+              <strong><CountUp value={game.score} /></strong>
             </div>
             <div className="ninja-hud-planet">
               <span>{t('game.currentPlanet')}</span>
@@ -540,53 +490,20 @@ export function NinjaGamePage() {
 
         {game.status === 'playing' && currentWord && (
           <>
-            <form className="ninja-answer-form" onSubmit={submitAnswer}>
-              <label htmlFor="ninja-english-answer">
-                {t('game.answerLabel')}
-              </label>
-              <div className="ninja-answer-form__controls">
-                <input
-                  autoComplete="off"
-                  autoCapitalize="none"
-                  className="ninja-answer-input"
-                  disabled={game.phase === 'jumping'}
-                  id="ninja-english-answer"
-                  onChange={(event) => setAnswer(event.target.value)}
-                  placeholder={t('game.answerPlaceholder')}
-                  ref={answerInputRef}
-                  spellCheck={false}
-                  type="text"
-                  value={answer}
-                />
-                <Button
-                  disabled={game.phase === 'jumping' || !answer.trim()}
-                  type="submit"
-                >
-                  {t('game.submit')}
-                  <ArrowRight aria-hidden="true" size={16} />
-                </Button>
-              </div>
-              <p className="ninja-answer-note">{t('game.keyboardNote')}</p>
-            </form>
-
-            {game.feedback && (
-              <div
-                aria-live="polite"
-                className={`ninja-feedback ninja-feedback--${game.feedback}`}
-                role="status"
-              >
-                {game.feedback === 'correct' ? (
-                  t('game.correctFeedback')
-                ) : (
-                  <>
-                    <span>{t('game.incorrectFeedback')}</span>
-                    <strong>
-                      {t('game.hintLabel')}: {answerHint}
-                    </strong>
-                  </>
-                )}
-              </div>
-            )}
+            <NinjaAnswers
+              answer={currentWord.english}
+              choices={currentWord.choices}
+              chosen={chosen}
+              key={`${game.currentIndex}-${currentWord.id}`}
+              onChoose={chooseAnswer}
+            />
+            <p aria-live="polite" className="ninja-answer-note">
+              {game.feedback === 'correct'
+                ? t('game.correctFeedback')
+                : game.feedback === 'incorrect'
+                  ? t('game.incorrectFeedback', { answer: currentWord.english })
+                  : t('game.keyboardNote')}
+            </p>
           </>
         )}
 
@@ -596,6 +513,7 @@ export function NinjaGamePage() {
             className="ninja-game-result"
             role="status"
           >
+            {progress > 0 && <Celebrate />}
             <p className="panel-eyebrow">{t('game.gameOverEyebrow')}</p>
             <h3 id="ninja-result-title">{t('game.gameOverTitle')}</h3>
             <p>{t('game.finalScore', { score: game.score })}</p>

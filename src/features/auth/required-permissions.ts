@@ -39,6 +39,7 @@ export const requiredPermissions = [
     'example',
     'translation',
     'collocation',
+    'meaning-phrase',
     'learning-progress',
     'word-list-category',
     'word-list',

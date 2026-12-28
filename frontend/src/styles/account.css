@@ -2,14 +2,14 @@
 .login-register {
   margin: 18px 0 0;
   color: var(--color-text-muted);
-  font-size: 13px;
+  font-size: 15px;
   text-align: center;
 }
 
 .login-register a,
 .account-link {
   color: var(--color-text);
-  font-size: 13px;
+  font-size: 15px;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -30,7 +30,6 @@
 }
 
 .account-form .input-control__input {
-  color-scheme: dark;
 }
 
 .account-form .select-control {
@@ -42,7 +41,7 @@
   align-items: center;
   margin-top: 20px;
   color: var(--color-text-muted);
-  font-size: 13px;
+  font-size: 15px;
   gap: 6px;
 }
 

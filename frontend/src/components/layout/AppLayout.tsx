@@ -1,14 +1,18 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import * as m from 'motion/react-m'
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import {
   Activity,
   ArrowLeftRight,
   BookOpen,
   Bookmark,
+  CircleHelp,
   Gamepad2,
   LayoutDashboard,
   LogOut,
   Menu,
+  RotateCcw,
   Search,
+  UserRound,
   X,
 } from 'lucide-react'
 import {
@@ -18,6 +22,7 @@ import {
   Outlet,
   useLocation,
   useNavigate,
+  useNavigationType,
 } from 'react-router-dom'
 import type { LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -27,15 +32,22 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { clearAuthSession, getAuthSession } from '../../services/auth-session'
 import { publicApi } from '../../services/public'
 import { chooseLocale } from '../../i18n'
+import { useReviews } from '../../features/reviews/use-reviews'
+import { ThemeToggle } from '../../theme/ThemeToggle'
+import { pageName } from '../../app/router/page-turn'
+import { SnowToggle } from '../snow/SnowToggle'
 import { Select } from '../ui/Select'
 
 type NavigationKey =
   | 'dashboard'
   | 'dictionary'
   | 'vocabulary'
+  | 'reviews'
   | 'statistics'
   | 'translator'
-  | 'game'
+  | 'games'
+  | 'profile'
+  | 'help'
 
 interface NavigationItem {
   to: string
@@ -47,16 +59,41 @@ const navigationItems: NavigationItem[] = [
   { to: '/dashboard', label: 'dashboard', icon: LayoutDashboard },
   { to: '/translator', label: 'translator', icon: ArrowLeftRight },
   { to: '/dictionary', label: 'dictionary', icon: BookOpen },
+  { to: '/reviews', label: 'reviews', icon: RotateCcw },
   { to: '/vocabulary', label: 'vocabulary', icon: Bookmark },
   { to: '/statistics', label: 'statistics', icon: Activity },
-  { to: '/game', label: 'game', icon: Gamepad2 },
+  { to: '/games', label: 'games', icon: Gamepad2 },
+  { to: '/profile', label: 'profile', icon: UserRound },
+  { to: '/help', label: 'help', icon: CircleHelp },
 ]
+
+/** The bar behind the open page's link. It slides when another page opens. */
+function NavMarker({ path }: { path: string }) {
+  const marker = useRef<HTMLSpanElement>(null)
+  const [spot, setSpot] = useState<{ height: number; y: number } | null>(null)
+  useLayoutEffect(() => {
+    const link = marker.current?.parentElement?.querySelector<HTMLElement>('.nav-link--active')
+    setSpot(link ? { height: link.offsetHeight, y: link.offsetTop } : null)
+  }, [path])
+  return (
+    <span aria-hidden="true" className="nav-marker" ref={marker}>
+      {spot && (
+        <m.span
+          animate={spot}
+          initial={false}
+          transition={{ damping: 32, stiffness: 420, type: 'spring' }}
+        />
+      )}
+    </span>
+  )
+}
 
 export function AppLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const { i18n, t } = useTranslation()
   const location = useLocation()
   const navigate = useNavigate()
+  const navigationType = useNavigationType()
   const searchValue =
     location.pathname === '/dictionary'
       ? new URLSearchParams(location.search).get('search') ?? ''
@@ -71,20 +108,28 @@ export function AppLayout() {
     staleTime: 5 * 60_000,
     retry: false,
   })
+  const dueCount = useReviews().data?.dueCount ?? 0
   const appName = publicSettings.data?.appName || t('brand')
 
   function signOut() {
     clearAuthSession()
     queryClient.clear()
-    navigate('/login', { replace: true })
+    navigate('/', { replace: true })
   }
+
+  // A new page starts at its top; the back button returns to the old place.
+  useLayoutEffect(() => {
+    if (navigationType !== 'POP') window.scrollTo(0, 0)
+    document.documentElement.dataset.page = 'arriving'
+  }, [location.pathname, navigationType])
 
   useEffect(() => {
     document.documentElement.lang = currentLocale
   }, [currentLocale])
 
   if (!session) {
-    return <Navigate replace to="/login" />
+    // A friend's invitation has to survive signing in.
+    return <Navigate replace state={{ from: location.pathname + location.search }} to="/login" />
   }
 
   function submitSearch(event: FormEvent<HTMLFormElement>) {
@@ -132,8 +177,8 @@ export function AppLayout() {
           </span>
         </Link>
 
-        <p className="sidebar__section-label">{t('layout.workspace')}</p>
         <nav className="sidebar__nav">
+          <NavMarker path={location.pathname} />
           {navigationItems.map(({ icon: Icon, label, to }) => (
             <NavLink
               className={({ isActive }) =>
@@ -144,16 +189,19 @@ export function AppLayout() {
               to={to}
             >
               <Icon aria-hidden="true" size={19} strokeWidth={1.8} />
-              <span>{t(`nav.${label}`)}</span>
+              <span>{t(label === 'games' ? 'games.nav' : `nav.${label}`)}</span>
+              {label === 'reviews' && dueCount > 0 && (
+                <span
+                  aria-label={t('review.due', { count: dueCount })}
+                  className="nav-link__count"
+                >
+                  {dueCount}
+                </span>
+              )}
             </NavLink>
           ))}
         </nav>
 
-        <div className="sidebar__bottom">
-          <div aria-hidden="true" className="sidebar__glow" />
-          <p>{t('brandTagline')}</p>
-          <span className="preview-pill">{t('layout.preview')}</span>
-        </div>
       </aside>
 
       <div className="app-main">
@@ -175,7 +223,6 @@ export function AppLayout() {
                 <Menu aria-hidden="true" size={20} />
               )}
             </button>
-            <span className="topbar__context">{t('brandTagline')}</span>
           </div>
 
           <div className="topbar__actions">
@@ -208,6 +255,8 @@ export function AppLayout() {
                 value={currentLocale}
               />
             </div>
+            {location.pathname === '/dashboard' && <SnowToggle />}
+            <ThemeToggle />
             <button
               aria-label={t('account.signOut')}
               className="icon-button topbar__signout"
@@ -220,13 +269,14 @@ export function AppLayout() {
           </div>
         </header>
 
-        <main className="main-content" key={location.pathname} id="main-content">
-          <Outlet />
-        </main>
-        <footer className="app-footer">
-          <span>{t('brand')}</span>
-          <span>{t('brandTagline')}</span>
-        </footer>
+        {['coral', 'yellow', 'teal'].map((colour) => (
+          <span aria-hidden="true" className={`page-sheet page-sheet--${colour}`} key={colour} />
+        ))}
+        <div className="page-paper" style={{ viewTransitionName: pageName(location.pathname) }}>
+          <main className="main-content" key={location.pathname} id="main-content">
+            <Outlet />
+          </main>
+        </div>
       </div>
     </div>
   )

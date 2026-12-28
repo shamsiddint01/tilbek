@@ -109,10 +109,20 @@ export function initials(firstName: string, lastName: string) {
   return `${firstName.charAt(0)}${lastName.charAt(0)}`.toUpperCase() || '?'
 }
 
+/** Changes to words and to the lists they are built from, e.g. "translation.update". */
+export const isContentAction = (action: string) =>
+  !/^(auth|user|role|permission|settings|security)\./.test(action) && /^[a-z-]+\.(create|update|delete)$/.test(action)
+
 /** Translates an audit action key like "user.status.change", with a fallback. */
 export function useActionLabel() {
   const { t } = useTranslation()
-  return (action: string) => t(`sa.actions.${action.replaceAll('.', '_')}`, { defaultValue: action })
+  return (action: string) => {
+    const [resource, operation] = action.split('.')
+    if (isContentAction(action)) {
+      return t(`logs.operation.${operation}`, { item: t(`logs.resource.${resource}`), defaultValue: action })
+    }
+    return t(`sa.actions.${action.replaceAll('.', '_')}`, { defaultValue: action })
+  }
 }
 
 export const SORTS = ['createdAt', 'username', 'lastLoginAt', 'name'] as const

@@ -1,7 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
 import { Activity, Check, Clock3, RotateCcw } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 import { PageHeading } from '../../components/layout/PageHeading'
 import { EmptyState } from '../../components/ui/EmptyState'
 import { ErrorState } from '../../components/ui/ErrorState'
@@ -10,32 +11,24 @@ import { Loading } from '../../components/ui/Loading'
 import { StatCard } from '../../components/ui/StatCard'
 import { StatusBadge } from '../../components/ui/StatusBadge'
 import { usePageTitle } from '../../hooks/usePageTitle'
-import { listWords } from '../../services/dictionary'
 import { listProgress } from '../../services/progress'
+import { ActivityOverview } from '../activity/ActivityOverview'
+import { reviewOrder, useReviewDate } from '../reviews/use-reviews'
 
 type ProgressFilter = 'all' | 'new' | 'learning' | 'mastered'
 
 export function ProgressPage() {
   const { t } = useTranslation()
   const [filter, setFilter] = useState<ProgressFilter>('all')
+  const reviewDate = useReviewDate()
   usePageTitle(t('progress.title'))
 
   const progressQuery = useQuery({
     queryKey: ['learning-progress'],
     queryFn: ({ signal }) => listProgress(signal),
   })
-  const wordsQuery = useQuery({
-    queryKey: ['dictionary-words'],
-    queryFn: ({ signal }) => listWords(signal),
-  })
-
-  const isPending = progressQuery.isPending || wordsQuery.isPending
-  const error = progressQuery.error ?? wordsQuery.error
-  const wordMap = useMemo(
-    () => new Map((wordsQuery.data ?? []).map((word) => [word.id, word])),
-    [wordsQuery.data],
-  )
-  const progress = progressQuery.data ?? []
+  const { error, isPending } = progressQuery
+  const progress = [...(progressQuery.data ?? [])].sort(reviewOrder)
   const filtered = filter === 'all'
     ? progress
     : progress.filter((item) => item.status === filter)
@@ -55,7 +48,7 @@ export function ProgressPage() {
         <GlassCard className="content-card">
           <ErrorState
             description={error.message}
-            onRetry={() => void Promise.all([progressQuery.refetch(), wordsQuery.refetch()])}
+            onRetry={() => void progressQuery.refetch()}
             title={t('common.loadError')}
           />
         </GlassCard>
@@ -69,6 +62,8 @@ export function ProgressPage() {
         description={t('progress.subtitle')}
         title={t('progress.title')}
       />
+
+      <ActivityOverview />
 
       <section aria-label={t('progress.overview')} className="stat-grid">
         {summary.map(({ count, icon, key, label }) => (
@@ -114,22 +109,18 @@ export function ProgressPage() {
           </div>
         ) : (
           <div className="progress-rows">
-            {filtered.map((item) => {
-              const word = wordMap.get(item.wordId)
-              return (
-                <div className="progress-row" key={item.wordId}>
-                  <span className={`progress-status-mark progress-status-mark--${item.status}`} />
-                  <div className="progress-row__word">
-                    <strong>{word?.value ?? t('progress.wordUnavailable', { id: item.wordId })}</strong>
-                    <span>{word?.normalizedValue ?? t('progress.wordId', { id: item.wordId })}</span>
-                  </div>
-                  <StatusBadge
-                    label={t(`dashboard.status.${item.status}`)}
-                    status={item.status}
-                  />
+            {filtered.map((item) => (
+              <div className="progress-row" key={item.wordId}>
+                <div className="progress-row__word">
+                  <Link to={`/dictionary?search=${encodeURIComponent(item.word)}`}>{item.word}</Link>
+                  <span>{reviewDate(item)}</span>
                 </div>
-              )
-            })}
+                <StatusBadge
+                  label={t(`dashboard.status.${item.status}`)}
+                  status={item.status}
+                />
+              </div>
+            ))}
           </div>
         )}
       </GlassCard>

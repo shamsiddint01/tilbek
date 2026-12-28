@@ -1,0 +1,153 @@
+.celebrate {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.celebrate i {
+  position: absolute;
+  top: 190px;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.celebrate__indigo { background: var(--silk-deep); }
+.celebrate__saffron { background: var(--silk-saffron); }
+.celebrate__turquoise { background: var(--silk-turquoise); }
+.celebrate__pomegranate { background: var(--silk-pomegranate); }
+
+.celebrate i.celebrate__flake {
+  clip-path: none;
+  fill: #8e97e8;
+}
+
+.celebrate__flake svg {
+  display: block;
+  width: 100%;
+}
+
+/* Sparks around a right answer */
+.burst {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+}
+
+.burst i {
+  position: absolute;
+  top: -3px;
+  left: -8px;
+  width: 16px;
+  height: 6px;
+  border-radius: 3px;
+}
+
+.burst__indigo { background: var(--silk-deep); }
+.burst__saffron { background: var(--silk-saffron); }
+.burst__turquoise { background: var(--silk-turquoise); }
+.burst__pomegranate { background: var(--silk-pomegranate); }
+
+.pop-text > span,
+.pop-text > span > span {
+  display: inline-block;
+}
+
+.pop-text > span {
+  white-space: pre-wrap;
+}
+
+/* The speaker sends out rings while the word is heard. */
+.speaker-button {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .speaker-button.is-playing::before,
+  .speaker-button.is-playing::after {
+    position: absolute;
+    inset: -1px;
+    border: 2px solid var(--color-accent);
+    border-radius: inherit;
+    animation: sound-ring 1s ease-out infinite;
+    content: '';
+    pointer-events: none;
+  }
+
+  .speaker-button.is-playing::after { animation-delay: 0.4s; }
+
+  .entry__meanings > li > *,
+  .game-words li,
+  .word-results li {
+    animation: rise-in 420ms cubic-bezier(0.2, 0.8, 0.3, 1) calc(var(--index, 0) * 35ms) backwards;
+  }
+
+  .entry__meanings > li > * { --index: 5; }
+  .entry__meanings > li > :nth-child(2) { --index: 7; }
+  .entry__meanings > li > :nth-child(3) { --index: 9; }
+  .entry__meanings > li > :nth-child(n + 4) { --index: 11; }
+
+  .entry__examples mark {
+    animation: marker 520ms ease-out 800ms backwards;
+  }
+
+  .flame {
+    animation: flame 900ms ease-in-out infinite alternate;
+  }
+
+  .flame path + path {
+    animation: flame 620ms ease-in-out infinite alternate-reverse;
+    transform-origin: 50% 90%;
+  }
+
+  .ninja-hud-pop {
+    animation: hud-pop 480ms cubic-bezier(0.2, 0.8, 0.3, 1.6);
+  }
+}
+
+.entry__examples mark {
+  padding-inline: 2px;
+  background: linear-gradient(transparent 58%, color-mix(in srgb, var(--silk-saffron) 48%, transparent) 58%) no-repeat;
+  color: inherit;
+}
+
+.flame {
+  display: inline-block;
+  width: 20px;
+  height: 25px;
+  margin-right: 8px;
+  transform-origin: 50% 90%;
+  vertical-align: -4px;
+}
+
+.ninja-hud-stat strong span {
+  overflow: visible;
+  display: inline-block;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+@keyframes sound-ring {
+  from { opacity: 0.9; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.8); }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+@keyframes marker {
+  from { background-size: 0 100%; }
+}
+
+@keyframes flame {
+  from { transform: scale(1, 0.9) rotate(-3deg); }
+  to { transform: scale(0.94, 1.08) rotate(3deg); }
+}
+
+@keyframes hud-pop {
+  from { transform: scale(1.9); }
+}

@@ -1,26 +1,23 @@
-import { useQuery } from '@tanstack/react-query'
+import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query'
 import { Languages, Search } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PageHeading } from '../../components/layout/PageHeading'
+import { Button } from '../../components/ui/Button'
 import { EmptyState } from '../../components/ui/EmptyState'
 import { ErrorState } from '../../components/ui/ErrorState'
 import { GlassCard } from '../../components/ui/GlassCard'
 import { Input } from '../../components/ui/Input'
 import { Loading } from '../../components/ui/Loading'
-import { SpeakerButton } from '../../components/ui/SpeakerButton'
 import { usePageTitle } from '../../hooks/usePageTitle'
 import { getAuthSession } from '../../services/auth-session'
-import {
-  listMeanings,
-  listPronunciations,
-  listTranslations,
-  listWords,
-} from '../../services/dictionary'
+import { searchWords } from '../../services/dictionary'
+import { TranslatorRow } from './TranslatorRow'
 
 export function TranslatorPage() {
   const { t } = useTranslation()
   const [search, setSearch] = useState('')
+  const [term, setTerm] = useState('')
   const permissions = getAuthSession()?.permissions ?? []
   const canTranslate =
     permissions.includes('word:get-all') &&
@@ -28,69 +25,23 @@ export function TranslatorPage() {
 
   usePageTitle(t('translator.title'))
 
-  const contentQuery = useQuery({
-    queryKey: ['translator-content'],
-    queryFn: async ({ signal }) => {
-      const [words, translations, meanings, pronunciations] = await Promise.all([
-        listWords(signal),
-        listTranslations(signal),
-        permissions.includes('meaning:get-all')
-          ? listMeanings(signal)
-          : Promise.resolve([]),
-        permissions.includes('pronunciation:get-all')
-          ? listPronunciations(signal)
-          : Promise.resolve([]),
-      ])
-      return { words, translations, meanings, pronunciations }
-    },
+  // The server is asked once the person stops typing for a moment.
+  useEffect(() => {
+    const timer = window.setTimeout(() => setTerm(search.trim()), 200)
+    return () => window.clearTimeout(timer)
+  }, [search])
+
+  const contentQuery = useInfiniteQuery({
+    queryKey: ['translator', term],
+    queryFn: ({ pageParam, signal }) => searchWords({ q: term, page: pageParam }, signal),
+    initialPageParam: 1,
+    getNextPageParam: ({ page, pageSize, total }) =>
+      page * pageSize < total ? page + 1 : undefined,
+    placeholderData: keepPreviousData,
     enabled: canTranslate,
   })
-
-  const results = useMemo(() => {
-    const term = search.trim().toLocaleLowerCase()
-    const data = contentQuery.data
-    if (!data) return []
-
-    const translationsByWordId = new Map<number, typeof data.translations>()
-    for (const translation of data.translations) {
-      const translations = translationsByWordId.get(translation.wordId) ?? []
-      translations.push(translation)
-      translationsByWordId.set(translation.wordId, translations)
-    }
-    const levelByWordId = new Map<number, string>()
-    for (const meaning of data.meanings) {
-      if (meaning.cefrLevel && !levelByWordId.has(meaning.wordId)) {
-        levelByWordId.set(meaning.wordId, meaning.cefrLevel)
-      }
-    }
-    const pronunciationByWordId = new Map<number, string>()
-    for (const pronunciation of data.pronunciations) {
-      if (!pronunciationByWordId.has(pronunciation.wordId)) {
-        pronunciationByWordId.set(pronunciation.wordId, pronunciation.value)
-      }
-    }
-
-    return data.words.flatMap((word) => {
-      const wordMatches = `${word.value} ${word.normalizedValue}`
-        .toLocaleLowerCase()
-        .includes(term)
-      const wordTranslations = translationsByWordId.get(word.id) ?? []
-      const matchingTranslations = wordTranslations.filter((translation) =>
-        translation.value.toLocaleLowerCase().includes(term),
-      )
-
-      if (term && !wordMatches && matchingTranslations.length === 0) return []
-      return [
-        {
-          word,
-          translations:
-            term && !wordMatches ? matchingTranslations : wordTranslations,
-          level: levelByWordId.get(word.id),
-          pronunciation: pronunciationByWordId.get(word.id),
-        },
-      ]
-    })
-  }, [contentQuery.data, search])
+  const results = contentQuery.data?.pages.flatMap((page) => page.items) ?? []
+  const total = contentQuery.data?.pages[0]?.total ?? 0
 
   if (!canTranslate) {
     return (
@@ -150,55 +101,32 @@ export function TranslatorPage() {
         />
         <div className="results-caption">
           <span>{t('translator.results')}</span>
-          <span className="count-badge">{results.length}</span>
+          <span className="count-badge">{total}</span>
         </div>
         <div className="translator-results" aria-live="polite">
           {results.length === 0 ? (
             <EmptyState
               description={
-                search.trim()
+                term
                   ? t('translator.noResults')
                   : t('translator.emptyVocabulary')
               }
               icon={<Search size={24} />}
               title={
-                search.trim()
+                term
                   ? t('translator.noMatches')
                   : t('translator.emptyVocabularyTitle')
               }
             />
           ) : (
-            results.map(({ level, pronunciation, translations, word }) => (
-              <article className="translator-result" key={word.id}>
-                <div className="translator-result__heading">
-                  <h2>{word.value}</h2>
-                  <SpeakerButton
-                    label={t('common.playPronunciation', { word: word.value })}
-                    unavailableLabel={t('common.speechUnavailable')}
-                    word={word.value}
-                  />
-                </div>
-                <div className="translator-result__metadata">
-                  {level && (
-                    <span className="level-badge">{level.toUpperCase()}</span>
-                  )}
-                  <span className="translator-result__pronunciation">
-                    {pronunciation ?? t('translator.pronunciationUnavailable')}
-                  </span>
-                </div>
-                <div className="translator-result__translations">
-                  {translations.length ? (
-                    translations.map((translation) => (
-                      <span key={translation.id}>{translation.value}</span>
-                    ))
-                  ) : (
-                    <span>{t('translator.noTranslation')}</span>
-                  )}
-                </div>
-              </article>
-            ))
+            results.map((word) => <TranslatorRow key={word.id} word={word} />)
           )}
         </div>
+        {contentQuery.hasNextPage && (
+          <Button loading={contentQuery.isFetchingNextPage} onClick={() => void contentQuery.fetchNextPage()} type="button" variant="secondary">
+            {t('word.loadMore')}
+          </Button>
+        )}
         <p className="translator-data-note">{t('translator.dataNote')}</p>
       </GlassCard>
     </div>

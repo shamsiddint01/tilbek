@@ -14,16 +14,19 @@ import {
 import { Request } from "express";
 import { Requires } from "../../core/decorators/requires.decorator";
 import {
+  ActivityQueryDto,
   AddWordListItemDto,
+  AnswerReviewDto,
   CreateWordListCategoryDto,
   CreateWordListDto,
+  ReviewQueryDto,
   SaveProgressDto,
-  UpdateProgressDto,
   UpdateWordListCategoryDto,
   UpdateWordListDto,
   UpdateWordListItemDto,
 } from "./dtos/learning.dto";
 import { LearningService } from "./learning.service";
+import { ReviewService } from "./review.service";
 import {
   ApiBadRequestResponse,
   ApiBearerAuth,
@@ -47,7 +50,63 @@ type AuthenticatedRequest = Request & { user: { id: number } };
 @ApiUnauthorizedResponse({ description: "Kirish tokeni yo‘q yoki noto‘g‘ri." })
 @ApiForbiddenResponse({ description: "Amalni bajarish uchun ruxsat yo‘q." })
 export class LearningController {
-  constructor(private readonly service: LearningService) {}
+  constructor(
+    private readonly service: LearningService,
+    private readonly reviews: ReviewService,
+  ) {}
+
+  @Get("learning/reviews")
+  @Requires(
+    "learning-progress:get-all",
+    "word:get-all",
+    "meaning:get-all",
+    "translation:get-all",
+    "example:get-all",
+    "pronunciation:get-all",
+  )
+  @ApiOperation({ summary: "Bugun takrorlanadigan so‘zlarni olish" })
+  @ApiOkResponse({ description: "`{ dueCount, nextReviewAt, items }`." })
+  listReviews(
+    @Req() request: AuthenticatedRequest,
+    @Query() query: ReviewQueryDto,
+  ) {
+    return this.reviews.listDue(request.user.id, query.limit ?? 20);
+  }
+
+  @Get("learning/activity")
+  @Requires(
+    "learning-progress:get-all",
+    "word:get-all",
+    "meaning:get-all",
+    "translation:get-all",
+  )
+  @ApiOperation({ summary: "Besh haftalik takrorlashlar va ketma-ket kunlar" })
+  @ApiOkResponse({
+    description: "`{ currentStreak, longestStreak, days, forgotten }`.",
+  })
+  getActivity(
+    @Req() request: AuthenticatedRequest,
+    @Query() query: ActivityQueryDto,
+  ) {
+    return this.reviews.activity(request.user.id, query.timeZone);
+  }
+
+  @Post("learning/reviews")
+  @Requires("learning-progress:update")
+  @ApiOperation({ summary: "Tanlangan tarjimani tekshirish" })
+  @ApiCreatedResponse({ description: "Yangi holat, keyingi sana va `isCorrect`." })
+  @ApiNotFoundResponse({ description: "Jarayon topilmadi." })
+  answerReview(
+    @Req() request: AuthenticatedRequest,
+    @Body() dto: AnswerReviewDto,
+  ) {
+    return this.reviews.answer(
+      request.user.id,
+      dto.wordId,
+      dto.answer,
+      dto.timeZone,
+    );
+  }
 
   @Get("learning/progress")
   @Requires("learning-progress:get-all")
@@ -74,28 +133,14 @@ export class LearningController {
 
   @Post("learning/progress")
   @Requires("learning-progress:create")
-  @ApiOperation({ summary: "O‘rganish jarayonini saqlash" })
+  @ApiOperation({ summary: "So‘zni o‘rganish uchun qo‘shish" })
   @ApiCreatedResponse({ description: "O‘rganish jarayoni saqlandi." })
   @ApiNotFoundResponse({ description: "So‘z topilmadi." })
   saveProgress(
     @Req() request: AuthenticatedRequest,
     @Body() dto: SaveProgressDto,
   ) {
-    return this.service.saveProgress(request.user.id, dto.wordId, dto.status);
-  }
-
-  @Patch("learning/progress/:wordId")
-  @Requires("learning-progress:update")
-  @ApiOperation({ summary: "O‘rganish jarayonini yangilash" })
-  @ApiParam({ name: "wordId", type: Number, example: 1 })
-  @ApiOkResponse({ description: "O‘rganish jarayoni yangilandi." })
-  @ApiNotFoundResponse({ description: "Jarayon topilmadi." })
-  updateProgress(
-    @Req() request: AuthenticatedRequest,
-    @Param("wordId", ParseIntPipe) wordId: number,
-    @Body() dto: UpdateProgressDto,
-  ) {
-    return this.service.updateProgress(request.user.id, wordId, dto.status);
+    return this.service.saveProgress(request.user.id, dto.wordId);
   }
 
   @Delete("learning/progress/:wordId")

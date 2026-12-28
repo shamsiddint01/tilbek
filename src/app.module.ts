@@ -14,6 +14,8 @@ import { DictionaryModule } from './features/dictionary/dictionary.module';
 import { LearningModule } from './features/learning/learning.module';
 import { GameModule } from './features/game/game.module';
 import { AdminModule } from './features/admin/admin.module';
+import { ThrottlerModule } from '@nestjs/throttler';
+import { HealthController } from './core/online/health.controller';
 
 @Module({
   imports: [
@@ -33,6 +35,8 @@ import { AdminModule } from './features/admin/admin.module';
       isGlobal: true,
       ttl: 1000 * 60 * 30, // 30 minutes
     }),
+    // Used only where a route asks for it: sign-in and sign-up.
+    ThrottlerModule.forRoot([{ ttl: 60_000, limit: 30 }]),
     AdminModule,
     AuthModule,
     LanguageModule,
@@ -40,6 +44,7 @@ import { AdminModule } from './features/admin/admin.module';
     LearningModule,
     GameModule,
   ],
+  controllers: [HealthController],
   providers: [
     { provide: APP_GUARD, useClass: AuthenticationGuard },
     { provide: APP_GUARD, useClass: AuthorizationGuard },

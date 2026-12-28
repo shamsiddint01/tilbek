@@ -1,0 +1,140 @@
+/* All colours of the learner site. To change the look, change only this file.
+   Light mode is black and white; dark mode is teal. */
+:root {
+  --indigo-ink: #111111;
+  --color-page: #ffffff;
+  --color-surface-strong: #ededed;
+  --color-border: #d9d9d9;
+  --color-border-strong: #858585;
+  --color-text: #111111;
+  --color-text-muted: #4a4a4a;
+  --color-text-subtle: #5c5c5c;
+  --color-accent: #111111;
+  --color-accent-strong: #3a3a3a;
+  --color-danger: #b8143a;
+  --color-mastered: #0a7d55;
+  --color-learning: #f59a00;
+  --color-warning: #8a5200;
+  --color-new: #9a9a9a;
+  --color-mark: #dcdcdc;
+  --coral: #111111;
+  --color-stage: #111111;
+  --side: #111111;
+  --side-text: #d0d0d0;
+  --side-active: #111111;
+  --shadow-rgb: 0 0 0;
+  --shadow-float: 0 18px 44px rgb(0 0 0 / 0.2);
+
+  --silk-indigo: #2b2b2b;
+  --silk-deep: #2b2b2b;
+  --silk-pomegranate: #111111;
+  --silk-saffron: #dedede;
+  --silk-turquoise: #6b6b6b;
+  --silk-raw-0: #ececec;
+  --silk-raw-1: #f8f8f8;
+  --silk-raw-2: #c9c9c9;
+}
+
+/* Pictures keep their colours in light mode too. */
+:root[data-theme="dark"],
+.word-picture,
+.flame,
+.snowman,
+.mini-stars,
+.ninja-scene {
+  --indigo-ink: #07313a;
+  --silk-indigo: #0b6fa0;
+  --silk-deep: #0b6fa0;
+  --silk-pomegranate: #e8452f;
+  --silk-saffron: #ffc52e;
+  --silk-turquoise: #00998e;
+}
+
+:root[data-theme="dark"] {
+  --color-page: #101214;
+  --color-surface: #1b1f22;
+  --color-surface-strong: #2a3034;
+  --color-border: #3a4247;
+  --color-border-strong: #7b888f;
+  --color-text: #eafaf7;
+  --color-text-muted: #a9d3d0;
+  --color-text-subtle: #8fbfbd;
+  --color-accent: #ffc52e;
+  --color-accent-strong: #ffd667;
+  --color-on-accent: #07313a;
+  --color-danger: #ff8f9f;
+  --color-mastered: #3fd29a;
+  --color-learning: #ffc52e;
+  --color-warning: #ffd667;
+  --color-new: #5f9aa5;
+  --color-mark: #6a5218;
+  --color-stage: #0f5a63;
+  --coral: #ff8f70;
+  --side: #021a1f;
+  --side-text: #cdeeea;
+  --side-active: #0f474f;
+  --silk-raw-0: #0f474f;
+  --silk-raw-1: #175760;
+  --silk-raw-2: #3b8a92;
+}
+
+/* The menu on the left has the colour of the page. */
+.sidebar {
+  border-right: 1px solid var(--color-border);
+  background: var(--color-page);
+  color: var(--color-text);
+}
+
+.sidebar :focus-visible {
+  outline-color: var(--color-accent);
+}
+
+.sidebar .brand-lockup,
+.sidebar .brand-lockup__text strong {
+  color: var(--color-text);
+}
+
+.sidebar .brand-lockup__text span,
+.nav-link:not(.nav-link--active) {
+  color: var(--color-text-muted);
+}
+
+.nav-link:not(.nav-link--active):hover {
+  background: var(--color-surface-strong);
+  color: var(--color-text);
+}
+
+/* White text and white buttons on the black blocks of light mode. */
+:root:not([data-theme="dark"]) :is(.welcome__hero > div:not(.try, .snow), .home-hero > .deck) {
+  --color-text: #ffffff;
+  --color-surface: #3a3a3a;
+  --color-accent: #ffffff;
+  --color-accent-strong: #dedede;
+  --color-on-accent: #111111;
+  color: #ffffff;
+}
+
+:root:not([data-theme="dark"]) .welcome__steps b {
+  color: #ffffff;
+}
+
+:root:not([data-theme="dark"]) .deck__card--indigo {
+  background: #ffffff;
+  color: #111111;
+}
+
+:root:not([data-theme="dark"]) .deck__card--turquoise {
+  background: #6b6b6b;
+}
+
+:root:not([data-theme="dark"]) .deck__card--pomegranate {
+  background: #3a3a3a;
+}
+
+:root:not([data-theme="dark"]) .landing-bars i {
+  background: #111111;
+}
+
+:root:not([data-theme="dark"]) .welcome__end .button {
+  background: #ffffff;
+}

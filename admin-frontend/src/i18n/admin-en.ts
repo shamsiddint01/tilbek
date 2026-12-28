@@ -1,5 +1,5 @@
 export const adminEn = {
-  eyebrow: 'SYSTEM ADMINISTRATION',
+  eyebrow: 'System administration',
   title: 'Super Admin panel',
   sections: 'Admin sections',
   signedInAsSuper: 'Super Admin',
@@ -8,6 +8,7 @@ export const adminEn = {
   maintenanceActive: 'Maintenance mode',
   tabs: {
     overview: 'Overview',
+    words: 'Words',
     users: 'Users',
     administrators: 'Administrators',
     roles: 'Roles & permissions',
@@ -54,10 +55,10 @@ export const adminEn = {
     logins24h: 'Sign-ins (24h)', transactions: 'Transactions & revenue', notApplicable: 'N/A',
     notApplicableHint: 'BlackPearl has no payments yet', newThisWeek: '+{{count}} in the last 7 days',
     signedInThisWeek: '{{count}} signed in this week', superAdmins: 'Super Admins: {{count}}',
-    failedLogins: 'Failed: {{count}}', userGrowth: 'User growth', last30Days: 'LAST 30 DAYS',
+    failedLogins: 'Failed: {{count}}', userGrowth: 'User growth', last30Days: 'Last 30 days',
     growthNote: '{{count}} new registrations in the last 30 days.', notifications: 'Notifications',
-    now: 'NOW', systemActivity: 'System activity', last14Days: 'LAST 14 DAYS', succeeded: 'Succeeded',
-    failed: 'Failed', usersByRole: 'Users by role', distribution: 'DISTRIBUTION',
+    now: 'Now', systemActivity: 'System activity', last14Days: 'Last 14 days', succeeded: 'Succeeded',
+    failed: 'Failed', usersByRole: 'Users by role', distribution: 'Distribution',
     statusBreakdown: 'Not active', recentRegistrations: 'Recent registrations',
     recentActivity: 'Recent activity', viewAll: 'View all', generatedAt: 'Live data · updated {{time}}',
   },
