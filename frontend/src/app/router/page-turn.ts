@@ -9,6 +9,7 @@ const chapters = [
   'reviews',
   'vocabulary',
   'learn',
+  'level-test',
   'statistics',
   'games',
   'profile',

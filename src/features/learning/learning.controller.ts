@@ -19,6 +19,7 @@ import {
   AnswerReviewDto,
   CreateWordListCategoryDto,
   CreateWordListDto,
+  LearnerSettingsDto,
   ReviewQueryDto,
   SaveProgressDto,
   UpdateWordListCategoryDto,
@@ -82,7 +83,7 @@ export class LearningController {
   )
   @ApiOperation({ summary: "Besh haftalik takrorlashlar va ketma-ket kunlar" })
   @ApiOkResponse({
-    description: "`{ currentStreak, longestStreak, days, forgotten }`.",
+    description: "`{ currentStreak, longestStreak, days, badges, forgotten }`.",
   })
   getActivity(
     @Req() request: AuthenticatedRequest,
@@ -106,6 +107,25 @@ export class LearningController {
       dto.answer,
       dto.timeZone,
     );
+  }
+
+  @Get("learning/settings")
+  @Requires("learning-progress:get-all")
+  @ApiOperation({ summary: "Kunlik maqsad va darajani olish" })
+  @ApiOkResponse({ description: "`{ dailyGoal, level }`; tanlanmagan bo‘lsa `null`." })
+  getSettings(@Req() request: AuthenticatedRequest) {
+    return this.service.getSettings(request.user.id);
+  }
+
+  @Patch("learning/settings")
+  @Requires("learning-progress:update")
+  @ApiOperation({ summary: "Kunlik maqsad yoki darajani saqlash" })
+  @ApiOkResponse({ description: "Yangi `{ dailyGoal, level }`." })
+  saveSettings(
+    @Req() request: AuthenticatedRequest,
+    @Body() dto: LearnerSettingsDto,
+  ) {
+    return this.service.saveSettings(request.user.id, dto);
   }
 
   @Get("learning/progress")

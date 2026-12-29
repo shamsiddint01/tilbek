@@ -86,4 +86,19 @@ export const miniGames = [
     key: 'stars',
     picture: <StarsPicture />,
   },
+  {
+    key: 'listening',
+    picture: (
+      <span className="mini-listening">
+        {[0.35, 0.7, 1, 0.55, 0.85, 0.45, 0.25].map((height, index) => (
+          <m.i
+            key={index}
+            style={{ height: `${height * 100}%` }}
+            transition={{ delay: index * 0.06, duration: 0.7 }}
+            variants={{ play: { scaleY: [1, 1 / height - 0.5, 0.6, 1] }, rest: { scaleY: 1 } }}
+          />
+        ))}
+      </span>
+    ),
+  },
 ] as const

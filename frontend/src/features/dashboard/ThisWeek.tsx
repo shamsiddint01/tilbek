@@ -3,7 +3,9 @@ import type { CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { GlassCard } from '../../components/ui/GlassCard'
+import { Check } from 'lucide-react'
 import { DailyGoal } from './DailyGoal'
+import { useDailyGoal } from './daily-goal'
 import { Flame } from './Flame'
 import { formatLongDate, formatWeekday, parseDay } from '../../lib/calendar'
 import { getActivity } from '../../services/progress'
@@ -12,6 +14,7 @@ import { getActivity } from '../../services/progress'
 export function ThisWeek() {
   const { i18n, t } = useTranslation()
   const locale = i18n.resolvedLanguage
+  const { goal } = useDailyGoal()
   const { data } = useQuery({
     queryKey: ['learning-activity'],
     queryFn: ({ signal }) => getActivity(signal),
@@ -39,14 +42,17 @@ export function ThisWeek() {
           const date = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + index)
           const day = days.at(index)
           const reviews = day?.reviews ?? 0
+          const reached = reviews >= goal
           return (
             <li
               aria-current={index === days.length - 1 ? 'date' : undefined}
-              aria-label={`${formatLongDate(date, locale)}: ${t('activity.dayReviews', { count: reviews })}`}
+              aria-label={`${formatLongDate(date, locale)}: ${t('activity.dayReviews', { count: reviews })}${reached ? `. ${t('habit.goalMet')}` : ''}`}
               key={index}
             >
               <b>{reviews > 0 ? reviews : ''}</b>
-              <i style={{ '--index': index, '--share': reviews / most } as CSSProperties} />
+              <i className={reached ? 'is-reached' : undefined} style={{ '--index': index, '--share': reviews / most } as CSSProperties}>
+                {reached && <Check aria-hidden="true" size={18} strokeWidth={3} />}
+              </i>
               <span>{formatWeekday(date, locale)}</span>
             </li>
           )

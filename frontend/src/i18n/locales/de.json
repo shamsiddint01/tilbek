@@ -448,6 +448,20 @@
       "notFoundHint": "Prüfe den Code oder öffne ein neues Spiel.",
       "cannotJoin": "Beitritt nicht möglich",
       "closed": "Das Spiel läuft schon oder ist voll. Warte, bis es zu Ende ist, und versuche es erneut."
+    },
+    "listening": {
+      "title": "Hören und finden",
+      "how": "Höre ein englisches Wort und wähle es dann aus oder schreibe es.",
+      "mode": "Art der Antwort",
+      "choose": "Auswählen",
+      "type": "Schreiben",
+      "play": "Wort anhören",
+      "slow": "Langsamer",
+      "meaning": "Bedeutung zeigen",
+      "label": "Das Wort, das du hörst",
+      "check": "Prüfen",
+      "noVoice": "Du hörst nichts? Stelle den Ton lauter und prüfe, ob dein Gerät eine englische Stimme hat.",
+      "given": "Deine Antwort:"
     }
   },
   "habit": {
@@ -472,7 +486,8 @@
     "missedAdded": "Die Wörter sind in deiner täglichen Wiederholung.",
     "snowOff": "Schnee anhalten",
     "snowOn": "Schneien lassen",
-    "snowball": "Schneeball werfen"
+    "snowball": "Schneeball werfen",
+    "goalMet": "Ziel erreicht"
   },
   "profile": {
     "title": "Mein Profil",
@@ -553,7 +568,7 @@
     "levelsTitle": "Mehr als 1.000 Wörter, von A1 bis C2",
     "levelsLead": "Tippe auf ein Niveau, um einige seiner Wörter zu sehen.",
     "levels": "Niveaus",
-    "gamesTitle": "Vier Spiele und ein Rennen mit Freunden",
+    "gamesTitle": "Fünf Spiele und ein Rennen mit Freunden",
     "friends": {
       "title": "Mit Freunden spielen",
       "text": "Öffne ein Spiel und schick den Code. Alle bekommen dieselben 10 Wörter, und richtige, schnelle Antworten gewinnen.",
@@ -607,7 +622,7 @@
       },
       "phone": {
         "title": "Geht das auch auf dem Handy?",
-        "text": "Ja. Die Website öffnet sich im Browser von Handy, Tablet oder Computer. Du musst nichts installieren."
+        "text": "Ja. Die Website öffnet sich im Browser von Handy, Tablet oder Computer. Du kannst sie auch installieren und wie eine App öffnen."
       },
       "account": {
         "title": "Wie bekomme ich ein Konto?",
@@ -670,5 +685,35 @@
       "entails": "Setzt voraus",
       "seeAlso": "Siehe auch"
     }
+  },
+  "badges": {
+    "title": "Abzeichen",
+    "hint": "Du bekommst sie in der täglichen Wiederholung.",
+    "words": "Beim ersten Versuch gefundene Wörter",
+    "answers": "Antworten in Wiederholungen",
+    "earned": "Erhalten am {{date}}",
+    "progress": "{{value}} von {{goal}}",
+    "new": "Neues Abzeichen heute"
+  },
+  "levelTest": {
+    "title": "Finde dein Niveau",
+    "intro": "Du siehst ein englisches Wort und wählst die Übersetzung. Die Wörter werden schwerer, und der Test endet, wenn du auf einem Niveau zwei verfehlst. Er dauert etwa drei Minuten.",
+    "safe": "Der Test ändert weder deine Wörter noch deine Statistik.",
+    "start": "Test starten",
+    "dontKnow": "Weiß ich nicht",
+    "count": "Niveau {{level}}, Wort {{current}} von {{total}}",
+    "result": "Beginne mit {{level}}",
+    "resultHint": "Das ist eine Schätzung anhand der gefragten Wörter. Du kannst jederzeit ein anderes Niveau wählen.",
+    "passedAll": "Du hast alle Niveaus geschafft",
+    "choose": "{{level}}-Wörter auswählen",
+    "again": "Test wiederholen",
+    "link": "Du kennst dein Niveau nicht? Mach einen kurzen Test."
+  },
+  "install": {
+    "button": "App installieren",
+    "title": "Lege BlackPearl auf den Home-Bildschirm",
+    "share": "Tippe im Browser auf „Teilen“.",
+    "add": "Wähle „Zum Home-Bildschirm“.",
+    "confirm": "Tippe auf „Hinzufügen“."
   }
 }

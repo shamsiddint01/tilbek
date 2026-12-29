@@ -4,7 +4,7 @@ import * as m from 'motion/react-m'
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Button } from '../../components/ui/Button'
 import { ErrorState } from '../../components/ui/ErrorState'
 import { GlassCard } from '../../components/ui/GlassCard'
@@ -16,6 +16,7 @@ import { saveProgress } from '../../services/progress'
 import { WordPicture } from '../../components/words/WordCloth'
 import { byPicture } from '../../components/words/word-pictures'
 import { cn } from '../../lib/cn'
+import { useLearnerSettings } from './learner-settings'
 
 const levels = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2']
 
@@ -25,13 +26,16 @@ export function FirstWords({ first = false }: { first?: boolean }) {
   usePageTitle(t(first ? 'dashboard.title' : 'habit.learnTitle'))
   const navigate = useNavigate()
   const queryClient = useQueryClient()
-  const [level, setLevel] = useState('a1')
+  const settings = useLearnerSettings()
+  const [picked, setPicked] = useState<string | null>(null)
+  const level = picked ?? settings.data?.level ?? 'a1'
   const [chosen, setChosen] = useState<WordSearchItem[]>([])
 
   const words = useQuery({
     queryKey: ['first-words', level],
     queryFn: ({ signal }) =>
       searchWords({ cefrLevel: level, progress: 'none', random: true, pageSize: 12 }, signal),
+    enabled: !settings.isLoading,
     placeholderData: keepPreviousData,
     // A new random set must not replace the words someone is looking at.
     staleTime: Infinity,
@@ -76,7 +80,7 @@ export function FirstWords({ first = false }: { first?: boolean }) {
               <input
                 checked={level === value}
                 name="first-level"
-                onChange={() => setLevel(value)}
+                onChange={() => setPicked(value)}
                 type="radio"
                 value={value}
               />
@@ -84,6 +88,7 @@ export function FirstWords({ first = false }: { first?: boolean }) {
             </label>
           ))}
         </fieldset>
+        <Link className="first-words__test" to="/level-test">{t('levelTest.link')}</Link>
       </div>
 
       {words.isPending ? (

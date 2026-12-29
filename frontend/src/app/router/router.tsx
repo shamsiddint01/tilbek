@@ -11,6 +11,8 @@ import {
   HelpPage,
   LearnPage,
   LettersGame,
+  LevelTestPage,
+  ListeningGame,
   LoginPage,
   NinjaGamePage,
   PairsGame,
@@ -78,6 +80,14 @@ export const router = createBrowserRouter([
         element: (
           <Suspense fallback={<RouteLoading />}>
             <LearnPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'level-test',
+        element: (
+          <Suspense fallback={<RouteLoading />}>
+            <LevelTestPage />
           </Suspense>
         ),
       },
@@ -158,6 +168,14 @@ export const router = createBrowserRouter([
         element: (
           <Suspense fallback={<RouteLoading />}>
             <SearchGame />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'games/listening',
+        element: (
+          <Suspense fallback={<RouteLoading />}>
+            <ListeningGame />
           </Suspense>
         ),
       },

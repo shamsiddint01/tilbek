@@ -2,7 +2,8 @@ import 'reflect-metadata';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
 import type { DataSource } from 'typeorm';
-import { AnswerReviewDto, SaveProgressDto } from './dtos/learning.dto';
+import { AnswerReviewDto, LearnerSettingsDto, SaveProgressDto } from './dtos/learning.dto';
+import { LearnerSettings } from './entities/learner-settings.entity';
 import { UserWordProgress } from './entities/user-word-progress.entity';
 import { WordListItem } from './entities/word-list-item.entity';
 import { WordList } from './entities/word-list.entity';
@@ -10,6 +11,7 @@ import { LearningService } from './learning.service';
 
 /** A data source that has the given rows for each entity. */
 function setup(rows: Map<unknown, object[]>) {
+  const upsert = jest.fn();
   const find = jest.fn(async (entity: unknown, _options: unknown) => rows.get(entity) ?? []);
   const dataSource = {
     getRepository: (entity: unknown) => ({
@@ -18,9 +20,10 @@ function setup(rows: Map<unknown, object[]>) {
       findOneBy: async () => rows.get(entity)?.[0] ?? null,
       create: (row: object) => row,
       save: async (row: object) => row,
+      upsert,
     }),
   };
-  return { find, service: new LearningService(dataSource as unknown as DataSource) };
+  return { find, upsert, service: new LearningService(dataSource as unknown as DataSource) };
 }
 
 const word = { id: 5, value: 'silk' };
@@ -89,5 +92,29 @@ describe('Learning requests', () => {
     await expect(check(AnswerReviewDto, { wordId: 5, answer: 'non' })).resolves.toEqual([]);
     const [error] = await check(AnswerReviewDto, { wordId: 5, answer: 'non', isCorrect: true });
     expect(error.property).toBe('isCorrect');
+  });
+});
+
+describe('LearningService settings', () => {
+  it('has nothing chosen before the first change', async () => {
+    const { service } = setup(new Map());
+    await expect(service.getSettings(7)).resolves.toEqual({ dailyGoal: null, level: null });
+  });
+
+  it('changes only what is given', async () => {
+    const { service, upsert } = setup(
+      new Map([[LearnerSettings, [{ userId: 7, dailyGoal: 10, level: 'b1' }]]]),
+    );
+    await expect(service.saveSettings(7, { dailyGoal: 10 })).resolves.toEqual({
+      dailyGoal: 10,
+      level: 'b1',
+    });
+    expect(upsert).toHaveBeenCalledWith({ userId: 7, dailyGoal: 10 }, ['userId']);
+    await service.saveSettings(7, {});
+    expect(upsert).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([{ dailyGoal: 7 }, { dailyGoal: '10' }, { level: 'd1' }])('refuses %j', async (body) => {
+    expect(await validate(plainToInstance(LearnerSettingsDto, body))).not.toHaveLength(0);
   });
 });

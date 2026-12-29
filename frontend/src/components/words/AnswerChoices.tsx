@@ -11,6 +11,8 @@ interface AnswerChoicesProps {
   /** The right answer. Shown only after a choice. */
   answer: string
   disabled?: boolean
+  /** The language of the answers. */
+  lang?: string
   /** Lets the number keys choose, and shows them on the buttons. */
   keys?: boolean
   onChoose: (choice: string) => void
@@ -23,6 +25,7 @@ export function AnswerChoices({
   chosen,
   disabled = false,
   keys = false,
+  lang = 'uz',
   onChoose,
 }: AnswerChoicesProps) {
   const { t } = useTranslation()
@@ -52,7 +55,7 @@ export function AnswerChoices({
             className={right ? 'is-right' : wrong ? 'is-wrong' : undefined}
             disabled={!open}
             key={choice}
-            lang="uz"
+            lang={lang}
             onClick={() => onChoose(choice)}
             type="button"
           >

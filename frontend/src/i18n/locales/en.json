@@ -450,6 +450,20 @@
       "notFoundHint": "Check the code or open a new game.",
       "cannotJoin": "You could not join",
       "closed": "The game has started or is full. Wait until it ends and try again."
+    },
+    "listening": {
+      "title": "Listen and find",
+      "how": "Hear an English word, then choose it or type it.",
+      "mode": "How to answer",
+      "choose": "Choose",
+      "type": "Type",
+      "play": "Hear the word",
+      "slow": "Slower",
+      "meaning": "Show the meaning",
+      "label": "The word you hear",
+      "check": "Check",
+      "noVoice": "Can’t hear anything? Turn up the volume and check that your device has an English voice.",
+      "given": "Your answer:"
     }
   },
   "habit": {
@@ -474,7 +488,8 @@
     "missedAdded": "The words are in your daily review.",
     "snowOff": "Stop the snow",
     "snowOn": "Let it snow",
-    "snowball": "Throw a snowball"
+    "snowball": "Throw a snowball",
+    "goalMet": "Goal reached"
   },
   "profile": {
     "title": "My profile",
@@ -555,7 +570,7 @@
     "levelsTitle": "More than 1,000 words, from A1 to C2",
     "levelsLead": "Press a level to see some of its words.",
     "levels": "Levels",
-    "gamesTitle": "Four games, and a race with friends",
+    "gamesTitle": "Five games, and a race with friends",
     "friends": {
       "title": "Play with friends",
       "text": "Open a game and send the code. Everyone gets the same 10 words, and the right, quick answers win.",
@@ -609,7 +624,7 @@
       },
       "phone": {
         "title": "Does it work on a phone?",
-        "text": "Yes. The site opens in the browser of a phone, tablet or computer. There is nothing to install."
+        "text": "Yes. The site opens in the browser of a phone, tablet or computer. You can also install it and open it like an app."
       },
       "account": {
         "title": "How do I get an account?",
@@ -672,5 +687,35 @@
       "entails": "Implies",
       "seeAlso": "See also"
     }
+  },
+  "badges": {
+    "title": "Badges",
+    "hint": "You earn them in Daily review.",
+    "words": "Words found at the first attempt",
+    "answers": "Answers in reviews",
+    "earned": "Earned {{date}}",
+    "progress": "{{value}} of {{goal}}",
+    "new": "New badge today"
+  },
+  "levelTest": {
+    "title": "Find your level",
+    "intro": "You see an English word and choose its translation. The words get harder, and the test ends when you miss two at one level. It takes about three minutes.",
+    "safe": "The test does not change your words or your statistics.",
+    "start": "Start the test",
+    "dontKnow": "I don’t know",
+    "count": "Level {{level}}, word {{current}} of {{total}}",
+    "result": "Start with {{level}}",
+    "resultHint": "This is an estimate from the words you were asked. You can choose another level at any time.",
+    "passedAll": "You passed every level",
+    "choose": "Choose {{level}} words",
+    "again": "Take the test again",
+    "link": "Not sure of your level? Take a short test."
+  },
+  "install": {
+    "button": "Install the app",
+    "title": "Put BlackPearl on your Home Screen",
+    "share": "Press the Share button in the browser.",
+    "add": "Choose “Add to Home Screen”.",
+    "confirm": "Press “Add”."
   }
 }

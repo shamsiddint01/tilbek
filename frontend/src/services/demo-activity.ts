@@ -1,5 +1,6 @@
-import { activityStart, summarizeActivity } from '../../../src/features/learning/activity'
+import { activityStart, isoDate, summarizeActivity } from '../../../src/features/learning/activity'
 import type { ReviewedWord } from '../../../src/features/learning/activity'
+import { listBadges } from '../../../src/features/learning/badges'
 import { nextInterval } from '../../../src/features/learning/review-intervals'
 
 function today(): number {
@@ -52,7 +53,7 @@ export function demoActivity(
   const stopped = new Set(
     history.map((review) => review.wordId).filter((id) => !tracked.has(id)),
   )
-  const { days, ...streaks } = summarizeActivity(history, stopped, from, today())
+  const { days, streakRecords, ...streaks } = summarizeActivity(history, stopped, from, today())
   const counts = new Map<number, { wrong: number; reviews: number }>()
   for (const review of history) {
     if (review.day < from) continue
@@ -63,9 +64,10 @@ export function demoActivity(
   }
   return {
     ...streaks,
-    days: days.map(({ day, ...rest }) => ({
-      date: new Date(day * 86_400_000).toISOString().slice(0, 10),
-      ...rest,
+    days: days.map(({ day, ...rest }) => ({ date: isoDate(day), ...rest })),
+    badges: listBadges(history, streakRecords).map((badge) => ({
+      ...badge,
+      earnedOn: badge.earnedOn === null ? null : isoDate(badge.earnedOn),
     })),
     forgotten: [...counts]
       .filter(([, count]) => count.wrong > 0)

@@ -97,6 +97,18 @@ export const LettersGame = lazy(() =>
   })),
 )
 
+export const ListeningGame = lazy(() =>
+  import('../../features/games/ListeningGame').then((module) => ({
+    default: module.ListeningGame,
+  })),
+)
+
+export const LevelTestPage = lazy(() =>
+  import('../../features/level-test/LevelTestPage').then((module) => ({
+    default: module.LevelTestPage,
+  })),
+)
+
 export const SearchGame = lazy(() =>
   import('../../features/games/SearchGame').then((module) => ({
     default: module.SearchGame,

@@ -1,6 +1,7 @@
 import { Volume2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { cn } from '../../lib/cn'
+import { canSpeak, speak } from '../../lib/speech'
 
 interface SpeakerButtonProps {
   word: string
@@ -18,8 +19,6 @@ export function SpeakerButton({
   unavailableLabel,
   word,
 }: SpeakerButtonProps) {
-  const canSpeak =
-    typeof window !== 'undefined' && 'speechSynthesis' in window
   const supported = canSpeak || Boolean(audio)
   const [isPlaying, setIsPlaying] = useState(false)
 
@@ -31,13 +30,7 @@ export function SpeakerButton({
   }, [isPlaying])
 
   function speakWord() {
-    if (!canSpeak) return
-
-    const utterance = new SpeechSynthesisUtterance(word)
-    utterance.lang = lang
-    utterance.onend = () => setIsPlaying(false)
-    window.speechSynthesis.cancel()
-    window.speechSynthesis.speak(utterance)
+    speak(word, { lang, onEnd: () => setIsPlaying(false) })
   }
 
   function play() {

@@ -1,0 +1,87 @@
+import type { CSSProperties } from 'react'
+import { useTranslation } from 'react-i18next'
+import { GlassCard } from '../../components/ui/GlassCard'
+import { cn } from '../../lib/cn'
+import { formatFullDate, parseDay } from '../../lib/calendar'
+import type { Badge, BadgeKind } from '../../services/progress'
+import './badges.css'
+
+const kinds = {
+  streak: 'activity.streak',
+  words: 'badges.words',
+  answers: 'badges.answers',
+} as const satisfies Record<BadgeKind, string>
+
+const useNumber = () => {
+  const { i18n } = useTranslation()
+  // Latin digits everywhere, like the rest of the site; only the separators change.
+  return (value: number) => new Intl.NumberFormat(i18n.language, { numberingSystem: 'latn' }).format(value)
+}
+
+function Medal({ badge }: { badge: Badge }) {
+  const number = useNumber()
+  return (
+    <span
+      aria-hidden="true"
+      className={cn('medal', `medal--${badge.kind}`, badge.earnedOn && 'is-earned')}
+      style={{ '--share': badge.value / badge.goal } as CSSProperties}
+    >
+      <b>{number(badge.goal)}</b>
+    </span>
+  )
+}
+
+/** All badges by kind: earned ones are filled, the others show how far the learner is. */
+export function Badges({ badges }: { badges: Badge[] }) {
+  const { i18n, t } = useTranslation()
+  const number = useNumber()
+  return (
+    <GlassCard className="badges">
+      <div className="badges__head">
+        <h2>{t('badges.title')}</h2>
+        <p>{t('badges.hint')}</p>
+      </div>
+      {(Object.keys(kinds) as BadgeKind[]).map((kind) => (
+        <section aria-labelledby={`badges-${kind}`} key={kind}>
+          <h3 id={`badges-${kind}`}>{t(kinds[kind])}</h3>
+          <ol>
+            {badges.filter((badge) => badge.kind === kind).map((badge) => (
+              <li key={badge.goal}>
+                <Medal badge={badge} />
+                <span className="sr-only">{number(badge.goal)}: </span>
+                <small>
+                  {badge.earnedOn
+                    ? t('badges.earned', {
+                        date: formatFullDate(parseDay(badge.earnedOn).toISOString(), i18n.language),
+                      })
+                    : t('badges.progress', { value: number(badge.value), goal: number(badge.goal) })}
+                </small>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </GlassCard>
+  )
+}
+
+/** The badges of today, at the end of a review. */
+export function NewBadges({ badges, today }: { badges: Badge[]; today: string }) {
+  const { t } = useTranslation()
+  const earned = badges.filter(({ earnedOn }) => earnedOn === today)
+  if (earned.length === 0) return null
+  return (
+    <div className="new-badges">
+      <h3>{t('badges.new')}</h3>
+      <ul>
+        {earned.map((badge) => (
+          <li key={`${badge.kind}-${badge.goal}`}>
+            <Medal badge={badge} />
+            <span className="sr-only">{badge.goal} </span>
+            <span>{t(kinds[badge.kind])}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}

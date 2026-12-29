@@ -1552,3 +1552,26 @@
     font-size: 32px;
   }
 }
+
+.home-week__days i.is-reached {
+  color: #fff;
+}
+
+.home-week__days i svg {
+  position: absolute;
+  z-index: 1;
+  bottom: 4px;
+  inset-inline-start: calc(50% - 9px);
+}
+
+:root[data-theme="dark"] .home-week__days i.is-reached {
+  color: var(--color-page);
+}
+
+.first-words__test {
+  width: fit-content;
+  color: var(--color-text);
+  font-size: 17px;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}

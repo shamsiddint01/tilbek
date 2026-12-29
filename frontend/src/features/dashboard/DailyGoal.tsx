@@ -7,7 +7,7 @@ import { goalOptions, useDailyGoal } from './daily-goal'
 /** Today's answers against the learner's own goal. */
 export function DailyGoal({ done }: { done: number }) {
   const { t } = useTranslation()
-  const [goal, setGoal] = useDailyGoal()
+  const { error, goal, setGoal } = useDailyGoal()
   const reached = done >= goal
   return (
     <div className="daily-goal">
@@ -35,6 +35,7 @@ export function DailyGoal({ done }: { done: number }) {
           value={String(goal)}
         />
       </div>
+      {error && <p className="inline-error" role="alert">{error}</p>}
     </div>
   )
 }

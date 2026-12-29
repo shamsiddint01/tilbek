@@ -15,7 +15,7 @@ import type { GameLevel, GameWord } from './game-words'
 import './games.css'
 
 interface GameFrameProps {
-  game: 'pairs' | 'letters' | 'search'
+  game: 'pairs' | 'letters' | 'search' | 'listening'
   wordCount: number
   fits: (english: string) => boolean
   children: (words: GameWord[], playAgain: () => void) => ReactNode

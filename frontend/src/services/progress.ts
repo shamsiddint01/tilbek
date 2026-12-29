@@ -49,11 +49,31 @@ export interface ActivityDay {
   state: 'reviewed' | 'free' | 'missed' | 'none' | 'open'
 }
 
+export type BadgeKind = 'streak' | 'words' | 'answers'
+
+export interface Badge {
+  kind: BadgeKind
+  goal: number
+  /** Never more than the goal. */
+  value: number
+  /** Such as "2026-12-25", or null while it is not earned. */
+  earnedOn: string | null
+}
+
+export interface LearnerSettings {
+  /** Answers a day; null when never chosen. */
+  dailyGoal: number | null
+  /** From the level test; null when never taken. */
+  level: string | null
+}
+
 export interface ActivityResponse {
   currentStreak: number
   longestStreak: number
   /** From a Monday to today, one entry per day. */
   days: ActivityDay[]
+  /** Every badge, earned or not. */
+  badges: Badge[]
   forgotten: {
     wordId: number
     word: string
@@ -112,6 +132,18 @@ export function answerReview(
       timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
     },
   })
+}
+
+export function getLearnerSettings(signal?: AbortSignal): Promise<LearnerSettings> {
+  return requestJson('/v1/learning/settings', { signal })
+}
+
+/** Changes only what is given. */
+export function saveLearnerSettings(changes: {
+  dailyGoal?: number
+  level?: string
+}): Promise<LearnerSettings> {
+  return requestJson('/v1/learning/settings', { method: 'PATCH', body: changes })
 }
 
 export function deleteProgress(wordId: number): Promise<void> {

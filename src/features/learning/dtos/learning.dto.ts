@@ -1,6 +1,8 @@
 import { ApiProperty, ApiPropertyOptional, PartialType } from "@nestjs/swagger";
 import { Type } from "class-transformer";
 import {
+  IsEnum,
+  IsIn,
   IsInt,
   IsNotEmpty,
   IsOptional,
@@ -10,6 +12,9 @@ import {
   Min,
   MinLength,
 } from "class-validator";
+import { CefrLevel } from "../../../core/database/enums";
+
+export const dailyGoals = [5, 10, 20, 30];
 
 export class SaveProgressDto {
   @IsInt()
@@ -54,6 +59,18 @@ export class AnswerReviewDto {
   @MaxLength(64)
   @ApiPropertyOptional({ example: 'Asia/Samarkand', default: 'UTC' })
   timeZone?: string;
+}
+
+export class LearnerSettingsDto {
+  @IsOptional()
+  @IsIn(dailyGoals)
+  @ApiPropertyOptional({ enum: dailyGoals, example: 10 })
+  dailyGoal?: number;
+
+  @IsOptional()
+  @IsEnum(CefrLevel)
+  @ApiPropertyOptional({ enum: CefrLevel, example: CefrLevel.a2 })
+  level?: CefrLevel;
 }
 
 export class CreateWordListCategoryDto {

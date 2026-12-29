@@ -1,31 +1,34 @@
-import { useState } from 'react'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { getAuthSession } from '../../services/auth-session'
+import { saveLearnerSettings } from '../../services/progress'
+import type { LearnerSettings } from '../../services/progress'
+import { useLearnerSettings } from './learner-settings'
 
 export const goalOptions = [5, 10, 20, 30]
 
-const storageKey = () => `blackpearl.daily-goal.${getAuthSession()?.username ?? ''}`
-
-function readGoal() {
+/** Goals were once kept in the browser. One chosen there counts until it is saved in the account. */
+function browserGoal() {
   try {
-    const goal = Number(window.localStorage.getItem(storageKey()))
-    return goalOptions.includes(goal) ? goal : goalOptions[0]
+    const key = `blackpearl.daily-goal.${getAuthSession()?.username ?? ''}`
+    const goal = Number(window.localStorage.getItem(key))
+    return goalOptions.includes(goal) ? goal : undefined
   } catch {
-    return goalOptions[0]
+    return undefined
   }
 }
 
-/** Answers a day. Kept in this browser, separately for each account. */
+/** Answers a day, saved in the learner's account. */
 export function useDailyGoal() {
-  const [goal, setGoal] = useState(readGoal)
-  return [
-    goal,
-    (next: number) => {
-      setGoal(next)
-      try {
-        window.localStorage.setItem(storageKey(), String(next))
-      } catch {
-        // Storage can be unavailable; the goal then lasts until reload.
-      }
-    },
-  ] as const
+  const queryClient = useQueryClient()
+  const { data } = useLearnerSettings()
+  const { error, mutate } = useMutation({
+    mutationFn: (dailyGoal: number) => saveLearnerSettings({ dailyGoal }),
+    onSuccess: (settings) =>
+      queryClient.setQueryData<LearnerSettings>(['learner-settings'], settings),
+  })
+  return {
+    goal: data?.dailyGoal ?? browserGoal() ?? goalOptions[0],
+    setGoal: mutate,
+    error: error?.message,
+  }
 }

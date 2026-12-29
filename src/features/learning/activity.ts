@@ -64,6 +64,8 @@ export function summarizeActivity(
   let started = false;
   let streak = 0;
   let longest = 0;
+  /** The day on which each longer streak was first reached; 1 day first. */
+  const streakRecords: number[] = [];
   for (let index = 0; index < length; index += 1) {
     waiting += change[index];
     const day = first + index;
@@ -76,7 +78,10 @@ export function summarizeActivity(
     if (state === 'reviewed') {
       started = true;
       streak += 1;
-      longest = Math.max(longest, streak);
+      if (streak > longest) {
+        longest = streak;
+        streakRecords.push(day);
+      }
     } else if (state === 'missed') {
       streak = 0;
     }
@@ -84,11 +89,16 @@ export function summarizeActivity(
       days.push({ day, reviews: total[index], correct: correct[index], state });
     }
   }
-  return { currentStreak: streak, longestStreak: longest, days };
+  return { currentStreak: streak, longestStreak: longest, streakRecords, days };
 }
 
 /** The Monday four weeks before this week, so that the page shows five weeks. */
 export function activityStart(today: number): number {
   // 1970-01-01 was a Thursday.
   return today - ((today + 3) % 7) - 28;
+}
+
+/** Such as "2026-12-25". */
+export function isoDate(day: number): string {
+  return new Date(day * 86_400_000).toISOString().slice(0, 10);
 }

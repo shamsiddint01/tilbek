@@ -5,6 +5,8 @@ export interface GameWord {
   id: number
   english: string
   translation: string
+  /** IPA, where the dictionary has it. */
+  pronunciation?: string | null
 }
 
 /** `mine`: the learner's own words, mixed with others of the same level while there are few. */
@@ -16,14 +18,14 @@ const fold = (value: string) => value.normalize('NFKC').trim().toLowerCase()
 /** No English word and no translation comes twice, or a round could have two right answers. */
 function distinct(items: WordSearchItem[], fits: (english: string) => boolean): GameWord[] {
   const seen = new Set<string>()
-  return items.flatMap(({ id, translations, value }) => {
+  return items.flatMap(({ id, pronunciation, translations, value }) => {
     const english = value.trim()
     const meanings = translations.map((translation) => fold(translation.value))
     if (!meanings[0] || !fits(english)) return []
     const keys = [`en ${fold(english)}`, ...meanings.map((meaning) => `uz ${meaning}`)]
     if (keys.some((key) => seen.has(key))) return []
     keys.forEach((key) => seen.add(key))
-    return [{ id, english, translation: translations[0].value.trim() }]
+    return [{ id, english, translation: translations[0].value.trim(), pronunciation }]
   })
 }
 

@@ -449,6 +449,20 @@
       "notFoundHint": "Vérifiez le code ou ouvrez une nouvelle partie.",
       "cannotJoin": "Vous n’avez pas pu rejoindre",
       "closed": "La partie a commencé ou est complète. Attendez la fin et réessayez."
+    },
+    "listening": {
+      "title": "Écoutez et trouvez",
+      "how": "Écoutez un mot anglais, puis choisissez-le ou écrivez-le.",
+      "mode": "Façon de répondre",
+      "choose": "Choisir",
+      "type": "Écrire",
+      "play": "Écouter le mot",
+      "slow": "Plus lentement",
+      "meaning": "Afficher le sens",
+      "label": "Le mot que vous entendez",
+      "check": "Vérifier",
+      "noVoice": "Vous n’entendez rien ? Montez le son et vérifiez que votre appareil a une voix anglaise.",
+      "given": "Votre réponse :"
     }
   },
   "habit": {
@@ -473,7 +487,8 @@
     "missedAdded": "Les mots sont dans votre révision du jour.",
     "snowOff": "Arrêter la neige",
     "snowOn": "Faire neiger",
-    "snowball": "Lancer une boule de neige"
+    "snowball": "Lancer une boule de neige",
+    "goalMet": "Objectif atteint"
   },
   "profile": {
     "title": "Mon profil",
@@ -554,7 +569,7 @@
     "levelsTitle": "Plus de 1 000 mots, de A1 à C2",
     "levelsLead": "Appuyez sur un niveau pour voir quelques-uns de ses mots.",
     "levels": "Niveaux",
-    "gamesTitle": "Quatre jeux et une course entre amis",
+    "gamesTitle": "Cinq jeux et une course entre amis",
     "friends": {
       "title": "Jouer entre amis",
       "text": "Ouvrez une partie et envoyez le code. Tout le monde reçoit les 10 mêmes mots, et les réponses justes et rapides gagnent.",
@@ -608,7 +623,7 @@
       },
       "phone": {
         "title": "Est-ce que ça marche sur un téléphone ?",
-        "text": "Oui. Le site s’ouvre dans le navigateur d’un téléphone, d’une tablette ou d’un ordinateur. Il n’y a rien à installer."
+        "text": "Oui. Le site s’ouvre dans le navigateur d’un téléphone, d’une tablette ou d’un ordinateur. Vous pouvez aussi l’installer et l’ouvrir comme une application."
       },
       "account": {
         "title": "Comment obtenir un compte ?",
@@ -671,5 +686,35 @@
       "entails": "Implique",
       "seeAlso": "Voir aussi"
     }
+  },
+  "badges": {
+    "title": "Badges",
+    "hint": "Vous les gagnez dans la révision du jour.",
+    "words": "Mots trouvés du premier coup",
+    "answers": "Réponses dans les révisions",
+    "earned": "Obtenu le {{date}}",
+    "progress": "{{value}} sur {{goal}}",
+    "new": "Nouveau badge du jour"
+  },
+  "levelTest": {
+    "title": "Trouvez votre niveau",
+    "intro": "Vous voyez un mot anglais et choisissez sa traduction. Les mots deviennent plus difficiles et le test s’arrête quand vous en manquez deux au même niveau. Il dure environ trois minutes.",
+    "safe": "Le test ne change ni vos mots ni vos statistiques.",
+    "start": "Commencer le test",
+    "dontKnow": "Je ne sais pas",
+    "count": "Niveau {{level}}, mot {{current}} sur {{total}}",
+    "result": "Commencez par {{level}}",
+    "resultHint": "C’est une estimation d’après les mots demandés. Vous pouvez choisir un autre niveau à tout moment.",
+    "passedAll": "Vous avez réussi tous les niveaux",
+    "choose": "Choisir des mots {{level}}",
+    "again": "Refaire le test",
+    "link": "Vous ne connaissez pas votre niveau ? Faites un petit test."
+  },
+  "install": {
+    "button": "Installer l’application",
+    "title": "Ajoutez BlackPearl à votre écran d’accueil",
+    "share": "Touchez le bouton Partager du navigateur.",
+    "add": "Choisissez « Sur l’écran d’accueil ».",
+    "confirm": "Touchez « Ajouter »."
   }
 }

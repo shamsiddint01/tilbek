@@ -443,6 +443,20 @@
       "notFoundHint": "Kodni tekshiring yoki yangi o‘yin oching.",
       "cannotJoin": "Qo‘shilib bo‘lmadi",
       "closed": "O‘yin boshlangan yoki joy qolmagan. O‘yin tugashini kutib, qayta kiring."
+    },
+    "listening": {
+      "title": "Eshitib top",
+      "how": "Inglizcha so‘zni eshiting, keyin uni tanlang yoki yozing.",
+      "mode": "Javob berish usuli",
+      "choose": "Tanlash",
+      "type": "Yozish",
+      "play": "So‘zni eshitish",
+      "slow": "Sekinroq",
+      "meaning": "Ma’nosini ko‘rsatish",
+      "label": "Eshitgan so‘zingiz",
+      "check": "Tekshirish",
+      "noVoice": "Hech narsa eshitilmayaptimi? Ovozni balandlating va qurilmangizda inglizcha ovoz borligini tekshiring.",
+      "given": "Sizning javobingiz:"
     }
   },
   "habit": {
@@ -466,7 +480,8 @@
     "missedAdded": "So‘zlar kunlik takrorlashga qo‘shildi.",
     "snowOff": "Qorni to‘xtatish",
     "snowOn": "Qor yog‘dirish",
-    "snowball": "Qor otish"
+    "snowball": "Qor otish",
+    "goalMet": "Maqsad bajarildi"
   },
   "profile": {
     "title": "Mening profilim",
@@ -544,7 +559,7 @@
     "levelsTitle": "A1 dan C2 gacha mingdan ortiq so‘z",
     "levelsLead": "Darajani bosing va unda uchraydigan so‘zlarni ko‘ring.",
     "levels": "Darajalar",
-    "gamesTitle": "To‘rtta o‘yin va do‘stlar bilan poyga",
+    "gamesTitle": "Beshta o‘yin va do‘stlar bilan poyga",
     "friends": {
       "title": "Do‘stlar bilan o‘ynang",
       "text": "O‘yin oching va kodni yuboring. Hammaga bir xil 10 ta so‘z beriladi, to‘g‘ri va tez javob bergan yutadi.",
@@ -598,7 +613,7 @@
       },
       "phone": {
         "title": "Telefonda ishlaydimi?",
-        "text": "Ha. Sayt telefon, planshet va kompyuter brauzerida ochiladi. Hech narsa o‘rnatish kerak emas."
+        "text": "Ha. Sayt telefon, planshet va kompyuter brauzerida ochiladi. Uni o‘rnatib, ilova kabi ochish ham mumkin."
       },
       "account": {
         "title": "Hisobni qanday olaman?",
@@ -660,5 +675,35 @@
       "entails": "Nimani anglatadi",
       "seeAlso": "Yana qarang"
     }
+  },
+  "badges": {
+    "title": "Nishonlar",
+    "hint": "Ular kunlik takrorlashda beriladi.",
+    "words": "Birinchi urinishda topilgan so‘zlar",
+    "answers": "Takrorlashdagi javoblar",
+    "earned": "Olingan sana: {{date}}",
+    "progress": "{{value}} / {{goal}}",
+    "new": "Bugungi yangi nishon"
+  },
+  "levelTest": {
+    "title": "Darajangizni aniqlang",
+    "intro": "Inglizcha so‘zni ko‘rasiz va tarjimasini tanlaysiz. So‘zlar borgan sari qiyinlashadi, bitta darajada ikkita so‘zni topmasangiz, test tugaydi. Bu uch daqiqacha vaqt oladi.",
+    "safe": "Test so‘zlaringizni ham, statistikangizni ham o‘zgartirmaydi.",
+    "start": "Testni boshlash",
+    "dontKnow": "Bilmayman",
+    "count": "{{level}} darajasi, {{total}} ta so‘zdan {{current}}-so‘z",
+    "result": "{{level}} darajasidan boshlang",
+    "resultHint": "Bu so‘ralgan so‘zlarga asoslangan taxminiy natija. Istalgan payt boshqa darajani tanlashingiz mumkin.",
+    "passedAll": "Barcha darajalardan o‘tdingiz",
+    "choose": "{{level}} so‘zlarini tanlash",
+    "again": "Testni qayta topshirish",
+    "link": "Darajangizni bilmaysizmi? Qisqa testdan o‘ting."
+  },
+  "install": {
+    "button": "Ilovani o‘rnatish",
+    "title": "BlackPearl’ni bosh ekranga qo‘shing",
+    "share": "Brauzerdagi “Ulashish” tugmasini bosing.",
+    "add": "“Bosh ekranga qo‘shish” (Add to Home Screen) bandini tanlang.",
+    "confirm": "“Qo‘shish” (Add) tugmasini bosing."
   }
 }

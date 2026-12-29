@@ -450,6 +450,20 @@
       "notFoundHint": "Revisa el código o abre una partida nueva.",
       "cannotJoin": "No has podido unirte",
       "closed": "La partida ya empezó o está llena. Espera a que termine e inténtalo de nuevo."
+    },
+    "listening": {
+      "title": "Escucha y encuentra",
+      "how": "Escucha una palabra en inglés y luego elígela o escríbela.",
+      "mode": "Cómo responder",
+      "choose": "Elegir",
+      "type": "Escribir",
+      "play": "Escuchar la palabra",
+      "slow": "Más despacio",
+      "meaning": "Mostrar el significado",
+      "label": "La palabra que oyes",
+      "check": "Comprobar",
+      "noVoice": "¿No oyes nada? Sube el volumen y comprueba que tu dispositivo tiene una voz en inglés.",
+      "given": "Tu respuesta:"
     }
   },
   "habit": {
@@ -474,7 +488,8 @@
     "missedAdded": "Las palabras están en tu repaso diario.",
     "snowOff": "Parar la nieve",
     "snowOn": "Que nieve",
-    "snowball": "Lanzar una bola de nieve"
+    "snowball": "Lanzar una bola de nieve",
+    "goalMet": "Objetivo cumplido"
   },
   "profile": {
     "title": "Mi perfil",
@@ -555,7 +570,7 @@
     "levelsTitle": "Más de 1000 palabras, de A1 a C2",
     "levelsLead": "Pulsa un nivel para ver algunas de sus palabras.",
     "levels": "Niveles",
-    "gamesTitle": "Cuatro juegos y una carrera con amigos",
+    "gamesTitle": "Cinco juegos y una carrera con amigos",
     "friends": {
       "title": "Juega con amigos",
       "text": "Abre una partida y envía el código. Todos reciben las mismas 10 palabras, y ganan las respuestas correctas y rápidas.",
@@ -609,7 +624,7 @@
       },
       "phone": {
         "title": "¿Funciona en el móvil?",
-        "text": "Sí. El sitio se abre en el navegador del móvil, la tableta o el ordenador. No hay que instalar nada."
+        "text": "Sí. El sitio se abre en el navegador del móvil, la tableta o el ordenador. También puedes instalarlo y abrirlo como una aplicación."
       },
       "account": {
         "title": "¿Cómo consigo una cuenta?",
@@ -672,5 +687,35 @@
       "entails": "Implica",
       "seeAlso": "Ver también"
     }
+  },
+  "badges": {
+    "title": "Insignias",
+    "hint": "Se ganan en el repaso diario.",
+    "words": "Palabras encontradas al primer intento",
+    "answers": "Respuestas en los repasos",
+    "earned": "Conseguida el {{date}}",
+    "progress": "{{value}} de {{goal}}",
+    "new": "Nueva insignia de hoy"
+  },
+  "levelTest": {
+    "title": "Descubre tu nivel",
+    "intro": "Ves una palabra en inglés y eliges su traducción. Las palabras son cada vez más difíciles y la prueba termina cuando fallas dos en un mismo nivel. Dura unos tres minutos.",
+    "safe": "La prueba no cambia tus palabras ni tus estadísticas.",
+    "start": "Empezar la prueba",
+    "dontKnow": "No lo sé",
+    "count": "Nivel {{level}}, palabra {{current}} de {{total}}",
+    "result": "Empieza por {{level}}",
+    "resultHint": "Es una estimación a partir de las palabras preguntadas. Puedes elegir otro nivel cuando quieras.",
+    "passedAll": "Has superado todos los niveles",
+    "choose": "Elegir palabras de {{level}}",
+    "again": "Repetir la prueba",
+    "link": "¿No sabes tu nivel? Haz una prueba corta."
+  },
+  "install": {
+    "button": "Instalar la aplicación",
+    "title": "Añade BlackPearl a la pantalla de inicio",
+    "share": "Pulsa el botón Compartir del navegador.",
+    "add": "Elige “Añadir a pantalla de inicio”.",
+    "confirm": "Pulsa “Añadir”."
   }
 }

@@ -37,6 +37,7 @@ import { ThemeToggle } from '../../theme/ThemeToggle'
 import { pageName } from '../../app/router/page-turn'
 import { SnowToggle } from '../snow/SnowToggle'
 import { Select } from '../ui/Select'
+import { InstallApp } from './InstallApp'
 import { Announcement } from './Announcement'
 
 type NavigationKey =
@@ -198,7 +199,7 @@ export function AppLayout() {
             </NavLink>
           ))}
         </nav>
-
+        <InstallApp />
       </aside>
 
       <div className="app-main">

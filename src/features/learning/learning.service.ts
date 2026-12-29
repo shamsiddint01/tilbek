@@ -8,6 +8,7 @@ import { LearningStatus } from '../../core/database/enums';
 import { handleDatabaseError } from '../../core/database/database-error';
 import { Word } from '../dictionary/entities/word.entity';
 import { UserWordProgress } from './entities/user-word-progress.entity';
+import { LearnerSettings } from './entities/learner-settings.entity';
 import { WordList } from './entities/word-list.entity';
 import { WordListCategory } from './entities/word-list-category.entity';
 import { WordListItem } from './entities/word-list-item.entity';
@@ -15,6 +16,7 @@ import {
   AddWordListItemDto,
   CreateWordListCategoryDto,
   CreateWordListDto,
+  LearnerSettingsDto,
   UpdateWordListCategoryDto,
   UpdateWordListDto,
   UpdateWordListItemDto,
@@ -67,6 +69,26 @@ export class LearningService {
       throw new NotFoundException('Progress record does not exist.');
     }
     await repository.remove(progress);
+  }
+
+  /** Null where the learner has not chosen yet. */
+  async getSettings(userId: number) {
+    const row = await this.dataSource.getRepository(LearnerSettings).findOneBy({ userId });
+    return { dailyGoal: row?.dailyGoal ?? null, level: row?.level ?? null };
+  }
+
+  /** Changes only what is given; the rest stays. */
+  async saveSettings(userId: number, { dailyGoal, level }: LearnerSettingsDto) {
+    const changes = {
+      ...(dailyGoal != null && { dailyGoal }),
+      ...(level != null && { level }),
+    };
+    if (Object.keys(changes).length > 0) {
+      await this.dataSource
+        .getRepository(LearnerSettings)
+        .upsert({ userId, ...changes }, ['userId']);
+    }
+    return this.getSettings(userId);
   }
 
   async listCategories(userId: number) {

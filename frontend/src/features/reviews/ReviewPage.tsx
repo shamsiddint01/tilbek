@@ -19,6 +19,7 @@ import { answerReview, getActivity } from '../../services/progress'
 import type { ReviewItem, ReviewQueue } from '../../services/progress'
 import { Atlas } from '../../theme/Atlas'
 import { DailyGoal } from '../dashboard/DailyGoal'
+import { NewBadges } from '../progress/Badges'
 import { canReview, daysUntil, useInDays, useReviews } from './use-reviews'
 
 export function ReviewPage() {
@@ -293,7 +294,7 @@ function Result({ answers, items, onContinue, remaining }: ResultProps) {
     queryKey: ['learning-activity'],
     queryFn: ({ signal }) => getActivity(signal),
   })
-  const today = activity.isFetching ? undefined : activity.data?.days.at(-1)?.reviews
+  const today = activity.isFetching ? undefined : activity.data?.days.at(-1)
   return (
     <GlassCard className="review-result">
       <div aria-hidden="true" className="review-result__cloth">
@@ -310,7 +311,8 @@ function Result({ answers, items, onContinue, remaining }: ResultProps) {
           <h2>{t('review.result', { known: items.length - missed.length, total: items.length })}</h2>
           <p>{t(missed.length > 0 ? 'atlas.clothNote' : 'atlas.clothFull')}</p>
         </div>
-        {today !== undefined && <DailyGoal done={today} />}
+        {today && <DailyGoal done={today.reviews} />}
+        {today && <NewBadges badges={activity.data?.badges ?? []} today={today.date} />}
         {missed.length > 0 && (
           <div>
             <h3>{t('review.missed')}</h3>

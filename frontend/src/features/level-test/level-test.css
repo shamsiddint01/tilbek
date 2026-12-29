@@ -1,0 +1,105 @@
+.level-test {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  align-items: end;
+  padding: clamp(22px, 4vw, 56px);
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 72px);
+}
+
+.level-test__intro,
+.level-test__ask {
+  display: grid;
+  align-self: center;
+  justify-items: start;
+  gap: 18px;
+}
+
+.level-test h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(50px, 7vw, 100px);
+  font-weight: 850;
+  letter-spacing: -0.01em;
+  line-height: 0.92;
+  overflow-wrap: anywhere;
+}
+
+.level-test__intro p,
+.level-test__ask > p {
+  max-width: 54ch;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 18px;
+}
+
+.level-test__ask .quiz-answers {
+  width: 100%;
+}
+
+/* One stair for each level, climbed from the start of the line. */
+.level-steps {
+  display: grid;
+  height: clamp(220px, 34vh, 380px);
+  align-items: end;
+  margin: 0;
+  padding: 0;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  list-style: none;
+}
+
+.level-steps li {
+  display: grid;
+  height: calc(var(--step) / 6 * 100%);
+  min-height: 46px;
+  align-content: start;
+  justify-items: center;
+  padding-top: 10px;
+  border-radius: 6px 6px 0 0;
+  background: var(--color-surface-strong);
+  color: var(--color-text-muted);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  transition: background 240ms ease;
+}
+
+.level-steps span {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+}
+
+.level-steps .is-passed {
+  background: #0a7d55;
+  color: #fff;
+}
+
+.level-steps .is-open {
+  background: var(--color-text);
+  color: var(--color-surface);
+}
+
+@media (max-width: 860px) {
+  .level-test {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The question stays in view without scrolling. */
+  .level-steps {
+    height: 120px;
+  }
+
+  .level-steps li {
+    min-height: 34px;
+    padding-top: 6px;
+    font-size: 18px;
+  }
+
+  .level-steps li:first-child svg {
+    display: none;
+  }
+}

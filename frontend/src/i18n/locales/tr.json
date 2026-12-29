@@ -443,6 +443,20 @@
       "notFoundHint": "Kodu kontrol edin veya yeni bir oyun açın.",
       "cannotJoin": "Katılamadınız",
       "closed": "Oyun başladı veya dolu. Bitmesini bekleyip tekrar deneyin."
+    },
+    "listening": {
+      "title": "Dinle ve bul",
+      "how": "İngilizce bir kelime dinleyin, sonra onu seçin veya yazın.",
+      "mode": "Cevaplama şekli",
+      "choose": "Seç",
+      "type": "Yaz",
+      "play": "Kelimeyi dinle",
+      "slow": "Daha yavaş",
+      "meaning": "Anlamını göster",
+      "label": "Duyduğunuz kelime",
+      "check": "Kontrol et",
+      "noVoice": "Hiçbir şey duymuyor musunuz? Sesi açın ve cihazınızda İngilizce ses olup olmadığına bakın.",
+      "given": "Cevabınız:"
     }
   },
   "habit": {
@@ -466,7 +480,8 @@
     "missedAdded": "Kelimeler günlük tekrarınızda.",
     "snowOff": "Karı durdur",
     "snowOn": "Kar yağdır",
-    "snowball": "Kartopu at"
+    "snowball": "Kartopu at",
+    "goalMet": "Hedefe ulaşıldı"
   },
   "profile": {
     "title": "Profilim",
@@ -544,7 +559,7 @@
     "levelsTitle": "A1’den C2’ye 1.000’den fazla kelime",
     "levelsLead": "Kelimelerinden bazılarını görmek için bir seviyeye basın.",
     "levels": "Seviyeler",
-    "gamesTitle": "Dört oyun ve arkadaşlarla bir yarış",
+    "gamesTitle": "Beş oyun ve arkadaşlarla bir yarış",
     "friends": {
       "title": "Arkadaşlarla oyna",
       "text": "Bir oyun açıp kodu gönderin. Herkese aynı 10 kelime gelir; doğru ve hızlı yanıtlar kazanır.",
@@ -598,7 +613,7 @@
       },
       "phone": {
         "title": "Telefonda çalışır mı?",
-        "text": "Evet. Site telefon, tablet veya bilgisayar tarayıcısında açılır. Bir şey yüklemeniz gerekmez."
+        "text": "Evet. Site telefon, tablet veya bilgisayar tarayıcısında açılır. Dilerseniz yükleyip bir uygulama gibi de açabilirsiniz."
       },
       "account": {
         "title": "Nasıl hesap alırım?",
@@ -660,5 +675,35 @@
       "entails": "Gerektirdiği",
       "seeAlso": "Ayrıca bakın"
     }
+  },
+  "badges": {
+    "title": "Rozetler",
+    "hint": "Bunları günlük tekrarda kazanırsınız.",
+    "words": "İlk denemede bulunan kelimeler",
+    "answers": "Tekrarlardaki cevaplar",
+    "earned": "Kazanıldı: {{date}}",
+    "progress": "{{value}} / {{goal}}",
+    "new": "Bugünün yeni rozeti"
+  },
+  "levelTest": {
+    "title": "Seviyenizi bulun",
+    "intro": "İngilizce bir kelime görür ve çevirisini seçersiniz. Kelimeler gittikçe zorlaşır, aynı seviyede iki kelimeyi bilemediğinizde test biter. Yaklaşık üç dakika sürer.",
+    "safe": "Test kelimelerinizi de istatistiklerinizi de değiştirmez.",
+    "start": "Testi başlat",
+    "dontKnow": "Bilmiyorum",
+    "count": "{{level}} seviyesi, kelime {{current}} / {{total}}",
+    "result": "{{level}} ile başlayın",
+    "resultHint": "Bu, sorulan kelimelere dayanan bir tahmindir. İstediğiniz zaman başka bir seviye seçebilirsiniz.",
+    "passedAll": "Bütün seviyeleri geçtiniz",
+    "choose": "{{level}} kelimelerini seç",
+    "again": "Testi yeniden çöz",
+    "link": "Seviyenizden emin değil misiniz? Kısa bir test çözün."
+  },
+  "install": {
+    "button": "Uygulamayı yükle",
+    "title": "BlackPearl’ü ana ekranınıza ekleyin",
+    "share": "Tarayıcıdaki Paylaş düğmesine basın.",
+    "add": "“Ana Ekrana Ekle”yi seçin.",
+    "confirm": "“Ekle”ye basın."
   }
 }

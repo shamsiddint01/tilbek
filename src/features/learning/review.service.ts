@@ -8,8 +8,9 @@ import { LearningStatus } from '../../core/database/enums';
 import { Word } from '../dictionary/entities/word.entity';
 import { UserWordProgress } from './entities/user-word-progress.entity';
 import { WordReview } from './entities/word-review.entity';
-import { activityStart, summarizeActivity } from './activity';
+import { activityStart, isoDate, summarizeActivity } from './activity';
 import type { ReviewedWord } from './activity';
+import { listBadges } from './badges';
 import { isTranslation, reviewChoices } from './review-choices';
 import { nextReview } from './review-schedule';
 
@@ -181,7 +182,7 @@ export class ReviewService {
         [userId, timeZone, from],
       ),
     ]);
-    const summary = summarizeActivity(
+    const { streakRecords, ...summary } = summarizeActivity(
       reviews,
       new Set(stopped.map((row) => row.word_id)),
       from,
@@ -189,9 +190,10 @@ export class ReviewService {
     );
     return {
       ...summary,
-      days: summary.days.map(({ day, ...rest }) => ({
-        date: new Date(day * 86_400_000).toISOString().slice(0, 10),
-        ...rest,
+      days: summary.days.map(({ day, ...rest }) => ({ date: isoDate(day), ...rest })),
+      badges: listBadges(reviews, streakRecords).map((badge) => ({
+        ...badge,
+        earnedOn: badge.earnedOn === null ? null : isoDate(badge.earnedOn),
       })),
       forgotten,
     };

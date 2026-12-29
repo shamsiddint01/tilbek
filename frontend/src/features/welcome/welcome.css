@@ -622,7 +622,7 @@
 .table {
   display: grid;
   margin-top: clamp(40px, 7vh, 72px);
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 18px;
 }
 
@@ -630,6 +630,10 @@
   height: clamp(200px, 21vw, 300px);
   border-radius: 20px;
   background: #2b2b2b;
+}
+
+.table .solo-games__picture > :not(svg) {
+  zoom: 0.8;
 }
 
 .race {
@@ -868,6 +872,10 @@
     gap: 12px;
   }
 
+  .table > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
   .welcome__end img {
     top: auto;
     inset-inline-end: -30vw;
@@ -930,7 +938,7 @@
     border-radius: 14px;
   }
 
-  .table .solo-games__picture > * {
+  .table .solo-games__picture > :not(svg) {
     zoom: 0.62;
   }
 

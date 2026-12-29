@@ -4,6 +4,7 @@ import { isTranslation, reviewChoices } from '../../../src/features/learning/rev
 import { nextInterval } from '../../../src/features/learning/review-intervals'
 import { getAuthSession } from './auth-session'
 import { addDemoReview, demoActivity } from './demo-activity'
+import type { LearnerSettings } from './progress'
 import type {
   WordDetailsResponse,
   WordRelation,
@@ -658,6 +659,8 @@ let progress: DemoProgress[] = demoStatuses.map((item) => ({
   nextReviewAt: null,
 }))
 
+const learnerSettings = new Map<number, LearnerSettings>()
+
 let gameScores: DemoGameScore[] | null = null
 let nextGameScoreId = 1
 
@@ -892,6 +895,9 @@ export async function handleDemoRequest(
         withWord(progress.filter((item) => item.userId === activeUserId())),
       )
     }
+    if (path === 'v1/learning/settings') {
+      return response(learnerSettings.get(activeUserId()) ?? { dailyGoal: null, level: null })
+    }
     if (path === 'v1/learning/activity') {
       const userId = activeUserId()
       const tracked = progress.filter((item) => item.userId === userId)
@@ -981,6 +987,17 @@ export async function handleDemoRequest(
       },
       201,
     )
+  }
+
+  if (path === 'v1/learning/settings' && method === 'PATCH') {
+    const settings = {
+      dailyGoal: null,
+      level: null,
+      ...learnerSettings.get(activeUserId()),
+      ...(payload as Partial<LearnerSettings>),
+    }
+    learnerSettings.set(activeUserId(), settings)
+    return response(settings)
   }
 
   if (path === 'v1/learning/progress' && method === 'POST') {

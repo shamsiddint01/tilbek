@@ -16,9 +16,11 @@ import './styles/pages.css'
 import './styles/palette.css'
 import './styles/scripts.css'
 import { startTheme } from './theme/theme'
+import { startInstall } from './lib/install'
 import App from './App'
 
 startTheme()
+startInstall()
 
 void localeReady.then(() => {
   createRoot(document.getElementById('root')!).render(
