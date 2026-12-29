@@ -31,6 +31,7 @@ import { Pronunciation } from './entities/pronunciation.entity';
 import { Translation } from './entities/translation.entity';
 import { Word } from './entities/word.entity';
 import { WordSearchQueryDto } from './dtos/dictionary.dto';
+import { wordPartQueries } from './word-parts';
 
 const defaultPageSize = 20;
 
@@ -147,6 +148,8 @@ export class DictionaryService {
         { cefrLevel: query.cefrLevel },
       );
     }
+
+    if (query.missing) filtered.andWhere(`NOT EXISTS (${wordPartQueries[query.missing]})`);
 
     if (query.progress) {
       filtered.andWhere(

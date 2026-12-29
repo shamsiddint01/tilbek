@@ -3,6 +3,7 @@ import { AccessService } from '../src/features/admin/access.service';
 import { AdminPolicyService } from '../src/features/admin/admin-policy.service';
 import { AuditLogService } from '../src/features/admin/audit-log.service';
 import { DEFAULT_SETTINGS } from '../src/features/admin/dtos/settings.dto';
+import { LoginLockService } from '../src/features/admin/login-lock.service';
 import { SettingsService } from '../src/features/admin/settings.service';
 import type { AuthenticatedRequest } from '../src/features/admin/request-context';
 
@@ -28,7 +29,6 @@ export function fakeServices(
   const policy = new AdminPolicyService(access);
   const audit = {
     record: jest.fn().mockResolvedValue(undefined),
-    countFailedLogins: jest.fn().mockResolvedValue(0),
   };
   const settings = {
     get: jest.fn(async (section: keyof typeof DEFAULT_SETTINGS) => ({
@@ -36,7 +36,14 @@ export function fakeServices(
       ...settingsPatch[section],
     })),
   };
+  const loginLock = {
+    getLock: jest.fn().mockResolvedValue(null),
+    recordBlocked: jest.fn().mockResolvedValue(undefined),
+    inTurn: jest.fn((_login: string, attempt: () => Promise<unknown>) => attempt()),
+  };
   return {
+    loginLock,
+    loginLockService: loginLock as unknown as LoginLockService,
     cache,
     access,
     policy,

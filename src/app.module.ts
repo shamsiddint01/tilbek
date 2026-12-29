@@ -34,7 +34,8 @@ import { HealthController } from './core/online/health.controller';
     }),
     CacheModule.register({
       isGlobal: true,
-      ttl: 1000 * 60 * 30, // 30 minutes
+      // Access rights are cached; a change made outside the server counts within this time.
+      ttl: 60_000,
     }),
     // Its guard is used only for sign-in and sign-up; RequestLimitGuard covers every route.
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 30 }]),

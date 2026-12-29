@@ -1,5 +1,5 @@
 import { Role } from '../auth/entities/role.entity';
-import { sanitizeMetadata } from './audit-log.service';
+import { csvCell, sanitizeMetadata } from './audit-log.service';
 import { SystemSetting } from './entities/system-setting.entity';
 import { SettingsService } from './settings.service';
 
@@ -17,6 +17,16 @@ describe('sanitizeMetadata', () => {
     const change = { minPasswordLength: { from: 8, to: 12 } };
     expect(sanitizeMetadata(change)).toEqual(change);
   });
+});
+
+describe('csvCell', () => {
+  it.each([
+    ['ada', '"ada"'],
+    ['say "hi"', '"say ""hi"""'],
+    ['=HYPERLINK("x")', '"\'=HYPERLINK(""x"")"'],
+    [' +1', '"\' +1"'],
+    [null, ''],
+  ])('writes %j safely', (value, expected) => expect(csvCell(value)).toBe(expected));
 });
 
 describe('SettingsService', () => {

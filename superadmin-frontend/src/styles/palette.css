@@ -1,5 +1,5 @@
-/* All colours of the superadmin site: black and white like the learner site.
-   Loaded last. To change the look, change only this file. */
+/* All colours of the admin site, the same as on the learner site.
+   To change the look, change only this file. */
 :root {
   --indigo-ink: #111111;
   --color-page: #ffffff;
@@ -13,17 +13,20 @@
   --color-accent-strong: #3a3a3a;
   --color-danger: #b8143a;
   --color-mastered: #0a7d55;
+  --color-learning: #f59a00;
   --color-warning: #8a5200;
+  --color-new: #9a9a9a;
   --color-mark: #dcdcdc;
-  --side: #111111;
-  --side-text: #d0d0d0;
-  --side-active: #ffffff;
-  --side-active-text: #111111;
+  --side: #ffffff;
+  --side-text: #4a4a4a;
+  --side-active: #111111;
+  --silk-saffron: #dedede;
   --shadow-rgb: 0 0 0;
   --shadow-float: 0 18px 44px rgb(0 0 0 / 0.2);
 }
 
 :root[data-theme="dark"] {
+  --indigo-ink: #07313a;
   --color-page: #101214;
   --color-surface: #1b1f22;
   --color-surface-strong: #2a3034;
@@ -37,15 +40,12 @@
   --color-on-accent: #07313a;
   --color-danger: #ff8f9f;
   --color-mastered: #3fd29a;
+  --color-learning: #ffc52e;
   --color-warning: #ffd667;
+  --color-new: #5f9aa5;
   --color-mark: #6a5218;
-  --side: #08090a;
-  --side-active: #ffc52e;
-  --side-active-text: #07313a;
-}
-
-.nav-link--active,
-.nav-link--active:hover,
-.nav-link--active svg {
-  color: var(--side-active-text);
+  --side: #101214;
+  --side-text: #a9d3d0;
+  --side-active: #0f474f;
+  --silk-saffron: #ffc52e;
 }

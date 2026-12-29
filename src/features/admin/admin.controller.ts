@@ -3,6 +3,7 @@ import {
   Controller,
   Delete,
   Get,
+  Header,
   HttpCode,
   Param,
   ParseIntPipe,
@@ -50,6 +51,23 @@ import {
   UserRolesDto,
   UserStatusDto,
 } from './dtos/admin-user.dto';
+import { InsightsService } from './insights.service';
+
+function toAuditFilters(query: AuditLogQueryDto) {
+  return {
+    search: query.search,
+    action: query.action,
+    actorId: query.actorId,
+    targetType: query.targetType,
+    targetId: query.targetId,
+    success: query.success === undefined ? undefined : query.success === 'true',
+    from: query.from ? new Date(query.from) : undefined,
+    // A bare date means "through the end of that day".
+    to: query.to
+      ? new Date(/^\d{4}-\d{2}-\d{2}$/.test(query.to) ? `${query.to}T23:59:59.999Z` : query.to)
+      : undefined,
+  };
+}
 
 @Controller('v1/admin')
 @ApiTags('Admin')
@@ -65,6 +83,7 @@ export class AdminController {
     private readonly policy: AdminPolicyService,
     private readonly audit: AuditLogService,
     private readonly settings: SettingsService,
+    private readonly insights: InsightsService,
   ) {}
 
   @Get('me')
@@ -84,6 +103,20 @@ export class AdminController {
   @ApiOperation({ summary: 'Super Admin boshqaruv paneli statistikasi' })
   getOverview() {
     return this.overview.getOverview();
+  }
+
+  @Get('learning')
+  @Requires('admin-panel:view')
+  @ApiOperation({ summary: 'O‘rganish statistikasi va to‘ldirilmagan so‘zlar' })
+  getLearning() {
+    return this.insights.getLearning();
+  }
+
+  @Get('security')
+  @Requires('admin:manage')
+  @ApiOperation({ summary: 'Bloklangan akkauntlar va shubhali kirishlar (Super Admin)' })
+  getSecurity() {
+    return this.insights.getSecurity();
   }
 
   @Get('users')
@@ -127,6 +160,22 @@ export class AdminController {
     @Req() request: AuthenticatedRequest,
   ) {
     return this.users.setStatus(id, payload.status, payload.reason, getRequestContext(request));
+  }
+
+  @Post('users/:id/sign-out')
+  @Requires('user:update-status')
+  @HttpCode(204)
+  @ApiOperation({ summary: 'Foydalanuvchini barcha qurilmalardan chiqarish' })
+  signOutEverywhere(@Param('id', ParseIntPipe) id: number, @Req() request: AuthenticatedRequest) {
+    return this.users.signOutEverywhere(id, getRequestContext(request));
+  }
+
+  @Post('users/:id/unlock')
+  @Requires('user:update-status')
+  @HttpCode(204)
+  @ApiOperation({ summary: 'Ko‘p xato urinishdan keyingi qulfni ochish' })
+  unlock(@Param('id', ParseIntPipe) id: number, @Req() request: AuthenticatedRequest) {
+    return this.users.unlock(id, getRequestContext(request));
   }
 
   @Put('users/:id/roles')
@@ -208,21 +257,17 @@ export class AdminController {
   @ApiOperation({ summary: 'Audit jurnali' })
   async listAuditLogs(@Query() query: AuditLogQueryDto) {
     const pageSize = query.pageSize ?? (await this.settings.get('platform')).defaultPageSize;
-    return this.audit.list({
-      search: query.search,
-      action: query.action,
-      actorId: query.actorId,
-      targetType: query.targetType,
-      targetId: query.targetId,
-      success: query.success === undefined ? undefined : query.success === 'true',
-      from: query.from ? new Date(query.from) : undefined,
-      // A bare date means "through the end of that day".
-      to: query.to
-        ? new Date(/^\d{4}-\d{2}-\d{2}$/.test(query.to) ? `${query.to}T23:59:59.999Z` : query.to)
-        : undefined,
-      page: query.page ?? 1,
-      pageSize,
-    });
+    return this.audit.list({ ...toAuditFilters(query), page: query.page ?? 1, pageSize });
+  }
+
+  @Get('audit-logs/export')
+  @Requires('audit-log:get-all', 'admin:manage')
+  @Header('Content-Type', 'text/csv; charset=utf-8')
+  @ApiOperation({ summary: 'Audit jurnalini CSV qilib yuklab olish (Super Admin)' })
+  async exportAuditLogs(@Query() query: AuditLogQueryDto, @Req() request: AuthenticatedRequest) {
+    const csv = await this.audit.exportCsv(toAuditFilters(query));
+    await this.audit.record({ action: AuditAction.auditExport, context: getRequestContext(request) });
+    return csv;
   }
 
   @Get('audit-logs/actions')

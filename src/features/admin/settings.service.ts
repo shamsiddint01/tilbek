@@ -105,7 +105,7 @@ export class SettingsService {
 
   /** Settings safe to show before sign-in. */
   async getPublic() {
-    const { general, platform, registration } = await this.getAll();
+    const { announcement, general, platform, registration } = await this.getAll();
     return {
       appName: general.appName,
       supportEmail: general.supportEmail,
@@ -114,6 +114,7 @@ export class SettingsService {
       maintenanceMessage: platform.maintenanceMessage,
       registrationEnabled: registration.enabled,
       requireApproval: registration.requireApproval,
+      announcement: announcement.enabled ? announcement.message.trim() : '',
     };
   }
 

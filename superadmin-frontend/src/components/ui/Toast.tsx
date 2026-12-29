@@ -1,4 +1,6 @@
 import { CheckCircle2, Info, TriangleAlert, X } from 'lucide-react'
+import { AnimatePresence } from 'motion/react'
+import * as m from 'motion/react-m'
 import { useCallback, useMemo, useRef, useState } from 'react'
 import type { PropsWithChildren } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -46,27 +48,34 @@ export function ToastProvider({ children }: PropsWithChildren) {
     <ToastContext.Provider value={api}>
       {children}
       <div aria-live="polite" className="toast-region" role="region" aria-label={t('common.notifications')}>
-        {toasts.map((toast) => {
-          const Icon = icons[toast.tone]
-          return (
-            <div
-              className={`toast toast--${toast.tone}`}
-              key={toast.id}
-              role={toast.tone === 'error' ? 'alert' : 'status'}
-            >
-              <Icon aria-hidden="true" size={18} />
-              <p>{toast.message}</p>
-              <button
-                aria-label={t('common.close')}
-                className="toast__close"
-                onClick={() => dismiss(toast.id)}
-                type="button"
+        <AnimatePresence initial={false} mode="popLayout">
+          {toasts.map((toast) => {
+            const Icon = icons[toast.tone]
+            return (
+              <m.div
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                className={`toast toast--${toast.tone}`}
+                exit={{ opacity: 0, scale: 0.92, transition: { duration: 0.16 } }}
+                initial={{ opacity: 0, scale: 0.92, y: 24 }}
+                key={toast.id}
+                layout="position"
+                role={toast.tone === 'error' ? 'alert' : 'status'}
+                transition={{ damping: 28, stiffness: 380, type: 'spring' }}
               >
-                <X aria-hidden="true" size={15} />
-              </button>
-            </div>
-          )
-        })}
+                <Icon aria-hidden="true" size={18} />
+                <p>{toast.message}</p>
+                <button
+                  aria-label={t('common.close')}
+                  className="toast__close"
+                  onClick={() => dismiss(toast.id)}
+                  type="button"
+                >
+                  <X aria-hidden="true" size={15} />
+                </button>
+              </m.div>
+            )
+          })}
+        </AnimatePresence>
       </div>
     </ToastContext.Provider>
   )

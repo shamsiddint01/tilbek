@@ -57,6 +57,15 @@ export function sanitizeMetadata(value: unknown, depth = 0): unknown {
   return value;
 }
 
+const EXPORT_LIMIT = 10_000;
+
+/** Quotes a value. Names come from strangers, so none may start a formula. */
+export function csvCell(value: string | null): string {
+  if (value === null) return '';
+  const safe = /^\s*[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+  return `"${safe.replaceAll('"', '""')}"`;
+}
+
 @Injectable()
 export class AuditLogService {
   private readonly logger = new Logger(AuditLogService.name);
@@ -112,6 +121,24 @@ export class AuditLogService {
     return { items, total, page: query.page, pageSize: query.pageSize };
   }
 
+  /** The same entries as a table for Excel, newest first. */
+  async exportCsv(query: Omit<AuditLogQuery, 'page' | 'pageSize'>): Promise<string> {
+    const { items } = await this.list({ ...query, page: 1, pageSize: EXPORT_LIMIT });
+    const rows = items.map((log) => [
+      log.createdAt.toISOString(),
+      log.actorUsername,
+      log.action,
+      log.targetType,
+      log.targetLabel ?? log.targetId,
+      log.success ? 'success' : 'failed',
+      log.ipAddress,
+      Object.keys(log.metadata ?? {}).length ? JSON.stringify(log.metadata) : null,
+    ]);
+    const header = ['time', 'actor', 'action', 'target type', 'target', 'result', 'ip', 'details'];
+    // The mark at the start makes Excel read the letters correctly.
+    return `\uFEFF${[header, ...rows].map((row) => row.map(csvCell).join(',')).join('\r\n')}\r\n`;
+  }
+
   async listActions(): Promise<string[]> {
     const rows = await AuditLog.createQueryBuilder('log')
       .select('DISTINCT log.action', 'action')
@@ -136,15 +163,6 @@ export class AuditLogService {
       .addOrderBy('log.id', 'DESC')
       .take(limit)
       .getMany();
-  }
-
-  /** Failed sign-ins for a login since a point in time, used for lockouts. */
-  async countFailedLogins(login: string, since: Date): Promise<number> {
-    return AuditLog.createQueryBuilder('log')
-      .where('log.action = :action', { action: 'auth.login.failure' })
-      .andWhere('LOWER(log.actorUsername) = LOWER(:login)', { login })
-      .andWhere('log.createdAt >= :since', { since })
-      .getCount();
   }
 
   private applyFilters(

@@ -19,6 +19,7 @@ export const SETTINGS_SECTIONS = [
   'registration',
   'security',
   'notifications',
+  'announcement',
 ] as const;
 export type SettingsSection = (typeof SETTINGS_SECTIONS)[number];
 
@@ -120,12 +121,24 @@ export class NotificationSettingsDto {
   notifyPendingApprovals: boolean;
 }
 
+export class AnnouncementSettingsDto {
+  @ApiProperty({ description: 'Show the message to everyone who is signed in to the learner site.' })
+  @IsBoolean()
+  enabled: boolean;
+
+  @ApiProperty({ example: '' })
+  @IsString()
+  @MaxLength(280)
+  message: string;
+}
+
 export interface SystemSettings {
   general: GeneralSettingsDto;
   platform: PlatformSettingsDto;
   registration: RegistrationSettingsDto;
   security: SecuritySettingsDto;
   notifications: NotificationSettingsDto;
+  announcement: AnnouncementSettingsDto;
 }
 
 export const SETTINGS_DTOS = {
@@ -134,6 +147,7 @@ export const SETTINGS_DTOS = {
   registration: RegistrationSettingsDto,
   security: SecuritySettingsDto,
   notifications: NotificationSettingsDto,
+  announcement: AnnouncementSettingsDto,
 } as const;
 
 export const DEFAULT_SETTINGS: SystemSettings = {
@@ -152,4 +166,5 @@ export const DEFAULT_SETTINGS: SystemSettings = {
     notifySuspensions: true,
     notifyPendingApprovals: true,
   },
+  announcement: { enabled: false, message: '' },
 };

@@ -1,17 +1,46 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { Ban, Check, ChevronLeft, ChevronRight, Pause, X } from 'lucide-react'
+import { AnimatePresence } from 'motion/react'
+import * as m from 'motion/react-m'
 import { useId } from 'react'
+import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 import type { RoleSummary, UserStatus } from '../services/admin'
 import { Button } from '../components/ui/Button'
 import { cn } from '../lib/cn'
 import { initials } from './admin-utils'
 
-export function UserStatusBadge({ status }: { status: UserStatus }) {
+const statusIcon = { active: Check, inactive: Pause, suspended: Ban }
+
+/** A state in colour, with an icon and a word. A change of state is seen: the new badge takes the place of the old. */
+export function UserStatusBadge({ count, status }: { status: UserStatus; count?: number }) {
   const { t } = useTranslation()
+  const Icon = statusIcon[status]
   return (
-    <span className={`sa-badge sa-badge--${status}`}>
-      <span aria-hidden="true" className="sa-badge__dot" />
-      {t(`sa.status.${status}`)}
+    <AnimatePresence initial={false} mode="popLayout">
+      <m.span
+        animate={{ opacity: 1, scale: 1 }}
+        className={`sa-badge sa-badge--${status}`}
+        exit={{ opacity: 0, scale: 0.8 }}
+        initial={{ opacity: 0, scale: 0.8 }}
+        key={status}
+        transition={{ damping: 22, stiffness: 420, type: 'spring' }}
+      >
+        <Icon aria-hidden="true" size={14} strokeWidth={2.6} />
+        {t(`sa.status.${status}`)}
+        {count !== undefined && <b>{count}</b>}
+      </m.span>
+    </AnimatePresence>
+  )
+}
+
+/** Whether something worked or was allowed. */
+export function ResultBadge({ children, good }: { good: boolean; children: ReactNode }) {
+  const Icon = good ? Check : X
+  return (
+    <span className={`sa-badge sa-badge--${good ? 'active' : 'suspended'}`}>
+      <Icon aria-hidden="true" size={14} strokeWidth={2.6} />
+      {children}
     </span>
   )
 }
@@ -39,14 +68,17 @@ export function RoleChips({ roles, empty }: { roles: RoleSummary[]; empty?: stri
 export function UserIdentity({
   firstName,
   lastName,
+  to,
   username,
 }: {
   firstName: string
   lastName: string
   username: string
+  /** Makes the name a link. */
+  to?: string
 }) {
-  return (
-    <span className="sa-identity">
+  const content = (
+    <>
       <span aria-hidden="true" className="sa-avatar">
         {initials(firstName, lastName)}
       </span>
@@ -56,8 +88,9 @@ export function UserIdentity({
         </strong>
         <span>@{username}</span>
       </span>
-    </span>
+    </>
   )
+  return to ? <Link className="sa-identity" to={to}>{content}</Link> : <span className="sa-identity">{content}</span>
 }
 
 export function Pagination({
@@ -137,128 +170,5 @@ export function Toggle({
         <span aria-hidden="true" />
       </button>
     </div>
-  )
-}
-
-/** Small dependency-free line/area chart. */
-export function LineChart({
-  points,
-  label,
-  formatX,
-}: {
-  points: { x: string; y: number }[]
-  label: string
-  formatX: (x: string) => string
-}) {
-  const width = 640
-  const height = 200
-  const pad = { top: 16, right: 12, bottom: 26, left: 36 }
-  const max = Math.max(1, ...points.map((p) => p.y))
-  const innerW = width - pad.left - pad.right
-  const innerH = height - pad.top - pad.bottom
-  const step = points.length > 1 ? innerW / (points.length - 1) : 0
-  const coords = points.map((p, i) => ({
-    x: pad.left + i * step,
-    y: pad.top + innerH - (p.y / max) * innerH,
-  }))
-  const line = coords.map((c, i) => `${i === 0 ? 'M' : 'L'}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ')
-  const area = coords.length
-    ? `${line} L${coords.at(-1)!.x.toFixed(1)},${pad.top + innerH} L${pad.left},${pad.top + innerH} Z`
-    : ''
-  const ticks = [...new Set([0, Math.round(max / 2), max])]
-  const labelEvery = Math.max(1, Math.ceil(points.length / 6))
-
-  return (
-    <svg aria-label={label} className="sa-chart" role="img" viewBox={`0 0 ${width} ${height}`}>
-      <title>{label}</title>
-      {ticks.map((tick) => {
-        const y = pad.top + innerH - (tick / max) * innerH
-        return (
-          <g key={tick}>
-            <line className="sa-chart__grid" x1={pad.left} x2={width - pad.right} y1={y} y2={y} />
-            <text className="sa-chart__axis" textAnchor="end" x={pad.left - 8} y={y + 3}>
-              {tick}
-            </text>
-          </g>
-        )
-      })}
-      <path className="sa-chart__area" d={area} />
-      <path className="sa-chart__line" d={line} />
-      {coords.map((c, i) => (
-        <g key={c.x}>
-          <circle className="sa-chart__dot" cx={c.x} cy={c.y} r={2.6}>
-            <title>{`${formatX(points[i].x)}: ${points[i].y}`}</title>
-          </circle>
-          {i % labelEvery === 0 && (
-            <text className="sa-chart__axis" textAnchor="middle" x={c.x} y={height - 6}>
-              {formatX(points[i].x)}
-            </text>
-          )}
-        </g>
-      ))}
-    </svg>
-  )
-}
-
-/** Stacked two-series bar chart (e.g. succeeded vs failed events). */
-export function BarChart({
-  bars,
-  label,
-  formatX,
-  seriesLabels,
-}: {
-  bars: { x: string; a: number; b: number }[]
-  label: string
-  formatX: (x: string) => string
-  seriesLabels: [string, string]
-}) {
-  const width = 640
-  const height = 200
-  const pad = { top: 16, right: 12, bottom: 26, left: 36 }
-  const max = Math.max(1, ...bars.map((bar) => bar.a + bar.b))
-  const innerW = width - pad.left - pad.right
-  const innerH = height - pad.top - pad.bottom
-  const slot = innerW / Math.max(1, bars.length)
-  const barW = Math.min(26, slot * 0.6)
-  const labelEvery = Math.max(1, Math.ceil(bars.length / 7))
-  return (
-    <figure className="sa-chart-figure">
-      <svg aria-label={label} className="sa-chart" role="img" viewBox={`0 0 ${width} ${height}`}>
-        <title>{label}</title>
-        {[...new Set([0, Math.round(max / 2), max])].map((tick) => {
-          const y = pad.top + innerH - (tick / max) * innerH
-          return (
-            <g key={tick}>
-              <line className="sa-chart__grid" x1={pad.left} x2={width - pad.right} y1={y} y2={y} />
-              <text className="sa-chart__axis" textAnchor="end" x={pad.left - 8} y={y + 3}>
-                {tick}
-              </text>
-            </g>
-          )
-        })}
-        {bars.map((bar, i) => {
-          const x = pad.left + i * slot + (slot - barW) / 2
-          const hA = (bar.a / max) * innerH
-          const hB = (bar.b / max) * innerH
-          const base = pad.top + innerH
-          return (
-            <g key={bar.x}>
-              <title>{`${formatX(bar.x)} — ${seriesLabels[0]}: ${bar.a}, ${seriesLabels[1]}: ${bar.b}`}</title>
-              <rect className="sa-chart__bar" height={hA} rx={3} width={barW} x={x} y={base - hA} />
-              <rect className="sa-chart__bar sa-chart__bar--alt" height={hB} rx={3} width={barW} x={x} y={base - hA - hB} />
-              {i % labelEvery === 0 && (
-                <text className="sa-chart__axis" textAnchor="middle" x={x + barW / 2} y={height - 6}>
-                  {formatX(bar.x)}
-                </text>
-              )}
-            </g>
-          )
-        })}
-      </svg>
-      <figcaption className="sa-legend">
-        <span><i className="sa-legend__swatch" />{seriesLabels[0]}</span>
-        <span><i className="sa-legend__swatch sa-legend__swatch--alt" />{seriesLabels[1]}</span>
-      </figcaption>
-    </figure>
   )
 }

@@ -67,7 +67,17 @@ export class CreateWordDto {
 
 export class UpdateWordDto extends PartialType(CreateWordDto) {}
 
+export const wordParts = ["translation", "definition", "example", "pronunciation"] as const;
+
 export class WordSearchQueryDto {
+  @ApiPropertyOptional({
+    enum: wordParts,
+    description: "Faqat shu qismi yo‘q so‘zlar.",
+  })
+  @IsOptional()
+  @IsIn(wordParts)
+  missing?: (typeof wordParts)[number];
+
   @ApiPropertyOptional({
     description: "So‘z yoki tarjimaning boshlanishi.",
     example: "boo",

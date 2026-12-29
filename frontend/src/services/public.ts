@@ -7,6 +7,8 @@ export interface PublicSettings {
   maintenanceMode: boolean
   maintenanceMessage: string
   registrationEnabled: boolean
+  /** Empty while there is nothing to announce. */
+  announcement?: string
   requireApproval: boolean
 }
 
