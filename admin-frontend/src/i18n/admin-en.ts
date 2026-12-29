@@ -9,6 +9,7 @@ export const adminEn = {
   tabs: {
     overview: 'Overview',
     words: 'Words',
+    learning: 'Learning',
     users: 'Users',
     administrators: 'Administrators',
     roles: 'Roles & permissions',
@@ -81,6 +82,18 @@ export const adminEn = {
     pendingApprovals: { title: 'Accounts awaiting approval', body: '{{count}} inactive account(s) may be waiting for approval.' },
     newRegistrations: { title: 'New registrations', body: '{{count}} new account(s) this week.' },
   },
+  learning: {
+    subtitle: 'How learners practise, and what the dictionary still needs.',
+    learners: 'Learners', activeLearners: 'Practised in 7 days', reviews: 'Answers in 7 days', accuracy: 'Right answers in 7 days',
+    answers: 'Answers by day', last30Days: 'Last 30 days', right: 'Right', wrong: 'Wrong', noReviews: 'Nobody has practised yet.',
+    gaps: 'Unfinished words', gapsNote: 'Open a list and fill in what is missing.',
+    hardest: 'Hardest words', hardestNote: 'The share of right answers, lowest first.', reviewCount: 'Answers: {{count}}',
+    quiet: 'Quiet learners', quietNote: 'They practised before, but not in the last 7 days.', quietEmpty: 'Everyone who started is still practising.',
+  },
+  signOutDialog: {
+    title: 'Sign out everywhere', action: 'Sign out everywhere', confirm: 'Sign out',
+    body: '@{{name}} will be signed out on every device and can sign in again with the password.',
+  },
   users: {
     subtitle: 'Search, filter and manage every account.', create: 'New user',
     edit: 'Edit user', empty: 'No users found', emptyHint: 'Try a different search or clear the filters.',
@@ -119,6 +132,8 @@ export const adminEn = {
   actions: {
     auth_login_success: 'Signed in', auth_login_failure: 'Failed sign-in', auth_login_blocked: 'Sign-in blocked',
     auth_register: 'Registered', user_create: 'User created', user_update: 'User updated', user_delete: 'User deleted',
+    'user_sign-out': 'Signed out everywhere', user_unlock: 'Sign-in unlocked',
+    security_audit_export: 'Audit log downloaded',
     user_status_change: 'Status changed', user_role_assign: 'Role assigned', user_role_remove: 'Role removed',
     user_permission_assign: 'Permission override set', user_permission_remove: 'Permission override removed',
     role_create: 'Role created', role_update: 'Role updated', role_delete: 'Role deleted',
@@ -157,6 +172,7 @@ export const adminEn = {
     },
   },
   toast: {
+    signedOut: '@{{name}} signed out everywhere.',
     created: 'User @{{name}} created.', adminCreated: 'Administrator @{{name}} created.', updated: '@{{name}} updated.',
     deleted: '@{{name}} deleted.', activate: '@{{name}} activated.', deactivate: '@{{name}} deactivated.',
     suspend: '@{{name}} suspended.', restore: '@{{name}} restored.', rolesSaved: 'Roles for @{{name}} saved.',

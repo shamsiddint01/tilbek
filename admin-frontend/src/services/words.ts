@@ -2,6 +2,10 @@ import { requestJson, requestVoid } from './http'
 
 export const CEFR_LEVELS = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'] as const
 
+/** Parts of a word that can still be missing. */
+export const WORD_GAPS = ['translation', 'definition', 'example', 'pronunciation'] as const
+export type WordGap = (typeof WORD_GAPS)[number]
+
 export interface Dictionary {
   id: number
   title: string
@@ -56,6 +60,7 @@ export interface WordRow {
   pronunciation: string | null
 }
 export interface WordListParams {
+  missing?: WordGap
   search?: string
   dictionaryId?: number
   partOfSpeechId?: number

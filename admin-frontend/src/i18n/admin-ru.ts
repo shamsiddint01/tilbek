@@ -11,6 +11,7 @@ export const adminRu: typeof adminEn = {
   tabs: {
     overview: 'Обзор',
     words: 'Слова',
+    learning: 'Обучение',
     users: 'Пользователи',
     administrators: 'Администраторы',
     roles: 'Роли и права',
@@ -83,6 +84,18 @@ export const adminRu: typeof adminEn = {
     pendingApprovals: { title: 'Аккаунты ждут подтверждения', body: 'Неактивных аккаунтов, возможно ожидающих подтверждения: {{count}}.' },
     newRegistrations: { title: 'Новые регистрации', body: 'Новых аккаунтов на этой неделе: {{count}}.' },
   },
+  learning: {
+    subtitle: 'Как занимаются ученики и чего не хватает в словаре.',
+    learners: 'Ученики', activeLearners: 'Занимались за 7 дней', reviews: 'Ответы за 7 дней', accuracy: 'Верные ответы за 7 дней',
+    answers: 'Ответы по дням', last30Days: 'Последние 30 дней', right: 'Верно', wrong: 'Неверно', noReviews: 'Пока никто не занимался.',
+    gaps: 'Незаконченные слова', gapsNote: 'Откройте список и дополните недостающее.',
+    hardest: 'Самые трудные слова', hardestNote: 'Доля верных ответов, сначала самая низкая.', reviewCount: 'Ответов: {{count}}',
+    quiet: 'Перестали заниматься', quietNote: 'Занимались раньше, но не в последние 7 дней.', quietEmpty: 'Все, кто начал, продолжают заниматься.',
+  },
+  signOutDialog: {
+    title: 'Выход на всех устройствах', action: 'Завершить все сеансы', confirm: 'Завершить',
+    body: '@{{name}} выйдет из системы на всех устройствах и сможет войти снова с паролем.',
+  },
   users: {
     subtitle: 'Поиск, фильтры и управление всеми аккаунтами.', create: 'Новый пользователь',
     edit: 'Изменить пользователя', empty: 'Пользователи не найдены', emptyHint: 'Измените запрос или сбросьте фильтры.',
@@ -121,6 +134,8 @@ export const adminRu: typeof adminEn = {
   actions: {
     auth_login_success: 'Вход в систему', auth_login_failure: 'Неудачный вход', auth_login_blocked: 'Вход заблокирован',
     auth_register: 'Регистрация', user_create: 'Пользователь создан', user_update: 'Пользователь изменён', user_delete: 'Пользователь удалён',
+    'user_sign-out': 'Выход на всех устройствах', user_unlock: 'Вход разблокирован',
+    security_audit_export: 'Журнал аудита скачан',
     user_status_change: 'Статус изменён', user_role_assign: 'Роль назначена', user_role_remove: 'Роль снята',
     user_permission_assign: 'Индивидуальное право задано', user_permission_remove: 'Индивидуальное право снято',
     role_create: 'Роль создана', role_update: 'Роль изменена', role_delete: 'Роль удалена',
@@ -159,6 +174,7 @@ export const adminRu: typeof adminEn = {
     },
   },
   toast: {
+    signedOut: 'Все сеансы @{{name}} завершены.',
     created: 'Пользователь @{{name}} создан.', adminCreated: 'Администратор @{{name}} создан.', updated: '@{{name}} обновлён.',
     deleted: '@{{name}} удалён.', activate: '@{{name}} активирован.', deactivate: '@{{name}} деактивирован.',
     suspend: '@{{name}} заблокирован.', restore: '@{{name}} восстановлен.', rolesSaved: 'Роли @{{name}} сохранены.',
