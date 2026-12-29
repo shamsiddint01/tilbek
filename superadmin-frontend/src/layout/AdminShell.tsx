@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { KeyRound, LayoutDashboard, LogOut, Menu, ScrollText, Settings2, ShieldCheck, Users, X } from 'lucide-react'
+import { KeyRound, LayoutDashboard, LogOut, Menu, ScrollText, Settings2, ShieldAlert, ShieldCheck, Users, X } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { Suspense, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -22,6 +22,7 @@ const sections = [
   { to: '/administrators', label: 'administrators', icon: ShieldCheck },
   { to: '/roles', label: 'roles', icon: KeyRound },
   { to: '/audit-logs', label: 'auditLogs', icon: ScrollText },
+  { to: '/security', label: 'security', icon: ShieldAlert },
   { to: '/settings', label: 'settings', icon: Settings2 },
 ] as const satisfies { to: string; label: string; icon: LucideIcon }[]
 

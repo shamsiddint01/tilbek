@@ -19,7 +19,7 @@
 | `POST /api/v1/users/sign-in` | Public | `{ login: string, password: string }` | `200 { accessToken: string, permissions: string[] }`; noto‘g‘ri login/parol `401`. |
 | `GET /api/v1/profile` | Kirgan foydalanuvchi | — | O‘z profili va `minPasswordLength`; token yo‘q bo‘lsa `401`. |
 | `PATCH /api/v1/profile` | Kirgan foydalanuvchi | Partial `firstName`, `lastName`, `gender`, `birthDate`, `phoneNumber` | Yangilangan profil; boshqa field yuborilsa `400`. |
-| `POST /api/v1/profile/password` | Kirgan foydalanuvchi | `{ currentPassword, newPassword }` | `204`; joriy parol noto‘g‘ri `403`, yangi parol mos emas `400`, juda ko‘p urinish `429`. |
+| `POST /api/v1/profile/password` | Kirgan foydalanuvchi | `{ currentPassword, newPassword }` | `200 { accessToken }`, boshqa qurilmalar tizimdan chiqadi; joriy parol noto‘g‘ri `403`, yangi parol mos emas `400`, juda ko‘p urinish `429`. |
 | `POST /api/v1/users/create` | `user:create` | `UserCreateDto`: `firstName`, `lastName`, `username`, `gender`, `birthDate`, `password`, `phoneNumber`; optional `profileImage` | `201 UserListDto`; duplicate username `409`. Bu public signup emas. |
 | `GET /api/v1/users/get-all` | `user:get-all` | — | `UserListDto[]` |
 | `GET /api/v1/users/get-by-id/:id` | `user:get-by-id` | `id` path | `UserListDto`; missing `404`. |

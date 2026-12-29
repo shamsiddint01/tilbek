@@ -14,6 +14,7 @@ const UserDetail = lazy(() => import('./pages/AdminUserDetailPage').then((m) => 
 const Administrators = lazy(() => import('./pages/AdminAdministratorsPage').then((m) => ({ default: m.AdminAdministratorsPage })))
 const Roles = lazy(() => import('./pages/AdminRolesPage').then((m) => ({ default: m.AdminRolesPage })))
 const AuditLogs = lazy(() => import('./pages/AdminAuditLogsPage').then((m) => ({ default: m.AdminAuditLogsPage })))
+const SecurityPage = lazy(() => import('./pages/AdminSecurityPage').then((m) => ({ default: m.AdminSecurityPage })))
 const SettingsPage = lazy(() => import('./pages/AdminSettingsPage').then((m) => ({ default: m.AdminSettingsPage })))
 
 const router = createBrowserRouter([
@@ -28,6 +29,7 @@ const router = createBrowserRouter([
       { path: 'administrators', element: <Administrators /> },
       { path: 'roles', element: <Roles /> },
       { path: 'audit-logs', element: <AuditLogs /> },
+      { path: 'security', element: <SecurityPage /> },
       { path: 'settings', element: <SettingsPage /> },
     ],
   },

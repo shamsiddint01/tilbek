@@ -1,3 +1,4 @@
+import { JwtService } from '@nestjs/jwt';
 import { DataSource } from 'typeorm';
 import { fakeServices } from '../../../../test/admin-fakes';
 import { AdminUsersService } from '../../admin/admin-users.service';
@@ -27,7 +28,15 @@ async function setup(...args: Parameters<typeof fakeServices>) {
     services.auditService,
     services.settingsService,
   );
-  const service = new ProfileService(users, services.auditService, services.settingsService);
+  const signAsync = jest.fn().mockResolvedValue('new-token');
+  const service = new ProfileService(
+    users,
+    services.auditService,
+    services.settingsService,
+    services.access,
+    { signAsync } as unknown as JwtService,
+    services.loginLockService,
+  );
   return { ...services, find, service, update };
 }
 
@@ -72,12 +81,16 @@ describe('ProfileService', () => {
   });
 
   it('changes the password when the current one is right', async () => {
-    const { audit, service, update } = await setup();
-    await service.changePassword(
+    const { audit, cache, service, update } = await setup();
+    const result = await service.changePassword(
       { currentPassword: 'old-password', newPassword: 'a-new-password' },
       context,
     );
-    const saved = update.mock.calls[0][1] as { password: string };
+    const saved = update.mock.calls[0][1] as { password: string; signedOutAt: Date };
+    // Other sessions end; this one goes on with the new token.
+    expect(saved.signedOutAt).toBeInstanceOf(Date);
+    expect(cache.del).toHaveBeenCalledWith('signed-out:7');
+    expect(result).toEqual({ accessToken: 'new-token' });
     await expect(verifyPassword('a-new-password', saved.password)).resolves.toBe(true);
     expect(JSON.stringify(audit.record.mock.calls)).not.toContain('a-new-password');
   });
@@ -94,8 +107,8 @@ describe('ProfileService', () => {
   });
 
   it('stops after too many failures, even with the right password', async () => {
-    const { audit, service, update } = await setup();
-    audit.countFailedLogins.mockResolvedValue(5);
+    const { loginLock, service, update } = await setup();
+    loginLock.getLock.mockResolvedValue(15);
     await expect(
       service.changePassword(
         { currentPassword: 'old-password', newPassword: 'a-new-password' },

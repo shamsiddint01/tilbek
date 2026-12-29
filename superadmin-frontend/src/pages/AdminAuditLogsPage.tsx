@@ -1,5 +1,5 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query'
-import { ChevronDown, ScrollText, Search } from 'lucide-react'
+import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query'
+import { ChevronDown, Download, ScrollText, Search } from 'lucide-react'
 import { Fragment, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router-dom'
@@ -10,6 +10,7 @@ import { GlassCard } from '../components/ui/GlassCard'
 import { Input } from '../components/ui/Input'
 import { Loading } from '../components/ui/Loading'
 import { Select } from '../components/ui/Select'
+import { useToast } from '../components/ui/toast-context'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { adminApi } from '../services/admin'
 import type { AuditLogParams } from '../services/admin'
@@ -33,6 +34,7 @@ function AuditLogs() {
   const fmt = useFormatters()
   const errorMessage = useErrorMessage()
   const actionLabel = useActionLabel()
+  const toast = useToast()
   const [searchParams, setSearchParams] = useSearchParams()
   const params: AuditLogParams = {}
   for (const key of KEYS) {
@@ -68,6 +70,20 @@ function AuditLogs() {
     queryFn: ({ signal }) => adminApi.listAuditActions(signal),
     staleTime: 60_000,
   })
+  const download = useMutation({
+    mutationFn: () => adminApi.exportAuditLogs(params),
+    onSuccess: (file) => {
+      const url = URL.createObjectURL(file)
+      const link = document.createElement('a')
+      link.href = url
+      link.download = `audit-log-${new Date().toISOString().slice(0, 10)}.csv`
+      link.click()
+      // Some browsers read the file only after this function has ended.
+      setTimeout(() => URL.revokeObjectURL(url), 10_000)
+      toast.success(t('sa.toast.downloaded'))
+    },
+    onError: (error) => toast.error(errorMessage(error)),
+  })
   const hasFilters = KEYS.some((key) => key !== 'page' && searchParams.get(key))
 
   return (
@@ -78,11 +94,17 @@ function AuditLogs() {
             <h2>{t('sa.audit.title')}</h2>
             <p className="sa-muted">{t('sa.audit.subtitle')}</p>
           </div>
-          {hasFilters && (
-            <Button onClick={() => { setSearchInput(''); setSearchParams(new URLSearchParams(), { replace: true }) }} type="button" variant="ghost">
-              {t('sa.filters.clear')}
+          <span className="sa-row-actions">
+            {hasFilters && (
+              <Button onClick={() => { setSearchInput(''); setSearchParams(new URLSearchParams(), { replace: true }) }} type="button" variant="ghost">
+                {t('sa.filters.clear')}
+              </Button>
+            )}
+            <Button loading={download.isPending} onClick={() => download.mutate()} title={t('sa.audit.downloadHint')} type="button" variant="secondary">
+              <Download aria-hidden="true" size={16} />
+              {t('sa.actionsUi.download')}
             </Button>
-          )}
+          </span>
         </div>
         <div className="sa-filters" role="search">
           <Input

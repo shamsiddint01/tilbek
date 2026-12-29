@@ -1,4 +1,5 @@
-import { requestJson, requestVoid } from './http'
+import { getAuthSession, setAuthSession } from './auth-session'
+import { requestJson } from './http'
 import type { UserGender } from './users'
 
 export interface Profile {
@@ -23,6 +24,13 @@ export const profileApi = {
   get: (signal?: AbortSignal) => requestJson<Profile>('/v1/profile', { signal }),
   update: (body: ProfileChanges) =>
     requestJson<Profile>('/v1/profile', { method: 'PATCH', body }),
-  changePassword: (body: { currentPassword: string; newPassword: string }) =>
-    requestVoid('/v1/profile/password', { method: 'POST', body }),
+  /** Ends every other session; this one goes on with the token that comes back. */
+  changePassword: async (body: { currentPassword: string; newPassword: string }) => {
+    const { accessToken } = await requestJson<{ accessToken: string }>('/v1/profile/password', {
+      method: 'POST',
+      body,
+    })
+    const session = getAuthSession()
+    if (session) setAuthSession({ ...session, accessToken })
+  },
 }

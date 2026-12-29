@@ -22,7 +22,7 @@ describe('AuthorizationGuard', () => {
     const getAllAndMerge = jest.fn().mockReturnValue(['user:get-all']);
     const reflector = { getAllAndMerge } as Reflector;
     const { cache, access, settingsService } = fakeServices({
-      'status:7': 'active',
+      'status:7': 'active', 'signed-out:7': 0,
     });
     const permission = Object.assign(new Permission(), {
       resource: 'user',
@@ -61,7 +61,7 @@ describe('AuthorizationGuard', () => {
     } as Reflector;
     const permissionFind = jest.spyOn(Permission, 'find').mockResolvedValue([]);
     const { access, settingsService } = fakeServices({
-      'status:7': 'active',
+      'status:7': 'active', 'signed-out:7': 0,
       'permissions:7': new Set(['user:get-all']),
     });
     const guard = new AuthorizationGuard(
@@ -102,7 +102,7 @@ describe('AuthorizationGuard', () => {
       }),
     ]);
     const { cache, access, settingsService } = fakeServices({
-      'status:7': 'active',
+      'status:7': 'active', 'signed-out:7': 0,
     });
     const guard = new AuthorizationGuard(
       reflector,
@@ -134,7 +134,7 @@ describe('AuthorizationGuard', () => {
   it('lets a Super Admin through any permission check', async () => {
     await expect(
       check(['anything:at-all'], {
-        'status:7': 'active',
+        'status:7': 'active', 'signed-out:7': 0,
         'permissions:7': new Set(['*']),
       }),
     ).resolves.toBe(true);
@@ -150,13 +150,34 @@ describe('AuthorizationGuard', () => {
     ).rejects.toMatchObject({ status: code });
   });
 
+  it.each([
+    ['made before the sign-out', { id: 7, at: 999 }, false],
+    ['made after it', { id: 7, at: 1000 }, true],
+    ['old and without milliseconds', { id: 7, iat: 0 }, false],
+  ])('checks a sign-in %s', async (_name, user, isAllowed) => {
+    const { access, settingsService } = fakeServices({
+      'status:7': 'active',
+      'permissions:7': new Set(),
+      'signed-out:7': 1000,
+    });
+    const context = {
+      getHandler: jest.fn(),
+      getClass: jest.fn(),
+      switchToHttp: () => ({ getRequest: () => ({ user }) }),
+    } as unknown as ExecutionContext;
+    const reflector = { getAllAndMerge: () => [] } as unknown as Reflector;
+    const result = new AuthorizationGuard(reflector, access, settingsService).canActivate(context);
+    if (isAllowed) await expect(result).resolves.toBe(true);
+    else await expect(result).rejects.toMatchObject({ status: 401 });
+  });
+
   it('allows only Super Admins during maintenance', async () => {
     const on = { maintenanceMode: true };
     await expect(
-      check([], { 'status:7': 'active', 'permissions:7': new Set() }, on),
+      check([], { 'status:7': 'active', 'signed-out:7': 0, 'permissions:7': new Set() }, on),
     ).rejects.toMatchObject({ status: 503 });
     await expect(
-      check([], { 'status:7': 'active', 'permissions:7': new Set(['*']) }, on),
+      check([], { 'status:7': 'active', 'signed-out:7': 0, 'permissions:7': new Set(['*']) }, on),
     ).resolves.toBe(true);
   });
 
@@ -174,7 +195,7 @@ describe('AuthorizationGuard', () => {
     } as unknown as ExecutionContext;
     const guardFor = (permissions: string[]) => {
       const { access, settingsService } = fakeServices({
-        'status:7': 'active',
+        'status:7': 'active', 'signed-out:7': 0,
         'permissions:7': new Set(permissions),
       });
       return new AuthorizationGuard(new Reflector(), access, settingsService);

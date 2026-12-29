@@ -847,7 +847,7 @@ export async function handleDemoRequest(
         return response({ message: 'The current password is wrong.' }, 403)
       }
       demoPasswords.set(user.username, String(payload.newPassword))
-      return response(null)
+      return response({ accessToken: session.accessToken })
     }
     if (method === 'PATCH') {
       for (const key of ['firstName', 'lastName', 'gender', 'birthDate', 'phoneNumber'] as const) {

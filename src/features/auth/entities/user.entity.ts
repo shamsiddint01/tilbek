@@ -69,6 +69,10 @@ export class User extends BaseEntity {
   @Column({ name: 'last_login_at', type: 'timestamptz', nullable: true })
   lastLoginAt: Date | null;
 
+  /** Sign-ins made before this moment no longer count. */
+  @Column({ name: 'signed_out_at', type: 'timestamptz', nullable: true })
+  signedOutAt: Date | null;
+
   @CreateDateColumn({ name: 'created_at', type: 'timestamptz' })
   createdAt: Date;
 

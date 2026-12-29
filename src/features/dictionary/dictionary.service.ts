@@ -42,6 +42,15 @@ const byPosition = (
 const byCategory = (a: Pronunciation, b: Pronunciation) =>
   a.category.position - b.category.position || a.id - b.id;
 
+/** Finds one part of a word; `word` is the word in the outer query. */
+const wordPartQueries = {
+  translation: 'SELECT 1 FROM translations t WHERE t.word_id = word.id',
+  definition: "SELECT 1 FROM meanings m WHERE m.word_id = word.id AND m.value <> ''",
+  example:
+    'SELECT 1 FROM examples e JOIN meanings m ON m.id = e.meaning_id WHERE m.word_id = word.id',
+  pronunciation: 'SELECT 1 FROM pronunciations p WHERE p.word_id = word.id',
+};
+
 @Injectable()
 export class DictionaryService {
   constructor(private readonly dataSource: DataSource) {}
@@ -147,6 +156,8 @@ export class DictionaryService {
         { cefrLevel: query.cefrLevel },
       );
     }
+
+    if (query.missing) filtered.andWhere(`NOT EXISTS (${wordPartQueries[query.missing]})`);
 
     if (query.progress) {
       filtered.andWhere(

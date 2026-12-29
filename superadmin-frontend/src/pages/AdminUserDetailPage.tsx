@@ -1,9 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { ArrowLeft, KeyRound, Pencil, ShieldCheck, Trash2, X } from 'lucide-react'
+import { ArrowLeft, KeyRound, LogOut, Pencil, ShieldCheck, Trash2, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Button } from '../components/ui/Button'
+import { ConfirmDialog } from '../components/ui/ConfirmDialog'
 import { ErrorState } from '../components/ui/ErrorState'
 import { GlassCard } from '../components/ui/GlassCard'
 import { Loading } from '../components/ui/Loading'
@@ -38,6 +39,7 @@ function UserDetail() {
   const { can, isSuperAdmin } = useAdminAccess()
   const rules = useUserPermissions()
   const mutations = useUserMutations({ onDeleted: () => navigate('/users') })
+  const [signingOut, setSigningOut] = useState(false)
   const [editing, setEditing] = useState(false)
   // null = unchanged, showing the roles the user currently has.
   const [roleDraft, setRoleDraft] = useState<number[] | null>(null)
@@ -75,6 +77,14 @@ function UserDetail() {
       await refresh()
       toast.success(t('sa.toast.updated', { name: updated.username }))
       setEditing(false)
+    },
+  })
+  const signOutMutation = useMutation({
+    mutationFn: () => adminApi.signOutEverywhere(id),
+    onSuccess: async () => {
+      setSigningOut(false)
+      toast.success(t('sa.toast.signedOut', { name: user?.username }))
+      await refresh()
     },
   })
   const rolesMutation = useMutation({
@@ -166,6 +176,12 @@ function UserDetail() {
                 </Button>
               )
             })}
+          {can('user:update-status') && (rules.canManage(user) || rules.isSelf(user)) && (
+            <Button onClick={() => { signOutMutation.reset(); setSigningOut(true) }} type="button" variant="secondary">
+              <LogOut aria-hidden="true" size={16} />
+              {t('sa.actionsUi.signOutAll')}
+            </Button>
+          )}
           {rules.canDelete(user) && (
             <Button onClick={() => mutations.askDelete(user)} type="button" variant="danger">
               <Trash2 aria-hidden="true" size={16} />
@@ -331,6 +347,17 @@ function UserDetail() {
         submitting={updateMutation.isPending}
         title={t('sa.users.edit')}
         user={user}
+      />
+      <ConfirmDialog
+        cancelLabel={t('common.cancel')}
+        confirmLabel={t('sa.actionsUi.signOutAll')}
+        description={t('sa.signOutDialog.body', { name: user.username })}
+        error={signOutMutation.isError ? errorMessage(signOutMutation.error) : undefined}
+        loading={signOutMutation.isPending}
+        onCancel={() => setSigningOut(false)}
+        onConfirm={() => signOutMutation.mutate()}
+        open={signingOut}
+        title={t('sa.signOutDialog.title')}
       />
       {mutations.dialogs}
     </div>

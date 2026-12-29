@@ -140,6 +140,10 @@ export async function requestJson<T>(
   }
 }
 
+export async function requestBlob(path: string, options?: ApiRequestOptions): Promise<Blob> {
+  return (await send(path, options)).blob()
+}
+
 export async function requestVoid(
   path: string,
   options?: ApiRequestOptions,

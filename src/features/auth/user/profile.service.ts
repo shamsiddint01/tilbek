@@ -6,10 +6,13 @@ import {
   Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
+import { JwtService } from '@nestjs/jwt';
 import { plainToInstance } from 'class-transformer';
+import { AccessService } from '../../admin/access.service';
 import { AdminUsersService } from '../../admin/admin-users.service';
 import { AuditAction } from '../../admin/audit-actions';
 import { AuditLogService } from '../../admin/audit-log.service';
+import { LoginLockService } from '../../admin/login-lock.service';
 import type { RequestContext } from '../../admin/request-context';
 import { SettingsService } from '../../admin/settings.service';
 import { User } from '../entities/user.entity';
@@ -29,6 +32,9 @@ export class ProfileService {
     private readonly users: AdminUsersService,
     private readonly audit: AuditLogService,
     private readonly settings: SettingsService,
+    private readonly access: AccessService,
+    private readonly jwt: JwtService,
+    private readonly loginLock: LoginLockService,
   ) {}
 
   async get(context: RequestContext): Promise<ProfileDto> {
@@ -52,9 +58,14 @@ export class ProfileService {
     return this.toDto(Object.assign(user, changes));
   }
 
-  async changePassword(payload: ProfilePasswordDto, context: RequestContext): Promise<void> {
+  /** Ends every other session and returns a new sign-in for this one. */
+  async changePassword(payload: ProfilePasswordDto, context: RequestContext) {
     const user = await this.findUser(context);
-    await this.assertNotLocked(user);
+    return this.loginLock.inTurn(user.username, () => this.replacePassword(user, payload, context));
+  }
+
+  private async replacePassword(user: User, payload: ProfilePasswordDto, context: RequestContext) {
+    await this.assertNotLocked(user, context);
 
     const matches = isHashedPassword(user.password)
       ? await verifyPassword(payload.currentPassword, user.password)
@@ -79,23 +90,25 @@ export class ProfileService {
     if (payload.newPassword === payload.currentPassword) {
       throw new BadRequestException('The new password must be different.');
     }
-    await User.update({ id: user.id }, { password: await hashPassword(payload.newPassword) });
+    const password = await hashPassword(payload.newPassword);
+    await User.update({ id: user.id }, { password, signedOutAt: new Date() });
+    await this.access.invalidate(user.id);
     await this.recordChange(user, ['password'], context);
+    const { sessionHours } = await this.settings.get('security');
+    const accessToken = await this.jwt.signAsync(
+      { id: user.id, at: Date.now() },
+      { expiresIn: `${sessionHours}h` },
+    );
+    return { accessToken };
   }
 
-  private async assertNotLocked(user: User) {
-    const { lockoutMinutes, maxFailedLoginAttempts } = await this.settings.get('security');
-    if (maxFailedLoginAttempts === 0) return;
-    const windowStart = new Date(Date.now() - lockoutMinutes * 60_000);
-    const since =
-      user.lastLoginAt && user.lastLoginAt > windowStart ? user.lastLoginAt : windowStart;
-    const failures = await this.audit.countFailedLogins(user.username, since);
-    if (failures >= maxFailedLoginAttempts) {
-      throw new HttpException(
-        `Too many failed attempts. Try again in ${lockoutMinutes} minutes.`,
-        HttpStatus.TOO_MANY_REQUESTS,
-      );
-    }
+  private async assertNotLocked(user: User, context: RequestContext) {
+    const minutes = await this.loginLock.getLock(user.username, context.ipAddress);
+    if (minutes === null) return;
+    throw new HttpException(
+      `Too many failed attempts. Try again in ${minutes} minutes.`,
+      HttpStatus.TOO_MANY_REQUESTS,
+    );
   }
 
   private async findUser({ actorId }: RequestContext): Promise<User> {

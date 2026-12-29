@@ -37,6 +37,7 @@ import { ThemeToggle } from '../../theme/ThemeToggle'
 import { pageName } from '../../app/router/page-turn'
 import { SnowToggle } from '../snow/SnowToggle'
 import { Select } from '../ui/Select'
+import { Announcement } from './Announcement'
 
 type NavigationKey =
   | 'dashboard'
@@ -268,6 +269,7 @@ export function AppLayout() {
             </button>
           </div>
         </header>
+        <Announcement text={publicSettings.data?.announcement ?? ''} />
 
         {['coral', 'yellow', 'teal'].map((colour) => (
           <span aria-hidden="true" className={`page-sheet page-sheet--${colour}`} key={colour} />
