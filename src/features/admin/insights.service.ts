@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { DataSource } from 'typeorm';
+import { wordPartQueries } from '../dictionary/word-parts';
 import { AuditAction } from './audit-actions';
 import { TOTAL_FACTOR } from './login-lock.service';
 import { SettingsService } from './settings.service';
@@ -60,14 +61,10 @@ export class InsightsService {
         ORDER BY MAX(r.reviewed_at) DESC LIMIT 10
       `),
       this.dataSource.query(`
-        SELECT
-          COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM translations t WHERE t.word_id = w.id))::int AS translation,
-          COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM meanings m
-            WHERE m.word_id = w.id AND m.value <> ''))::int AS definition,
-          COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM examples e JOIN meanings m ON m.id = e.meaning_id
-            WHERE m.word_id = w.id))::int AS example,
-          COUNT(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM pronunciations p WHERE p.word_id = w.id))::int AS pronunciation
-        FROM words w
+        SELECT ${Object.entries(wordPartQueries)
+          .map(([part, query]) => `COUNT(*) FILTER (WHERE NOT EXISTS (${query}))::int AS ${part}`)
+          .join(', ')}
+        FROM words word
       `),
     ]);
     return { totals, days, hardestWords, quietLearners, gaps };
