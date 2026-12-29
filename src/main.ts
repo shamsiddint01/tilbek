@@ -3,7 +3,7 @@ import type { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
 import configureSwagger from './core/configs/swagger.config';
-import { securityHeaders, serveSites } from './core/online/sites';
+import { baselineSecurityHeaders, securityHeaders, serveSites } from './core/online/sites';
 
 async function bootstrap() {
   const isProduction = process.env.NODE_ENV === 'production';
@@ -38,6 +38,9 @@ async function bootstrap() {
       transform: true,
     }),
   );
+
+  // Safe on every response, whether or not the sites are served from here.
+  app.use(baselineSecurityHeaders);
 
   if (process.env.SERVE_SITES === 'true') {
     app.use(securityHeaders);

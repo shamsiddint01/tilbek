@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import request from 'supertest';
-import { securityHeaders, serveSites, siteHandler } from './sites';
+import { baselineSecurityHeaders, securityHeaders, serveSites, siteHandler } from './sites';
 
 @Controller('ping')
 class PingController {
@@ -55,6 +55,19 @@ describe('serveSites', () => {
   afterEach(async () => {
     await app?.close();
     rmSync(folder, { recursive: true, force: true });
+  });
+
+  it('sends the baseline security headers on the API, without the page policy', async () => {
+    const app = await NestFactory.create<NestExpressApplication>(PingModule, { logger: false });
+    app.setGlobalPrefix('api');
+    app.use(baselineSecurityHeaders);
+    await app.init();
+    const response = await request(app.getHttpServer()).get('/api/ping').expect(200);
+    expect(response.headers['x-content-type-options']).toBe('nosniff');
+    expect(response.headers['x-frame-options']).toBe('DENY');
+    expect(response.headers['strict-transport-security']).toContain('max-age=');
+    expect(response.headers['content-security-policy']).toBeUndefined();
+    await app.close();
   });
 
   it('answers any page address with the learner site and leaves the API alone', async () => {
