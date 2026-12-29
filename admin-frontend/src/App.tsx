@@ -10,6 +10,7 @@ import { publicApi } from './services/admin'
 import { ApiError, NetworkError } from './services/http'
 
 const Overview = lazy(() => import('./pages/AdminOverviewPage').then((m) => ({ default: m.AdminOverviewPage })))
+const Learning = lazy(() => import('./pages/AdminLearningPage').then((m) => ({ default: m.AdminLearningPage })))
 const UsersPage = lazy(() => import('./pages/AdminUsersPage').then((m) => ({ default: m.AdminUsersPage })))
 const UserDetail = lazy(() => import('./pages/AdminUserDetailPage').then((m) => ({ default: m.AdminUserDetailPage })))
 const WordsPage = lazy(() => import('./pages/AdminWordsPage').then((m) => ({ default: m.AdminWordsPage })))
@@ -28,6 +29,7 @@ const router = createBrowserRouter([
       { index: true, element: <Overview /> },
       { path: 'words', element: <WordsPage /> },
       { path: 'words/:id', element: <WordPage /> },
+      { path: 'learning', element: <Learning /> },
       { path: 'users', element: <UsersPage /> },
       { path: 'users/:id', element: <UserDetail /> },
       { path: 'administrators', element: <Administrators /> },

@@ -11,6 +11,7 @@ export const adminUz: typeof adminEn = {
   tabs: {
     overview: 'Umumiy ko‘rinish',
     words: 'So‘zlar',
+    learning: 'O‘rganish',
     users: 'Foydalanuvchilar',
     administrators: 'Administratorlar',
     roles: 'Rollar va ruxsatlar',
@@ -83,6 +84,18 @@ export const adminUz: typeof adminEn = {
     pendingApprovals: { title: 'Tasdiq kutayotgan akkauntlar', body: '{{count}} ta nofaol akkaunt tasdiq kutayotgan bo‘lishi mumkin.' },
     newRegistrations: { title: 'Yangi ro‘yxatdan o‘tishlar', body: 'Bu hafta {{count}} ta yangi akkaunt.' },
   },
+  learning: {
+    subtitle: 'O‘quvchilar qanday mashq qilyapti va lug‘atda nima yetishmaydi.',
+    learners: 'O‘quvchilar', activeLearners: '7 kunda mashq qilganlar', reviews: '7 kundagi javoblar', accuracy: '7 kundagi to‘g‘ri javoblar',
+    answers: 'Kunlik javoblar', last30Days: 'Oxirgi 30 kun', right: 'To‘g‘ri', wrong: 'Noto‘g‘ri', noReviews: 'Hali hech kim mashq qilmagan.',
+    gaps: 'Tugallanmagan so‘zlar', gapsNote: 'Ro‘yxatni oching va yetishmaganini to‘ldiring.',
+    hardest: 'Eng qiyin so‘zlar', hardestNote: 'To‘g‘ri javoblar ulushi, eng pasti birinchi.', reviewCount: 'Javoblar: {{count}}',
+    quiet: 'Mashqni to‘xtatganlar', quietNote: 'Avval mashq qilgan, lekin oxirgi 7 kunda qilmagan.', quietEmpty: 'Boshlaganlarning hammasi mashqni davom ettiryapti.',
+  },
+  signOutDialog: {
+    title: 'Barcha qurilmalardan chiqarish', action: 'Hamma joydan chiqarish', confirm: 'Chiqarish',
+    body: '@{{name}} barcha qurilmalarda tizimdan chiqariladi va parol bilan qayta kira oladi.',
+  },
   users: {
     subtitle: 'Har bir akkauntni qidiring, filtrlang va boshqaring.', create: 'Yangi foydalanuvchi',
     edit: 'Foydalanuvchini tahrirlash', empty: 'Foydalanuvchi topilmadi', emptyHint: 'Boshqa so‘z bilan qidiring yoki filtrlarni tozalang.',
@@ -121,6 +134,8 @@ export const adminUz: typeof adminEn = {
   actions: {
     auth_login_success: 'Tizimga kirdi', auth_login_failure: 'Muvaffaqiyatsiz kirish', auth_login_blocked: 'Kirish to‘sildi',
     auth_register: 'Ro‘yxatdan o‘tdi', user_create: 'Foydalanuvchi yaratildi', user_update: 'Foydalanuvchi yangilandi', user_delete: 'Foydalanuvchi o‘chirildi',
+    'user_sign-out': 'Hamma joydan chiqarildi', user_unlock: 'Kirish qulfi ochildi',
+    security_audit_export: 'Audit jurnali yuklab olindi',
     user_status_change: 'Holat o‘zgardi', user_role_assign: 'Rol biriktirildi', user_role_remove: 'Rol olib tashlandi',
     user_permission_assign: 'Bevosita ruxsat o‘rnatildi', user_permission_remove: 'Bevosita ruxsat olib tashlandi',
     role_create: 'Rol yaratildi', role_update: 'Rol yangilandi', role_delete: 'Rol o‘chirildi',
@@ -159,6 +174,7 @@ export const adminUz: typeof adminEn = {
     },
   },
   toast: {
+    signedOut: '@{{name}} hamma joydan chiqarildi.',
     created: '@{{name}} yaratildi.', adminCreated: 'Administrator @{{name}} yaratildi.', updated: '@{{name}} yangilandi.',
     deleted: '@{{name}} o‘chirildi.', activate: '@{{name}} faollashtirildi.', deactivate: '@{{name}} nofaol qilindi.',
     suspend: '@{{name}} bloklandi.', restore: '@{{name}} tiklandi.', rolesSaved: '@{{name}} rollari saqlandi.',

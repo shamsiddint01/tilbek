@@ -14,7 +14,7 @@ import { Select } from '../components/ui/Select'
 import { SkeletonRows } from '../components/ui/Skeleton'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { RequirePermission } from '../layout/RequirePermission'
-import { CEFR_LEVELS, wordsApi } from '../services/words'
+import { CEFR_LEVELS, WORD_GAPS, wordsApi } from '../services/words'
 import type { WordRow } from '../services/words'
 import { Pagination } from './AdminWidgets'
 import { useAdminAccess, useDebounced, useErrorMessage } from './admin-utils'
@@ -42,6 +42,7 @@ function WordsList() {
     dictionaryId: Number(query.get('dictionaryId')) || undefined,
     partOfSpeechId: Number(query.get('partOfSpeechId')) || undefined,
     cefrLevel: query.get('cefrLevel') ?? '',
+    missing: WORD_GAPS.find((gap) => gap === query.get('missing')),
     page: Math.max(1, Number(query.get('page')) || 1),
   }
   const [searchInput, setSearchInput] = useState(params.search)
@@ -72,7 +73,7 @@ function WordsList() {
     placeholderData: keepPreviousData,
   })
   const data = words.data
-  const filtered = Boolean(params.search || params.dictionaryId || params.partOfSpeechId || params.cefrLevel)
+  const filtered = Boolean(params.search || params.dictionaryId || params.partOfSpeechId || params.cefrLevel || params.missing)
 
   return (
     <div className="sa-page">
@@ -140,6 +141,15 @@ function WordsList() {
                 ...dictionaries.map((item) => ({ value: String(item.id), label: item.title })),
               ]}
               value={String(params.dictionaryId ?? '')}
+            />
+            <Select
+              label={t('words.missingFilter')}
+              onChange={(event) => setParams({ missing: event.target.value })}
+              options={[
+                { value: '', label: t('words.allWords') },
+                ...WORD_GAPS.map((gap) => ({ value: gap, label: t(`words.gaps.${gap}`) })),
+              ]}
+              value={params.missing ?? ''}
             />
           </div>
         </div>

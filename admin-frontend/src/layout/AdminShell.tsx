@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { BookOpen, KeyRound, LayoutDashboard, LogOut, Menu, ScrollText, Settings2, ShieldCheck, Users, X } from 'lucide-react'
+import { BookOpen, GraduationCap, KeyRound, LayoutDashboard, LogOut, Menu, ScrollText, Settings2, ShieldCheck, Users, X } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import * as m from 'motion/react-m'
 import { Suspense, useEffect, useState } from 'react'
@@ -20,6 +20,7 @@ import { isSupportedLocale } from '../types'
 const sections = [
   { to: '/', label: 'overview', icon: LayoutDashboard, permission: 'admin-panel:view' },
   { to: '/words', label: 'words', icon: BookOpen, permission: 'word:get-all' },
+  { to: '/learning', label: 'learning', icon: GraduationCap, permission: 'admin-panel:view' },
   { to: '/users', label: 'users', icon: Users, permission: 'user:get-all' },
   { to: '/administrators', label: 'administrators', icon: ShieldCheck, permission: 'user:get-all' },
   { to: '/roles', label: 'roles', icon: KeyRound, permission: 'role:get-all' },
