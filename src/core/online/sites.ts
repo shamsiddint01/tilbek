@@ -58,21 +58,26 @@ export function siteHandler(root: string) {
 
 export interface SiteOptions {
   learnerRoot: string;
-  adminRoot: string;
-  /** The admin site answers only on this host name. Without it, it is not online. */
-  adminHost?: string;
+  /** Sites for staff. Each answers only on its own host name; without one it is not online. */
+  staffSites: { root: string; host?: string }[];
 }
 
 export function serveSites(app: NestExpressApplication, options: SiteOptions) {
   const learner = siteHandler(resolve(options.learnerRoot));
-  const adminHost = options.adminHost?.trim().toLowerCase();
-  const admin = adminHost ? siteHandler(resolve(options.adminRoot)) : null;
+  const staff = new Map<string, express.Router>();
+  for (const { root, host } of options.staffSites) {
+    const name = host?.trim().toLowerCase();
+    if (!name) continue;
+    if (staff.has(name)) throw new Error(`Two sites use the same host name: ${name}`);
+    staff.set(name, siteHandler(resolve(root)));
+  }
 
   app.use((request: Request, response: Response, next: NextFunction) => {
     if (request.path === '/api' || request.path.startsWith('/api/')) return next();
-    if (admin && request.hostname?.toLowerCase() === adminHost) {
+    const staffSite = staff.get(request.hostname?.toLowerCase());
+    if (staffSite) {
       response.set('X-Robots-Tag', 'noindex, nofollow');
-      return admin(request, response, next);
+      return staffSite(request, response, next);
     }
     return learner(request, response, next);
   });

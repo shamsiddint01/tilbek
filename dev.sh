@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Start the NestJS backend and both frontends (learner site + admin site) together.
+# Start the NestJS backend and the three frontends (learner, admin and superadmin site) together.
 # Usage: ./dev.sh            (or: npm run dev)
 #        ./dev.sh --setup    also run migrations + demo seed before starting
 # Press Ctrl+C to stop everything.
@@ -14,7 +14,7 @@ if [ ! -e node_modules/@nestjs/cli/package.json ]; then
   echo "[setup] Installing backend dependencies..."
   npm install
 fi
-for app in frontend admin-frontend; do
+for app in frontend admin-frontend superadmin-frontend; do
   if [ ! -e "$app/node_modules/vite/package.json" ]; then
     echo "[setup] Installing $app dependencies..."
     (cd "$app" && npm install)
@@ -40,7 +40,7 @@ fi
 
 # Refuse to start if an old run is still holding the ports
 busy=""
-for port in 8888 5173 5174; do
+for port in 8888 5173 5174 5175; do
   if ss -ltn "sport = :$port" 2>/dev/null | grep -q LISTEN; then
     busy="$busy $port"
   fi
@@ -83,11 +83,14 @@ setsid bash -c 'cd frontend && npm run dev 2>&1 | sed -u "s/^/[frontend] /"' &
 pids+=($!)
 setsid bash -c 'cd admin-frontend && npm run dev 2>&1 | sed -u "s/^/[admin]    /"' &
 pids+=($!)
+setsid bash -c 'cd superadmin-frontend && npm run dev 2>&1 | sed -u "s/^/[superadmin] /"' &
+pids+=($!)
 
 echo "[dev] Backend:  http://localhost:8888/api  (Swagger: http://localhost:8888/api/docs)"
 echo "[dev] Learners: http://localhost:5173"
 echo "[dev] Admin:    http://localhost:5174"
-echo "[dev] Press Ctrl+C to stop all three."
+echo "[dev] Superadmin: http://localhost:5175"
+echo "[dev] Press Ctrl+C to stop everything."
 
 # Exit (and stop the others) as soon as any of them dies
 wait -n || true
