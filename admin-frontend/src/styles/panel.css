@@ -1129,6 +1129,35 @@ a.sa-identity:hover strong {
   border-radius: var(--radius-card);
 }
 
+/* Four numbers in one card */
+.sa-totals {
+  display: grid;
+  margin: 0;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(42%, 200px), 1fr));
+}
+
+.sa-totals dt {
+  color: var(--color-text-muted);
+  font-size: 16px;
+}
+
+.sa-totals dd {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  font-size: 64px;
+  font-weight: 850;
+  line-height: 1;
+}
+
+.sa-list__go {
+  color: var(--color-text-subtle);
+}
+
+[dir='rtl'] .sa-list__go {
+  transform: scaleX(-1);
+}
+
 /* Dialogs */
 .modal {
   width: min(600px, calc(100% - 32px));

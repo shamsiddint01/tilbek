@@ -1,12 +1,12 @@
 import { useQuery } from '@tanstack/react-query'
 import { AlertTriangle, Info, ShieldAlert } from 'lucide-react'
-import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import pearl from '../assets/pearl/pearl-dark.webp'
 import { CountUp } from '../components/motion/CountUp'
 import { ErrorState } from '../components/ui/ErrorState'
 import { GlassCard } from '../components/ui/GlassCard'
+import { Panel } from '../components/ui/Panel'
 import { SkeletonBlock } from '../components/ui/Skeleton'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { adminApi } from '../services/admin'
@@ -36,21 +36,6 @@ function Count({ caption, label, to, value }: { label: string; value: number; ca
     </>
   )
   return <li>{to ? <Link to={to}>{content}</Link> : <div>{content}</div>}</li>
-}
-
-function Panel({ action, children, note, title }: { title: string; note?: string; action?: ReactNode; children: ReactNode }) {
-  return (
-    <GlassCard className="sa-card">
-      <div className="sa-card__head">
-        <div>
-          <h2>{title}</h2>
-          {note && <p className="sa-muted sa-card__note">{note}</p>}
-        </div>
-        {action}
-      </div>
-      {children}
-    </GlassCard>
-  )
 }
 
 function Overview() {
