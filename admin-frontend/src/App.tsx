@@ -16,10 +16,7 @@ const UsersPage = lazy(() => import('./pages/AdminUsersPage').then((m) => ({ def
 const UserDetail = lazy(() => import('./pages/AdminUserDetailPage').then((m) => ({ default: m.AdminUserDetailPage })))
 const WordsPage = lazy(() => import('./pages/AdminWordsPage').then((m) => ({ default: m.AdminWordsPage })))
 const WordPage = lazy(() => import('./pages/AdminWordPage').then((m) => ({ default: m.AdminWordPage })))
-const Administrators = lazy(() => import('./pages/AdminAdministratorsPage').then((m) => ({ default: m.AdminAdministratorsPage })))
-const Roles = lazy(() => import('./pages/AdminRolesPage').then((m) => ({ default: m.AdminRolesPage })))
 const AuditLogs = lazy(() => import('./pages/AdminAuditLogsPage').then((m) => ({ default: m.AdminAuditLogsPage })))
-const SettingsPage = lazy(() => import('./pages/AdminSettingsPage').then((m) => ({ default: m.AdminSettingsPage })))
 
 const router = createBrowserRouter([
   { path: '/login', element: <LoginPage /> },
@@ -33,10 +30,7 @@ const router = createBrowserRouter([
       { path: 'learning', element: <Learning /> },
       { path: 'users', element: <UsersPage /> },
       { path: 'users/:id', element: <UserDetail /> },
-      { path: 'administrators', element: <Administrators /> },
-      { path: 'roles', element: <Roles /> },
       { path: 'audit-logs', element: <AuditLogs /> },
-      { path: 'settings', element: <SettingsPage /> },
     ],
   },
   { path: '*', element: <Navigate replace to="/" /> },

@@ -61,7 +61,6 @@ export function useUserMutations(options: { onDeleted?: () => void } = {}) {
     Promise.all([
       queryClient.invalidateQueries({ queryKey: ['admin-users'] }),
       queryClient.invalidateQueries({ queryKey: ['admin-user'] }),
-      queryClient.invalidateQueries({ queryKey: ['admin-administrators'] }),
       queryClient.invalidateQueries({ queryKey: ['admin-overview'] }),
       queryClient.invalidateQueries({ queryKey: ['admin-roles'] }),
     ])

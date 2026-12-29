@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { BookOpen, GraduationCap, KeyRound, LayoutDashboard, LogOut, Menu, ScrollText, Settings2, ShieldCheck, Users, X } from 'lucide-react'
+import { BookOpen, GraduationCap, LayoutDashboard, LogOut, Menu, ScrollText, Users, X } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import * as m from 'motion/react-m'
 import { Suspense, useState } from 'react'
@@ -23,14 +23,8 @@ const sections = [
   { to: '/words', label: 'words', icon: BookOpen, permission: 'word:get-all' },
   { to: '/learning', label: 'learning', icon: GraduationCap, permission: 'admin-panel:view' },
   { to: '/users', label: 'users', icon: Users, permission: 'user:get-all' },
-  { to: '/administrators', label: 'administrators', icon: ShieldCheck, permission: 'user:get-all' },
-  { to: '/roles', label: 'roles', icon: KeyRound, permission: 'role:get-all' },
   { to: '/audit-logs', label: 'auditLogs', icon: ScrollText, permission: 'audit-log:get-all' },
-  { to: '/settings', label: 'settings', icon: Settings2, permission: 'setting:get-all' },
 ] as const satisfies { to: string; label: string; icon: LucideIcon; permission: string }[]
-
-/** Sections whose name is written here. All other pages write their own heading. */
-const plainHeadings = new Set<string>(['administrators', 'roles', 'settings'])
 
 export function AdminShell() {
   return getAuthSession() ? <Shell /> : <Navigate replace to="/login" />
@@ -83,7 +77,6 @@ function Shell() {
       </Suspense>
     )
   }
-  const current = [...sections].reverse().find((s) => (s.to === '/' ? pathname === '/' : pathname.startsWith(s.to)))
 
   return (
     <div className="app-shell">
@@ -164,7 +157,6 @@ function Shell() {
         </header>
         <main className="main-content" key={pathname}>
           <div className="sa-shell">
-            {current && plainHeadings.has(current.label) && <h1 className="page-heading__title">{t(`sa.tabs.${current.label}`)}</h1>}
             {content}
           </div>
         </main>

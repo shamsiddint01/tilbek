@@ -38,6 +38,9 @@ function Count({ caption, label, to, value }: { label: string; value: number; ca
   return <li>{to ? <Link to={to}>{content}</Link> : <div>{content}</div>}</li>
 }
 
+/** The API also links to pages that only the superadmin site has. */
+const superadminPages = new Set(['/administrators', '/settings'])
+
 function Overview() {
   const { t } = useTranslation()
   const fmt = useFormatters()
@@ -141,7 +144,7 @@ function Overview() {
                     )
                     return (
                       <li className={`sa-notification sa-notification--${item.severity}`} key={item.id}>
-                        {item.link ? <Link to={item.link}>{body}</Link> : <div>{body}</div>}
+                        {item.link && !superadminPages.has(item.link) ? <Link to={item.link}>{body}</Link> : <div>{body}</div>}
                       </li>
                     )
                   })}
