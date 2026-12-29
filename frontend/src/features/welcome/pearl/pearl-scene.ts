@@ -21,6 +21,7 @@ import {
 import { createPearl, spot, studio } from './pearl'
 import { between, cardPose, newPose, pearlPose, sunk } from './poses'
 import type { StoryWord } from './story-words'
+import { idleAt, tourAt, tourLength } from './tour'
 import { createCards } from './word-cards'
 
 export interface PearlLook {
@@ -61,7 +62,8 @@ function createSnow() {
 }
 
 /**
- * The black pearl and its word cards. `tell` moves the story: 0 is the ring,
+ * The black pearl and its word cards. On the first screen the story plays by
+ * itself, again and again. Scrolling takes it over with `tell`: 0 is the ring,
  * 1 the wall, 2 the card that turns over, 3 the cards that sink into the pearl.
  */
 export async function createPearlScene(
@@ -114,6 +116,9 @@ export async function createPearlScene(
   let spin = 0
   let push = 0
   let born = 0
+  let tour = 0
+  let turned = 0
+  let pearlSize = 0.6
   let last = 0
   let frame = 0
   let slow = 0
@@ -136,11 +141,30 @@ export async function createPearlScene(
     hasFloor = isWide
   }
 
+  /** In the ring, the card nearest to the visitor shows its translation. */
+  function turnInFront(now: number) {
+    if (story > 0.1 || born < 1 || now < turned) return
+    turned = now + 3.4
+    const front = cards.reduce((best, { position }, index) => (position.z > cards[best].position.z ? index : best), 0)
+    if (!flips[front].want) Object.assign(flips[front], { back: now + 2.2, want: 1 })
+  }
+
   function draw(seconds: number, now: number) {
     born = Math.min(born + seconds / 1.7, 1)
-    story = damp(story, wanted, 7, seconds)
+    if (wanted < 0.1) {
+      tour += seconds
+      if (tour > tourLength) {
+        // Every card is inside the pearl now, so the ring can be born again.
+        tour = 0
+        story = 0
+        born = 0
+      }
+      turnInFront(now)
+    } else tour = 0
+    const goal = wanted < 0.1 ? tourAt(tour) : idleAt(wanted, now)
+    story = damp(story, goal, Math.abs(story - goal) > 0.6 ? 3 : 7, seconds)
     push = damp(push, 0, 1.6, seconds)
-    spin += seconds * (0.2 + push)
+    spin += seconds * (0.34 + push)
     const opening = 1 - (1 - born) ** 4
 
     const step = between(story, 0)
@@ -149,14 +173,15 @@ export async function createPearlScene(
     const { mesh } = pearl
     mesh.position.lerpVectors(poseA.position, poseB.position, step.share)
     mesh.position.y += Math.sin(now * 0.9) * 0.045
-    mesh.scale.setScalar(MathUtils.lerp(poseA.size, poseB.size, step.share) * (0.6 + 0.4 * opening))
+    pearlSize = damp(pearlSize, MathUtils.lerp(poseA.size, poseB.size, step.share), 4, seconds)
+    mesh.scale.setScalar(pearlSize)
     mesh.rotation.y = now * 0.12
     pearl.age(seconds)
 
     cards.forEach((card, index) => {
       const move = between(story, (index / cards.length - 0.5) * 0.16)
-      cardPose(move.from, index, cards.length, spin, story, poseA)
-      cardPose(move.to, index, cards.length, spin, story, poseB)
+      cardPose(move.from, index, cards.length, spin, story, now, poseA)
+      cardPose(move.to, index, cards.length, spin, story, now, poseB)
       card.position.lerpVectors(poseA.position, poseB.position, move.share).multiplyScalar(opening)
       card.quaternion.slerpQuaternions(poseA.turn, poseB.turn, move.share)
       card.scale.setScalar(MathUtils.lerp(poseA.size, poseB.size, move.share) * (0.2 + 0.8 * opening))
@@ -172,11 +197,11 @@ export async function createPearlScene(
       card.visible = card.scale.x > 0.01
     })
 
-    world.rotation.y = damp(world.rotation.y, pointer.x * 0.16, 4, seconds)
-    world.rotation.x = damp(world.rotation.x, pointer.y * 0.1, 4, seconds)
+    world.rotation.y = damp(world.rotation.y, pointer.x * 0.16 + Math.sin(now * 0.45) * 0.16, 4, seconds)
+    world.rotation.x = damp(world.rotation.x, pointer.y * 0.1 + Math.sin(now * 0.62) * 0.07, 4, seconds)
     shadow.visible = hasFloor && !isDark
     shadow.scale.setScalar(mesh.scale.x)
-    shadow.material.opacity = opening * (1 - smootherstep(story, 0.2, 0.7) + smootherstep(story, 2.3, 2.8))
+    shadow.material.opacity = (1 - smootherstep(story, 0.2, 0.7) + smootherstep(story, 2.3, 2.8))
     if (winter.snow.visible) winter.fall(seconds, now)
     renderer.render(scene, camera)
   }

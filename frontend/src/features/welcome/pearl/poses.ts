@@ -9,7 +9,6 @@ export interface Pose {
 
 const { clamp, smootherstep } = MathUtils
 const tilt = new Euler(0.3, 0, -0.26)
-const chosen = [0, 2, 5]
 
 export const newPose = (): Pose => ({ position: new Vector3(), size: 1, turn: new Quaternion() })
 
@@ -25,16 +24,17 @@ export const sunk = (story: number, index: number, count: number) =>
   clamp(((story - 2.72) / 0.72) * (count + 1.4) - index, 0, 2.4) / 2.4
 
 /** The four scenes: a ring around the pearl, a wall, one card turning over, back to the pearl. */
-export function cardPose(scene: number, index: number, count: number, spin: number, story: number, pose: Pose) {
+export function cardPose(scene: number, index: number, count: number, spin: number, story: number, now: number, pose: Pose) {
   const share = index / count
   if (scene === 1) {
     const [column, row] = [index % 4, Math.floor(index / 4)]
-    const picked = chosen.includes(index)
+    // A wave goes over the wall: one card after another steps forward.
+    const picked = Math.max(0, Math.cos(now * 1.3 - ((index * 3) % count) * (Math.PI / 4))) ** 3
     return put(
       pose,
-      [(column - 1.5) * 0.98, (0.5 - row) * 1.3, 0.7 + (picked ? 0.85 : 0) + (column - 1.5) * 0.12],
-      [0, -0.12 + (picked ? 0.04 : 0), picked ? 0.05 * (index - 2) : 0],
-      picked ? 0.94 : 0.78,
+      [(column - 1.5) * 0.98, (0.5 - row) * 1.3, 0.7 + picked * 0.9 + (column - 1.5) * 0.12],
+      [0, -0.12 + picked * 0.1, picked * 0.03 * (index - 3.5)],
+      0.78 + picked * 0.16,
     )
   }
   if (scene === 2) {
@@ -42,10 +42,10 @@ export function cardPose(scene: number, index: number, count: number, spin: numb
       const over = smootherstep(story, 1.88, 2.22) * Math.PI
       return put(pose, [0, 0, 2.1 + Math.sin(over) * 0.7], [0.04, -0.2 + over, -0.03], 1.5)
     }
-    const angle = share * Math.PI * 2 + spin * 0.35
+    const angle = share * Math.PI * 2 + spin * 0.6
     return put(
       pose,
-      [Math.cos(angle) * 2.5, Math.sin(angle) * 2.05, -1.6 + Math.sin(angle * 2) * 0.5],
+      [Math.cos(angle) * 2.5, 0.3 + Math.sin(angle) * 1.5, -1.6 + Math.sin(angle * 2) * 0.5],
       [0, Math.cos(angle) * 0.7, Math.sin(angle) * 0.25],
       0.55,
     )
