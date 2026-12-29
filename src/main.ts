@@ -43,8 +43,10 @@ async function bootstrap() {
     app.use(securityHeaders);
     serveSites(app, {
       learnerRoot: 'frontend/dist',
-      adminRoot: 'admin-frontend/dist',
-      adminHost: process.env.ADMIN_HOST,
+      staffSites: [
+        { root: 'admin-frontend/dist', host: process.env.ADMIN_HOST },
+        { root: 'superadmin-frontend/dist', host: process.env.SUPERADMIN_HOST },
+      ],
     });
   }
 

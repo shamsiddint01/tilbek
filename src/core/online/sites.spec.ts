@@ -30,14 +30,16 @@ describe('serveSites', () => {
     return root;
   }
 
-  async function start(adminHost?: string) {
+  async function start(adminHost?: string, superadminHost?: string) {
     app = await NestFactory.create<NestExpressApplication>(PingModule, { logger: false });
     app.setGlobalPrefix('api');
     app.use(securityHeaders);
     serveSites(app, {
       learnerRoot: join(folder, 'learner'),
-      adminRoot: join(folder, 'admin'),
-      adminHost,
+      staffSites: [
+        { root: join(folder, 'admin'), host: adminHost },
+        { root: join(folder, 'superadmin'), host: superadminHost },
+      ],
     });
     await app.init();
     return request(app.getHttpServer());
@@ -47,6 +49,7 @@ describe('serveSites', () => {
     folder = mkdtempSync(join(tmpdir(), 'sites-'));
     buildSite('learner');
     buildSite('admin');
+    buildSite('superadmin');
   });
 
   afterEach(async () => {
@@ -79,6 +82,15 @@ describe('serveSites', () => {
     expect(admin.headers['x-robots-tag']).toContain('noindex');
     const learner = await http.get('/users').set('Host', 'example.com').expect(200);
     expect(learner.text).toContain('learner');
+  });
+
+  it('gives the superadmin site its own host name', async () => {
+    const http = await start('admin.example.com', 'super.example.com');
+    const superadmin = await http.get('/settings').set('Host', 'super.example.com').expect(200);
+    expect(superadmin.text).toContain('<title>superadmin</title>');
+    expect(superadmin.headers['x-robots-tag']).toContain('noindex');
+    const admin = await http.get('/').set('Host', 'admin.example.com').expect(200);
+    expect(admin.text).toContain('<title>admin</title>');
   });
 
   it('does not put the admin site online when it has no host name', async () => {

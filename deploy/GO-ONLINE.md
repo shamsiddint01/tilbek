@@ -1,6 +1,6 @@
 # Putting tilbek online
 
-One image holds the backend and both websites, so one address is enough. It
+One image holds the backend and the three websites, so one address is enough. It
 needs a PostgreSQL database next to it. Nothing here publishes the site by
 itself.
 
@@ -27,14 +27,15 @@ waits about a minute. A restart ends open games.
    your own `SETUP_ADMIN_USERNAME` and `SETUP_ADMIN_PASSWORD`. If the free plan
    is refused there, make a Web Service by hand with the same values.
    Every push to the repository then updates the site.
-4. `render.yaml` also makes the admin site, `tilbek-admin`, as a free static
-   site. If its address is not `https://tilbek-admin.onrender.com`, put the
-   real one in `CORS_ORIGINS`, or signing in there fails.
+4. `render.yaml` also makes the admin site, `tilbek-admin`, and the superadmin
+   site, `tilbek-superadmin`, as free static sites. If an address is not
+   `https://NAME.onrender.com`, put the real one in `CORS_ORIGINS`, or signing
+   in there fails.
 
 ## Way 2: your own server
 
 Needs a Linux server with 1 GB of memory or more, Docker, and a domain with
-two names (site and admin) that point to the server.
+three names (site, admin and superadmin) that point to the server.
 
 1. Copy the project to the server.
 2. `cp deploy/online.env.example .env`, then fill in `.env`.
@@ -53,7 +54,7 @@ running; on a 1 GB server, build the image elsewhere or add swap first.
 
 ## After the first start
 
-1. Sign in to the admin site with the account from step 2 above, then remove
+1. Sign in to the superadmin site with the account from step 2 above, then remove
    both `SETUP_ADMIN_` settings.
 2. Settings, Registration: sign-up is closed. Open it when friends should make
    their own accounts. With approval on, you let each person in. New accounts

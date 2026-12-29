@@ -15,9 +15,9 @@ services:
       # Measured on 2026-12-28 with /api/health/address.
       - key: TRUST_PROXY
         value: "3"
-      # Where the admin site may be opened: online, and on the owner's computer.
+      # Where the admin and superadmin sites may be opened: online, and on the owner's computer.
       - key: CORS_ORIGINS
-        value: https://tilbek-admin.onrender.com,http://localhost:5174
+        value: https://tilbek-admin.onrender.com,https://tilbek-superadmin.onrender.com,http://localhost:5174,http://localhost:5175
       # Render asks for these three when the service is made.
       - key: DATABASE_URL
         sync: false
@@ -32,6 +32,41 @@ services:
     name: tilbek-admin
     runtime: static
     rootDir: admin-frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: VITE_API_BASE_URL
+        value: https://tilbek.onrender.com/api
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; connect-src 'self' https://tilbek.onrender.com; img-src 'self' data: blob: https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: no-referrer
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex, nofollow
+
+  # The superadmin site, made the same way.
+  # If Render gives it another address, change CORS_ORIGINS too.
+  - type: web
+    name: tilbek-superadmin
+    runtime: static
+    rootDir: superadmin-frontend
     buildCommand: npm ci && npm run build
     staticPublishPath: ./dist
     autoDeployTrigger: commit
