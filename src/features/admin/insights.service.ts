@@ -123,8 +123,9 @@ export class InsightsService {
         [AuditAction.loginFailure],
       ),
       this.dataSource.query(
-        `SELECT id::text, action, actor_username AS "actorUsername", target_label AS "targetLabel",
-                metadata, created_at AS "createdAt"
+        `SELECT id::text, action, success, actor_id AS "actorId",
+                actor_username AS "actorUsername", target_label AS "targetLabel",
+                created_at AS "createdAt"
          FROM audit_logs WHERE action = ANY($1) AND success
          ORDER BY created_at DESC, id DESC LIMIT 10`,
         [SENSITIVE_ACTIONS],

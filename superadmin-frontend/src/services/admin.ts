@@ -56,6 +56,11 @@ export interface AuditLogEntry {
   createdAt: string
 }
 
+export type ActivityEntry = Pick<
+  AuditLogEntry,
+  'id' | 'action' | 'actorId' | 'actorUsername' | 'targetLabel' | 'success' | 'createdAt'
+>
+
 export interface AdminNotification {
   id: string
   severity: 'info' | 'warning' | 'critical'
@@ -178,7 +183,7 @@ export interface SecurityOverview {
   }[]
   failedByAddress: { ipAddress: string; failures: number; names: number; lastAt: string }[]
   failedByName: { username: string; failures: number; lastAt: string; exists: boolean }[]
-  changes: Pick<AuditLogEntry, 'id' | 'action' | 'actorUsername' | 'targetLabel' | 'createdAt'>[]
+  changes: ActivityEntry[]
 }
 
 export interface UserListParams {

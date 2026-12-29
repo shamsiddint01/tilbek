@@ -6,14 +6,17 @@ import { Link } from 'react-router-dom'
 import { Button } from '../components/ui/Button'
 import { ErrorState } from '../components/ui/ErrorState'
 import { GlassCard } from '../components/ui/GlassCard'
-import { Loading } from '../components/ui/Loading'
+import { PageHeading } from '../components/ui/PageHeading'
+import { Panel } from '../components/ui/Panel'
+import { SkeletonRows } from '../components/ui/Skeleton'
 import { useToast } from '../components/ui/toast-context'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { RequirePermission } from '../layout/RequirePermission'
 import { adminApi } from '../services/admin'
 import type { SecurityOverview } from '../services/admin'
+import { ActivityList } from './ActivityList'
 import { UserIdentity } from './AdminWidgets'
-import { useActionLabel, useErrorMessage, useFormatters } from './admin-utils'
+import { useErrorMessage, useFormatters } from './admin-utils'
 
 export function AdminSecurityPage() {
   return (
@@ -33,7 +36,7 @@ function Security() {
     refetchInterval: 60_000,
   })
 
-  if (query.isPending) return <Loading label={t('common.loading')} />
+  if (query.isPending) return <><PageHeading title={t('sa.tabs.security')} /><SkeletonRows label={t('common.loading')} /></>
   if (query.isError) {
     return (
       <GlassCard className="content-card">
@@ -46,6 +49,7 @@ function Security() {
 
   return (
     <div className="sa-page">
+      <PageHeading title={t('sa.tabs.security')} />
       <p className={`sa-notice sa-lock-rule${isOn ? '' : ' sa-lock-rule--off'}`}>
         {isOn ? <ShieldCheck aria-hidden="true" size={18} /> : <ShieldAlert aria-hidden="true" size={18} />}
         <span>
@@ -94,8 +98,7 @@ function LockedAccounts({ locked }: Pick<SecurityOverview, 'locked'>) {
     onError: (error) => toast.error(errorMessage(error)),
   })
   return (
-    <GlassCard className="sa-card">
-      <div className="sa-card__head"><h2>{t('sa.security.locked')}</h2></div>
+    <Panel title={t('sa.security.locked')}>
       {locked.length === 0 ? (
         <p className="sa-muted">{t('sa.security.lockedNone')}</p>
       ) : (
@@ -140,7 +143,7 @@ function LockedAccounts({ locked }: Pick<SecurityOverview, 'locked'>) {
           </table>
         </div>
       )}
-    </GlassCard>
+    </Panel>
   )
 }
 
@@ -156,11 +159,7 @@ function FailureList({
   const fmt = useFormatters()
   const most = Math.max(1, ...items.map((item) => item.failures))
   return (
-    <GlassCard className="sa-card">
-      <div className="sa-card__head">
-        <h2>{title}</h2>
-        <span className="sa-muted">{t('sa.security.week')}</span>
-      </div>
+    <Panel note={t('sa.security.week')} title={title}>
       {items.length === 0 ? (
         <p className="sa-muted">{t('sa.security.noFailures')}</p>
       ) : (
@@ -182,39 +181,15 @@ function FailureList({
           ))}
         </ul>
       )}
-    </GlassCard>
+    </Panel>
   )
 }
 
 function Changes({ changes }: Pick<SecurityOverview, 'changes'>) {
   const { t } = useTranslation()
-  const fmt = useFormatters()
-  const actionLabel = useActionLabel()
   return (
-    <GlassCard className="sa-card">
-      <div className="sa-card__head">
-        <h2>{t('sa.security.changes')}</h2>
-        <Link className="sa-link" to="/audit-logs">{t('sa.overview.viewAll')}</Link>
-      </div>
-      {changes.length === 0 ? (
-        <p className="sa-muted">{t('sa.security.changesNone')}</p>
-      ) : (
-        <ul className="sa-timeline">
-          {changes.map((entry) => (
-            <li key={entry.id}>
-              <span aria-hidden="true" className="sa-timeline__dot" />
-              <span>
-                <strong>{actionLabel(entry.action)}{entry.targetLabel && <>: <bdi>{entry.targetLabel}</bdi></>}</strong>
-                <span className="sa-muted">
-                  {entry.actorUsername ? <bdi>@{entry.actorUsername}</bdi> : t('sa.audit.system')}
-                  {' · '}
-                  <time dateTime={entry.createdAt} title={fmt.dateTime(entry.createdAt)}>{fmt.ago(entry.createdAt)}</time>
-                </span>
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
-    </GlassCard>
+    <Panel action={<Link className="sa-link" to="/audit-logs">{t('sa.overview.viewAll')}</Link>} title={t('sa.security.changes')}>
+      {changes.length === 0 ? <p className="sa-muted">{t('sa.security.changesNone')}</p> : <ActivityList entries={changes} />}
+    </Panel>
   )
 }
