@@ -715,5 +715,30 @@
     "share": "Tippe im Browser auf „Teilen“.",
     "add": "Wähle „Zum Home-Bildschirm“.",
     "confirm": "Tippe auf „Hinzufügen“."
+  },
+  "whatsNew": {
+    "bar": "Hier gibt es Neues für dich.",
+    "open": "Neues ansehen",
+    "title": "Neuigkeiten",
+    "goal": {
+      "title": "Tagesziel und Abzeichen",
+      "text": "Wähle, wie viele Antworten du jeden Tag geben willst. Für regelmäßiges Üben gibt es Abzeichen, sie stehen in der Statistik."
+    },
+    "listening": {
+      "title": "Hörübung",
+      "text": "Höre ein englisches Wort und wähle es dann aus oder schreibe es. Die Übung ist bei den Spielen."
+    },
+    "level": {
+      "title": "Einstufungstest",
+      "text": "Ein kurzer Test schlägt vor, mit welchem Niveau du beginnst. Er ändert deine Wörter nicht."
+    },
+    "install": {
+      "title": "BlackPearl als App",
+      "text": "Installiere die Website auf Handy oder Computer. Der Knopf ist im Menü, wenn dein Browser das kann."
+    },
+    "dictionary": {
+      "title": "Ein vollständiges Wörterbuch",
+      "text": "Jedes Wort hat jetzt eine Definition, ein Beispiel und eine neu geschriebene usbekische Übersetzung."
+    }
   }
 }

@@ -17,6 +17,7 @@ import { useAdminAccess, useErrorMessage } from '../pages/admin-utils'
 import { publicApi } from '../services/admin'
 import { clearAuthSession, getAuthSession } from '../services/auth-session'
 import { ThemeToggle } from '../theme/ThemeToggle'
+import { WhatsNew } from './WhatsNew'
 
 const sections = [
   { to: '/', label: 'overview', icon: LayoutDashboard, permission: 'admin-panel:view' },
@@ -155,6 +156,7 @@ function Shell() {
             </button>
           </div>
         </header>
+        {visible.length > 0 && <WhatsNew />}
         <main className="main-content" key={pathname}>
           <div className="sa-shell">
             {content}

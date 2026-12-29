@@ -518,5 +518,31 @@
   "atlas": {
     "toDark": "Switch to dark",
     "toLight": "Switch to light"
+  },
+  "whatsNew": {
+    "bar": "Learners have new things on their site.",
+    "intro": "This is what learners now see on their site:",
+    "open": "See what’s new",
+    "title": "What’s new",
+    "goal": {
+      "title": "Daily goal and badges",
+      "text": "Choose how many answers you want to give each day. Steady practice earns badges, which are in Statistics."
+    },
+    "listening": {
+      "title": "Listening practice",
+      "text": "Hear an English word, then choose it or type it. It is in Games."
+    },
+    "level": {
+      "title": "Level test",
+      "text": "A short test suggests the level to start with. It does not change your words."
+    },
+    "install": {
+      "title": "BlackPearl as an app",
+      "text": "Install the site on a phone or computer. The button is in the menu when your browser can do it."
+    },
+    "dictionary": {
+      "title": "A complete dictionary",
+      "text": "Every word now has a definition, an example and a rewritten Uzbek translation."
+    }
   }
 }

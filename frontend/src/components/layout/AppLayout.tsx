@@ -39,6 +39,7 @@ import { SnowToggle } from '../snow/SnowToggle'
 import { Select } from '../ui/Select'
 import { InstallApp } from './InstallApp'
 import { Announcement } from './Announcement'
+import { WhatsNew } from './WhatsNew'
 
 type NavigationKey =
   | 'dashboard'
@@ -263,6 +264,7 @@ export function AppLayout() {
           </div>
         </header>
         <Announcement text={publicSettings.data?.announcement ?? ''} />
+        <WhatsNew />
 
         {['coral', 'yellow', 'teal'].map((colour) => (
           <span aria-hidden="true" className={`page-sheet page-sheet--${colour}`} key={colour} />

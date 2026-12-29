@@ -599,5 +599,31 @@
   "atlas": {
     "toDark": "Passer au mode sombre",
     "toLight": "Passer au mode clair"
+  },
+  "whatsNew": {
+    "bar": "Il y a des nouveautés sur le site des apprenants.",
+    "intro": "Voici ce que les apprenants voient maintenant sur leur site :",
+    "open": "Voir les nouveautés",
+    "title": "Nouveautés",
+    "goal": {
+      "title": "Objectif du jour et badges",
+      "text": "Choisissez combien de réponses donner chaque jour. La régularité rapporte des badges, visibles dans Statistiques."
+    },
+    "listening": {
+      "title": "Exercice d’écoute",
+      "text": "Écoutez un mot anglais, puis choisissez-le ou écrivez-le. L’exercice est dans Jeux."
+    },
+    "level": {
+      "title": "Test de niveau",
+      "text": "Un petit test propose le niveau par lequel commencer. Il ne change pas vos mots."
+    },
+    "install": {
+      "title": "BlackPearl comme application",
+      "text": "Installez le site sur un téléphone ou un ordinateur. Le bouton est dans le menu si votre navigateur le permet."
+    },
+    "dictionary": {
+      "title": "Un dictionnaire complet",
+      "text": "Chaque mot a maintenant une définition, un exemple et une traduction ouzbèke réécrite."
+    }
   }
 }

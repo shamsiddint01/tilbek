@@ -716,5 +716,30 @@
     "share": "Touchez le bouton Partager du navigateur.",
     "add": "Choisissez « Sur l’écran d’accueil ».",
     "confirm": "Touchez « Ajouter »."
+  },
+  "whatsNew": {
+    "bar": "Il y a des nouveautés pour vous ici.",
+    "open": "Voir les nouveautés",
+    "title": "Nouveautés",
+    "goal": {
+      "title": "Objectif du jour et badges",
+      "text": "Choisissez combien de réponses donner chaque jour. La régularité rapporte des badges, visibles dans Statistiques."
+    },
+    "listening": {
+      "title": "Exercice d’écoute",
+      "text": "Écoutez un mot anglais, puis choisissez-le ou écrivez-le. L’exercice est dans Jeux."
+    },
+    "level": {
+      "title": "Test de niveau",
+      "text": "Un petit test propose le niveau par lequel commencer. Il ne change pas vos mots."
+    },
+    "install": {
+      "title": "BlackPearl comme application",
+      "text": "Installez le site sur un téléphone ou un ordinateur. Le bouton est dans le menu si votre navigateur le permet."
+    },
+    "dictionary": {
+      "title": "Un dictionnaire complet",
+      "text": "Chaque mot a maintenant une définition, un exemple et une traduction ouzbèke réécrite."
+    }
   }
 }

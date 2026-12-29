@@ -717,5 +717,30 @@
     "share": "Pulsa el botón Compartir del navegador.",
     "add": "Elige “Añadir a pantalla de inicio”.",
     "confirm": "Pulsa “Añadir”."
+  },
+  "whatsNew": {
+    "bar": "Aquí hay novedades para ti.",
+    "open": "Ver las novedades",
+    "title": "Novedades",
+    "goal": {
+      "title": "Objetivo diario e insignias",
+      "text": "Elige cuántas respuestas quieres dar cada día. La práctica constante da insignias, que están en Estadísticas."
+    },
+    "listening": {
+      "title": "Práctica de escucha",
+      "text": "Escucha una palabra en inglés y luego elígela o escríbela. Está en Juegos."
+    },
+    "level": {
+      "title": "Prueba de nivel",
+      "text": "Una prueba corta te sugiere por qué nivel empezar. No cambia tus palabras."
+    },
+    "install": {
+      "title": "BlackPearl como aplicación",
+      "text": "Instala el sitio en el móvil o el ordenador. El botón está en el menú si tu navegador lo permite."
+    },
+    "dictionary": {
+      "title": "Un diccionario completo",
+      "text": "Cada palabra tiene ahora una definición, un ejemplo y una traducción al uzbeko reescrita."
+    }
   }
 }

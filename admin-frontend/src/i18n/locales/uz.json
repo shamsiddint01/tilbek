@@ -599,5 +599,31 @@
   "atlas": {
     "toDark": "Tungi ko‘rinish",
     "toLight": "Kunduzgi ko‘rinish"
+  },
+  "whatsNew": {
+    "bar": "O‘quvchilar saytida yangiliklar bor.",
+    "intro": "O‘quvchilar endi o‘z saytida shularni ko‘radi:",
+    "open": "Yangiliklarni ko‘rish",
+    "title": "Yangiliklar",
+    "goal": {
+      "title": "Kunlik maqsad va nishonlar",
+      "text": "Har kuni nechta javob berishni o‘zingiz tanlang. Muntazam mashq uchun nishonlar beriladi, ular “Statistika” bo‘limida."
+    },
+    "listening": {
+      "title": "Eshitish mashqi",
+      "text": "Inglizcha so‘zni eshiting, keyin uni tanlang yoki yozing. Mashq “O‘yinlar” bo‘limida."
+    },
+    "level": {
+      "title": "Daraja testi",
+      "text": "Qisqa test qaysi darajadan boshlashni tavsiya qiladi. U so‘zlaringizni o‘zgartirmaydi."
+    },
+    "install": {
+      "title": "BlackPearl ilova sifatida",
+      "text": "Saytni telefon yoki kompyuterga o‘rnating. Brauzeringiz buni qila olsa, tugma menyuda turadi."
+    },
+    "dictionary": {
+      "title": "To‘liq lug‘at",
+      "text": "Endi har bir so‘zning izohi, misoli va qayta yozilgan o‘zbekcha tarjimasi bor."
+    }
   }
 }

@@ -705,5 +705,30 @@
     "share": "Tarayıcıdaki Paylaş düğmesine basın.",
     "add": "“Ana Ekrana Ekle”yi seçin.",
     "confirm": "“Ekle”ye basın."
+  },
+  "whatsNew": {
+    "bar": "Burada sizin için yenilikler var.",
+    "open": "Yenilikleri gör",
+    "title": "Yenilikler",
+    "goal": {
+      "title": "Günlük hedef ve rozetler",
+      "text": "Her gün kaç cevap vermek istediğinizi seçin. Düzenli çalışma rozet kazandırır, rozetler İstatistikler bölümündedir."
+    },
+    "listening": {
+      "title": "Dinleme alıştırması",
+      "text": "İngilizce bir kelime dinleyin, sonra onu seçin veya yazın. Oyunlar bölümündedir."
+    },
+    "level": {
+      "title": "Seviye testi",
+      "text": "Kısa bir test hangi seviyeden başlayacağınızı önerir. Kelimelerinizi değiştirmez."
+    },
+    "install": {
+      "title": "Uygulama olarak BlackPearl",
+      "text": "Siteyi telefona veya bilgisayara yükleyin. Tarayıcınız buna uygunsa düğme menüdedir."
+    },
+    "dictionary": {
+      "title": "Eksiksiz sözlük",
+      "text": "Artık her kelimenin bir tanımı, bir örneği ve yeniden yazılmış Özbekçe çevirisi var."
+    }
   }
 }
