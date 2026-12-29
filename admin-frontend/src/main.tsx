@@ -9,6 +9,7 @@ import './styles/admin.css'
 import './styles/words.css'
 import './theme/theme.css'
 import './styles/atlas.css'
+import './styles/login.css'
 import { startTheme } from './theme/theme'
 import App from './App'
 

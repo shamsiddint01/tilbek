@@ -159,6 +159,7 @@ export const adminEn = {
     noAccess: 'No access', noAccessBody: 'Your account does not have permission to open this section.',
   },
   login: {
+    waking: 'The server is taking a while to answer. If it was asleep, waking it can take a minute.',
     support: 'Need help?',
     expired: 'Your session has ended. Please sign in again.', suspended: 'This account is suspended. Contact an administrator.',
     inactive: 'This account is not active yet. Contact an administrator.',

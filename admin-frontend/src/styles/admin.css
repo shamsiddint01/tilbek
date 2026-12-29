@@ -910,24 +910,6 @@ p.sa-muted {
   gap: 16px;
 }
 
-/* Sign-in */
-.admin-login {
-  display: grid;
-  min-height: 100vh;
-  place-items: center;
-  padding: 24px;
-}
-
-.login-card__heading h1 {
-  margin: 0;
-  font-size: 26px;
-  font-weight: 600;
-}
-
-.admin-login__submit {
-  width: 100%;
-}
-
 /* Toasts */
 .toast-region {
   position: fixed;

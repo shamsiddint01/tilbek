@@ -1,40 +1,5 @@
 /* The admin site's own pages in the Atlas look. */
 
-.admin-login {
-  position: relative;
-  display: grid;
-  min-height: 100vh;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  place-items: stretch;
-  padding: 0;
-}
-
-.admin-login__cloth {
-  position: relative;
-}
-
-.admin-login__cloth .atlas {
-  position: absolute;
-  inset: 0;
-}
-
-.admin-login .login-card {
-  place-self: center;
-  width: min(100% - 40px, 430px);
-}
-
-@media (max-width: 720px) {
-  .admin-login {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 180px 1fr;
-  }
-
-  .admin-login .login-card {
-    place-self: start center;
-    margin-block: 34px;
-  }
-}
-
 /* Overview: the five counts are one ruled strip, not five boxes. */
 .sa-stat-grid {
   gap: 0;
@@ -171,13 +136,6 @@
 
   .sa-stat-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .admin-login .login-tools {
-    top: 10px;
-    right: 10px;
-    border-radius: 6px;
-    background: var(--color-page);
   }
 }
 

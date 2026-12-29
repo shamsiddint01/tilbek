@@ -161,6 +161,7 @@ export const adminUz: typeof adminEn = {
     noAccess: 'Kirish yo‘q', noAccessBody: 'Akkauntingizda bu bo‘limni ochish uchun ruxsat yo‘q.',
   },
   login: {
+    waking: 'Server javobi kechikmoqda. U uyqu holatida bo‘lgan bo‘lsa, uyg‘onishi bir daqiqacha davom etishi mumkin.',
     support: 'Yordam kerakmi?',
     expired: 'Seansingiz tugadi. Qaytadan kiring.', suspended: 'Bu akkaunt bloklangan. Administratorga murojaat qiling.',
     inactive: 'Bu akkaunt hali faol emas. Administratorga murojaat qiling.',
