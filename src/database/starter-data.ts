@@ -14,7 +14,12 @@ import { Word } from '../features/dictionary/entities/word.entity';
 import { Permission } from '../features/auth/entities/permission.entity';
 import { Role } from '../features/auth/entities/role.entity';
 import { RolePermission } from '../features/auth/entities/role-permission.entity';
-import { requiredPermissions, superAdminOnlyPermissions } from '../features/auth/required-permissions';
+import {
+  learnerPermissionKeys,
+  requiredPermissions,
+  staffResources,
+  superAdminOnlyPermissions,
+} from '../features/auth/required-permissions';
 import { SUPER_ADMIN_ROLE } from '../features/admin/admin-roles';
 import { Language } from '../features/language/entities/language.entity';
 import { PartOfSpeech } from '../features/language/entities/part-of-speech.entity';
@@ -95,32 +100,6 @@ const demoVocabulary = [
   },
 ] as const;
 
-const learnerPermissionKeys = new Set([
-  'learning-progress:create',
-  'learning-progress:update',
-  'learning-progress:delete',
-  'word-list-category:create',
-  'word-list-category:update',
-  'word-list-category:delete',
-  'word-list:create',
-  'word-list:update',
-  'word-list:delete',
-  'word-list-item:create',
-  'word-list-item:update',
-  'word-list-item:delete',
-]);
-
-// Administrative data is never readable by learners, even via "get-all".
-const adminOnlyResources = new Set([
-  'user',
-  'role',
-  'permission',
-  'audit-log',
-  'setting',
-  'admin-panel',
-  'admin',
-]);
-
 const learnerReadResources = new Set([
   'dictionary',
   'word',
@@ -173,7 +152,7 @@ export async function seedRoles(manager: EntityManager) {
       throw new Error(`Missing demo permission ${key}.`);
     }
     await ensureRolePermission(rolePermissions, adminRole.id, permission.id);
-    if (adminOnlyResources.has(resource)) {
+    if (staffResources.has(resource)) {
       // Also revokes grants made by earlier versions of this seed.
       await rolePermissions.delete({
         roleId: learnerRole.id,

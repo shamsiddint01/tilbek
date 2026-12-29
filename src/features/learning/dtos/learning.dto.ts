@@ -76,6 +76,7 @@ export class CreateWordListCategoryDto {
 
   @IsOptional()
   @IsString()
+  @MaxLength(2000)
   @ApiPropertyOptional({
     nullable: true,
     example: "Words to review this week.",
@@ -107,6 +108,7 @@ export class CreateWordListDto {
 
   @IsOptional()
   @IsString()
+  @MaxLength(2000)
   @ApiPropertyOptional({ nullable: true, example: null })
   description?: string | null;
 

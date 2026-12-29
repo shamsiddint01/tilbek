@@ -20,6 +20,9 @@ import {
   UpdateWordListItemDto,
 } from './dtos/learning.dto';
 
+/** Far above normal use; they keep one account from filling the database. */
+export const learnerLimits = { categories: 100, listsPerCategory: 100, wordsPerList: 2000 };
+
 @Injectable()
 export class LearningService {
   constructor(private readonly dataSource: DataSource) {}
@@ -92,6 +95,7 @@ export class LearningService {
       }
     }
     const repository = this.dataSource.getRepository(WordListCategory);
+    this.assertBelow(await repository.countBy({ userId }), learnerLimits.categories);
     try {
       const category = repository.create();
       Object.assign(category, dto);
@@ -128,6 +132,10 @@ export class LearningService {
 
   async deleteCategory(userId: number, id: number) {
     const category = await this.getCategory(userId, id);
+    // The database would delete the lists too, which nobody asked for here.
+    if (await this.dataSource.getRepository(WordList).existsBy({ categoryId: id })) {
+      throw new BadRequestException('Delete the word lists in this category first.');
+    }
     try {
       await this.dataSource.getRepository(WordListCategory).remove(category);
     } catch (error) {
@@ -162,6 +170,10 @@ export class LearningService {
   async createWordList(userId: number, dto: CreateWordListDto) {
     await this.getCategory(userId, dto.categoryId);
     const repository = this.dataSource.getRepository(WordList);
+    this.assertBelow(
+      await repository.countBy({ categoryId: dto.categoryId }),
+      learnerLimits.listsPerCategory,
+    );
     try {
       return await repository.save(repository.create(dto));
     } catch (error) {
@@ -226,6 +238,7 @@ export class LearningService {
       );
     }
     const repository = this.dataSource.getRepository(WordListItem);
+    this.assertBelow(await repository.countBy({ wordListId }), learnerLimits.wordsPerList);
     try {
       return await repository.save(
         repository.create({
@@ -258,5 +271,11 @@ export class LearningService {
     const item = await this.getWordListItem(userId, wordListId, wordId);
     item.position = dto.position;
     return this.dataSource.getRepository(WordListItem).save(item);
+  }
+
+  private assertBelow(count: number, limit: number) {
+    if (count >= limit) {
+      throw new BadRequestException(`The limit of ${limit} is reached.`);
+    }
   }
 }

@@ -18,7 +18,9 @@ export class WordList extends BaseEntity {
   @Column({ name: 'category_id', type: 'int' })
   categoryId: number;
 
-  @ManyToOne(() => WordListCategory, (category) => category.lists)
+  @ManyToOne(() => WordListCategory, (category) => category.lists, {
+    onDelete: 'CASCADE',
+  })
   @JoinColumn({ name: 'category_id' })
   category: WordListCategory;
 
