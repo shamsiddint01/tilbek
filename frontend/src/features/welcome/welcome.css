@@ -94,6 +94,11 @@
   position: relative;
 }
 
+/* The stage reaches past the story: without this the pearl covers what follows. */
+.story[data-still="false"] {
+  overflow: clip;
+}
+
 /* Time for the cards to sink into the pearl. */
 .story::after {
   display: block;
@@ -277,6 +282,7 @@
 
 /* The playable review: a card that turns over. */
 .welcome__try {
+  position: relative;
   background: var(--side);
   color: #fff;
 }

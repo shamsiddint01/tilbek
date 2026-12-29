@@ -3,6 +3,7 @@ import pearlDark from '../../../assets/pearl/pearl-dark.webp'
 import pearlLight from '../../../assets/pearl/pearl-light.webp'
 import { useWinter } from '../../../components/snow/snow'
 import { useTheme } from '../../../theme/theme'
+import { glideDown } from './glide'
 import type { PearlScene } from './pearl-scene'
 import { storyWords } from './story-words'
 
@@ -92,6 +93,7 @@ export function PearlStage({ onFail, story }: PearlStageProps) {
         window.removeEventListener('pointermove', move)
       })
       setIsReady(true)
+      stops.push(glideDown(story.current))
     }
 
     // The text of the page comes first.
