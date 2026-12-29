@@ -11,6 +11,7 @@ export const adminUz: typeof adminEn = {
   tabs: {
     overview: 'Umumiy ko‘rinish',
     words: 'So‘zlar',
+    learning: 'O‘rganish',
     users: 'Foydalanuvchilar',
     administrators: 'Administratorlar',
     roles: 'Rollar va ruxsatlar',
@@ -82,6 +83,18 @@ export const adminUz: typeof adminEn = {
     suspendedUsers: { title: 'Bloklangan akkauntlar', body: 'Hozir {{count}} ta akkaunt bloklangan.' },
     pendingApprovals: { title: 'Tasdiq kutayotgan akkauntlar', body: '{{count}} ta nofaol akkaunt tasdiq kutayotgan bo‘lishi mumkin.' },
     newRegistrations: { title: 'Yangi ro‘yxatdan o‘tishlar', body: 'Bu hafta {{count}} ta yangi akkaunt.' },
+  },
+  learning: {
+    subtitle: 'O‘quvchilar qanday mashq qilyapti va lug‘atda nima yetishmaydi.',
+    learners: 'O‘quvchilar', activeLearners: '7 kunda mashq qilganlar', reviews: '7 kundagi javoblar', accuracy: '7 kundagi to‘g‘ri javoblar',
+    answers: 'Kunlik javoblar', last30Days: 'Oxirgi 30 kun', right: 'To‘g‘ri', wrong: 'Noto‘g‘ri', noReviews: 'Hali hech kim mashq qilmagan.',
+    gaps: 'Tugallanmagan so‘zlar', gapsNote: 'Ro‘yxatni oching va yetishmaganini to‘ldiring.',
+    hardest: 'Eng qiyin so‘zlar', hardestNote: 'To‘g‘ri javoblar ulushi, eng pasti birinchi.', reviewCount: 'Javoblar: {{count}}',
+    quiet: 'Mashqni to‘xtatganlar', quietNote: 'Avval mashq qilgan, lekin oxirgi 7 kunda qilmagan.', quietEmpty: 'Boshlaganlarning hammasi mashqni davom ettiryapti.',
+  },
+  signOutDialog: {
+    title: 'Barcha qurilmalardan chiqarish', action: 'Hamma joydan chiqarish', confirm: 'Chiqarish',
+    body: '@{{name}} barcha qurilmalarda tizimdan chiqariladi va parol bilan qayta kira oladi.',
   },
   users: {
     subtitle: 'Har bir akkauntni qidiring, filtrlang va boshqaring.', create: 'Yangi foydalanuvchi',
@@ -159,6 +172,7 @@ export const adminUz: typeof adminEn = {
     },
   },
   toast: {
+    signedOut: '@{{name}} hamma joydan chiqarildi.',
     created: '@{{name}} yaratildi.', adminCreated: 'Administrator @{{name}} yaratildi.', updated: '@{{name}} yangilandi.',
     deleted: '@{{name}} o‘chirildi.', activate: '@{{name}} faollashtirildi.', deactivate: '@{{name}} nofaol qilindi.',
     suspend: '@{{name}} bloklandi.', restore: '@{{name}} tiklandi.', rolesSaved: '@{{name}} rollari saqlandi.',

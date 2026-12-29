@@ -1,3 +1,4 @@
+import type { WordGap } from './words'
 import { requestJson, requestVoid } from './http'
 
 export type UserGender = 'male' | 'female'
@@ -88,6 +89,21 @@ export interface AdminOverview {
   recentActivity: AuditLogEntry[]
   notifications: AdminNotification[]
   generatedAt: string
+}
+
+export interface AdminLearning {
+  totals: {
+    learners: number
+    activeLearners7d: number
+    reviews7d: number
+    /** 0 to 100, or null when nobody answered. */
+    accuracy7d: number | null
+  }
+  days: { day: string; reviews: number; correct: number; learners: number }[]
+  hardestWords: { id: number; word: string; reviews: number; accuracy: number }[]
+  quietLearners: { id: number; username: string; firstName: string; lastName: string; lastReviewedAt: string }[]
+  /** How many words have no translation, no definition and so on. */
+  gaps: Record<WordGap, number>
 }
 
 export interface AdminMe {
@@ -220,6 +236,8 @@ export const adminApi = {
     requestJson<AdminMe>('/v1/admin/me', { signal }),
   overview: (signal?: AbortSignal) =>
     requestJson<AdminOverview>('/v1/admin/overview', { signal }),
+  learning: (signal?: AbortSignal) =>
+    requestJson<AdminLearning>('/v1/admin/learning', { signal }),
   listUsers: (params: UserListParams, signal?: AbortSignal) =>
     requestJson<Page<AdminUser>>(`/v1/admin/users${toQuery(params)}`, { signal }),
   getUser: (id: number, signal?: AbortSignal) =>
@@ -238,6 +256,9 @@ export const adminApi = {
       method: 'PUT',
       body: { roleIds },
     }),
+  /** Ends every open session of the user, on all devices. */
+  signOutUser: (id: number) =>
+    requestVoid(`/v1/admin/users/${id}/sign-out`, { method: 'POST' }),
   deleteUser: (id: number) =>
     requestVoid(`/v1/admin/users/${id}`, { method: 'DELETE' }),
   listAdministrators: (params: UserListParams, signal?: AbortSignal) =>
