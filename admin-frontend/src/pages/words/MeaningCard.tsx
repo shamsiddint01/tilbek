@@ -117,11 +117,11 @@ export function MeaningCard({ meaning, number, word }: { meaning: WordMeaning; n
           <>
             <div className="wd-meaning__title">
               <h2>
-                {word.meanings.length > 1 && <span className="wd-number">{number}.</span>}
+                {word.meanings.length > 1 && <span className="wd-number">{number}</span>}
                 {meaning.value}
               </h2>
               <p className="sa-muted">
-                {meaning.cefrLevel ? meaning.cefrLevel.toUpperCase() : t('words.noLevel')}
+                {meaning.cefrLevel ? <span className="wd-level">{meaning.cefrLevel.toUpperCase()}</span> : t('words.noLevel')}
                 {meaning.notes && <span>{meaning.notes}</span>}
               </p>
             </div>

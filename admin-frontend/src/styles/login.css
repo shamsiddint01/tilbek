@@ -1,18 +1,5 @@
-/* The sign-in page: black, white and one pearl, like the learner site.
-   Its colours stay here, so the panel behind it keeps its own. */
+/* The sign-in page: black, white and one pearl, like the learner site. */
 .admin-login {
-  --color-page: #ffffff;
-  --color-surface: #ffffff;
-  --color-surface-strong: #ededed;
-  --color-border: #d9d9d9;
-  --color-border-strong: #858585;
-  --color-text: #111111;
-  --color-text-muted: #4a4a4a;
-  --color-text-subtle: #5c5c5c;
-  --color-accent: #111111;
-  --color-accent-strong: #3a3a3a;
-  --color-on-accent: #ffffff;
-  --color-danger: #b8143a;
   --gap: clamp(20px, 5vw, 84px);
 
   position: relative;
@@ -22,21 +9,6 @@
   grid-template-rows: auto 1fr;
   background: var(--color-page);
   color: var(--color-text);
-}
-
-:root[data-theme="dark"] .admin-login {
-  --color-page: #101214;
-  --color-surface: #1b1f22;
-  --color-surface-strong: #2a3034;
-  --color-border: #3a4247;
-  --color-border-strong: #7b888f;
-  --color-text: #eafaf7;
-  --color-text-muted: #a9d3d0;
-  --color-text-subtle: #8fbfbd;
-  --color-accent: #ffc52e;
-  --color-accent-strong: #ffd667;
-  --color-on-accent: #07313a;
-  --color-danger: #ff8f9f;
 }
 
 .admin-login__bar {
@@ -84,7 +56,7 @@
   z-index: 1;
   align-self: center;
   width: min(100% - 2 * var(--gap), 400px);
-  margin-left: var(--gap);
+  margin-inline-start: var(--gap);
   padding-block: 24px 88px;
 }
 
@@ -125,7 +97,7 @@
 .login-pearl {
   position: absolute;
   top: 54%;
-  left: max(calc(var(--gap) + 440px), 45vw);
+  inset-inline-start: max(calc(var(--gap) + 440px), 45vw);
   width: min(74vw, 118svh);
   aspect-ratio: 1;
   transform: translateY(-50%);
@@ -176,8 +148,8 @@
 
   .login-pearl {
     top: 0;
-    right: -22vw;
-    left: auto;
+    inset-inline-end: -22vw;
+    inset-inline-start: auto;
     width: min(84vw, 52svh);
     transform: translateY(-16%);
   }

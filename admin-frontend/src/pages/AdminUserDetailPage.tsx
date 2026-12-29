@@ -6,17 +6,19 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Button } from '../components/ui/Button'
 import { ErrorState } from '../components/ui/ErrorState'
 import { GlassCard } from '../components/ui/GlassCard'
-import { Loading } from '../components/ui/Loading'
+import { PageHeading } from '../components/ui/PageHeading'
 import { Select } from '../components/ui/Select'
+import { SkeletonBlock } from '../components/ui/Skeleton'
 import { useToast } from '../components/ui/toast-context'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { adminApi } from '../services/admin'
 import { ApiError } from '../services/http'
 import { RequirePermission } from '../layout/RequirePermission'
-import { RoleChips, UserIdentity, UserStatusBadge } from './AdminWidgets'
+import { ActivityList } from './ActivityList'
+import { ResultBadge, RoleChips, UserStatusBadge } from './AdminWidgets'
 import { UserFormModal } from './UserFormModal'
 import { availableStatusActions, statusIcons, useUserMutations, useUserPermissions } from './user-actions'
-import { canAssignRoleFor, useActionLabel, useAdminAccess, useErrorMessage, useFormatters } from './admin-utils'
+import { canAssignRoleFor, initials, useAdminAccess, useErrorMessage, useFormatters } from './admin-utils'
 
 export function AdminUserDetailPage() {
   return (
@@ -33,7 +35,6 @@ function UserDetail() {
   const toast = useToast()
   const fmt = useFormatters()
   const errorMessage = useErrorMessage()
-  const actionLabel = useActionLabel()
   const queryClient = useQueryClient()
   const { can, isSuperAdmin } = useAdminAccess()
   const rules = useUserPermissions()
@@ -110,7 +111,7 @@ function UserDetail() {
     roleIds.length !== currentRoleIds.length ||
     roleIds.some((roleId) => !currentRoleIds.includes(roleId))
 
-  if (detailQuery.isPending) return <Loading label={t('common.loading')} />
+  if (detailQuery.isPending) return <SkeletonBlock label={t('common.loading')} />
   if (detailQuery.isError || !user) {
     const notFound = detailQuery.error instanceof ApiError && detailQuery.error.status === 404
     return (
@@ -135,47 +136,55 @@ function UserDetail() {
         {t('sa.users.back')}
       </Link>
 
-      <GlassCard className="sa-card sa-profile">
-        <div className="sa-profile__main">
-          <UserIdentity {...user} />
-          <div className="sa-profile__badges">
+      <div className="user-head">
+        <span aria-hidden="true" className="sa-avatar sa-avatar--large">{initials(user.firstName, user.lastName)}</span>
+        <PageHeading
+          actions={
+            <>
+              {rules.canEdit(user) && (
+                <Button onClick={() => { updateMutation.reset(); setEditing(true) }} type="button">
+                  <Pencil aria-hidden="true" size={16} />
+                  {t('sa.actionsUi.edit')}
+                </Button>
+              )}
+              {rules.canChangeStatus(user) &&
+                availableStatusActions(user.status).map((action) => {
+                  const Icon = statusIcons[action]
+                  return (
+                    <Button
+                      key={action}
+                      onClick={() => mutations.askStatus(user, action)}
+                      type="button"
+                      variant={action === 'suspend' ? 'danger' : 'secondary'}
+                    >
+                      <Icon aria-hidden="true" size={16} />
+                      {t(`sa.statusActions.${action}`)}
+                    </Button>
+                  )
+                })}
+              {rules.canDelete(user) && (
+                <Button onClick={() => mutations.askDelete(user)} type="button" variant="danger">
+                  <Trash2 aria-hidden="true" size={16} />
+                  {t('sa.actionsUi.delete')}
+                </Button>
+              )}
+            </>
+          }
+          title={`${user.firstName} ${user.lastName}`}
+        >
+          <div className="user-head__line">
+            <span>@{user.username}</span>
             <UserStatusBadge status={user.status} />
-            {user.isSuperAdmin && <span className="sa-chip sa-chip--super"><ShieldCheck size={13} /> {t('sa.roles.superAdmin')}</span>}
+            {user.isSuperAdmin && <span className="sa-chip sa-chip--super"><ShieldCheck aria-hidden="true" size={14} /> {t('sa.roles.superAdmin')}</span>}
             {rules.isSelf(user) && <span className="sa-chip">{t('sa.users.you')}</span>}
           </div>
-        </div>
-        <div className="sa-profile__actions">
-          {rules.canEdit(user) && (
-            <Button onClick={() => { updateMutation.reset(); setEditing(true) }} type="button" variant="secondary">
-              <Pencil aria-hidden="true" size={16} />
-              {t('sa.actionsUi.edit')}
-            </Button>
-          )}
-          {rules.canChangeStatus(user) &&
-            availableStatusActions(user.status).map((action) => {
-              const Icon = statusIcons[action]
-              return (
-                <Button
-                  key={action}
-                  onClick={() => mutations.askStatus(user, action)}
-                  type="button"
-                  variant={action === 'suspend' ? 'danger' : 'secondary'}
-                >
-                  <Icon aria-hidden="true" size={16} />
-                  {t(`sa.statusActions.${action}`)}
-                </Button>
-              )
-            })}
-          {rules.canDelete(user) && (
-            <Button onClick={() => mutations.askDelete(user)} type="button" variant="danger">
-              <Trash2 aria-hidden="true" size={16} />
-              {t('sa.actionsUi.delete')}
-            </Button>
-          )}
-        </div>
+        </PageHeading>
+      </div>
+
+      <GlassCard className="sa-card sa-page">
         {user.statusReason && (
           <p className="sa-notice">
-            {t('sa.users.statusReason')}: {user.statusReason} · {fmt.dateTime(user.statusChangedAt)}
+            {t('sa.users.statusReason')}: {user.statusReason} ({fmt.dateTime(user.statusChangedAt)})
           </p>
         )}
         <dl className="sa-facts">
@@ -190,7 +199,7 @@ function UserDetail() {
         </dl>
       </GlassCard>
 
-      <div className="sa-grid">
+      <div className="sa-grid sa-grid--start">
         <GlassCard className="sa-card">
           <div className="sa-card__head">
             <h2>{t('sa.users.rolesTitle')}</h2>
@@ -239,9 +248,9 @@ function UserDetail() {
               {detail.permissionOverrides.map((override) => (
                 <li key={override.permissionId}>
                   <code>{override.key}</code>
-                  <span className={`sa-badge sa-badge--${override.isAllowed ? 'active' : 'suspended'}`}>
+                  <ResultBadge good={override.isAllowed}>
                     {override.isAllowed ? t('sa.users.allow') : t('sa.users.deny')}
-                  </span>
+                  </ResultBadge>
                   {canOverride && can('user:remove-permission') && (
                     <Button
                       aria-label={t('sa.actionsUi.remove')}
@@ -300,26 +309,7 @@ function UserDetail() {
               <Link className="sa-link" to={`/audit-logs?actorId=${user.id}`}>{t('sa.overview.viewAll')}</Link>
             )}
           </div>
-          {detail.recentActivity.length === 0 ? (
-            <p className="sa-muted">{t('sa.audit.empty')}</p>
-          ) : (
-            <ul className="sa-timeline">
-              {detail.recentActivity.map((entry) => (
-                <li className={entry.success ? '' : 'sa-timeline--failed'} key={entry.id}>
-                  <span aria-hidden="true" className="sa-timeline__dot" />
-                  <span>
-                    <strong>{actionLabel(entry.action)}</strong>
-                    <span className="sa-muted">
-                      {entry.actorId === user.id ? t('sa.users.byThisUser') : entry.actorUsername ? `@${entry.actorUsername}` : t('sa.audit.system')}
-                      {entry.targetLabel && entry.targetLabel !== user.username ? ` → ${entry.targetLabel}` : ''}
-                      {' · '}
-                      <time dateTime={entry.createdAt} title={fmt.dateTime(entry.createdAt)}>{fmt.ago(entry.createdAt)}</time>
-                    </span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
+          <ActivityList entries={detail.recentActivity} own={user} />
         </GlassCard>
       </div>
 

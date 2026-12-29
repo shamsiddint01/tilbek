@@ -6,8 +6,8 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Button } from '../components/ui/Button'
 import { ErrorState } from '../components/ui/ErrorState'
 import { GlassCard } from '../components/ui/GlassCard'
-import { Loading } from '../components/ui/Loading'
-import { Atlas } from '../theme/Atlas'
+import { PageHeading } from '../components/ui/PageHeading'
+import { SkeletonBlock } from '../components/ui/Skeleton'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { RequirePermission } from '../layout/RequirePermission'
 import { ApiError } from '../services/http'
@@ -60,18 +60,18 @@ function WordPage() {
       </button>
       {query.data ? (
         <WordEditor word={query.data} />
+      ) : query.isPending && !missing ? (
+        <SkeletonBlock label={t('common.loading')} />
       ) : (
-        <GlassCard className="sa-card">
+        <GlassCard className="content-card">
           {missing ? (
             <ErrorState description={t('words.notFound')} title={t('common.loadError')} />
-          ) : query.isError ? (
+          ) : (
             <ErrorState
               description={errorMessage(query.error)}
               onRetry={() => void query.refetch()}
               title={t('common.loadError')}
             />
-          ) : (
-            <Loading label={t('common.loading')} />
           )}
         </GlassCard>
       )}
@@ -108,11 +108,8 @@ function WordEditor({ word }: { word: WordDetails }) {
 
   return (
     <>
-      <GlassCard className="sa-card wd-head">
-        <div className="wd-cloth">
-          <Atlas repeat={160} word={word.value} />
-        </div>
-        {editing ? (
+      {editing ? (
+        <GlassCard className="sa-card">
           <InlineForm
             fields={[
               { key: 'value', label: t('words.word'), required: true, maxLength: 128, lang: source },
@@ -144,48 +141,46 @@ function WordEditor({ word }: { word: WordDetails }) {
             }}
             submitLabel={t('sa.actionsUi.save')}
           />
-        ) : (
-          <header className="wd-word">
-            <div>
-              <h2 lang={source}>{word.value}</h2>
-              <p className="sa-muted">
-                {labels.partOfSpeech(word.partOfSpeech.title)}
-                <span>{word.dictionary.title}</span>
-              </p>
-            </div>
-            <span className="sa-row-actions">
-              {can('audit-log:get-all') && (
-                <Link
-                  aria-label={t('logs.history')}
-                  className="icon-button"
-                  state={{ word: word.value }}
-                  title={t('logs.history')}
-                  to={`/audit-logs?targetType=word&targetId=${word.id}`}
-                >
-                  <History aria-hidden="true" size={17} />
-                </Link>
-              )}
+        </GlassCard>
+      ) : (
+        <PageHeading
+          actions={
+            <>
               {can('word:update') && (
-                <Button onClick={() => setEditing(true)} type="button" variant="secondary">
-                  <Pencil aria-hidden="true" size={15} />
+                <Button onClick={() => setEditing(true)} type="button">
+                  <Pencil aria-hidden="true" size={16} />
                   {t('sa.actionsUi.edit')}
                 </Button>
               )}
-              {can('word:delete') && (
-                <Button
-                  aria-label={t('words.deleteWord')}
-                  className="icon-button sa-danger-icon"
-                  onClick={() => setDeleting(true)}
-                  title={t('words.deleteWord')}
-                  type="button"
-                  variant="ghost"
+              {can('audit-log:get-all') && (
+                <Link
+                  className="button button--secondary"
+                  state={{ word: word.value }}
+                  to={`/audit-logs?targetType=word&targetId=${word.id}`}
                 >
-                  <Trash2 aria-hidden="true" size={17} />
+                  <History aria-hidden="true" size={16} />
+                  {t('logs.history')}
+                </Link>
+              )}
+              {can('word:delete') && (
+                <Button onClick={() => setDeleting(true)} type="button" variant="danger">
+                  <Trash2 aria-hidden="true" size={16} />
+                  {t('sa.actionsUi.delete')}
                 </Button>
               )}
-            </span>
-          </header>
-        )}
+            </>
+          }
+          lang={source}
+          title={word.value}
+        >
+          <p className="wd-line">
+            {labels.partOfSpeech(word.partOfSpeech.title)}
+            <span>{word.dictionary.title}</span>
+          </p>
+        </PageHeading>
+      )}
+
+      <GlassCard className="sa-card">
         <ItemList
           addLabel={t('words.addPronunciation')}
           fields={[
@@ -196,7 +191,7 @@ function WordEditor({ word }: { word: WordDetails }) {
           items={word.pronunciations.map((item) => ({
             key: String(item.id),
             name: item.value,
-            content: item.value,
+            content: <span className="wd-ipa">{item.value}</span>,
             note: item.audio ? `${item.category.title}, ${t('words.hasAudio')}` : item.category.title,
             values: { value: item.value, categoryId: String(item.categoryId), audio: item.audio ?? '' },
             onSave:
