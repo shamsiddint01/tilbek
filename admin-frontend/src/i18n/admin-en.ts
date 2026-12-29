@@ -132,6 +132,8 @@ export const adminEn = {
   actions: {
     auth_login_success: 'Signed in', auth_login_failure: 'Failed sign-in', auth_login_blocked: 'Sign-in blocked',
     auth_register: 'Registered', user_create: 'User created', user_update: 'User updated', user_delete: 'User deleted',
+    'user_sign-out': 'Signed out everywhere', user_unlock: 'Sign-in unlocked',
+    security_audit_export: 'Audit log downloaded',
     user_status_change: 'Status changed', user_role_assign: 'Role assigned', user_role_remove: 'Role removed',
     user_permission_assign: 'Permission override set', user_permission_remove: 'Permission override removed',
     role_create: 'Role created', role_update: 'Role updated', role_delete: 'Role deleted',

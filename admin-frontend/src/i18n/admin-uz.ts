@@ -134,6 +134,8 @@ export const adminUz: typeof adminEn = {
   actions: {
     auth_login_success: 'Tizimga kirdi', auth_login_failure: 'Muvaffaqiyatsiz kirish', auth_login_blocked: 'Kirish to‘sildi',
     auth_register: 'Ro‘yxatdan o‘tdi', user_create: 'Foydalanuvchi yaratildi', user_update: 'Foydalanuvchi yangilandi', user_delete: 'Foydalanuvchi o‘chirildi',
+    'user_sign-out': 'Hamma joydan chiqarildi', user_unlock: 'Kirish qulfi ochildi',
+    security_audit_export: 'Audit jurnali yuklab olindi',
     user_status_change: 'Holat o‘zgardi', user_role_assign: 'Rol biriktirildi', user_role_remove: 'Rol olib tashlandi',
     user_permission_assign: 'Bevosita ruxsat o‘rnatildi', user_permission_remove: 'Bevosita ruxsat olib tashlandi',
     role_create: 'Rol yaratildi', role_update: 'Rol yangilandi', role_delete: 'Rol o‘chirildi',

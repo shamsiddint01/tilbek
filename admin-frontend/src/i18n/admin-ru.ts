@@ -134,6 +134,8 @@ export const adminRu: typeof adminEn = {
   actions: {
     auth_login_success: 'Вход в систему', auth_login_failure: 'Неудачный вход', auth_login_blocked: 'Вход заблокирован',
     auth_register: 'Регистрация', user_create: 'Пользователь создан', user_update: 'Пользователь изменён', user_delete: 'Пользователь удалён',
+    'user_sign-out': 'Выход на всех устройствах', user_unlock: 'Вход разблокирован',
+    security_audit_export: 'Журнал аудита скачан',
     user_status_change: 'Статус изменён', user_role_assign: 'Роль назначена', user_role_remove: 'Роль снята',
     user_permission_assign: 'Индивидуальное право задано', user_permission_remove: 'Индивидуальное право снято',
     role_create: 'Роль создана', role_update: 'Роль изменена', role_delete: 'Роль удалена',
