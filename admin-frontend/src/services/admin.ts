@@ -30,11 +30,6 @@ export interface AdminUser {
   isSuperAdmin: boolean
 }
 
-export interface AdministratorRow extends AdminUser {
-  actionsLast30d: number
-  lastActivityAt: string | null
-}
-
 export interface Page<T> {
   items: T[]
   total: number
@@ -137,37 +132,6 @@ export interface PermissionDefinition {
   description: string | null
 }
 
-export interface RolePermissionRow {
-  roleId: number
-  permissionId: number
-  permission: PermissionDefinition
-}
-
-export interface SystemSettings {
-  general: { appName: string; supportEmail: string; defaultLocale: 'uz' | 'en' | 'ru' }
-  platform: { maintenanceMode: boolean; maintenanceMessage: string; defaultPageSize: number }
-  registration: { enabled: boolean; requireApproval: boolean; defaultRoleId: number | null }
-  security: {
-    minPasswordLength: number
-    maxFailedLoginAttempts: number
-    lockoutMinutes: number
-    sessionHours: number
-  }
-  notifications: {
-    failedLoginAlertThreshold: number
-    notifyNewRegistrations: boolean
-    notifySuspensions: boolean
-    notifyPendingApprovals: boolean
-  }
-}
-
-export type SettingsSection = keyof SystemSettings
-
-export interface SettingsResponse {
-  values: SystemSettings
-  meta: Record<SettingsSection, { updatedAt: string | null; updatedBy: string | null }>
-}
-
 export interface PublicSettings {
   appName: string
   supportEmail: string
@@ -261,31 +225,10 @@ export const adminApi = {
     requestVoid(`/v1/admin/users/${id}/sign-out`, { method: 'POST' }),
   deleteUser: (id: number) =>
     requestVoid(`/v1/admin/users/${id}`, { method: 'DELETE' }),
-  listAdministrators: (params: UserListParams, signal?: AbortSignal) =>
-    requestJson<Page<AdministratorRow>>(`/v1/admin/administrators${toQuery(params)}`, {
-      signal,
-    }),
   listRoles: (signal?: AbortSignal) =>
     requestJson<AdminRole[]>('/v1/admin/roles', { signal }),
-  createRole: (payload: { title: string; description?: string | null }) =>
-    requestJson<AdminRole>('/v1/roles/create', { method: 'POST', body: payload }),
-  updateRole: (id: number, payload: { title?: string; description?: string | null }) =>
-    requestJson<AdminRole>(`/v1/roles/update/${id}`, { method: 'PATCH', body: payload }),
-  deleteRole: (id: number) =>
-    requestVoid(`/v1/roles/delete/${id}`, { method: 'DELETE' }),
   listPermissions: (signal?: AbortSignal) =>
     requestJson<PermissionDefinition[]>('/v1/permissions/get-all', { signal }),
-  getRolePermissions: (id: number, signal?: AbortSignal) =>
-    requestJson<RolePermissionRow[]>(`/v1/roles/get-permissions/${id}`, { signal }),
-  assignRolePermission: (roleId: number, permissionId: number) =>
-    requestJson<unknown>(`/v1/roles/assign-permission/${roleId}`, {
-      method: 'POST',
-      body: { permissionId },
-    }),
-  removeRolePermission: (roleId: number, permissionId: number) =>
-    requestVoid(`/v1/roles/remove-permission/${roleId}/${permissionId}`, {
-      method: 'DELETE',
-    }),
   setUserPermission: (userId: number, permissionId: number, isAllowed: boolean) =>
     requestJson<unknown>(`/v1/users/assign-permission/${userId}`, {
       method: 'POST',
@@ -301,13 +244,6 @@ export const adminApi = {
     }),
   listAuditActions: (signal?: AbortSignal) =>
     requestJson<string[]>('/v1/admin/audit-logs/actions', { signal }),
-  getSettings: (signal?: AbortSignal) =>
-    requestJson<SettingsResponse>('/v1/admin/settings', { signal }),
-  updateSettings: <K extends SettingsSection>(section: K, values: Partial<SystemSettings[K]>) =>
-    requestJson<SystemSettings[K]>(`/v1/admin/settings/${section}`, {
-      method: 'PATCH',
-      body: values,
-    }),
 }
 
 export const publicApi = {
