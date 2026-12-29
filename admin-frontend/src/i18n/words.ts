@@ -1,5 +1,5 @@
 const en = {
-  listTitle: 'All words', listSubtitle: 'Find a word, correct it or add a new one.',
+  listSubtitle: 'Find a word, correct it or add a new one.',
   newWord: 'New word', createWord: 'Create word', created: '“{{name}}” created. You can add more below.',
   createdPartly: 'The word was created, but not all of it was saved.', saved: 'Saved.',
   searchPlaceholder: 'Word or translation…', allDictionaries: 'All dictionaries', allParts: 'All parts of speech',
@@ -32,7 +32,7 @@ const en = {
   grammar: 'Grammar', property: 'Property', addProperty: 'Add property',
   pos: {
     noun: 'noun', verb: 'verb', adjective: 'adjective', adverb: 'adverb', pronoun: 'pronoun', preposition: 'preposition',
-    conjunction: 'conjunction', interjection: 'interjection', unknown: 'not set',
+    conjunction: 'conjunction', interjection: 'interjection', unknown: 'not set', determiner: 'determiner', number: 'number',
   },
   relation: {
     synonym: 'Same meaning', antonym: 'Opposite', hypernym: 'More general', hyponym: 'More specific', seeAlso: 'See also',
@@ -42,7 +42,7 @@ const en = {
 }
 
 const uz: typeof en = {
-  listTitle: 'Barcha so‘zlar', listSubtitle: 'So‘zni toping, tuzating yoki yangisini qo‘shing.',
+  listSubtitle: 'So‘zni toping, tuzating yoki yangisini qo‘shing.',
   newWord: 'Yangi so‘z', createWord: 'So‘z yaratish', created: '“{{name}}” yaratildi. Quyida davom ettirishingiz mumkin.',
   createdPartly: 'So‘z yaratildi, lekin hammasi saqlanmadi.', saved: 'Saqlandi.',
   searchPlaceholder: 'So‘z yoki tarjima…', allDictionaries: 'Barcha lug‘atlar', allParts: 'Barcha turkumlar',
@@ -75,7 +75,7 @@ const uz: typeof en = {
   grammar: 'Grammatika', property: 'Xususiyat', addProperty: 'Xususiyat qo‘shish',
   pos: {
     noun: 'ot', verb: 'fe’l', adjective: 'sifat', adverb: 'ravish', pronoun: 'olmosh', preposition: 'predlog',
-    conjunction: 'bog‘lovchi', interjection: 'undov', unknown: 'belgilanmagan',
+    conjunction: 'bog‘lovchi', interjection: 'undov', unknown: 'turkumi belgilanmagan', determiner: 'aniqlovchi', number: 'son',
   },
   relation: {
     synonym: 'Ma’nodosh', antonym: 'Qarama-qarshi', hypernym: 'Umumiyroq', hyponym: 'Aniqroq', seeAlso: 'Yana qarang',
@@ -85,7 +85,7 @@ const uz: typeof en = {
 }
 
 const ru: typeof en = {
-  listTitle: 'Все слова', listSubtitle: 'Найдите слово, исправьте его или добавьте новое.',
+  listSubtitle: 'Найдите слово, исправьте его или добавьте новое.',
   newWord: 'Новое слово', createWord: 'Создать слово', created: 'Слово «{{name}}» создано. Ниже можно дополнить его.',
   createdPartly: 'Слово создано, но сохранилось не всё.', saved: 'Сохранено.',
   searchPlaceholder: 'Слово или перевод…', allDictionaries: 'Все словари', allParts: 'Все части речи',
@@ -118,7 +118,7 @@ const ru: typeof en = {
   grammar: 'Грамматика', property: 'Свойство', addProperty: 'Добавить свойство',
   pos: {
     noun: 'существительное', verb: 'глагол', adjective: 'прилагательное', adverb: 'наречие', pronoun: 'местоимение',
-    preposition: 'предлог', conjunction: 'союз', interjection: 'междометие', unknown: 'не указана',
+    preposition: 'предлог', conjunction: 'союз', interjection: 'междометие', unknown: 'часть речи не указана', determiner: 'определитель', number: 'числительное',
   },
   relation: {
     synonym: 'Синоним', antonym: 'Антоним', hypernym: 'Более общее', hyponym: 'Более узкое', seeAlso: 'См. также',

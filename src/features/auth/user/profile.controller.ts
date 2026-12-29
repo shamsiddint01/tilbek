@@ -3,7 +3,6 @@ import {
   ApiBadRequestResponse,
   ApiBearerAuth,
   ApiForbiddenResponse,
-  ApiNoContentResponse,
   ApiOkResponse,
   ApiOperation,
   ApiTags,
@@ -39,9 +38,12 @@ export class ProfileController {
   }
 
   @Post('password')
-  @HttpCode(204)
+  @HttpCode(200)
   @ApiOperation({ summary: 'O‘z parolini almashtirish' })
-  @ApiNoContentResponse({ description: 'Parol almashtirildi.' })
+  @ApiOkResponse({
+    description: 'Parol almashtirildi. Boshqa qurilmalar tizimdan chiqarildi.',
+    schema: { example: { accessToken: '<JWT token>' } },
+  })
   @ApiBadRequestResponse({ description: 'Yangi parol talablarga mos emas.' })
   @ApiForbiddenResponse({ description: 'Joriy parol noto‘g‘ri.' })
   @ApiTooManyRequestsResponse({ description: 'Juda ko‘p noto‘g‘ri urinish.' })

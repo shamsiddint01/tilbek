@@ -1,5 +1,5 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Search, UserPlus, Users } from 'lucide-react'
+import { Search, UserPlus, Users, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../components/ui/Button'
@@ -7,8 +7,10 @@ import { EmptyState } from '../components/ui/EmptyState'
 import { ErrorState } from '../components/ui/ErrorState'
 import { GlassCard } from '../components/ui/GlassCard'
 import { Input } from '../components/ui/Input'
-import { Loading } from '../components/ui/Loading'
+import { PageHeading } from '../components/ui/PageHeading'
+import { Segmented } from '../components/ui/Segmented'
 import { Select } from '../components/ui/Select'
+import { SkeletonRows } from '../components/ui/Skeleton'
 import { useToast } from '../components/ui/toast-context'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { adminApi } from '../services/admin'
@@ -80,65 +82,75 @@ function UsersList() {
 
   const roles = rolesQuery.data ?? []
   const data = usersQuery.data
-  const sortOptions = SORTS.map((value) => ({ value, label: t(`sa.sort.${value}`) }))
 
   return (
     <div className="sa-page">
+      <PageHeading
+        actions={can('user:create') && (
+          <Button onClick={() => setCreating(true)} type="button">
+            <UserPlus aria-hidden="true" size={17} />
+            {t('sa.users.create')}
+          </Button>
+        )}
+        title={t('sa.tabs.users')}
+      >
+        <p className="page-heading__description">{t('sa.users.subtitle')}</p>
+      </PageHeading>
       <GlassCard className="sa-card">
-        <div className="sa-toolbar">
-          <div className="sa-toolbar__title">
-            <h2>{t('sa.users.title')}</h2>
-            <p className="sa-muted">{t('sa.users.subtitle')}</p>
+        <div className="sa-list-tools" role="search">
+          <div className="sa-list-tools__row">
+            <Segmented
+              label={t('sa.filters.status')}
+              onChange={(status) => setParams({ status: (status || undefined) as UserStatus | undefined })}
+              options={[{ value: '', label: t('sa.filters.all') }, ...STATUSES.map((value) => ({ value, label: t(`sa.status.${value}`) }))]}
+              value={params.status ?? ''}
+            />
+            {(params.search || params.roleId || params.status) && (
+              <Button
+                onClick={() => {
+                  setSearchInput('')
+                  setParams({ search: undefined, roleId: undefined, status: undefined })
+                }}
+                type="button"
+                variant="ghost"
+              >
+                <X aria-hidden="true" size={17} />
+                {t('sa.filters.clear')}
+              </Button>
+            )}
           </div>
-          {can('user:create') && (
-            <Button onClick={() => setCreating(true)} type="button">
-              <UserPlus aria-hidden="true" size={17} />
-              {t('sa.users.create')}
-            </Button>
-          )}
-        </div>
-
-        <div className="sa-filters" role="search">
-          <Input
-            label={t('sa.filters.search')}
-            leadingIcon={<Search size={16} />}
-            onChange={(e) => setSearchInput(e.target.value)}
-            placeholder={t('sa.filters.searchUsers')}
-            type="search"
-            value={searchInput}
-            wrapperClassName="sa-filters__search"
-          />
-          <Select
-            label={t('sa.filters.role')}
-            onChange={(e) => setParams({ roleId: Number(e.target.value) || undefined })}
-            options={[{ value: '', label: t('sa.filters.allRoles') }, ...roles.map((role) => ({ value: String(role.id), label: role.title }))]}
-            value={params.roleId ? String(params.roleId) : ''}
-          />
-          <Select
-            label={t('sa.filters.status')}
-            onChange={(e) => setParams({ status: (e.target.value || undefined) as UserStatus | undefined })}
-            options={[{ value: '', label: t('sa.filters.allStatuses') }, ...STATUSES.map((value) => ({ value, label: t(`sa.status.${value}`) }))]}
-            value={params.status ?? ''}
-          />
-          <Select
-            label={t('sa.filters.sort')}
-            onChange={(e) => setParams({ sort: e.target.value as UserListParams['sort'] })}
-            options={sortOptions}
-            value={params.sort}
-          />
-          <Select
-            label={t('sa.filters.order')}
-            onChange={(e) => setParams({ order: e.target.value as 'asc' | 'desc' })}
-            options={[
-              { value: 'desc', label: t('sa.filters.desc') },
-              { value: 'asc', label: t('sa.filters.asc') },
-            ]}
-            value={params.order}
-          />
+          <div className="sa-filters">
+            <Input
+              label={t('sa.filters.search')}
+              leadingIcon={<Search size={16} />}
+              onChange={(e) => setSearchInput(e.target.value)}
+              placeholder={t('sa.filters.searchUsers')}
+              type="search"
+              value={searchInput}
+              wrapperClassName="sa-filters__search"
+            />
+            <Select
+              label={t('sa.filters.role')}
+              onChange={(e) => setParams({ roleId: Number(e.target.value) || undefined })}
+              options={[{ value: '', label: t('sa.filters.allRoles') }, ...roles.map((role) => ({ value: String(role.id), label: role.title }))]}
+              value={params.roleId ? String(params.roleId) : ''}
+            />
+            <Select
+              label={t('sa.filters.sort')}
+              onChange={(e) => {
+                const [sort, order] = e.target.value.split(' ')
+                setParams({ sort: sort as UserListParams['sort'], order: order as UserListParams['order'] })
+              }}
+              options={SORTS.flatMap((sort) =>
+                (['desc', 'asc'] as const).map((order) => ({ value: `${sort} ${order}`, label: t(`sa.sort.${sort}_${order}`) })),
+              )}
+              value={`${params.sort} ${params.order}`}
+            />
+          </div>
         </div>
 
         {usersQuery.isPending ? (
-          <Loading label={t('common.loading')} />
+          <SkeletonRows label={t('common.loading')} />
         ) : usersQuery.isError ? (
           <ErrorState
             description={errorMessage(usersQuery.error)}
@@ -168,7 +180,7 @@ function UsersList() {
                 <tbody>
                   {data.items.map((user) => (
                     <tr key={user.id}>
-                      <td data-label={t('sa.table.user')}><UserIdentity {...user} /></td>
+                      <td data-label={t('sa.table.user')}><UserIdentity {...user} to={can('user:get-by-id') ? `/users/${user.id}` : undefined} /></td>
                       <td data-label={t('sa.table.roles')}><RoleChips empty={t('sa.users.noRoles')} roles={user.roles} /></td>
                       <td data-label={t('sa.table.status')}><UserStatusBadge status={user.status} /></td>
                       <td data-label={t('sa.table.registered')}>{fmt.date(user.createdAt)}</td>

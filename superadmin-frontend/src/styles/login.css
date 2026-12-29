@@ -1,4 +1,4 @@
-/* The sign-in page: one pearl next to the form. */
+/* The sign-in page: black, white and one pearl, like the learner site. */
 .admin-login {
   --gap: clamp(20px, 5vw, 84px);
 
@@ -56,7 +56,7 @@
   z-index: 1;
   align-self: center;
   width: min(100% - 2 * var(--gap), 400px);
-  margin-left: var(--gap);
+  margin-inline-start: var(--gap);
   padding-block: 24px 88px;
 }
 
@@ -97,7 +97,7 @@
 .login-pearl {
   position: absolute;
   top: 54%;
-  left: max(calc(var(--gap) + 440px), 45vw);
+  inset-inline-start: max(calc(var(--gap) + 440px), 45vw);
   width: min(74vw, 118svh);
   aspect-ratio: 1;
   transform: translateY(-50%);
@@ -148,8 +148,8 @@
 
   .login-pearl {
     top: 0;
-    right: -22vw;
-    left: auto;
+    inset-inline-end: -22vw;
+    inset-inline-start: auto;
     width: min(84vw, 52svh);
     transform: translateY(-16%);
   }

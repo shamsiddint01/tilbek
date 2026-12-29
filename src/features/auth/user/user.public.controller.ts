@@ -54,6 +54,7 @@ import { AdminUsersService } from "../../admin/admin-users.service";
 import { AuditLogService } from "../../admin/audit-log.service";
 import { AuditAction } from "../../admin/audit-actions";
 import { SettingsService } from "../../admin/settings.service";
+import { LoginLockService } from "../../admin/login-lock.service";
 import {
   getRequestContext,
 } from "../../admin/request-context";
@@ -86,6 +87,7 @@ export class UserPublicController {
     private policy: AdminPolicyService,
     private audit: AuditLogService,
     private settings: SettingsService,
+    private loginLock: LoginLockService,
   ) {}
 
   @Post("create")
@@ -398,44 +400,33 @@ export class UserPublicController {
     @Body() payload: UserSignInDto,
     @Req() request?: AuthenticatedRequest,
   ) {
-    const context = { ...getRequestContext(request), actorId: null };
     const login = payload.login.trim();
+    return this.loginLock.inTurn(login, () => this.checkSignIn(login, payload.password, request));
+  }
+
+  private async checkSignIn(login: string, password: string, request?: AuthenticatedRequest) {
+    const context = { ...getRequestContext(request), actorId: null };
     const security = await this.settings.get("security");
     const user = await User.findOneBy({ username: login });
     const target = user
       ? { targetType: "user", targetId: user.id, targetLabel: user.username }
       : { targetType: "user", targetLabel: login };
 
-    if (security.maxFailedLoginAttempts > 0) {
-      const windowStart = new Date(Date.now() - security.lockoutMinutes * 60_000);
-      // A successful login resets the counter.
-      const since =
-        user?.lastLoginAt && user.lastLoginAt > windowStart
-          ? user.lastLoginAt
-          : windowStart;
-      const failures = await this.audit.countFailedLogins(login, since);
-      if (failures >= security.maxFailedLoginAttempts) {
-        await this.audit.record({
-          action: AuditAction.loginBlocked,
-          context,
-          actorUsername: login,
-          success: false,
-          ...target,
-          metadata: { reason: "too_many_attempts", failures },
-        });
-        throw new HttpException(
-          `Too many failed sign-in attempts. Try again in ${security.lockoutMinutes} minutes.`,
-          HttpStatus.TOO_MANY_REQUESTS,
-        );
-      }
+    const lockedMinutes = await this.loginLock.getLock(login, context.ipAddress);
+    if (lockedMinutes !== null) {
+      await this.loginLock.recordBlocked(login, context, target);
+      throw new HttpException(
+        `Too many failed sign-in attempts. Try again in ${lockedMinutes} minutes.`,
+        HttpStatus.TOO_MANY_REQUESTS,
+      );
     }
 
     // An unknown name takes as long as a wrong password, so names can't be guessed.
     const passwordMatches = !user
-      ? await verifyPassword(payload.password, UNKNOWN_USER_HASH).then(() => false)
+      ? await verifyPassword(password, UNKNOWN_USER_HASH).then(() => false)
       : isHashedPassword(user.password)
-        ? await verifyPassword(payload.password, user.password)
-        : user.password === payload.password;
+        ? await verifyPassword(password, user.password)
+        : user.password === password;
     if (!user || !passwordMatches) {
       await this.audit.record({
         action: AuditAction.loginFailure,
@@ -480,13 +471,13 @@ export class UserPublicController {
     }
 
     if (!isHashedPassword(user.password)) {
-      user.password = await hashPassword(payload.password);
+      user.password = await hashPassword(password);
     }
     user.lastLoginAt = new Date();
     await User.save(user);
 
     const accessToken = await this.jwt.signAsync(
-      { id: user.id },
+      { id: user.id, at: Date.now() },
       { expiresIn: `${security.sessionHours}h` },
     );
     await this.audit.record({

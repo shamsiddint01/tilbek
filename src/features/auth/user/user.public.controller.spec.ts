@@ -18,6 +18,7 @@ function setup(...args: Parameters<typeof fakeServices>) {
     services.policy,
     services.auditService,
     services.settingsService,
+    services.loginLockService,
   );
   return { ...services, signAsync, controller };
 }
@@ -75,7 +76,7 @@ describe('UserPublicController', () => {
 
     expect(result.accessToken).toBe('access-token');
     expect(result.isSuperAdmin).toBe(false);
-    expect(signAsync).toHaveBeenCalledWith({ id: 1 }, { expiresIn: '3h' });
+    expect(signAsync).toHaveBeenCalledWith({ id: 1, at: expect.any(Number) }, { expiresIn: '3h' });
     expect(user.lastLoginAt).toBeInstanceOf(Date);
     await expect(
       verifyPassword('legacy-password', user.password),
@@ -97,10 +98,11 @@ describe('UserPublicController', () => {
 
   it('locks out after too many failures, even with the right password', async () => {
     mockUser();
-    const { controller, audit, signAsync } = setup();
-    audit.countFailedLogins.mockResolvedValue(5);
+    const { controller, loginLock, signAsync } = setup();
+    loginLock.getLock.mockResolvedValue(15);
 
     await expect(controller.signIn(credentials)).rejects.toMatchObject({ status: 429 });
+    expect(loginLock.recordBlocked).toHaveBeenCalledTimes(1);
     expect(signAsync).not.toHaveBeenCalled();
   });
 

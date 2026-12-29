@@ -44,6 +44,10 @@ export class AuthorizationGuard implements CanActivate {
       );
     }
 
+    if (await this.access.isSignedOut(request.user)) {
+      throw new UnauthorizedException('Please sign in again.');
+    }
+
     const access = await this.access.getAccess(request.user.id);
     const platform = await this.settings.get('platform');
     if (platform.maintenanceMode && !access.isSuperAdmin) {
