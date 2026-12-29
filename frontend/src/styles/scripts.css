@@ -29,8 +29,23 @@
   letter-spacing: 0;
 }
 
-:root:root:is(:lang(ar), :lang(fa), :lang(hi)) :is(h1, h2, h3):not([lang]) {
+:root:root:is(:lang(ar), :lang(fa), :lang(hi)) :is(
+  h1, h2, h3, .activity-summary strong, .help-guides a, .login-words, .ninja-hud-planet strong, .solo-games strong
+):not([lang]) {
   line-height: 1.3;
+}
+
+:root:root:is(:lang(ar), :lang(fa)) .activity-summary strong {
+  font-size: 48px;
+}
+
+:root:root:is(:lang(ar), :lang(fa)) .games-hero h1 {
+  font-size: clamp(56px, 6vw, 96px);
+}
+
+/* A long name takes two lines; its picture keeps its size. */
+.nav-link svg {
+  flex: none;
 }
 
 :root:lang(ko) {
@@ -43,7 +58,7 @@
 }
 
 /* English and Uzbek words keep their direction and stand on the reader's side. */
-:where([dir="rtl"]) :where([lang="en"], [lang="en-US"], [lang="uz"]) {
+:where([dir="rtl"]) :where([lang="en"], [lang="en-US"], [lang="uz"]):where(:not(button)) {
   direction: ltr;
   text-align: -webkit-match-parent;
   text-align: match-parent;
@@ -58,6 +73,10 @@
 /* Boards of English letters and drawings are not text. */
 [dir="rtl"] :is(.letters__slots, .letters__tiles, .loom, .search__grid, .silk-rail, .ninja-scene, .solo-games__picture) {
   direction: ltr;
+}
+
+[dir="rtl"] :is(.letters__slots, .letters__tiles) {
+  justify-content: flex-end;
 }
 
 [dir="rtl"] :is(.lucide-arrow-left, .lucide-arrow-right, .lucide-log-out) {
@@ -80,5 +99,12 @@
   :root:root:is(:lang(ar), :lang(fa), :lang(hi), :lang(kk), :lang(ky), :lang(tg)) {
     .page-heading__title { font-size: 44px; }
     .friends-start h2 { font-size: 34px; }
+  }
+}
+
+@media (max-width: 350px) {
+  :root:root .stat-card p {
+    font-size: 13px;
+    overflow-wrap: anywhere;
   }
 }

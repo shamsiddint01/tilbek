@@ -1,5 +1,7 @@
-// Fails the build when a language lacks a text, a placeholder or a plural form.
-import { readdirSync, readFileSync } from 'node:fs'
+// Fails the build when a language lacks a text, a placeholder or a plural form,
+// or when the code asks for a text that nobody wrote.
+import { globSync, readdirSync, readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { locales } from '../src/i18n/locales.ts'
 
 const folder = new URL('../src/i18n/locales/', import.meta.url)
@@ -21,6 +23,13 @@ for (const code of codes) if (!files.includes(code)) problems.push(`${code}: no 
 for (const file of files) if (!codes.includes(file)) problems.push(`${file}: not in the list of languages`)
 
 const base = read(source)
+const sources = fileURLToPath(new URL('../src/', import.meta.url))
+for (const file of globSync('**/*.{ts,tsx}', { cwd: sources })) {
+  for (const [, key] of readFileSync(sources + file, 'utf8').matchAll(/\bt\(\s*'([\w.]+)'/g)) {
+    if (!base.has(key)) problems.push(`${file}: ${key} is in no language`)
+  }
+}
+
 /** Texts that change with a number: at least one language has forms of them. */
 const counted = new Set(
   files.flatMap((code) => [...read(code).keys()].filter((key) => forms.test(key)).map((key) => key.replace(forms, ''))),

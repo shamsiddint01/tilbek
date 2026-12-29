@@ -10,16 +10,21 @@ interface PopTextProps {
 /** Letters that join their neighbours: apart they would be other shapes. */
 const joined = /[\p{Script=Arabic}\p{Script=Devanagari}]/u
 
+/** Words with the space after them. Chinese has no spaces: a line may end after any sign. */
+const wordPattern = /\p{Script=Han}\p{P}*\s*|[^\s\p{Script=Han}]+\s*/gu
+
 /** Text that arrives letter by letter or word by word. Screen readers get it whole. */
 export function PopText({ by = 'letter', delay = 0, text }: PopTextProps) {
-  const words = text.split(' ')
+  const words = text.match(wordPattern) ?? []
   const step = by === 'word' ? 0.07 : Math.min(0.045, 0.4 / text.length)
   let order = 0
   return (
     <>
       <span className="sr-only">{text}</span>
       <span aria-hidden="true" className="pop-text" dir="auto" key={text}>
-        {words.map((word, index) => (
+        {words.map((piece, index) => {
+          const word = piece.trimEnd()
+          return (
           <span key={index}>
             {(by === 'word' || joined.test(word) ? [word] : [...word]).map((part, place) => (
               <m.span
@@ -31,9 +36,10 @@ export function PopText({ by = 'letter', delay = 0, text }: PopTextProps) {
                 {part}
               </m.span>
             ))}
-            {index < words.length - 1 && ' '}
+            {piece !== word && ' '}
           </span>
-        ))}
+          )
+        })}
       </span>
     </>
   )
