@@ -8,8 +8,10 @@
 }
 
 .wd-row-word a {
-  font-size: 15px;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1;
 }
 
 .wd-row-word a:hover,
@@ -19,7 +21,6 @@
   text-underline-offset: 3px;
 }
 
-.wd-word,
 .wd-meaning__head {
   display: flex;
   align-items: flex-start;
@@ -27,37 +28,44 @@
   gap: 16px;
 }
 
-.sa-card .wd-word h2 {
-  font-size: clamp(32px, 5vw, 46px);
-  font-weight: 650;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  overflow-wrap: anywhere;
-}
-
-.wd-word p.sa-muted,
 .wd-meaning__title p.sa-muted {
   display: flex;
   flex-wrap: wrap;
-  margin-top: 8px;
-  font-size: 15px;
-  gap: 2px 16px;
+  align-items: center;
+  margin-top: 12px;
+  font-size: 16px;
+  gap: 4px 14px;
 }
 
-.wd-word + .wd-section,
-.wd-form + .wd-section {
-  margin-top: 24px;
+.wd-level {
+  display: inline-block;
+  min-width: 40px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--color-surface-strong);
+  color: var(--color-text);
+  font-size: 16px;
+  font-weight: 650;
+  text-align: center;
+}
+
+.wd-ipa {
+  color: var(--color-text-muted);
+  font-family: var(--font-ipa);
+  font-size: 16px;
 }
 
 .sa-card .wd-meaning__title h2 {
   display: block;
-  font-size: 19px;
-  line-height: 1.4;
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 650;
+  line-height: 1.35;
   overflow-wrap: anywhere;
 }
 
 .wd-number {
-  margin-right: 8px;
+  margin-inline-end: 8px;
   color: var(--color-text-muted);
 }
 
@@ -86,9 +94,11 @@
 
 .wd-section h3 {
   margin: 0 0 6px;
-  color: var(--color-text-muted);
-  font-size: 15px;
-  font-weight: 500;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.1;
 }
 
 .wd-items,
@@ -114,7 +124,7 @@
   display: grid;
   min-width: 0;
   padding: 7px 0;
-  font-size: 15px;
+  font-size: 16px;
   gap: 2px;
   line-height: 1.45;
   overflow-wrap: anywhere;
@@ -122,7 +132,7 @@
 
 .wd-item__text small {
   color: var(--color-text-muted);
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .wd-item .icon-button {
@@ -140,6 +150,7 @@
 
 .wd-item--confirm {
   flex-wrap: wrap;
+  animation: settle 220ms var(--ease-out);
 }
 
 .wd-add {
@@ -152,7 +163,7 @@
   color: var(--color-text-muted);
   cursor: pointer;
   font: inherit;
-  font-size: 15px;
+  font-size: 16px;
   gap: 7px;
 }
 
@@ -168,6 +179,7 @@
   display: grid;
   min-width: 0;
   padding: 10px 0 14px;
+  animation: settle 220ms var(--ease-out);
   gap: 12px;
 }
 
@@ -207,9 +219,9 @@
   color: inherit;
   cursor: pointer;
   font: inherit;
-  font-size: 15px;
+  font-size: 16px;
   gap: 12px;
-  text-align: left;
+  text-align: start;
 }
 
 .wd-matches button:hover,
@@ -223,7 +235,7 @@
 }
 
 .wd-matches small {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .wd-exists {
@@ -242,7 +254,7 @@
 .sa-change {
   display: grid;
   margin: 0 0 8px;
-  font-size: 15px;
+  font-size: 16px;
   gap: 6px;
 }
 
@@ -263,7 +275,7 @@
 }
 
 .sa-change ins {
-  margin-left: 8px;
+  margin-inline-start: 8px;
   text-decoration: none;
 }
 

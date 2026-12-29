@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query'
 import { lazy, useEffect } from 'react'
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
+import { MotionProvider } from './components/motion/MotionProvider'
 import { ToastProvider } from './components/ui/Toast'
 import i18n, { getStoredLocale } from './i18n'
 import { AdminShell } from './layout/AdminShell'
@@ -69,9 +70,11 @@ export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <PlatformLocale />
-      <ToastProvider>
-        <RouterProvider router={router} />
-      </ToastProvider>
+      <MotionProvider>
+        <ToastProvider>
+          <RouterProvider router={router} />
+        </ToastProvider>
+      </MotionProvider>
     </QueryClientProvider>
   )
 }

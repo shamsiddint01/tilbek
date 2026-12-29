@@ -1,5 +1,5 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
-import { BookOpen, Pencil, Plus, Search, Trash2 } from 'lucide-react'
+import { BookOpen, Pencil, Plus, Search, Trash2, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -8,8 +8,10 @@ import { EmptyState } from '../components/ui/EmptyState'
 import { ErrorState } from '../components/ui/ErrorState'
 import { GlassCard } from '../components/ui/GlassCard'
 import { Input } from '../components/ui/Input'
-import { Loading } from '../components/ui/Loading'
+import { PageHeading } from '../components/ui/PageHeading'
+import { Segmented } from '../components/ui/Segmented'
 import { Select } from '../components/ui/Select'
+import { SkeletonRows } from '../components/ui/Skeleton'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { RequirePermission } from '../layout/RequirePermission'
 import { CEFR_LEVELS, wordsApi } from '../services/words'
@@ -74,61 +76,76 @@ function WordsList() {
 
   return (
     <div className="sa-page">
+      <PageHeading
+        actions={can('word:create') && can('meaning:create') && can('translation:create') && (
+          <Button onClick={() => setCreating(true)} type="button">
+            <Plus aria-hidden="true" size={17} />
+            {t('words.newWord')}
+          </Button>
+        )}
+        title={t('sa.tabs.words')}
+      >
+        <p className="page-heading__description">{t('words.listSubtitle')}</p>
+      </PageHeading>
       <GlassCard className="sa-card">
-        <div className="sa-toolbar">
-          <div className="sa-toolbar__title">
-            <h2>{t('words.listTitle')}</h2>
-            <p className="sa-muted">{t('words.listSubtitle')}</p>
+        <div className="sa-list-tools" role="search">
+          <div className="sa-list-tools__row">
+            <Segmented
+              label={t('words.level')}
+              onChange={(cefrLevel) => setParams({ cefrLevel })}
+              options={[
+                { value: '', label: t('words.allLevels') },
+                ...CEFR_LEVELS.map((level) => ({ value: level, label: level.toUpperCase() })),
+              ]}
+              value={params.cefrLevel}
+            />
+            {filtered && (
+              <Button
+                onClick={() => {
+                  setSearchInput('')
+                  setQuery({}, { replace: true })
+                }}
+                type="button"
+                variant="ghost"
+              >
+                <X aria-hidden="true" size={17} />
+                {t('sa.filters.clear')}
+              </Button>
+            )}
           </div>
-          {can('word:create') && can('meaning:create') && can('translation:create') && (
-            <Button onClick={() => setCreating(true)} type="button">
-              <Plus aria-hidden="true" size={17} />
-              {t('words.newWord')}
-            </Button>
-          )}
-        </div>
-
-        <div className="sa-filters" role="search">
-          <Input
-            label={t('sa.filters.search')}
-            leadingIcon={<Search size={16} />}
-            onChange={(event) => setSearchInput(event.target.value)}
-            placeholder={t('words.searchPlaceholder')}
-            type="search"
-            value={searchInput}
-            wrapperClassName="sa-filters__search"
-          />
-          <Select
-            label={t('words.dictionary')}
-            onChange={(event) => setParams({ dictionaryId: event.target.value })}
-            options={[
-              { value: '', label: t('words.allDictionaries') },
-              ...dictionaries.map((item) => ({ value: String(item.id), label: item.title })),
-            ]}
-            value={String(params.dictionaryId ?? '')}
-          />
-          <Select
-            label={t('words.partOfSpeech')}
-            onChange={(event) => setParams({ partOfSpeechId: event.target.value })}
-            options={[
-              { value: '', label: t('words.allParts') },
-              ...partsOfSpeech.map((item) => ({ value: String(item.id), label: labels.partOfSpeech(item.title) })),
-            ]}
-            value={String(params.partOfSpeechId ?? '')}
-          />
-          <Select
-            label={t('words.level')}
-            onChange={(event) => setParams({ cefrLevel: event.target.value })}
-            options={[
-              { value: '', label: t('words.allLevels') },
-              ...CEFR_LEVELS.map((level) => ({ value: level, label: level.toUpperCase() })),
-            ]}
-            value={params.cefrLevel}
-          />
+          <div className="sa-filters">
+            <Input
+              label={t('sa.filters.search')}
+              leadingIcon={<Search size={16} />}
+              onChange={(event) => setSearchInput(event.target.value)}
+              placeholder={t('words.searchPlaceholder')}
+              type="search"
+              value={searchInput}
+              wrapperClassName="sa-filters__search"
+            />
+            <Select
+              label={t('words.partOfSpeech')}
+              onChange={(event) => setParams({ partOfSpeechId: event.target.value })}
+              options={[
+                { value: '', label: t('words.allParts') },
+                ...partsOfSpeech.map((item) => ({ value: String(item.id), label: labels.partOfSpeech(item.title) })),
+              ]}
+              value={String(params.partOfSpeechId ?? '')}
+            />
+            <Select
+              label={t('words.dictionary')}
+              onChange={(event) => setParams({ dictionaryId: event.target.value })}
+              options={[
+                { value: '', label: t('words.allDictionaries') },
+                ...dictionaries.map((item) => ({ value: String(item.id), label: item.title })),
+              ]}
+              value={String(params.dictionaryId ?? '')}
+            />
+          </div>
         </div>
 
         {words.isPending ? (
-          <Loading label={t('common.loading')} />
+          <SkeletonRows label={t('common.loading')} />
         ) : words.isError ? (
           <ErrorState
             description={errorMessage(words.error)}
@@ -151,7 +168,6 @@ function WordsList() {
                     <th scope="col">{t('words.translation')}</th>
                     <th scope="col">{t('words.partOfSpeech')}</th>
                     <th scope="col">{t('words.level')}</th>
-                    <th scope="col">{t('words.dictionary')}</th>
                     <th scope="col"><span className="sr-only">{t('sa.table.actions')}</span></th>
                   </tr>
                 </thead>
@@ -161,7 +177,7 @@ function WordsList() {
                       <td data-label={t('words.word')}>
                         <span className="wd-row-word">
                           <Link to={`/words/${word.id}`}>{word.value}</Link>
-                          {word.pronunciation && <span className="sa-muted">{word.pronunciation}</span>}
+                          {word.pronunciation && <span className="wd-ipa">{word.pronunciation}</span>}
                         </span>
                       </td>
                       <td data-label={t('words.translation')}>
@@ -171,11 +187,8 @@ function WordsList() {
                           <span className="sa-badge sa-badge--inactive">{t('words.missing')}</span>
                         )}
                       </td>
-                      <td data-label={t('words.partOfSpeech')}>{labels.partOfSpeech(word.partOfSpeech.title)}</td>
-                      <td data-label={t('words.level')}>{word.cefrLevel?.toUpperCase() ?? '—'}</td>
-                      <td data-label={t('words.dictionary')}>
-                        {dictionaries.find((item) => item.id === word.dictionaryId)?.title}
-                      </td>
+                      <td data-label={t('words.partOfSpeech')}>{word.partOfSpeech.title === 'unknown' ? <span className="sa-muted">—</span> : labels.partOfSpeech(word.partOfSpeech.title)}</td>
+                      <td data-label={t('words.level')}>{word.cefrLevel ? <span className="wd-level">{word.cefrLevel.toUpperCase()}</span> : '—'}</td>
                       <td className="sa-table__actions">
                         <div className="sa-row-actions">
                           <Link

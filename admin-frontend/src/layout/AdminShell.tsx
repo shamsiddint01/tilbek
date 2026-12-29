@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { BookOpen, KeyRound, LayoutDashboard, LogOut, Menu, ScrollText, Settings2, ShieldCheck, Users, X } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
+import * as m from 'motion/react-m'
 import { Suspense, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
@@ -13,7 +14,6 @@ import { chooseLocale } from '../i18n'
 import { useAdminAccess, useErrorMessage } from '../pages/admin-utils'
 import { publicApi } from '../services/admin'
 import { clearAuthSession, getAuthSession } from '../services/auth-session'
-import { Atlas } from '../theme/Atlas'
 import { ThemeToggle } from '../theme/ThemeToggle'
 import { isSupportedLocale } from '../types'
 
@@ -26,6 +26,9 @@ const sections = [
   { to: '/audit-logs', label: 'auditLogs', icon: ScrollText, permission: 'audit-log:get-all' },
   { to: '/settings', label: 'settings', icon: Settings2, permission: 'setting:get-all' },
 ] as const satisfies { to: string; label: string; icon: LucideIcon; permission: string }[]
+
+/** Sections whose name is written here. All other pages write their own heading. */
+const plainHeadings = new Set<string>(['administrators', 'roles', 'settings'])
 
 export function AdminShell() {
   return getAuthSession() ? <Shell /> : <Navigate replace to="/login" />
@@ -108,14 +111,22 @@ function Shell() {
               onClick={() => setMenuOpen(false)}
               to={to}
             >
-              <Icon aria-hidden="true" size={19} strokeWidth={1.8} />
-              <span>{t(`sa.tabs.${label}`)}</span>
+              {({ isActive }) => (
+                <>
+                  {isActive && (
+                    <m.span
+                      className="nav-link__marker"
+                      layoutId="nav-marker"
+                      transition={{ damping: 32, stiffness: 420, type: 'spring' }}
+                    />
+                  )}
+                  <Icon aria-hidden="true" size={19} strokeWidth={1.8} />
+                  <span>{t(`sa.tabs.${label}`)}</span>
+                </>
+              )}
             </NavLink>
           ))}
         </nav>
-        <div className="sidebar__selvedge">
-          <Atlas repeat={48} word={settings.data?.appName || t('brand')} />
-        </div>
       </aside>
 
       <div className="app-main">
@@ -131,9 +142,9 @@ function Shell() {
             >
               {menuOpen ? <X aria-hidden="true" size={20} /> : <Menu aria-hidden="true" size={20} />}
             </button>
-            <span className={`sa-role-pill${isSuperAdmin ? ' sa-role-pill--super' : ''}`}>
+            <span className="sa-role-pill">
+              {me && <strong>@{me.username}</strong>}
               {isSuperAdmin ? t('sa.signedInAsSuper') : t('sa.signedInAsAdmin')}
-              {me ? `, @${me.username}` : ''}
             </span>
           </div>
           <div className="topbar__actions">
@@ -161,7 +172,7 @@ function Shell() {
         </header>
         <main className="main-content" key={pathname}>
           <div className="sa-shell">
-            {current && <h1 className="page-heading__title">{t(`sa.tabs.${current.label}`)}</h1>}
+            {current && plainHeadings.has(current.label) && <h1 className="page-heading__title">{t(`sa.tabs.${current.label}`)}</h1>}
             {content}
           </div>
         </main>

@@ -1,5 +1,7 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
-import { ChevronDown, ScrollText, Search } from 'lucide-react'
+import { ChevronDown, ScrollText, Search, X } from 'lucide-react'
+import { AnimatePresence } from 'motion/react'
+import * as m from 'motion/react-m'
 import { Fragment, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
@@ -8,13 +10,15 @@ import { EmptyState } from '../components/ui/EmptyState'
 import { ErrorState } from '../components/ui/ErrorState'
 import { GlassCard } from '../components/ui/GlassCard'
 import { Input } from '../components/ui/Input'
-import { Loading } from '../components/ui/Loading'
+import { PageHeading } from '../components/ui/PageHeading'
+import { Segmented } from '../components/ui/Segmented'
 import { Select } from '../components/ui/Select'
+import { SkeletonRows } from '../components/ui/Skeleton'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { adminApi } from '../services/admin'
 import type { AuditLogParams } from '../services/admin'
 import { RequirePermission } from '../layout/RequirePermission'
-import { Pagination } from './AdminWidgets'
+import { Pagination, ResultBadge } from './AdminWidgets'
 import { isContentAction, useActionLabel, useAdminAccess, useDebounced, useErrorMessage, useFormatters } from './admin-utils'
 import { ContentChange } from './ContentChange'
 
@@ -75,46 +79,48 @@ function AuditLogs() {
 
   return (
     <div className="sa-page">
+      <PageHeading title={t('sa.audit.title')}>
+        <p className="page-heading__description">{t('sa.audit.subtitle')}</p>
+      </PageHeading>
       <GlassCard className="sa-card">
-        <div className="sa-toolbar">
-          <div className="sa-toolbar__title">
-            <h2>{t('sa.audit.title')}</h2>
-            <p className="sa-muted">{t('sa.audit.subtitle')}</p>
+        <div className="sa-list-tools" role="search">
+          <div className="sa-list-tools__row">
+            <Segmented
+              label={t('sa.audit.result')}
+              onChange={(success) => update({ success: (success || undefined) as AuditLogParams['success'] })}
+              options={[
+                { value: '', label: t('sa.filters.all') },
+                { value: 'true', label: t('sa.audit.succeeded') },
+                { value: 'false', label: t('sa.audit.failed') },
+              ]}
+              value={params.success ?? ''}
+            />
+            {hasFilters && (
+              <Button onClick={() => { setSearchInput(''); setSearchParams(new URLSearchParams(), { replace: true }) }} type="button" variant="ghost">
+                <X aria-hidden="true" size={17} />
+                {t('sa.filters.clear')}
+              </Button>
+            )}
           </div>
-          {hasFilters && (
-            <Button onClick={() => { setSearchInput(''); setSearchParams(new URLSearchParams(), { replace: true }) }} type="button" variant="ghost">
-              {t('sa.filters.clear')}
-            </Button>
-          )}
-        </div>
-        <div className="sa-filters" role="search">
-          <Input
-            label={t('sa.filters.search')}
-            leadingIcon={<Search size={16} />}
-            onChange={(e) => setSearchInput(e.target.value)}
-            placeholder={t('sa.audit.searchPlaceholder')}
-            type="search"
-            value={searchInput}
-            wrapperClassName="sa-filters__search"
-          />
-          <Select
-            label={t('sa.audit.action')}
-            onChange={(e) => update({ action: e.target.value || undefined })}
-            options={[{ value: '', label: t('sa.audit.allActions') }, ...(actionsQuery.data ?? []).map((action) => ({ value: action, label: actionLabel(action) }))]}
-            value={params.action ?? ''}
-          />
-          <Select
-            label={t('sa.audit.result')}
-            onChange={(e) => update({ success: (e.target.value || undefined) as AuditLogParams['success'] })}
-            options={[
-              { value: '', label: t('sa.audit.allResults') },
-              { value: 'true', label: t('sa.audit.succeeded') },
-              { value: 'false', label: t('sa.audit.failed') },
-            ]}
-            value={params.success ?? ''}
-          />
-          <Input label={t('sa.audit.from')} onChange={(e) => update({ from: e.target.value || undefined })} type="date" value={params.from ?? ''} />
-          <Input label={t('sa.audit.to')} onChange={(e) => update({ to: e.target.value || undefined })} type="date" value={params.to ?? ''} />
+          <div className="sa-filters">
+            <Input
+              label={t('sa.filters.search')}
+              leadingIcon={<Search size={16} />}
+              onChange={(e) => setSearchInput(e.target.value)}
+              placeholder={t('sa.audit.searchPlaceholder')}
+              type="search"
+              value={searchInput}
+              wrapperClassName="sa-filters__search"
+            />
+            <Select
+              label={t('sa.audit.action')}
+              onChange={(e) => update({ action: e.target.value || undefined })}
+              options={[{ value: '', label: t('sa.audit.allActions') }, ...(actionsQuery.data ?? []).map((action) => ({ value: action, label: actionLabel(action) }))]}
+              value={params.action ?? ''}
+            />
+            <Input label={t('sa.audit.from')} onChange={(e) => update({ from: e.target.value || undefined })} type="date" value={params.from ?? ''} />
+            <Input label={t('sa.audit.to')} onChange={(e) => update({ to: e.target.value || undefined })} type="date" value={params.to ?? ''} />
+          </div>
         </div>
         {params.actorId && (
           <p className="sa-notice">
@@ -131,7 +137,7 @@ function AuditLogs() {
         )}
 
         {logsQuery.isPending ? (
-          <Loading label={t('common.loading')} />
+          <SkeletonRows label={t('common.loading')} />
         ) : logsQuery.isError ? (
           <ErrorState description={errorMessage(logsQuery.error)} onRetry={() => void logsQuery.refetch()} title={t('common.loadError')} />
         ) : logsQuery.data.items.length === 0 ? (
@@ -152,13 +158,17 @@ function AuditLogs() {
                   </tr>
                 </thead>
                 <tbody>
-                  {logsQuery.data.items.map((entry) => {
+                  {logsQuery.data.items.map((entry, index, all) => {
+                    const day = fmt.day(entry.createdAt)
                     const open = expanded === entry.id
                     const hasMeta = Object.keys(entry.metadata ?? {}).length > 0 || entry.userAgent
                     return (
                       <Fragment key={entry.id}>
+                        {(index === 0 || fmt.day(all[index - 1].createdAt) !== day) && (
+                          <tr className="sa-day"><th colSpan={7} scope="rowgroup">{day}</th></tr>
+                        )}
                         <tr className={entry.success ? '' : 'sa-row--failed'}>
-                          <td data-label={t('sa.audit.time')}><time dateTime={entry.createdAt}>{fmt.dateTime(entry.createdAt)}</time></td>
+                          <td data-label={t('sa.audit.time')}><time dateTime={entry.createdAt} title={fmt.dateTime(entry.createdAt)}>{fmt.time(entry.createdAt)}</time></td>
                           <td data-label={t('sa.audit.actor')}>
                             {entry.actorUsername ? (
                               entry.actorId ? (
@@ -171,21 +181,21 @@ function AuditLogs() {
                             )}
                           </td>
                           <td data-label={t('sa.audit.action')}>
-                            <span className="sa-action">{actionLabel(entry.action)}</span>
-                            <code className="sa-code-hint">{entry.action}</code>
+                            <span title={entry.action}>{actionLabel(entry.action)}</span>
                           </td>
                           <td data-label={t('sa.audit.target')}>
                             {entry.targetType === 'word' && entry.targetId && entry.action !== 'word.delete' && can('word:get-by-id') ? (
                               <Link className="sa-link" to={`/words/${entry.targetId}`}>{entry.targetLabel ?? entry.targetId}</Link>
+                            ) : entry.action.startsWith('auth.') && entry.targetLabel === entry.actorUsername ? (
+                              '—'
                             ) : (
                               entry.targetLabel ?? entry.targetId ?? '—'
                             )}
-                            {entry.targetType && <span className="sa-muted"> · {entry.targetType}</span>}
                           </td>
                           <td data-label={t('sa.audit.result')}>
-                            <span className={`sa-badge sa-badge--${entry.success ? 'active' : 'suspended'}`}>
+                            <ResultBadge good={entry.success}>
                               {entry.success ? t('sa.audit.succeeded') : t('sa.audit.failed')}
-                            </span>
+                            </ResultBadge>
                           </td>
                           <td data-label={t('sa.audit.ip')}><code>{entry.ipAddress ?? '—'}</code></td>
                           <td className="sa-table__actions">
@@ -203,18 +213,28 @@ function AuditLogs() {
                             )}
                           </td>
                         </tr>
-                        {open && (
-                          <tr className="sa-row-details">
-                            <td colSpan={7}>
-                              {isContentAction(entry.action) ? (
-                                <ContentChange metadata={entry.metadata} />
-                              ) : (
-                                <pre>{JSON.stringify(entry.metadata, null, 2)}</pre>
-                              )}
-                              {entry.userAgent && <p className="sa-muted">{entry.userAgent}</p>}
-                            </td>
-                          </tr>
-                        )}
+                        <AnimatePresence initial={false}>
+                          {open && (
+                            <tr className="sa-row-details" key="details">
+                              <td colSpan={7}>
+                                <m.div
+                                  animate={{ height: 'auto', opacity: 1 }}
+                                  className="sa-row-details__body"
+                                  exit={{ height: 0, opacity: 0 }}
+                                  initial={{ height: 0, opacity: 0 }}
+                                  transition={{ duration: 0.22, ease: [0.2, 0.8, 0.2, 1] }}
+                                >
+                                  {isContentAction(entry.action) ? (
+                                    <ContentChange metadata={entry.metadata} />
+                                  ) : Object.keys(entry.metadata ?? {}).length > 0 && (
+                                    <pre>{JSON.stringify(entry.metadata, null, 2)}</pre>
+                                  )}
+                                  {entry.userAgent && <p className="sa-muted">{entry.userAgent}</p>}
+                                </m.div>
+                              </td>
+                            </tr>
+                          )}
+                        </AnimatePresence>
                       </Fragment>
                     )
                   })}
