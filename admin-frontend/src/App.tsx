@@ -3,7 +3,8 @@ import { lazy, useEffect } from 'react'
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
 import { MotionProvider } from './components/motion/MotionProvider'
 import { ToastProvider } from './components/ui/Toast'
-import i18n, { getStoredLocale } from './i18n'
+import i18n, { getStoredLocale, showLocale } from './i18n'
+import { isSupportedLocale } from './i18n/locales'
 import { AdminShell } from './layout/AdminShell'
 import { LoginPage } from './pages/LoginPage'
 import { publicApi } from './services/admin'
@@ -63,7 +64,7 @@ function PlatformLocale() {
   })
   const locale = data?.defaultLocale
   useEffect(() => {
-    if (locale && !getStoredLocale() && i18n.language !== locale) void i18n.changeLanguage(locale)
+    if (locale && isSupportedLocale(locale) && !getStoredLocale() && i18n.language !== locale) void showLocale(locale)
   }, [locale])
   return null
 }

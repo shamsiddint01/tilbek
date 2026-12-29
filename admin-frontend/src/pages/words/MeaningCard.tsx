@@ -122,7 +122,7 @@ export function MeaningCard({ meaning, number, word }: { meaning: WordMeaning; n
               </h2>
               <p className="sa-muted">
                 {meaning.cefrLevel ? <span className="wd-level">{meaning.cefrLevel.toUpperCase()}</span> : t('words.noLevel')}
-                {meaning.notes && <span>{meaning.notes}</span>}
+                {meaning.notes && <span><bdi>{meaning.notes}</bdi></span>}
               </p>
             </div>
             <span className="sa-row-actions">

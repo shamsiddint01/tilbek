@@ -1,0 +1,84 @@
+/* What a language needs from the look: its letters and its direction. */
+:root {
+  /* 1 where the text runs to the right, -1 where it runs to the left. */
+  --flow: 1;
+}
+
+/* Letters. The site's own fonts come first, so English words look the same everywhere. */
+:root:is(:lang(ar), :lang(fa)) {
+  --font-sans: "Sofia Sans Variable", "Noto Sans Arabic Variable", system-ui, sans-serif;
+  --font-display: "Sofia Sans Extra Condensed Variable", "Noto Sans Arabic Variable", sans-serif;
+  font-family: var(--font-sans);
+}
+
+:root:lang(hi) {
+  --font-sans: "Sofia Sans Variable", "Noto Sans Devanagari Variable", system-ui, sans-serif;
+  --font-display: "Sofia Sans Extra Condensed Variable", "Noto Sans Devanagari Variable", sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* Sofia Sans lacks some Kazakh, Kyrgyz and Tajik letters. */
+:root:is(:lang(kk), :lang(ky), :lang(tg)) {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Roboto Condensed Variable", "Inter Variable", sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* These letters are taller, and Arabic ones join: no space may come between them. */
+:root:root:is(:lang(ar), :lang(fa), :lang(hi)) :not([lang]) {
+  letter-spacing: 0;
+}
+
+:root:root:is(:lang(ar), :lang(fa), :lang(hi)) :is(h1, h2, h3):not([lang]) {
+  line-height: 1.3;
+}
+
+/* A long name takes two lines; its picture keeps its size. */
+.nav-link svg {
+  flex: none;
+}
+
+:root:lang(ko) {
+  word-break: keep-all;
+}
+
+/* These signs fill their whole line. */
+:root:root:is(:lang(zh), :lang(ko)) :is(h1, h2, h3):not([lang]) {
+  line-height: 1.15;
+}
+
+/* Right to left */
+[dir="rtl"] {
+  --flow: -1;
+}
+
+/* English and Uzbek words keep their direction and stand on the reader's side. */
+:where([dir="rtl"]) :where([lang="en"], [lang="uz"]):where(:not(button)) {
+  direction: ltr;
+  text-align: -webkit-match-parent;
+  text-align: match-parent;
+  unicode-bidi: isolate;
+}
+
+[dir="rtl"] input:is([type="tel"], [type="email"], [type="password"], [autocomplete="username"]) {
+  direction: ltr;
+  text-align: right;
+}
+
+[dir="rtl"] :is(code, pre) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+[dir="rtl"] pre {
+  text-align: left;
+}
+
+[dir="rtl"] .lucide-log-out {
+  transform: scaleX(-1);
+}
+
+/* The buttons under a form take a second line where a language has long names. */
+.sa-form .sa-row-actions {
+  flex-wrap: wrap;
+}

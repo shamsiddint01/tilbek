@@ -189,7 +189,7 @@ function UserDetail() {
           title={`${user.firstName} ${user.lastName}`}
         >
           <div className="user-head__line">
-            <span>@{user.username}</span>
+            <span><bdi>@{user.username}</bdi></span>
             <UserStatusBadge status={user.status} />
             {user.isSuperAdmin && <span className="sa-chip sa-chip--super"><ShieldCheck aria-hidden="true" size={14} /> {t('sa.roles.superAdmin')}</span>}
             {rules.isSelf(user) && <span className="sa-chip">{t('sa.users.you')}</span>}
@@ -204,7 +204,7 @@ function UserDetail() {
           </p>
         )}
         <dl className="sa-facts">
-          <div><dt>{t('sa.fields.phone')}</dt><dd>{user.phoneNumber}</dd></div>
+          <div><dt>{t('sa.fields.phone')}</dt><dd><bdi dir="ltr">{user.phoneNumber}</bdi></dd></div>
           <div><dt>{t('sa.fields.gender')}</dt><dd>{t(`sa.gender.${user.gender}`)}</dd></div>
           <div><dt>{t('sa.fields.birthDate')}</dt><dd>{fmt.date(user.birthDate)}</dd></div>
           <div><dt>{t('sa.table.registered')}</dt><dd>{fmt.dateTime(user.createdAt)}</dd></div>

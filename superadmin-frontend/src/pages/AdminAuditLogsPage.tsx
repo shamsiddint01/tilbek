@@ -186,9 +186,9 @@ function AuditLogs() {
                           <td data-label={t('sa.audit.actor')}>
                             {entry.actorUsername ? (
                               entry.actorId ? (
-                                <button className="sa-link" onClick={() => update({ actorId: entry.actorId ?? undefined })} type="button">@{entry.actorUsername}</button>
+                                <button className="sa-link" onClick={() => update({ actorId: entry.actorId ?? undefined })} type="button"><bdi>@{entry.actorUsername}</bdi></button>
                               ) : (
-                                <span>@{entry.actorUsername}</span>
+                                <bdi>@{entry.actorUsername}</bdi>
                               )
                             ) : (
                               <span className="sa-muted">{t('sa.audit.system')}</span>
@@ -201,7 +201,7 @@ function AuditLogs() {
                             {entry.action.startsWith('auth.') && entry.targetLabel === entry.actorUsername ? (
                               '—'
                             ) : (
-                              entry.targetLabel ?? entry.targetId ?? '—'
+                              <bdi>{entry.targetLabel ?? entry.targetId ?? '—'}</bdi>
                             )}
                           </td>
                           <td data-label={t('sa.audit.result')}>
@@ -241,7 +241,7 @@ function AuditLogs() {
                                   ) : Object.keys(entry.metadata ?? {}).length > 0 && (
                                     <pre>{JSON.stringify(entry.metadata, null, 2)}</pre>
                                   )}
-                                  {entry.userAgent && <p className="sa-muted">{entry.userAgent}</p>}
+                                  {entry.userAgent && <p className="sa-muted" dir="ltr">{entry.userAgent}</p>}
                                 </m.div>
                               </td>
                             </tr>

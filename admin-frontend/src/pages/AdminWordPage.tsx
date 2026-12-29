@@ -175,7 +175,7 @@ function WordEditor({ word }: { word: WordDetails }) {
         >
           <p className="wd-line">
             {labels.partOfSpeech(word.partOfSpeech.title)}
-            <span>{word.dictionary.title}</span>
+            <span><bdi>{word.dictionary.title}</bdi></span>
           </p>
         </PageHeading>
       )}

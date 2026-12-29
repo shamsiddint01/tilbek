@@ -10,6 +10,8 @@ import { Input } from '../components/ui/Input'
 import { Select } from '../components/ui/Select'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { chooseLocale } from '../i18n'
+import { localeOptions } from '../i18n/locales'
+import type { LocaleCode } from '../i18n/locales'
 import { publicApi } from '../services/admin'
 import { NotSuperAdminError, signIn } from '../services/auth'
 import { getAuthSession } from '../services/auth-session'
@@ -86,12 +88,8 @@ export function LoginPage() {
           <Select
             className="language-select"
             label={t('layout.language')}
-            onChange={(event) => chooseLocale(event.target.value)}
-            options={[
-              { value: 'uz', label: t('common.languageUz') },
-              { value: 'en', label: t('common.languageEn') },
-              { value: 'ru', label: t('common.languageRu') },
-            ]}
+            onChange={(event) => chooseLocale(event.target.value as LocaleCode)}
+            options={localeOptions}
             value={i18n.language}
           />
           <ThemeToggle />

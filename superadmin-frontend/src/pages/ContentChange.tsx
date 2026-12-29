@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next'
-import { logs } from '../i18n/logs'
+import uz from '../i18n/locales/uz.json'
 
 // The database does not keep the order of the fields.
-const ORDER = Object.keys(logs.en.field)
+const ORDER = Object.keys(uz.logs.field)
 
 interface Change {
   from?: unknown

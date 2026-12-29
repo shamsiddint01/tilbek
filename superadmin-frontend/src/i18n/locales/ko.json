@@ -1,0 +1,522 @@
+{
+  "brand": "BlackPearl",
+  "common": {
+    "close": "닫기",
+    "retry": "다시 시도",
+    "loading": "불러오는 중…",
+    "loadError": "데이터를 불러오지 못했습니다",
+    "cancel": "취소",
+    "notifications": "알림"
+  },
+  "layout": {
+    "openMenu": "메뉴 열기",
+    "closeMenu": "메뉴 닫기",
+    "language": "화면 언어"
+  },
+  "login": {
+    "username": "사용자 이름",
+    "password": "비밀번호",
+    "passwordPlaceholder": "비밀번호를 입력하세요",
+    "showPassword": "비밀번호 표시",
+    "hidePassword": "비밀번호 숨기기",
+    "submit": "로그인",
+    "invalidCredentials": "사용자 이름이나 비밀번호가 올바르지 않습니다.",
+    "invalidRequest": "사용자 이름과 비밀번호를 확인하고 다시 시도하세요.",
+    "forbidden": "이 계정은 로그인할 수 없습니다.",
+    "serverError": "서버에 오류가 발생했습니다. 나중에 다시 시도하세요.",
+    "networkError": "서버에 연결할 수 없습니다. 서버가 실행 중인지 확인하세요.",
+    "genericError": "로그인하지 못했습니다. 다시 시도하세요.",
+    "title": "최고 관리자 패널",
+    "subtitle": "최고 관리자 계정으로 로그인하세요.",
+    "notSuperAdmin": "이 사이트는 최고 관리자 전용입니다. 관리자는 관리 사이트에서 로그인합니다.",
+    "notAnymore": "이 계정은 더 이상 최고 관리자가 아닙니다."
+  },
+  "sa": {
+    "sections": "관리 메뉴",
+    "signOut": "로그아웃",
+    "maintenanceActive": "점검 모드",
+    "tabs": {
+      "overview": "개요",
+      "users": "사용자",
+      "administrators": "관리자",
+      "roles": "역할 및 권한",
+      "auditLogs": "감사 로그",
+      "security": "보안",
+      "settings": "설정"
+    },
+    "status": {
+      "active": "활성",
+      "inactive": "비활성",
+      "suspended": "정지됨"
+    },
+    "statusActions": {
+      "activate": "활성화",
+      "deactivate": "비활성화",
+      "suspend": "정지",
+      "restore": "복원"
+    },
+    "statusDialog": {
+      "reason": "사유 (관리자에게 표시)",
+      "reasonPlaceholder": "예: 반복된 악용 신고",
+      "activate": {
+        "title": "계정 활성화",
+        "body": "@{{name}} 님이 다시 로그인할 수 있게 됩니다."
+      },
+      "deactivate": {
+        "title": "계정 비활성화",
+        "body": "@{{name}} 님은 로그아웃되며 다시 활성화될 때까지 로그인할 수 없습니다."
+      },
+      "suspend": {
+        "title": "계정 정지",
+        "body": "@{{name}} 님은 열려 있는 세션을 포함해 즉시 차단됩니다."
+      },
+      "restore": {
+        "title": "계정 복원",
+        "body": "@{{name}} 님이 활성 상태로 돌아갑니다."
+      }
+    },
+    "deleteDialog": {
+      "title": "사용자 영구 삭제",
+      "body": "@{{name}} 님과 단어 목록, 학습 기록이 영구 삭제됩니다. 되돌릴 수 없습니다."
+    },
+    "actionsUi": {
+      "signOutAll": "모든 곳에서 로그아웃",
+      "download": "다운로드 (CSV)",
+      "view": "보기",
+      "edit": "수정",
+      "delete": "삭제",
+      "save": "변경 사항 저장",
+      "create": "만들기",
+      "reset": "초기화",
+      "add": "추가",
+      "remove": "제거"
+    },
+    "fields": {
+      "firstName": "이름",
+      "lastName": "성",
+      "username": "사용자 이름",
+      "phone": "전화번호",
+      "gender": "성별",
+      "birthDate": "생년월일",
+      "password": "비밀번호",
+      "newPassword": "새 비밀번호",
+      "passwordKeep": "현재 비밀번호를 유지하려면 비워 두세요",
+      "status": "초기 상태",
+      "roles": "역할"
+    },
+    "gender": {
+      "male": "남성",
+      "female": "여성"
+    },
+    "filters": {
+      "all": "전체",
+      "search": "검색",
+      "searchUsers": "이름, 사용자 이름 또는 전화번호…",
+      "role": "역할",
+      "allRoles": "모든 역할",
+      "status": "상태",
+      "sort": "정렬 기준",
+      "clear": "필터 지우기"
+    },
+    "sort": {
+      "createdAt_desc": "최신 계정순",
+      "createdAt_asc": "오래된 계정순",
+      "username_desc": "사용자 이름, 내림차순",
+      "username_asc": "사용자 이름, 오름차순",
+      "lastLoginAt_desc": "최근 로그인순",
+      "lastLoginAt_asc": "오래전 로그인순",
+      "name_desc": "이름, 내림차순",
+      "name_asc": "이름, 오름차순"
+    },
+    "table": {
+      "user": "사용자",
+      "roles": "역할",
+      "status": "상태",
+      "registered": "가입일",
+      "lastLogin": "마지막 로그인",
+      "actions": "작업",
+      "pagination": "페이지 이동",
+      "range": "{{total}}개 중 {{from}}–{{to}}",
+      "pageOf": "{{pages}}페이지 중 {{page}}페이지",
+      "previous": "이전 페이지",
+      "next": "다음 페이지"
+    },
+    "overview": {
+      "people": "명",
+      "totalUsers": "가입한 사용자",
+      "activeUsers": "활성 사용자",
+      "administrators": "관리자",
+      "logins24h": "로그인 (24시간)",
+      "newThisWeek": "최근 7일 +{{count}}",
+      "signedInThisWeek": "이번 주 로그인 {{count}}명",
+      "superAdmins": "최고 관리자: {{count}}",
+      "failedLogins": "실패: {{count}}",
+      "userGrowth": "사용자 증가",
+      "growthNote": "최근 30일 신규 가입 {{count}}건.",
+      "notifications": "알림",
+      "systemActivity": "시스템 활동",
+      "last14Days": "최근 14일",
+      "succeeded": "성공",
+      "failed": "실패",
+      "usersByRole": "역할별 사용자",
+      "recentRegistrations": "최근 가입",
+      "recentActivity": "최근 활동",
+      "viewAll": "모두 보기",
+      "generatedAt": "{{time}} 업데이트"
+    },
+    "notifications": {
+      "none": "확인이 필요한 항목이 없습니다.",
+      "maintenance": {
+        "title": "점검 모드가 켜져 있습니다",
+        "body": "최고 관리자만 앱을 사용할 수 있습니다. {{message}}"
+      },
+      "singleSuperAdmin": {
+        "title": "최고 관리자가 한 명뿐입니다",
+        "body": "시스템에 들어갈 수 없게 되는 일이 없도록 최고 관리자를 한 명 더 추가하세요."
+      },
+      "failedLogins": {
+        "title": "비정상적인 로그인 실패",
+        "body": "최근 24시간 로그인 실패 {{count}}회."
+      },
+      "suspendedUsers": {
+        "title": "정지된 계정",
+        "body": "현재 정지된 계정 {{count}}개."
+      },
+      "pendingApprovals": {
+        "title": "승인 대기 계정",
+        "body": "비활성 계정 {{count}}개가 승인을 기다리고 있을 수 있습니다."
+      },
+      "newRegistrations": {
+        "title": "신규 가입",
+        "body": "이번 주 새 계정 {{count}}개."
+      }
+    },
+    "users": {
+      "subtitle": "모든 계정을 검색, 필터링, 관리하세요.",
+      "create": "새 사용자",
+      "edit": "사용자 수정",
+      "empty": "사용자를 찾을 수 없습니다",
+      "emptyHint": "다르게 검색하거나 필터를 지워 보세요.",
+      "noRoles": "역할 없음",
+      "never": "없음",
+      "back": "사용자 목록으로",
+      "notFound": "존재하지 않거나 삭제된 사용자입니다.",
+      "you": "나",
+      "statusReason": "상태 사유",
+      "updated": "마지막 업데이트",
+      "wordsInProgress": "학습 중인 단어",
+      "wordLists": "단어 목록 카테고리",
+      "rolesTitle": "역할 및 접근",
+      "effectivePermissions": "적용된 권한 {{count}}개",
+      "saveRoles": "역할 저장",
+      "overrides": "개별 권한 예외",
+      "noOverrides": "예외가 없습니다. 권한은 역할에서만 나옵니다.",
+      "allow": "허용",
+      "deny": "거부",
+      "permission": "권한",
+      "choosePermission": "권한을 선택하세요…",
+      "effect": "효과",
+      "activity": "활동"
+    },
+    "admins": {
+      "title": "관리자",
+      "subtitle": "관리자 또는 최고 관리자 역할이 있는 계정입니다.",
+      "readOnly": "관리자를 볼 수 있습니다. 만들거나 바꾸는 것은 최고 관리자만 할 수 있습니다.",
+      "create": "새 관리자",
+      "empty": "관리자를 찾을 수 없습니다",
+      "emptyHint": "위 버튼으로 만들어 보세요.",
+      "actions30d": "작업 (30일)",
+      "lastActivity": "마지막 활동"
+    },
+    "roles": {
+      "title": "역할",
+      "subtitle": "역할을 선택하면 권한을 보고 수정할 수 있습니다.",
+      "create": "새 역할",
+      "edit": "역할 수정",
+      "empty": "아직 역할이 없습니다",
+      "counts": "사용자 {{users}}명 · 권한 {{permissions}}개",
+      "all": "전체",
+      "noDescription": "설명 없음",
+      "inUse": "삭제하기 전에 모든 사용자에게서 이 역할을 제거하세요.",
+      "superAdmin": "최고 관리자",
+      "superAdminNote": "최고 관리자 역할은 항상 모든 권한을 가지며 이름을 바꾸거나 삭제할 수 없습니다.",
+      "readOnlyNote": "이 역할을 볼 수 있지만 변경할 권한은 없습니다.",
+      "notAllowed": "이 역할을 지정할 권한이 없습니다.",
+      "filterPermissions": "권한 필터",
+      "systemOnly": "최고 관리자 전용",
+      "name": "역할 이름",
+      "description": "설명",
+      "deleteTitle": "역할 삭제",
+      "deleteBody": "“{{name}}” 역할을 삭제할까요? 되돌릴 수 없습니다."
+    },
+    "audit": {
+      "downloadHint": "위 필터가 적용된 최신 10,000개 항목.",
+      "today": "오늘",
+      "yesterday": "어제",
+      "title": "감사 로그",
+      "subtitle": "모든 로그인과 관리 변경 사항을 최신순으로 표시합니다. 비밀 정보는 저장하지 않습니다.",
+      "searchPlaceholder": "사용자, 대상, 작업 또는 IP…",
+      "action": "작업",
+      "allActions": "모든 작업",
+      "result": "결과",
+      "succeeded": "성공",
+      "failed": "실패",
+      "from": "시작",
+      "to": "끝",
+      "time": "시간",
+      "actor": "수행자",
+      "target": "대상",
+      "ip": "IP 주소",
+      "details": "상세 정보",
+      "system": "시스템",
+      "empty": "로그가 없습니다",
+      "emptyHint": "이 필터에 맞는 항목이 아직 없습니다.",
+      "filteredByActor": "사용자 #{{id}}의 작업을 표시합니다."
+    },
+    "actions": {
+      "user_sign-out": "모든 곳에서 로그아웃됨",
+      "user_unlock": "로그인 잠금 해제됨",
+      "security_audit_export": "감사 로그 다운로드됨",
+      "auth_login_success": "로그인함",
+      "auth_login_failure": "로그인 실패",
+      "auth_login_blocked": "로그인 차단됨",
+      "auth_register": "가입일",
+      "user_create": "사용자 생성됨",
+      "user_update": "사용자 업데이트됨",
+      "user_delete": "사용자 삭제됨",
+      "user_status_change": "상태 변경됨",
+      "user_role_assign": "역할 지정됨",
+      "user_role_remove": "역할 제거됨",
+      "user_permission_assign": "권한 예외 설정됨",
+      "user_permission_remove": "권한 예외 제거됨",
+      "role_create": "역할 생성됨",
+      "role_update": "역할 업데이트됨",
+      "role_delete": "역할 삭제됨",
+      "role_permission_assign": "역할에 권한 추가됨",
+      "role_permission_remove": "역할에서 권한 제거됨",
+      "permission_create": "권한 생성됨",
+      "permission_update": "권한 업데이트됨",
+      "permission_delete": "권한 삭제됨",
+      "settings_update": "설정 변경됨",
+      "security_access_denied": "접근 거부됨"
+    },
+    "settings": {
+      "readOnly": "설정을 볼 수 있습니다. 변경은 최고 관리자만 할 수 있습니다.",
+      "lastUpdated": "{{time}} @{{user}} 님이 업데이트",
+      "defaults": "기본값 사용 중",
+      "announcement": {
+        "title": "공지",
+        "description": "학습자 사이트 상단에 표시되는 메시지입니다.",
+        "enabled": "공지 표시",
+        "enabledHint": "학습자가 닫을 수 있습니다. 내용이 바뀌면 다시 표시됩니다.",
+        "message": "메시지"
+      },
+      "general": {
+        "title": "일반",
+        "description": "앱 전체에 표시되는 이름과 기본값입니다.",
+        "appName": "앱 이름",
+        "supportEmail": "지원 이메일",
+        "defaultLocale": "기본 인터페이스 언어"
+      },
+      "platform": {
+        "title": "플랫폼",
+        "description": "이용 가능 여부와 표시 방식입니다.",
+        "maintenanceMode": "점검 모드",
+        "maintenanceModeHint": "열려 있는 세션을 포함해 최고 관리자 외 모두를 차단합니다.",
+        "maintenanceMessage": "점검 메시지",
+        "defaultPageSize": "관리 표의 페이지당 행 수"
+      },
+      "registration": {
+        "title": "가입",
+        "description": "로그인 페이지에서 누구나 가입할 수 있는 기능입니다.",
+        "enabled": "가입 허용",
+        "enabledHint": "로그인 페이지에 가입 링크를 표시합니다.",
+        "requireApproval": "승인 필요",
+        "requireApprovalHint": "새 계정은 관리자가 활성화할 때까지 비활성 상태입니다.",
+        "defaultRoleId": "새 계정의 역할",
+        "noRole": "역할 없음"
+      },
+      "security": {
+        "title": "보안",
+        "description": "비밀번호, 잠금, 세션입니다.",
+        "minPasswordLength": "최소 비밀번호 길이",
+        "maxFailedLoginAttempts": "잠금 전 실패 횟수 (0 = 끔)",
+        "lockoutMinutes": "잠금 시간 (분)",
+        "sessionHours": "세션 시간 (시간)"
+      },
+      "notifications": {
+        "title": "알림",
+        "description": "개요 페이지의 알림에 표시할 내용입니다.",
+        "failedLoginAlertThreshold": "24시간 동안 로그인 실패가 이 횟수를 넘으면 알림",
+        "notifyNewRegistrations": "신규 가입",
+        "notifySuspensions": "정지된 계정",
+        "notifyPendingApprovals": "승인 대기 계정"
+      }
+    },
+    "security": {
+      "rule": "비밀번호를 {{count}}회 틀리면 해당 주소의 로그인이 {{minutes}}분간 중지됩니다.",
+      "ruleOff": "잠금이 꺼져 있습니다. 누구나 제한 없이 비밀번호를 시도할 수 있습니다.",
+      "change": "설정에서 변경",
+      "locked": "잠긴 계정",
+      "lockedNone": "현재 잠긴 계정이 없습니다.",
+      "everywhere": "모든 새 주소",
+      "failures": "틀린 비밀번호",
+      "lastTry": "마지막 시도",
+      "addresses": "차단된 주소",
+      "unlock": "잠금 해제",
+      "byAddress": "주소별 로그인 실패",
+      "byName": "사용자 이름별 로그인 실패",
+      "week": "최근 7일",
+      "names": "시도한 사용자 이름: {{count}}",
+      "noFailures": "최근 7일 동안 로그인 실패가 없습니다.",
+      "unknown": "없는 계정",
+      "changes": "중요한 변경",
+      "changesNone": "아직 중요한 변경이 없습니다.",
+      "count": "{{count}}×"
+    },
+    "signOutDialog": {
+      "title": "모든 기기에서 로그아웃",
+      "body": "@{{name}} 님은 모든 기기에서 다시 로그인해야 합니다. 비밀번호는 그대로입니다."
+    },
+    "toast": {
+      "signedOut": "@{{name}} 님이 모든 곳에서 로그아웃되었습니다.",
+      "unlocked": "@{{name}} 님이 다시 로그인할 수 있습니다.",
+      "downloaded": "감사 로그를 다운로드했습니다.",
+      "created": "사용자 @{{name}} 생성됨.",
+      "adminCreated": "관리자 @{{name}} 생성됨.",
+      "updated": "@{{name}} 업데이트됨.",
+      "deleted": "@{{name}} 삭제됨.",
+      "activate": "@{{name}} 활성화됨.",
+      "deactivate": "@{{name}} 비활성화됨.",
+      "suspend": "@{{name}} 정지됨.",
+      "restore": "@{{name}} 복원됨.",
+      "rolesSaved": "@{{name}} 님의 역할을 저장했습니다.",
+      "overrideSaved": "권한 예외를 저장했습니다.",
+      "overrideRemoved": "권한 예외를 제거했습니다.",
+      "roleCreated": "“{{name}}” 역할을 만들었습니다.",
+      "roleUpdated": "“{{name}}” 역할을 업데이트했습니다.",
+      "roleDeleted": "“{{name}}” 역할을 삭제했습니다.",
+      "settingsSaved": "“{{section}}” 설정을 저장했습니다."
+    },
+    "errors": {
+      "network": "서버에 연결할 수 없습니다. 실행 중인지 확인하세요.",
+      "server": "서버에 문제가 발생했습니다. 다시 시도하세요.",
+      "forbidden": "이 작업을 할 권한이 없습니다.",
+      "generic": "문제가 발생했습니다.",
+      "loadAccess": "접근 권한을 확인할 수 없습니다",
+      "noAccess": "접근 권한 없음",
+      "noAccessBody": "이 메뉴를 열 권한이 없는 계정입니다."
+    },
+    "login": {
+      "waking": "서버 응답이 늦어지고 있습니다. 절전 상태였다면 깨어나는 데 1분 정도 걸릴 수 있습니다.",
+      "expired": "세션이 끝났습니다. 다시 로그인하세요.",
+      "suspended": "정지된 계정입니다. 관리자에게 문의하세요.",
+      "inactive": "아직 활성화되지 않은 계정입니다. 관리자에게 문의하세요.",
+      "locked": "실패한 횟수가 너무 많습니다. 몇 분 뒤에 다시 시도하세요.",
+      "maintenance": "플랫폼 점검 중입니다."
+    }
+  },
+  "words": {
+    "pos": {
+      "noun": "명사",
+      "verb": "동사",
+      "adjective": "형용사",
+      "adverb": "부사",
+      "pronoun": "대명사",
+      "preposition": "전치사",
+      "conjunction": "접속사",
+      "interjection": "감탄사",
+      "unknown": "지정 안 됨"
+    },
+    "relation": {
+      "synonym": "비슷한 말",
+      "antonym": "반대말",
+      "hypernym": "더 넓은 말",
+      "hyponym": "더 구체적인 말",
+      "seeAlso": "함께 보기",
+      "partHolonym": "전체",
+      "partMeronym": "일부로 가짐",
+      "memberHolonym": "속한 집단",
+      "memberMeronym": "구성원으로 가짐",
+      "substanceHolonym": "…의 재료",
+      "substanceMeronym": "재료",
+      "troponym": "…하는 방식",
+      "causeOf": "일으키는 것",
+      "entails": "포함함"
+    }
+  },
+  "logs": {
+    "empty": "비어 있음",
+    "yes": "예",
+    "no": "아니요",
+    "operation": {
+      "create": "{{item}} 추가됨",
+      "update": "{{item}} 변경됨",
+      "delete": "{{item}} 삭제됨"
+    },
+    "resource": {
+      "word": "단어",
+      "meaning": "뜻",
+      "translation": "번역",
+      "pronunciation": "발음",
+      "example": "예문",
+      "collocation": "연어",
+      "meaning-phrase": "표현",
+      "meaning-domain": "단어 주제",
+      "meaning-property": "단어 문법",
+      "meaning-relation": "관련 단어",
+      "dictionary": "사전",
+      "language": "언어",
+      "part-of-speech": "품사",
+      "relation-rule": "관계 규칙",
+      "pronunciation-category": "발음 종류",
+      "property-category": "문법 범주",
+      "property": "문법 속성",
+      "domain": "주제",
+      "pos-property-category": "품사별 문법"
+    },
+    "field": {
+      "word": "단어",
+      "partOfSpeech": "품사",
+      "dictionary": "사전",
+      "translations": "번역",
+      "meanings": "뜻",
+      "definition": "정의",
+      "shortMeaning": "짧은 뜻",
+      "level": "수준",
+      "notes": "메모",
+      "position": "순서",
+      "translation": "번역",
+      "meaning": "뜻",
+      "pronunciation": "발음",
+      "category": "분류",
+      "audio": "오디오",
+      "example": "예문",
+      "usage": "사용되는 곳",
+      "collocation": "연어",
+      "phrase": "표현",
+      "domain": "주제",
+      "property": "속성",
+      "relatedWord": "관련 단어",
+      "relationType": "관계",
+      "title": "제목",
+      "description": "설명",
+      "language": "언어",
+      "sourceLanguage": "원본 언어",
+      "targetLanguage": "대상 언어",
+      "isActive": "활성",
+      "nativeTitle": "원어 이름",
+      "shortCode": "코드",
+      "isRtl": "오른쪽에서 왼쪽으로 씀",
+      "shortTitle": "짧은 제목",
+      "parent": "상위 주제",
+      "isMutuallyExclusive": "한 번에 하나만",
+      "sourcePartOfSpeech": "원본 품사",
+      "targetPartOfSpeech": "대상 품사"
+    }
+  },
+  "atlas": {
+    "toDark": "어두운 화면으로",
+    "toLight": "밝은 화면으로"
+  }
+}

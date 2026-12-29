@@ -1,0 +1,522 @@
+{
+  "brand": "BlackPearl",
+  "common": {
+    "close": "إغلاق",
+    "retry": "حاول مرة أخرى",
+    "loading": "جارٍ التحميل…",
+    "loadError": "تعذّر تحميل البيانات",
+    "cancel": "إلغاء",
+    "notifications": "الإشعارات"
+  },
+  "layout": {
+    "openMenu": "فتح قائمة التنقل",
+    "closeMenu": "إغلاق قائمة التنقل",
+    "language": "لغة الواجهة"
+  },
+  "login": {
+    "username": "اسم المستخدم",
+    "password": "كلمة المرور",
+    "passwordPlaceholder": "أدخل كلمة المرور",
+    "showPassword": "إظهار كلمة المرور",
+    "hidePassword": "إخفاء كلمة المرور",
+    "submit": "تسجيل الدخول",
+    "invalidCredentials": "اسم المستخدم أو كلمة المرور غير صحيحة.",
+    "invalidRequest": "تحقق من اسم المستخدم وكلمة المرور ثم حاول مرة أخرى.",
+    "forbidden": "لا يُسمح لهذا الحساب بتسجيل الدخول.",
+    "serverError": "حدث خطأ في الخادم. حاول مرة أخرى لاحقًا.",
+    "networkError": "تعذّر الاتصال بالخادم. تأكد من أنه يعمل.",
+    "genericError": "تعذّر تسجيل الدخول. حاول مرة أخرى.",
+    "title": "لوحة المدير العام",
+    "subtitle": "سجّل الدخول بحساب المدير العام.",
+    "notSuperAdmin": "هذا الموقع للمديرين العامين فقط. يسجّل المديرون الدخول في موقع الإدارة.",
+    "notAnymore": "لم يعد هذا الحساب مديرًا عامًا."
+  },
+  "sa": {
+    "sections": "أقسام الإدارة",
+    "signOut": "تسجيل الخروج",
+    "maintenanceActive": "وضع الصيانة",
+    "tabs": {
+      "overview": "نظرة عامة",
+      "users": "المستخدمون",
+      "administrators": "المديرون",
+      "roles": "الأدوار والصلاحيات",
+      "auditLogs": "سجل الأحداث",
+      "security": "الأمان",
+      "settings": "الإعدادات"
+    },
+    "status": {
+      "active": "نشط",
+      "inactive": "غير نشط",
+      "suspended": "موقوف"
+    },
+    "statusActions": {
+      "activate": "تفعيل",
+      "deactivate": "إلغاء التفعيل",
+      "suspend": "إيقاف",
+      "restore": "استعادة"
+    },
+    "statusDialog": {
+      "reason": "السبب (يظهر للمديرين)",
+      "reasonPlaceholder": "مثال: بلاغات متكررة عن إساءة",
+      "activate": {
+        "title": "تفعيل الحساب",
+        "body": "سيتمكن ⁦@{{name}}⁩ من تسجيل الدخول مجددًا."
+      },
+      "deactivate": {
+        "title": "إلغاء تفعيل الحساب",
+        "body": "سيُسجَّل خروج ⁦@{{name}}⁩ ولن يتمكن من الدخول حتى يُعاد التفعيل."
+      },
+      "suspend": {
+        "title": "إيقاف الحساب",
+        "body": "سيُحظر ⁦@{{name}}⁩ فورًا، بما في ذلك الجلسات المفتوحة."
+      },
+      "restore": {
+        "title": "استعادة الحساب",
+        "body": "سيعود ⁦@{{name}}⁩ إلى الحالة النشطة."
+      }
+    },
+    "deleteDialog": {
+      "title": "حذف المستخدم نهائيًا",
+      "body": "سيُحذف ⁦@{{name}}⁩ نهائيًا مع قوائم كلماته وتقدّمه في التعلم. لا يمكن التراجع عن ذلك."
+    },
+    "actionsUi": {
+      "signOutAll": "تسجيل الخروج من كل مكان",
+      "download": "تنزيل (CSV)",
+      "view": "عرض",
+      "edit": "تعديل",
+      "delete": "حذف",
+      "save": "حفظ التغييرات",
+      "create": "إنشاء",
+      "reset": "إعادة تعيين",
+      "add": "إضافة",
+      "remove": "إزالة"
+    },
+    "fields": {
+      "firstName": "الاسم الأول",
+      "lastName": "اسم العائلة",
+      "username": "اسم المستخدم",
+      "phone": "رقم الهاتف",
+      "gender": "الجنس",
+      "birthDate": "تاريخ الميلاد",
+      "password": "كلمة المرور",
+      "newPassword": "كلمة المرور الجديدة",
+      "passwordKeep": "اتركه فارغًا للإبقاء على الحالية",
+      "status": "الحالة الأولية",
+      "roles": "الأدوار"
+    },
+    "gender": {
+      "male": "ذكر",
+      "female": "أنثى"
+    },
+    "filters": {
+      "all": "الكل",
+      "search": "بحث",
+      "searchUsers": "الاسم أو اسم المستخدم أو الهاتف…",
+      "role": "الدور",
+      "allRoles": "كل الأدوار",
+      "status": "الحالة",
+      "sort": "ترتيب حسب",
+      "clear": "مسح عوامل التصفية"
+    },
+    "sort": {
+      "createdAt_desc": "الحسابات الأحدث أولًا",
+      "createdAt_asc": "الحسابات الأقدم أولًا",
+      "username_desc": "اسم المستخدم، تنازليًا",
+      "username_asc": "اسم المستخدم، تصاعديًا",
+      "lastLoginAt_desc": "الأحدث دخولًا",
+      "lastLoginAt_asc": "الأقدم دخولًا",
+      "name_desc": "الاسم الأول، تنازليًا",
+      "name_asc": "الاسم الأول، تصاعديًا"
+    },
+    "table": {
+      "user": "المستخدم",
+      "roles": "الأدوار",
+      "status": "الحالة",
+      "registered": "تاريخ التسجيل",
+      "lastLogin": "آخر دخول",
+      "actions": "الإجراءات",
+      "pagination": "التنقل بين الصفحات",
+      "range": "{{from}}–{{to}} من {{total}}",
+      "pageOf": "الصفحة {{page}} من {{pages}}",
+      "previous": "الصفحة السابقة",
+      "next": "الصفحة التالية"
+    },
+    "overview": {
+      "people": "مستخدمون",
+      "totalUsers": "المستخدمون المسجلون",
+      "activeUsers": "المستخدمون النشطون",
+      "administrators": "المديرون",
+      "logins24h": "عمليات الدخول (24 ساعة)",
+      "newThisWeek": "الجدد في آخر 7 أيام: {{count}}",
+      "signedInThisWeek": "سجّلوا الدخول هذا الأسبوع: {{count}}",
+      "superAdmins": "المديرون العامون: {{count}}",
+      "failedLogins": "الفاشلة: {{count}}",
+      "userGrowth": "نمو المستخدمين",
+      "growthNote": "التسجيلات الجديدة في آخر 30 يومًا: {{count}}.",
+      "notifications": "الإشعارات",
+      "systemActivity": "نشاط النظام",
+      "last14Days": "آخر 14 يومًا",
+      "succeeded": "ناجحة",
+      "failed": "فاشلة",
+      "usersByRole": "المستخدمون حسب الدور",
+      "recentRegistrations": "أحدث التسجيلات",
+      "recentActivity": "أحدث النشاطات",
+      "viewAll": "عرض الكل",
+      "generatedAt": "آخر تحديث: {{time}}"
+    },
+    "notifications": {
+      "none": "لا شيء يحتاج إلى انتباهك.",
+      "maintenance": {
+        "title": "وضع الصيانة مفعّل",
+        "body": "يمكن للمديرين العامين فقط استخدام التطبيق. {{message}}"
+      },
+      "singleSuperAdmin": {
+        "title": "مدير عام واحد فقط",
+        "body": "أضف مديرًا عامًا ثانيًا حتى لا يُفقد الوصول إلى النظام."
+      },
+      "failedLogins": {
+        "title": "محاولات دخول فاشلة غير معتادة",
+        "body": "محاولات الدخول الفاشلة في آخر 24 ساعة: {{count}}."
+      },
+      "suspendedUsers": {
+        "title": "حسابات موقوفة",
+        "body": "الحسابات الموقوفة حاليًا: {{count}}."
+      },
+      "pendingApprovals": {
+        "title": "حسابات بانتظار الموافقة",
+        "body": "حسابات غير نشطة قد تنتظر الموافقة: {{count}}."
+      },
+      "newRegistrations": {
+        "title": "تسجيلات جديدة",
+        "body": "الحسابات الجديدة هذا الأسبوع: {{count}}."
+      }
+    },
+    "users": {
+      "subtitle": "ابحث في جميع الحسابات وصفِّها وأدِرها.",
+      "create": "مستخدم جديد",
+      "edit": "تعديل المستخدم",
+      "empty": "لم يُعثر على مستخدمين",
+      "emptyHint": "جرّب بحثًا آخر أو امسح عوامل التصفية.",
+      "noRoles": "بلا أدوار",
+      "never": "أبدًا",
+      "back": "العودة إلى المستخدمين",
+      "notFound": "هذا المستخدم غير موجود أو حُذف.",
+      "you": "أنت",
+      "statusReason": "سبب الحالة",
+      "updated": "آخر تحديث",
+      "wordsInProgress": "كلمات قيد التعلم",
+      "wordLists": "فئات قوائم الكلمات",
+      "rolesTitle": "الأدوار والوصول",
+      "effectivePermissions": "الصلاحيات الفعلية: {{count}}",
+      "saveRoles": "حفظ الأدوار",
+      "overrides": "استثناءات الصلاحيات الفردية",
+      "noOverrides": "لا استثناءات، فالوصول يأتي من الأدوار فقط.",
+      "allow": "سماح",
+      "deny": "رفض",
+      "permission": "الصلاحية",
+      "choosePermission": "اختر صلاحية…",
+      "effect": "الأثر",
+      "activity": "النشاط"
+    },
+    "admins": {
+      "title": "المديرون",
+      "subtitle": "الحسابات التي لها دور مدير أو مدير عام.",
+      "readOnly": "يمكنك عرض المديرين. المدير العام وحده يمكنه إنشاؤهم أو تغييرهم.",
+      "create": "مدير جديد",
+      "empty": "لم يُعثر على مديرين",
+      "emptyHint": "أنشئ مديرًا بالزر أعلاه.",
+      "actions30d": "الإجراءات (30 يومًا)",
+      "lastActivity": "آخر نشاط"
+    },
+    "roles": {
+      "title": "الأدوار",
+      "subtitle": "اختر دورًا لعرض صلاحياته وتعديلها.",
+      "create": "دور جديد",
+      "edit": "تعديل الدور",
+      "empty": "لا أدوار بعد",
+      "counts": "المستخدمون: {{users}} · الصلاحيات: {{permissions}}",
+      "all": "الكل",
+      "noDescription": "بلا وصف",
+      "inUse": "أزل هذا الدور من جميع المستخدمين قبل حذفه.",
+      "superAdmin": "مدير عام",
+      "superAdminNote": "يملك دور المدير العام جميع الصلاحيات دائمًا ولا يمكن تغيير اسمه أو حذفه.",
+      "readOnlyNote": "يمكنك عرض هذا الدور، لكن لا يُسمح لك بتغييره.",
+      "notAllowed": "لا يُسمح لك بإسناد هذا الدور.",
+      "filterPermissions": "تصفية الصلاحيات",
+      "systemOnly": "للمدير العام فقط",
+      "name": "اسم الدور",
+      "description": "الوصف",
+      "deleteTitle": "حذف الدور",
+      "deleteBody": "هل تريد حذف الدور «{{name}}»؟ لا يمكن التراجع عن ذلك."
+    },
+    "audit": {
+      "downloadHint": "يستخدم عوامل التصفية أعلاه، وأحدث 10,000 سجل.",
+      "today": "اليوم",
+      "yesterday": "أمس",
+      "title": "سجل الأحداث",
+      "subtitle": "كل عملية دخول وكل تغيير إداري، الأحدث أولًا. لا تُحفظ البيانات السرية أبدًا.",
+      "searchPlaceholder": "المستخدم أو الهدف أو الإجراء أو IP…",
+      "action": "الإجراء",
+      "allActions": "كل الإجراءات",
+      "result": "النتيجة",
+      "succeeded": "نجاح",
+      "failed": "فاشلة",
+      "from": "من",
+      "to": "إلى",
+      "time": "الوقت",
+      "actor": "المنفّذ",
+      "target": "الهدف",
+      "ip": "عنوان IP",
+      "details": "التفاصيل",
+      "system": "النظام",
+      "empty": "لا سجلات",
+      "emptyHint": "لا شيء يطابق عوامل التصفية هذه بعد.",
+      "filteredByActor": "تُعرض إجراءات المستخدم رقم {{id}}."
+    },
+    "actions": {
+      "user_sign-out": "سُجّل الخروج من كل مكان",
+      "user_unlock": "أُلغي قفل الدخول",
+      "security_audit_export": "نُزّل سجل الأحداث",
+      "auth_login_success": "سُجّل الدخول",
+      "auth_login_failure": "دخول فاشل",
+      "auth_login_blocked": "حُظر الدخول",
+      "auth_register": "تاريخ التسجيل",
+      "user_create": "أُنشئ مستخدم",
+      "user_update": "حُدّث مستخدم",
+      "user_delete": "حُذف مستخدم",
+      "user_status_change": "تغيّرت الحالة",
+      "user_role_assign": "أُسند دور",
+      "user_role_remove": "أُزيل دور",
+      "user_permission_assign": "حُدّد استثناء صلاحية",
+      "user_permission_remove": "أُزيل استثناء صلاحية",
+      "role_create": "أُنشئ دور",
+      "role_update": "حُدّث دور",
+      "role_delete": "حُذف دور",
+      "role_permission_assign": "أُضيفت صلاحية إلى دور",
+      "role_permission_remove": "أُزيلت صلاحية من دور",
+      "permission_create": "أُنشئت صلاحية",
+      "permission_update": "حُدّثت صلاحية",
+      "permission_delete": "حُذفت صلاحية",
+      "settings_update": "تغيّرت الإعدادات",
+      "security_access_denied": "رُفض الوصول"
+    },
+    "settings": {
+      "readOnly": "يمكنك عرض الإعدادات. المدير العام وحده يمكنه تغييرها.",
+      "lastUpdated": "حدّثها ⁦@{{user}}⁩، {{time}}",
+      "defaults": "تُستخدم القيم الافتراضية",
+      "announcement": {
+        "title": "إعلان",
+        "description": "رسالة في أعلى موقع المتعلمين.",
+        "enabled": "إظهار الإعلان",
+        "enabledHint": "يمكن للمتعلمين إغلاقه. إذا تغيّر النص ظهر من جديد.",
+        "message": "الرسالة"
+      },
+      "general": {
+        "title": "عام",
+        "description": "الاسم والقيم الافتراضية في التطبيق كله.",
+        "appName": "اسم التطبيق",
+        "supportEmail": "بريد الدعم",
+        "defaultLocale": "لغة الواجهة الافتراضية"
+      },
+      "platform": {
+        "title": "المنصة",
+        "description": "الإتاحة وطريقة العرض.",
+        "maintenanceMode": "وضع الصيانة",
+        "maintenanceModeHint": "يحظر الجميع باستثناء المديرين العامين، بما في ذلك الجلسات المفتوحة.",
+        "maintenanceMessage": "رسالة الصيانة",
+        "defaultPageSize": "عدد الصفوف في صفحات جداول الإدارة"
+      },
+      "registration": {
+        "title": "التسجيل",
+        "description": "التسجيل الذاتي للجميع من صفحة الدخول.",
+        "enabled": "السماح بالتسجيل",
+        "enabledHint": "يُظهر رابط التسجيل في صفحة الدخول.",
+        "requireApproval": "اشتراط الموافقة",
+        "requireApprovalHint": "تبقى الحسابات الجديدة غير نشطة حتى يفعّلها مدير.",
+        "defaultRoleId": "دور الحسابات الجديدة",
+        "noRole": "بلا دور"
+      },
+      "security": {
+        "title": "الأمان",
+        "description": "كلمات المرور والقفل والجلسات.",
+        "minPasswordLength": "الحد الأدنى لطول كلمة المرور",
+        "maxFailedLoginAttempts": "المحاولات الفاشلة قبل القفل (0 = معطّل)",
+        "lockoutMinutes": "مدة القفل (بالدقائق)",
+        "sessionHours": "مدة الجلسة (بالساعات)"
+      },
+      "notifications": {
+        "title": "الإشعارات",
+        "description": "ما يظهر في لوحة الإشعارات.",
+        "failedLoginAlertThreshold": "التنبيه بعد هذا العدد من محاولات الدخول الفاشلة خلال 24 ساعة",
+        "notifyNewRegistrations": "تسجيلات جديدة",
+        "notifySuspensions": "حسابات موقوفة",
+        "notifyPendingApprovals": "حسابات بانتظار الموافقة"
+      }
+    },
+    "security": {
+      "rule": "بعد إدخال كلمة مرور خاطئة (عدد المرات: {{count}})، يتوقف الدخول من ذلك العنوان لمدة {{minutes}} دقيقة.",
+      "ruleOff": "القفل معطّل. يمكن لأي شخص تجربة كلمات المرور بلا حد.",
+      "change": "تغيير في الإعدادات",
+      "locked": "الحسابات المقفلة",
+      "lockedNone": "لا أحد مقفل حاليًا.",
+      "everywhere": "كل العناوين الجديدة",
+      "failures": "كلمات المرور الخاطئة",
+      "lastTry": "آخر محاولة",
+      "addresses": "العناوين المحظورة",
+      "unlock": "إلغاء القفل",
+      "byAddress": "محاولات الدخول الفاشلة حسب العنوان",
+      "byName": "محاولات الدخول الفاشلة حسب اسم المستخدم",
+      "week": "آخر 7 أيام",
+      "names": "أسماء المستخدمين المجرَّبة: {{count}}",
+      "noFailures": "لا محاولات دخول فاشلة في آخر 7 أيام.",
+      "unknown": "لا يوجد حساب كهذا",
+      "changes": "تغييرات مهمة",
+      "changesNone": "لا تغييرات مهمة بعد.",
+      "count": "{{count}}×"
+    },
+    "signOutDialog": {
+      "title": "تسجيل الخروج من كل الأجهزة",
+      "body": "سيحتاج ⁦@{{name}}⁩ إلى تسجيل الدخول مجددًا على كل جهاز. تبقى كلمة المرور كما هي."
+    },
+    "toast": {
+      "signedOut": "سُجّل خروج ⁦@{{name}}⁩ من كل مكان.",
+      "unlocked": "يمكن لـ ⁦@{{name}}⁩ تسجيل الدخول مجددًا.",
+      "downloaded": "نُزّل سجل الأحداث.",
+      "created": "أُنشئ المستخدم ⁦@{{name}}⁩.",
+      "adminCreated": "أُنشئ المدير ⁦@{{name}}⁩.",
+      "updated": "حُدّث ⁦@{{name}}⁩.",
+      "deleted": "حُذف ⁦@{{name}}⁩.",
+      "activate": "فُعّل ⁦@{{name}}⁩.",
+      "deactivate": "أُلغي تفعيل ⁦@{{name}}⁩.",
+      "suspend": "أُوقف ⁦@{{name}}⁩.",
+      "restore": "استُعيد ⁦@{{name}}⁩.",
+      "rolesSaved": "حُفظت أدوار ⁦@{{name}}⁩.",
+      "overrideSaved": "حُفظ استثناء الصلاحية.",
+      "overrideRemoved": "أُزيل استثناء الصلاحية.",
+      "roleCreated": "أُنشئ الدور «{{name}}».",
+      "roleUpdated": "حُدّث الدور «{{name}}».",
+      "roleDeleted": "حُذف الدور «{{name}}».",
+      "settingsSaved": "حُفظت إعدادات «{{section}}»."
+    },
+    "errors": {
+      "network": "يتعذّر الوصول إلى الخادم. تأكد من أنه يعمل.",
+      "server": "واجه الخادم مشكلة. حاول مرة أخرى.",
+      "forbidden": "لا يُسمح لك بذلك.",
+      "generic": "حدث خطأ ما.",
+      "loadAccess": "تعذّر التحقق من صلاحياتك",
+      "noAccess": "لا وصول",
+      "noAccessBody": "لا يملك حسابك صلاحية فتح هذا القسم."
+    },
+    "login": {
+      "waking": "يستغرق الخادم وقتًا للرد. إن كان في وضع السكون فقد يحتاج إلى دقيقة ليعمل.",
+      "expired": "انتهت جلستك. سجّل الدخول مرة أخرى.",
+      "suspended": "هذا الحساب موقوف. تواصل مع المدير.",
+      "inactive": "هذا الحساب غير مفعّل بعد. تواصل مع المدير.",
+      "locked": "محاولات فاشلة كثيرة. انتظر بضع دقائق ثم حاول مرة أخرى.",
+      "maintenance": "المنصة تحت الصيانة."
+    }
+  },
+  "words": {
+    "pos": {
+      "noun": "اسم",
+      "verb": "فعل",
+      "adjective": "صفة",
+      "adverb": "ظرف",
+      "pronoun": "ضمير",
+      "preposition": "حرف جر",
+      "conjunction": "أداة ربط",
+      "interjection": "أداة تعجب",
+      "unknown": "غير محدد"
+    },
+    "relation": {
+      "synonym": "المعنى نفسه",
+      "antonym": "العكس",
+      "hypernym": "أعمّ",
+      "hyponym": "أخصّ",
+      "seeAlso": "انظر أيضًا",
+      "partHolonym": "جزء من",
+      "partMeronym": "له جزء",
+      "memberHolonym": "عضو في",
+      "memberMeronym": "له عضو",
+      "substanceHolonym": "مادة لـ",
+      "substanceMeronym": "مصنوع من",
+      "troponym": "طريقة لـ",
+      "causeOf": "يسبّب",
+      "entails": "يتضمن"
+    }
+  },
+  "logs": {
+    "empty": "فارغ",
+    "yes": "نعم",
+    "no": "لا",
+    "operation": {
+      "create": "أُضيف: {{item}}",
+      "update": "تغيّر: {{item}}",
+      "delete": "حُذف: {{item}}"
+    },
+    "resource": {
+      "word": "الكلمة",
+      "meaning": "المعنى",
+      "translation": "الترجمة",
+      "pronunciation": "النطق",
+      "example": "المثال",
+      "collocation": "التلازم اللفظي",
+      "meaning-phrase": "العبارة",
+      "meaning-domain": "موضوع الكلمة",
+      "meaning-property": "قواعد الكلمة",
+      "meaning-relation": "الكلمة المرتبطة",
+      "dictionary": "القاموس",
+      "language": "اللغة",
+      "part-of-speech": "قسم الكلام",
+      "relation-rule": "قاعدة العلاقة",
+      "pronunciation-category": "نوع النطق",
+      "property-category": "الفئة النحوية",
+      "property": "الخاصية النحوية",
+      "domain": "الموضوع",
+      "pos-property-category": "قواعد قسم الكلام"
+    },
+    "field": {
+      "word": "الكلمة",
+      "partOfSpeech": "قسم الكلام",
+      "dictionary": "القاموس",
+      "translations": "الترجمات",
+      "meanings": "المعاني",
+      "definition": "التعريف",
+      "shortMeaning": "معنى مختصر",
+      "level": "المستوى",
+      "notes": "ملاحظة",
+      "position": "الترتيب",
+      "translation": "الترجمة",
+      "meaning": "المعنى",
+      "pronunciation": "النطق",
+      "category": "التصنيف",
+      "audio": "الصوت",
+      "example": "المثال",
+      "usage": "مجال الاستخدام",
+      "collocation": "التلازم اللفظي",
+      "phrase": "العبارة",
+      "domain": "الموضوع",
+      "property": "الخاصية",
+      "relatedWord": "الكلمة المرتبطة",
+      "relationType": "العلاقة",
+      "title": "العنوان",
+      "description": "الوصف",
+      "language": "اللغة",
+      "sourceLanguage": "من اللغة",
+      "targetLanguage": "إلى اللغة",
+      "isActive": "نشط",
+      "nativeTitle": "الاسم الأصلي",
+      "shortCode": "الرمز",
+      "isRtl": "يُكتب من اليمين إلى اليسار",
+      "shortTitle": "عنوان مختصر",
+      "parent": "الموضوع الرئيسي",
+      "isMutuallyExclusive": "واحد فقط في كل مرة",
+      "sourcePartOfSpeech": "من قسم الكلام",
+      "targetPartOfSpeech": "إلى قسم الكلام"
+    }
+  },
+  "atlas": {
+    "toDark": "التبديل إلى الداكن",
+    "toLight": "التبديل إلى الفاتح"
+  }
+}

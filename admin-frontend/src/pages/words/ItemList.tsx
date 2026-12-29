@@ -56,7 +56,7 @@ export function ItemList({ addLabel, fields = [], items, onAdd, renderAdd, title
                 <div className="wd-item">
                   <span className="wd-item__text">
                     {item.content}
-                    {item.note && <small>{item.note}</small>}
+                    {item.note && <small><bdi>{item.note}</bdi></small>}
                   </span>
                   <span className="sa-row-actions">
                     {item.onSave && (

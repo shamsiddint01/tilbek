@@ -1,0 +1,522 @@
+{
+  "brand": "BlackPearl",
+  "common": {
+    "close": "बंद करें",
+    "retry": "फिर कोशिश करें",
+    "loading": "लोड हो रहा है…",
+    "loadError": "डेटा लोड नहीं हो सका",
+    "cancel": "रद्द करें",
+    "notifications": "सूचनाएँ"
+  },
+  "layout": {
+    "openMenu": "मेन्यू खोलें",
+    "closeMenu": "मेन्यू बंद करें",
+    "language": "साइट की भाषा"
+  },
+  "login": {
+    "username": "उपयोगकर्ता नाम",
+    "password": "पासवर्ड",
+    "passwordPlaceholder": "अपना पासवर्ड लिखें",
+    "showPassword": "पासवर्ड दिखाएँ",
+    "hidePassword": "पासवर्ड छिपाएँ",
+    "submit": "साइन इन करें",
+    "invalidCredentials": "उपयोगकर्ता नाम या पासवर्ड ग़लत है।",
+    "invalidRequest": "उपयोगकर्ता नाम और पासवर्ड जाँचकर फिर कोशिश करें।",
+    "forbidden": "इस खाते को साइन इन की अनुमति नहीं है।",
+    "serverError": "सर्वर में गड़बड़ी हुई। कृपया बाद में फिर कोशिश करें।",
+    "networkError": "सर्वर से संपर्क नहीं हो सका। जाँचें कि वह चल रहा है।",
+    "genericError": "साइन इन नहीं हो सका। फिर कोशिश करें।",
+    "title": "सुपर एडमिन पैनल",
+    "subtitle": "अपने सुपर एडमिन खाते से साइन इन करें।",
+    "notSuperAdmin": "यह साइट केवल सुपर एडमिन के लिए है। एडमिन अपनी एडमिन साइट पर साइन इन करते हैं।",
+    "notAnymore": "यह खाता अब सुपर एडमिन नहीं है।"
+  },
+  "sa": {
+    "sections": "एडमिन के भाग",
+    "signOut": "साइन आउट करें",
+    "maintenanceActive": "रखरखाव मोड",
+    "tabs": {
+      "overview": "सारांश",
+      "users": "उपयोगकर्ता",
+      "administrators": "एडमिन",
+      "roles": "भूमिकाएँ और अनुमतियाँ",
+      "auditLogs": "ऑडिट लॉग",
+      "security": "सुरक्षा",
+      "settings": "सेटिंग"
+    },
+    "status": {
+      "active": "सक्रिय",
+      "inactive": "निष्क्रिय",
+      "suspended": "निलंबित"
+    },
+    "statusActions": {
+      "activate": "सक्रिय करें",
+      "deactivate": "निष्क्रिय करें",
+      "suspend": "निलंबित करें",
+      "restore": "बहाल करें"
+    },
+    "statusDialog": {
+      "reason": "कारण (एडमिन को दिखता है)",
+      "reasonPlaceholder": "जैसे, दुरुपयोग की बार-बार शिकायतें",
+      "activate": {
+        "title": "खाता सक्रिय करें",
+        "body": "@{{name}} फिर से साइन इन कर सकेंगे।"
+      },
+      "deactivate": {
+        "title": "खाता निष्क्रिय करें",
+        "body": "@{{name}} साइन आउट हो जाएँगे और दोबारा सक्रिय होने तक साइन इन नहीं कर सकेंगे।"
+      },
+      "suspend": {
+        "title": "खाता निलंबित करें",
+        "body": "@{{name}} तुरंत ब्लॉक हो जाएँगे, खुले सत्र भी बंद होंगे।"
+      },
+      "restore": {
+        "title": "खाता बहाल करें",
+        "body": "@{{name}} फिर से सक्रिय हो जाएँगे।"
+      }
+    },
+    "deleteDialog": {
+      "title": "उपयोगकर्ता को हमेशा के लिए हटाएँ",
+      "body": "@{{name}} को उनकी शब्द सूचियों और सीखने की प्रगति के साथ हमेशा के लिए हटा दिया जाएगा। इसे वापस नहीं लाया जा सकता।"
+    },
+    "actionsUi": {
+      "signOutAll": "हर जगह से साइन आउट करें",
+      "download": "डाउनलोड करें (CSV)",
+      "view": "देखें",
+      "edit": "बदलें",
+      "delete": "मिटाएँ",
+      "save": "बदलाव सहेजें",
+      "create": "बनाएँ",
+      "reset": "रीसेट करें",
+      "add": "जोड़ें",
+      "remove": "निकालें"
+    },
+    "fields": {
+      "firstName": "पहला नाम",
+      "lastName": "उपनाम",
+      "username": "उपयोगकर्ता नाम",
+      "phone": "फ़ोन नंबर",
+      "gender": "लिंग",
+      "birthDate": "जन्म तिथि",
+      "password": "पासवर्ड",
+      "newPassword": "नया पासवर्ड",
+      "passwordKeep": "मौजूदा पासवर्ड रखने के लिए खाली छोड़ें",
+      "status": "शुरुआती स्थिति",
+      "roles": "भूमिकाएँ"
+    },
+    "gender": {
+      "male": "पुरुष",
+      "female": "महिला"
+    },
+    "filters": {
+      "all": "सभी",
+      "search": "खोजें",
+      "searchUsers": "नाम, उपयोगकर्ता नाम या फ़ोन…",
+      "role": "भूमिका",
+      "allRoles": "सभी भूमिकाएँ",
+      "status": "स्थिति",
+      "sort": "क्रम",
+      "clear": "फ़िल्टर साफ़ करें"
+    },
+    "sort": {
+      "createdAt_desc": "नए खाते पहले",
+      "createdAt_asc": "पुराने खाते पहले",
+      "username_desc": "उपयोगकर्ता नाम, Z से A",
+      "username_asc": "उपयोगकर्ता नाम, A से Z",
+      "lastLoginAt_desc": "हाल में साइन इन किया",
+      "lastLoginAt_asc": "बहुत पहले साइन इन किया",
+      "name_desc": "नाम, Z से A",
+      "name_asc": "नाम, A से Z"
+    },
+    "table": {
+      "user": "उपयोगकर्ता",
+      "roles": "भूमिकाएँ",
+      "status": "स्थिति",
+      "registered": "पंजीकरण",
+      "lastLogin": "पिछला साइन इन",
+      "actions": "कार्रवाइयाँ",
+      "pagination": "पेज",
+      "range": "{{total}} में से {{from}}–{{to}}",
+      "pageOf": "पेज {{page}} / {{pages}}",
+      "previous": "पिछला पेज",
+      "next": "अगला पेज"
+    },
+    "overview": {
+      "people": "उपयोगकर्ता",
+      "totalUsers": "पंजीकृत उपयोगकर्ता",
+      "activeUsers": "सक्रिय उपयोगकर्ता",
+      "administrators": "एडमिन",
+      "logins24h": "साइन इन (24 घंटे)",
+      "newThisWeek": "पिछले 7 दिनों में +{{count}}",
+      "signedInThisWeek": "इस हफ़्ते {{count}} ने साइन इन किया",
+      "superAdmins": "सुपर एडमिन: {{count}}",
+      "failedLogins": "विफल: {{count}}",
+      "userGrowth": "उपयोगकर्ताओं की बढ़त",
+      "growthNote": "पिछले 30 दिनों में नए पंजीकरण: {{count}}।",
+      "notifications": "सूचनाएँ",
+      "systemActivity": "सिस्टम की गतिविधि",
+      "last14Days": "पिछले 14 दिन",
+      "succeeded": "सफल",
+      "failed": "विफल",
+      "usersByRole": "भूमिका के अनुसार उपयोगकर्ता",
+      "recentRegistrations": "हाल के पंजीकरण",
+      "recentActivity": "हाल की गतिविधि",
+      "viewAll": "सभी देखें",
+      "generatedAt": "अपडेट: {{time}}"
+    },
+    "notifications": {
+      "none": "ध्यान देने लायक कुछ नहीं है।",
+      "maintenance": {
+        "title": "रखरखाव मोड चालू है",
+        "body": "ऐप केवल सुपर एडमिन इस्तेमाल कर सकते हैं। {{message}}"
+      },
+      "singleSuperAdmin": {
+        "title": "केवल एक सुपर एडमिन",
+        "body": "दूसरा सुपर एडमिन जोड़ें, ताकि सिस्टम की पहुँच न छूटे।"
+      },
+      "failedLogins": {
+        "title": "असामान्य विफल साइन इन",
+        "body": "पिछले 24 घंटों में साइन इन की विफल कोशिशें: {{count}}।"
+      },
+      "suspendedUsers": {
+        "title": "निलंबित खाते",
+        "body": "अभी निलंबित खाते: {{count}}।"
+      },
+      "pendingApprovals": {
+        "title": "मंज़ूरी की प्रतीक्षा में खाते",
+        "body": "मंज़ूरी की प्रतीक्षा में हो सकने वाले निष्क्रिय खाते: {{count}}।"
+      },
+      "newRegistrations": {
+        "title": "नए पंजीकरण",
+        "body": "इस हफ़्ते नए खाते: {{count}}।"
+      }
+    },
+    "users": {
+      "subtitle": "सभी खाते खोजें, छाँटें और सँभालें।",
+      "create": "नया उपयोगकर्ता",
+      "edit": "उपयोगकर्ता बदलें",
+      "empty": "कोई उपयोगकर्ता नहीं मिला",
+      "emptyHint": "कुछ और खोजें या फ़िल्टर साफ़ करें।",
+      "noRoles": "कोई भूमिका नहीं",
+      "never": "कभी नहीं",
+      "back": "उपयोगकर्ताओं पर वापस",
+      "notFound": "यह उपयोगकर्ता मौजूद नहीं है या हटा दिया गया है।",
+      "you": "आप",
+      "statusReason": "स्थिति का कारण",
+      "updated": "पिछला अपडेट",
+      "wordsInProgress": "सीखे जा रहे शब्द",
+      "wordLists": "शब्द सूचियों की श्रेणियाँ",
+      "rolesTitle": "भूमिकाएँ और पहुँच",
+      "effectivePermissions": "लागू अनुमतियाँ: {{count}}",
+      "saveRoles": "भूमिकाएँ सहेजें",
+      "overrides": "अलग से दिए गए अनुमति अपवाद",
+      "noOverrides": "कोई अपवाद नहीं, पहुँच केवल भूमिकाओं से मिलती है।",
+      "allow": "अनुमति दें",
+      "deny": "मना करें",
+      "permission": "अनुमति",
+      "choosePermission": "अनुमति चुनें…",
+      "effect": "असर",
+      "activity": "गतिविधि"
+    },
+    "admins": {
+      "title": "एडमिन",
+      "subtitle": "एडमिन या सुपर एडमिन भूमिका वाले खाते।",
+      "readOnly": "आप एडमिन देख सकते हैं। उन्हें केवल सुपर एडमिन बना या बदल सकते हैं।",
+      "create": "नया एडमिन",
+      "empty": "कोई एडमिन नहीं मिला",
+      "emptyHint": "ऊपर के बटन से बनाएँ।",
+      "actions30d": "कार्रवाइयाँ (30 दिन)",
+      "lastActivity": "पिछली गतिविधि"
+    },
+    "roles": {
+      "title": "भूमिकाएँ",
+      "subtitle": "अनुमतियाँ देखने और बदलने के लिए भूमिका चुनें।",
+      "create": "नई भूमिका",
+      "edit": "भूमिका बदलें",
+      "empty": "अभी कोई भूमिका नहीं",
+      "counts": "उपयोगकर्ता: {{users}} · अनुमतियाँ: {{permissions}}",
+      "all": "सभी",
+      "noDescription": "कोई विवरण नहीं",
+      "inUse": "हटाने से पहले यह भूमिका सभी उपयोगकर्ताओं से निकालें।",
+      "superAdmin": "सुपर एडमिन",
+      "superAdminNote": "सुपर एडमिन भूमिका के पास हमेशा सभी अनुमतियाँ होती हैं। इसका नाम बदला या इसे हटाया नहीं जा सकता।",
+      "readOnlyNote": "आप यह भूमिका देख सकते हैं, पर बदल नहीं सकते।",
+      "notAllowed": "आपको यह भूमिका देने की अनुमति नहीं है।",
+      "filterPermissions": "अनुमतियाँ छाँटें",
+      "systemOnly": "केवल सुपर एडमिन",
+      "name": "भूमिका का नाम",
+      "description": "विवरण",
+      "deleteTitle": "भूमिका हटाएँ",
+      "deleteBody": "भूमिका “{{name}}” हटाएँ? इसे वापस नहीं लाया जा सकता।"
+    },
+    "audit": {
+      "downloadHint": "ऊपर के फ़िल्टर लागू होंगे, सबसे नई 10,000 प्रविष्टियाँ।",
+      "today": "आज",
+      "yesterday": "कल",
+      "title": "ऑडिट लॉग",
+      "subtitle": "हर साइन इन और एडमिन बदलाव, नए पहले। गोपनीय जानकारी कभी नहीं रखी जाती।",
+      "searchPlaceholder": "उपयोगकर्ता, लक्ष्य, कार्रवाई या IP…",
+      "action": "कार्रवाई",
+      "allActions": "सभी कार्रवाइयाँ",
+      "result": "नतीजा",
+      "succeeded": "सफल",
+      "failed": "विफल",
+      "from": "से",
+      "to": "तक",
+      "time": "समय",
+      "actor": "किसने किया",
+      "target": "लक्ष्य",
+      "ip": "IP पता",
+      "details": "विवरण",
+      "system": "सिस्टम",
+      "empty": "लॉग में कुछ नहीं है",
+      "emptyHint": "इन फ़िल्टरों से अभी कुछ मेल नहीं खाता।",
+      "filteredByActor": "उपयोगकर्ता #{{id}} की कार्रवाइयाँ दिख रही हैं।"
+    },
+    "actions": {
+      "user_sign-out": "हर जगह से साइन आउट किया",
+      "user_unlock": "साइन इन का लॉक खोला",
+      "security_audit_export": "ऑडिट लॉग डाउनलोड किया",
+      "auth_login_success": "साइन इन किया",
+      "auth_login_failure": "विफल साइन इन",
+      "auth_login_blocked": "साइन इन रोका गया",
+      "auth_register": "पंजीकरण",
+      "user_create": "उपयोगकर्ता बनाया",
+      "user_update": "उपयोगकर्ता अपडेट किया",
+      "user_delete": "उपयोगकर्ता हटाया",
+      "user_status_change": "स्थिति बदली",
+      "user_role_assign": "भूमिका दी",
+      "user_role_remove": "भूमिका निकाली",
+      "user_permission_assign": "अनुमति अपवाद लगाया",
+      "user_permission_remove": "अनुमति अपवाद हटाया",
+      "role_create": "भूमिका बनाई",
+      "role_update": "भूमिका अपडेट की",
+      "role_delete": "भूमिका हटाई",
+      "role_permission_assign": "भूमिका में अनुमति जोड़ी",
+      "role_permission_remove": "भूमिका से अनुमति निकाली",
+      "permission_create": "अनुमति बनाई",
+      "permission_update": "अनुमति अपडेट की",
+      "permission_delete": "अनुमति हटाई",
+      "settings_update": "सेटिंग बदली",
+      "security_access_denied": "पहुँच नहीं दी गई"
+    },
+    "settings": {
+      "readOnly": "आप सेटिंग देख सकते हैं। उन्हें केवल सुपर एडमिन बदल सकते हैं।",
+      "lastUpdated": "अपडेट: {{time}}, @{{user}}",
+      "defaults": "डिफ़ॉल्ट मान इस्तेमाल हो रहे हैं",
+      "announcement": {
+        "title": "घोषणा",
+        "description": "सीखने वालों की साइट के ऊपर दिखने वाला संदेश।",
+        "enabled": "घोषणा दिखाएँ",
+        "enabledHint": "सीखने वाले इसे बंद कर सकते हैं। पाठ बदलने पर यह फिर दिखेगी।",
+        "message": "संदेश"
+      },
+      "general": {
+        "title": "सामान्य",
+        "description": "पूरे ऐप में दिखने वाला नाम और डिफ़ॉल्ट मान।",
+        "appName": "ऐप का नाम",
+        "supportEmail": "सहायता ईमेल",
+        "defaultLocale": "इंटरफ़ेस की डिफ़ॉल्ट भाषा"
+      },
+      "platform": {
+        "title": "प्लेटफ़ॉर्म",
+        "description": "उपलब्धता और दिखावट।",
+        "maintenanceMode": "रखरखाव मोड",
+        "maintenanceModeHint": "सुपर एडमिन को छोड़कर सबको रोकता है, खुले सत्र भी।",
+        "maintenanceMessage": "रखरखाव संदेश",
+        "defaultPageSize": "एडमिन तालिकाओं में प्रति पेज पंक्तियाँ"
+      },
+      "registration": {
+        "title": "पंजीकरण",
+        "description": "साइन इन पेज पर सबके लिए खुला पंजीकरण।",
+        "enabled": "पंजीकरण की अनुमति दें",
+        "enabledHint": "साइन इन पेज पर पंजीकरण का लिंक दिखाता है।",
+        "requireApproval": "मंज़ूरी ज़रूरी",
+        "requireApprovalHint": "एडमिन के सक्रिय करने तक नए खाते निष्क्रिय रहते हैं।",
+        "defaultRoleId": "नए खातों की भूमिका",
+        "noRole": "कोई भूमिका नहीं"
+      },
+      "security": {
+        "title": "सुरक्षा",
+        "description": "पासवर्ड, लॉक और सत्र।",
+        "minPasswordLength": "पासवर्ड की न्यूनतम लंबाई",
+        "maxFailedLoginAttempts": "लॉक से पहले विफल कोशिशें (0 = बंद)",
+        "lockoutMinutes": "लॉक की अवधि (मिनट)",
+        "sessionHours": "सत्र की अवधि (घंटे)"
+      },
+      "notifications": {
+        "title": "सूचनाएँ",
+        "description": "सारांश पेज की सूचनाओं में क्या दिखे।",
+        "failedLoginAlertThreshold": "24 घंटे में इतने विफल साइन इन के बाद चेतावनी",
+        "notifyNewRegistrations": "नए पंजीकरण",
+        "notifySuspensions": "निलंबित खाते",
+        "notifyPendingApprovals": "मंज़ूरी की प्रतीक्षा में खाते"
+      }
+    },
+    "security": {
+      "rule": "{{count}} ग़लत पासवर्ड के बाद उस पते से साइन इन {{minutes}} मिनट के लिए रुक जाता है।",
+      "ruleOff": "लॉक बंद है। कोई भी बिना सीमा के पासवर्ड आज़मा सकता है।",
+      "change": "सेटिंग में बदलें",
+      "locked": "लॉक किए गए खाते",
+      "lockedNone": "अभी कोई खाता लॉक नहीं है।",
+      "everywhere": "सभी नए पते",
+      "failures": "ग़लत पासवर्ड",
+      "lastTry": "पिछली कोशिश",
+      "addresses": "रोके गए पते",
+      "unlock": "लॉक खोलें",
+      "byAddress": "पते के अनुसार विफल साइन इन",
+      "byName": "उपयोगकर्ता नाम के अनुसार विफल साइन इन",
+      "week": "पिछले 7 दिन",
+      "names": "आज़माए गए नाम: {{count}}",
+      "noFailures": "पिछले 7 दिनों में कोई विफल साइन इन नहीं।",
+      "unknown": "ऐसा कोई खाता नहीं",
+      "changes": "अहम बदलाव",
+      "changesNone": "अभी कोई अहम बदलाव नहीं।",
+      "count": "{{count}}×"
+    },
+    "signOutDialog": {
+      "title": "हर डिवाइस से साइन आउट करें",
+      "body": "@{{name}} को हर डिवाइस पर दोबारा साइन इन करना होगा। पासवर्ड वही रहेगा।"
+    },
+    "toast": {
+      "signedOut": "@{{name}} को हर जगह से साइन आउट किया गया।",
+      "unlocked": "@{{name}} फिर से साइन इन कर सकते हैं।",
+      "downloaded": "ऑडिट लॉग डाउनलोड हो गया।",
+      "created": "उपयोगकर्ता @{{name}} बनाया गया।",
+      "adminCreated": "एडमिन @{{name}} बनाया गया।",
+      "updated": "@{{name}} को अपडेट किया गया।",
+      "deleted": "@{{name}} को हटाया गया।",
+      "activate": "@{{name}} को सक्रिय किया गया।",
+      "deactivate": "@{{name}} को निष्क्रिय किया गया।",
+      "suspend": "@{{name}} को निलंबित किया गया।",
+      "restore": "@{{name}} को बहाल किया गया।",
+      "rolesSaved": "@{{name}} की भूमिकाएँ सहेजी गईं।",
+      "overrideSaved": "अनुमति अपवाद सहेजा गया।",
+      "overrideRemoved": "अनुमति अपवाद हटाया गया।",
+      "roleCreated": "भूमिका “{{name}}” बनाई गई।",
+      "roleUpdated": "भूमिका “{{name}}” अपडेट की गई।",
+      "roleDeleted": "भूमिका “{{name}}” हटाई गई।",
+      "settingsSaved": "“{{section}}” सेटिंग सहेजी गई।"
+    },
+    "errors": {
+      "network": "सर्वर तक पहुँचा नहीं जा सका। जाँचें कि वह चल रहा है।",
+      "server": "सर्वर में समस्या आई। फिर कोशिश करें।",
+      "forbidden": "आपको यह करने की अनुमति नहीं है।",
+      "generic": "कुछ गड़बड़ हो गई।",
+      "loadAccess": "आपकी पहुँच जाँची नहीं जा सकी",
+      "noAccess": "पहुँच नहीं है",
+      "noAccessBody": "आपके खाते को यह भाग खोलने की अनुमति नहीं है।"
+    },
+    "login": {
+      "waking": "सर्वर को जवाब देने में समय लग रहा है। अगर वह सोया हुआ था, तो जागने में एक मिनट लग सकता है।",
+      "expired": "आपका सत्र समाप्त हो गया है। फिर से साइन इन करें।",
+      "suspended": "यह खाता निलंबित है। एडमिन से संपर्क करें।",
+      "inactive": "यह खाता अभी सक्रिय नहीं है। एडमिन से संपर्क करें।",
+      "locked": "बहुत बार ग़लत कोशिश हुई। कुछ मिनट रुककर फिर कोशिश करें।",
+      "maintenance": "साइट का रखरखाव चल रहा है।"
+    }
+  },
+  "words": {
+    "pos": {
+      "noun": "संज्ञा",
+      "verb": "क्रिया",
+      "adjective": "विशेषण",
+      "adverb": "क्रियाविशेषण",
+      "pronoun": "सर्वनाम",
+      "preposition": "पूर्वसर्ग",
+      "conjunction": "समुच्चयबोधक",
+      "interjection": "विस्मयादिबोधक",
+      "unknown": "तय नहीं"
+    },
+    "relation": {
+      "synonym": "समान अर्थ",
+      "antonym": "विपरीत",
+      "hypernym": "ज़्यादा सामान्य",
+      "hyponym": "ज़्यादा ख़ास",
+      "seeAlso": "यह भी देखें",
+      "partHolonym": "किसका भाग",
+      "partMeronym": "इसका हिस्सा है",
+      "memberHolonym": "किसका सदस्य",
+      "memberMeronym": "इसका सदस्य है",
+      "substanceHolonym": "किसकी सामग्री",
+      "substanceMeronym": "किससे बना",
+      "troponym": "किसका तरीका",
+      "causeOf": "किसका कारण",
+      "entails": "इसमें शामिल है"
+    }
+  },
+  "logs": {
+    "empty": "खाली",
+    "yes": "हाँ",
+    "no": "नहीं",
+    "operation": {
+      "create": "जोड़ा गया: {{item}}",
+      "update": "बदला गया: {{item}}",
+      "delete": "हटाया गया: {{item}}"
+    },
+    "resource": {
+      "word": "शब्द",
+      "meaning": "अर्थ",
+      "translation": "अनुवाद",
+      "pronunciation": "उच्चारण",
+      "example": "उदाहरण",
+      "collocation": "शब्द जोड़ी",
+      "meaning-phrase": "वाक्यांश",
+      "meaning-domain": "शब्द का विषय",
+      "meaning-property": "शब्द का व्याकरण",
+      "meaning-relation": "संबंधित शब्द",
+      "dictionary": "शब्दकोश",
+      "language": "भाषा",
+      "part-of-speech": "शब्द भेद",
+      "relation-rule": "संबंध का नियम",
+      "pronunciation-category": "उच्चारण का प्रकार",
+      "property-category": "व्याकरण श्रेणी",
+      "property": "व्याकरण गुण",
+      "domain": "विषय",
+      "pos-property-category": "शब्द भेद का व्याकरण"
+    },
+    "field": {
+      "word": "शब्द",
+      "partOfSpeech": "शब्द भेद",
+      "dictionary": "शब्दकोश",
+      "translations": "अनुवाद",
+      "meanings": "अर्थ",
+      "definition": "परिभाषा",
+      "shortMeaning": "छोटा अर्थ",
+      "level": "स्तर",
+      "notes": "टिप्पणी",
+      "position": "क्रम",
+      "translation": "अनुवाद",
+      "meaning": "अर्थ",
+      "pronunciation": "उच्चारण",
+      "category": "श्रेणी",
+      "audio": "ऑडियो",
+      "example": "उदाहरण",
+      "usage": "कहाँ इस्तेमाल होता है",
+      "collocation": "शब्द जोड़ी",
+      "phrase": "वाक्यांश",
+      "domain": "विषय",
+      "property": "गुण",
+      "relatedWord": "संबंधित शब्द",
+      "relationType": "संबंध",
+      "title": "शीर्षक",
+      "description": "विवरण",
+      "language": "भाषा",
+      "sourceLanguage": "किस भाषा से",
+      "targetLanguage": "किस भाषा में",
+      "isActive": "सक्रिय",
+      "nativeTitle": "मूल नाम",
+      "shortCode": "कोड",
+      "isRtl": "दाएँ से बाएँ लिखी जाती है",
+      "shortTitle": "छोटा शीर्षक",
+      "parent": "मूल विषय",
+      "isMutuallyExclusive": "एक बार में केवल एक",
+      "sourcePartOfSpeech": "किस शब्द भेद से",
+      "targetPartOfSpeech": "किस शब्द भेद में"
+    }
+  },
+  "atlas": {
+    "toDark": "गहरे रंग में बदलें",
+    "toLight": "हल्के रंग में बदलें"
+  }
+}

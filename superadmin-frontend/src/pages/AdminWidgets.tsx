@@ -86,7 +86,7 @@ export function UserIdentity({
         <strong>
           {firstName} {lastName}
         </strong>
-        <span>@{username}</span>
+        <span><bdi>@{username}</bdi></span>
       </span>
     </>
   )

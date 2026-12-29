@@ -2,7 +2,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { BookOpen, GraduationCap, KeyRound, LayoutDashboard, LogOut, Menu, ScrollText, Settings2, ShieldCheck, Users, X } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import * as m from 'motion/react-m'
-import { Suspense, useEffect, useState } from 'react'
+import { Suspense, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import pearlMark from '../assets/pearl.svg'
@@ -11,11 +11,12 @@ import { GlassCard } from '../components/ui/GlassCard'
 import { Loading } from '../components/ui/Loading'
 import { Select } from '../components/ui/Select'
 import { chooseLocale } from '../i18n'
+import { localeOptions } from '../i18n/locales'
+import type { LocaleCode } from '../i18n/locales'
 import { useAdminAccess, useErrorMessage } from '../pages/admin-utils'
 import { publicApi } from '../services/admin'
 import { clearAuthSession, getAuthSession } from '../services/auth-session'
 import { ThemeToggle } from '../theme/ThemeToggle'
-import { isSupportedLocale } from '../types'
 
 const sections = [
   { to: '/', label: 'overview', icon: LayoutDashboard, permission: 'admin-panel:view' },
@@ -49,13 +50,7 @@ function Shell() {
     staleTime: 5 * 60_000,
     retry: false,
   })
-  const active = i18n.resolvedLanguage ?? i18n.language
-  const locale = isSupportedLocale(active) ? active : 'uz'
   const visible = sections.filter((section) => can(section.permission))
-
-  useEffect(() => {
-    document.documentElement.lang = locale
-  }, [locale])
 
   function signOut() {
     clearAuthSession()
@@ -144,7 +139,7 @@ function Shell() {
               {menuOpen ? <X aria-hidden="true" size={20} /> : <Menu aria-hidden="true" size={20} />}
             </button>
             <span className="sa-role-pill">
-              {me && <strong>@{me.username}</strong>}
+              {me && <strong><bdi>@{me.username}</bdi></strong>}
               {isSuperAdmin ? t('sa.signedInAsSuper') : t('sa.signedInAsAdmin')}
             </span>
           </div>
@@ -156,13 +151,9 @@ function Shell() {
               <Select
                 className="language-select"
                 label={t('layout.language')}
-                onChange={(event) => chooseLocale(event.target.value)}
-                options={[
-                  { value: 'uz', label: t('common.languageUz') },
-                  { value: 'en', label: t('common.languageEn') },
-                  { value: 'ru', label: t('common.languageRu') },
-                ]}
-                value={locale}
+                onChange={(event) => chooseLocale(event.target.value as LocaleCode)}
+                options={localeOptions}
+                value={i18n.language}
               />
             </div>
             <ThemeToggle />

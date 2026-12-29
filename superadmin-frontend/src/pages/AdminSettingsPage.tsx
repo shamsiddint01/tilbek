@@ -17,6 +17,10 @@ import type { SettingsSection, SystemSettings } from '../services/admin'
 import { RequirePermission } from '../layout/RequirePermission'
 import { Toggle } from './AdminWidgets'
 import { useAdminAccess, useErrorMessage, useFormatters } from './admin-utils'
+import { localeOptions } from '../i18n/locales'
+
+/** The server knows only these three as the default language. */
+const platformLocales = localeOptions.filter(({ value }) => ['uz', 'en', 'ru'].includes(value))
 
 const sections: { key: SettingsSection; icon: LucideIcon }[] = [
   { key: 'general', icon: Globe2 },
@@ -147,11 +151,7 @@ function SettingsCard<K extends SettingsSection>({
           disabled={!editable}
           label={t('sa.settings.general.defaultLocale')}
           onChange={(e) => set('defaultLocale', e.target.value)}
-          options={[
-            { value: 'uz', label: t('common.languageUz') },
-            { value: 'en', label: t('common.languageEn') },
-            { value: 'ru', label: t('common.languageRu') },
-          ]}
+          options={platformLocales}
           value={String(d.defaultLocale)}
         />
       </>

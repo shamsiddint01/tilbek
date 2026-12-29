@@ -6,6 +6,8 @@ import { adminApi, hasPermission } from '../services/admin'
 import type { AdminRole, UserListParams, UserStatus } from '../services/admin'
 import { getAuthSession, updateSessionAccess } from '../services/auth-session'
 import { ApiError, NetworkError } from '../services/http'
+import { intlLocale } from '../i18n/locales'
+import { namesOf } from '../lib/calendar'
 
 /** Current user's live access, refreshed from the server. */
 export function useAdminAccess() {
@@ -45,37 +47,29 @@ export function useErrorMessage() {
   }
 }
 
-const uzMonths = ['yan', 'fev', 'mar', 'apr', 'may', 'iyn', 'iyl', 'avg', 'sen', 'okt', 'noy', 'dek']
-const uzUnits: Partial<Record<Intl.RelativeTimeFormatUnit, string>> = {
-  year: 'yil',
-  month: 'oy',
-  day: 'kun',
-  hour: 'soat',
-  minute: 'daqiqa',
-}
-
-// Browsers commonly ship without Uzbek date data and would print "2026 M12 22".
-const uzDate = (value: Date) => `${value.getDate()}-${uzMonths[value.getMonth()]}, ${value.getFullYear()}`
-const uzTime = (value: Date) =>
+const clock = (value: Date) =>
   `${String(value.getHours()).padStart(2, '0')}:${String(value.getMinutes()).padStart(2, '0')}`
 
 export function useFormatters() {
   const { i18n, t } = useTranslation()
-  const uzbek = i18n.resolvedLanguage !== 'en' && i18n.resolvedLanguage !== 'ru'
-  const locale = i18n.resolvedLanguage === 'en' ? 'en-GB' : 'ru-RU'
+  // Browsers commonly ship without these languages and would print "2026 M12 22".
+  const names = namesOf(i18n.language)
+  const locale = intlLocale(i18n.language)
   const dateTime = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' })
   const date = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' })
   const number = new Intl.NumberFormat(locale)
   const relative = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' })
-  const formatDate = (value: Date) => (uzbek ? uzDate(value) : date.format(value))
+  const ownDay = (value: Date) => names && `${value.getDate()}${names.joint}${names.months[value.getMonth()]}`
+  const formatDate = (value: Date) =>
+    names ? `${ownDay(value)}${names.joint === '-' ? ',' : ''} ${value.getFullYear()}` : date.format(value)
   return {
     dateTime: (value: string | null | undefined) => {
       if (!value) return '—'
       const parsed = new Date(value)
-      return uzbek ? `${uzDate(parsed)}, ${uzTime(parsed)}` : dateTime.format(parsed)
+      return names ? `${formatDate(parsed)}, ${clock(parsed)}` : dateTime.format(parsed)
     },
     date: (value: string | null | undefined) => (value ? formatDate(new Date(value)) : '—'),
-    time: (value: string) => uzTime(new Date(value)),
+    time: (value: string) => clock(new Date(value)),
     /** Today, yesterday or the date. */
     day: (value: string) => {
       const parsed = new Date(value)
@@ -87,9 +81,7 @@ export function useFormatters() {
     /** Day and month only, for chart axes. */
     shortDate: (value: string) => {
       const parsed = new Date(value)
-      return uzbek
-        ? `${parsed.getDate()}-${uzMonths[parsed.getMonth()]}`
-        : new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' }).format(parsed)
+      return ownDay(parsed) ?? new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' }).format(parsed)
     },
     number: (value: number) => number.format(value),
     ago: (value: string | null | undefined) => {
@@ -105,11 +97,11 @@ export function useFormatters() {
       for (const [unit, size] of units) {
         if (Math.abs(seconds) < size) continue
         const amount = Math.round(seconds / size)
-        return uzbek
-          ? `${Math.abs(amount)} ${uzUnits[unit]} ${amount < 0 ? 'oldin' : 'keyin'}`
+        return names
+          ? `${Math.abs(amount)} ${names.units[unit]} ${amount < 0 ? names.before : names.after}`
           : relative.format(amount, unit)
       }
-      return uzbek ? 'hozirgina' : relative.format(0, 'second')
+      return names ? names.now : relative.format(0, 'second')
     },
   }
 }

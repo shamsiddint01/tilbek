@@ -25,7 +25,7 @@ export function ActivityList({ entries, own }: { entries: ActivityEntry[]; own?:
     return [
       own && entry.actorId === own.id ? null : actor ? `@${actor}` : t('sa.audit.system'),
       target && target !== actor && target !== own?.username ? target : null,
-    ].filter(Boolean).join(', ')
+    ].filter((name) => name !== null)
   }
 
   return (
@@ -38,7 +38,11 @@ export function ActivityList({ entries, own }: { entries: ActivityEntry[]; own?:
             <span aria-hidden="true" className="sa-dot-icon"><Icon size={17} /></span>
             <span className="sa-timeline__text">
               <strong>{actionLabel(entry.action)}</strong>
-              {who && <span className="sa-muted">{who}</span>}
+              {who.length > 0 && (
+                <span className="sa-muted">
+                  {who.map((name, index) => <span key={index}>{index > 0 && ', '}<bdi>{name}</bdi></span>)}
+                </span>
+              )}
             </span>
             <time dateTime={entry.createdAt} title={fmt.dateTime(entry.createdAt)}>{fmt.ago(entry.createdAt)}</time>
           </li>

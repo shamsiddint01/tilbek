@@ -1,0 +1,522 @@
+{
+  "brand": "BlackPearl",
+  "common": {
+    "close": "Schließen",
+    "retry": "Erneut versuchen",
+    "loading": "Wird geladen…",
+    "loadError": "Daten konnten nicht geladen werden",
+    "cancel": "Abbrechen",
+    "notifications": "Benachrichtigungen"
+  },
+  "layout": {
+    "openMenu": "Navigationsmenü öffnen",
+    "closeMenu": "Navigationsmenü schließen",
+    "language": "Sprache der Oberfläche"
+  },
+  "login": {
+    "username": "Benutzername",
+    "password": "Passwort",
+    "passwordPlaceholder": "Passwort eingeben",
+    "showPassword": "Passwort anzeigen",
+    "hidePassword": "Passwort verbergen",
+    "submit": "Anmelden",
+    "invalidCredentials": "Benutzername oder Passwort ist falsch.",
+    "invalidRequest": "Prüfe Benutzername und Passwort und versuche es erneut.",
+    "forbidden": "Dieses Konto darf sich nicht anmelden.",
+    "serverError": "Auf dem Server ist ein Fehler aufgetreten. Versuche es später erneut.",
+    "networkError": "Keine Verbindung zum Server. Prüfe, ob er läuft.",
+    "genericError": "Anmeldung fehlgeschlagen. Versuche es erneut.",
+    "title": "Superadmin-Bereich",
+    "subtitle": "Melden Sie sich mit Ihrem Superadmin-Konto an.",
+    "notSuperAdmin": "Diese Seite ist nur für Superadmins. Administratoren melden sich auf der Verwaltungsseite an.",
+    "notAnymore": "Dieses Konto ist kein Superadmin mehr."
+  },
+  "sa": {
+    "sections": "Bereiche der Verwaltung",
+    "signOut": "Abmelden",
+    "maintenanceActive": "Wartungsmodus",
+    "tabs": {
+      "overview": "Übersicht",
+      "users": "Benutzer",
+      "administrators": "Administratoren",
+      "roles": "Rollen und Rechte",
+      "auditLogs": "Protokoll",
+      "security": "Sicherheit",
+      "settings": "Einstellungen"
+    },
+    "status": {
+      "active": "Aktiv",
+      "inactive": "Inaktiv",
+      "suspended": "Gesperrt"
+    },
+    "statusActions": {
+      "activate": "Aktivieren",
+      "deactivate": "Deaktivieren",
+      "suspend": "Sperren",
+      "restore": "Wiederherstellen"
+    },
+    "statusDialog": {
+      "reason": "Grund (für Administratoren sichtbar)",
+      "reasonPlaceholder": "z. B. wiederholte Missbrauchsmeldungen",
+      "activate": {
+        "title": "Konto aktivieren",
+        "body": "@{{name}} kann sich wieder anmelden."
+      },
+      "deactivate": {
+        "title": "Konto deaktivieren",
+        "body": "@{{name}} wird abgemeldet und kann sich erst nach der Reaktivierung wieder anmelden."
+      },
+      "suspend": {
+        "title": "Konto sperren",
+        "body": "@{{name}} wird sofort gesperrt, auch in offenen Sitzungen."
+      },
+      "restore": {
+        "title": "Konto wiederherstellen",
+        "body": "@{{name}} wird wieder aktiv."
+      }
+    },
+    "deleteDialog": {
+      "title": "Benutzer endgültig löschen",
+      "body": "@{{name}} wird mit allen Wortlisten und dem Lernfortschritt endgültig gelöscht. Das lässt sich nicht rückgängig machen."
+    },
+    "actionsUi": {
+      "signOutAll": "Überall abmelden",
+      "download": "Herunterladen (CSV)",
+      "view": "Ansehen",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "save": "Änderungen speichern",
+      "create": "Erstellen",
+      "reset": "Zurücksetzen",
+      "add": "Hinzufügen",
+      "remove": "Entfernen"
+    },
+    "fields": {
+      "firstName": "Vorname",
+      "lastName": "Nachname",
+      "username": "Benutzername",
+      "phone": "Telefonnummer",
+      "gender": "Geschlecht",
+      "birthDate": "Geburtsdatum",
+      "password": "Passwort",
+      "newPassword": "Neues Passwort",
+      "passwordKeep": "Leer lassen, um das aktuelle zu behalten",
+      "status": "Anfangsstatus",
+      "roles": "Rollen"
+    },
+    "gender": {
+      "male": "Männlich",
+      "female": "Weiblich"
+    },
+    "filters": {
+      "all": "Alle",
+      "search": "Suchen",
+      "searchUsers": "Name, Benutzername oder Telefon…",
+      "role": "Rolle",
+      "allRoles": "Alle Rollen",
+      "status": "Status",
+      "sort": "Sortieren nach",
+      "clear": "Filter löschen"
+    },
+    "sort": {
+      "createdAt_desc": "Neueste Konten zuerst",
+      "createdAt_asc": "Älteste Konten zuerst",
+      "username_desc": "Benutzername, Z bis A",
+      "username_asc": "Benutzername, A bis Z",
+      "lastLoginAt_desc": "Kürzlich angemeldet",
+      "lastLoginAt_asc": "Vor Langem angemeldet",
+      "name_desc": "Vorname, Z bis A",
+      "name_asc": "Vorname, A bis Z"
+    },
+    "table": {
+      "user": "Benutzer",
+      "roles": "Rollen",
+      "status": "Status",
+      "registered": "Registriert",
+      "lastLogin": "Letzte Anmeldung",
+      "actions": "Aktionen",
+      "pagination": "Seiten",
+      "range": "{{from}}–{{to}} von {{total}}",
+      "pageOf": "Seite {{page}} von {{pages}}",
+      "previous": "Vorherige Seite",
+      "next": "Nächste Seite"
+    },
+    "overview": {
+      "people": "Benutzer",
+      "totalUsers": "Registrierte Benutzer",
+      "activeUsers": "Aktive Benutzer",
+      "administrators": "Administratoren",
+      "logins24h": "Anmeldungen (24 Std.)",
+      "newThisWeek": "+{{count}} in den letzten 7 Tagen",
+      "signedInThisWeek": "Diese Woche angemeldet: {{count}}",
+      "superAdmins": "Superadmins: {{count}}",
+      "failedLogins": "Fehlgeschlagen: {{count}}",
+      "userGrowth": "Benutzerwachstum",
+      "growthNote": "Neue Registrierungen in den letzten 30 Tagen: {{count}}.",
+      "notifications": "Benachrichtigungen",
+      "systemActivity": "Systemaktivität",
+      "last14Days": "Letzte 14 Tage",
+      "succeeded": "Erfolgreich",
+      "failed": "Fehlgeschlagen",
+      "usersByRole": "Benutzer nach Rolle",
+      "recentRegistrations": "Neueste Registrierungen",
+      "recentActivity": "Letzte Aktivität",
+      "viewAll": "Alle ansehen",
+      "generatedAt": "Aktualisiert: {{time}}"
+    },
+    "notifications": {
+      "none": "Nichts erfordert Ihre Aufmerksamkeit.",
+      "maintenance": {
+        "title": "Der Wartungsmodus ist an",
+        "body": "Nur Superadmins können die App benutzen. {{message}}"
+      },
+      "singleSuperAdmin": {
+        "title": "Nur ein Superadmin",
+        "body": "Fügen Sie einen zweiten Superadmin hinzu, damit der Zugang zum System nicht verloren geht."
+      },
+      "failedLogins": {
+        "title": "Ungewöhnliche Fehlanmeldungen",
+        "body": "Fehlgeschlagene Anmeldungen in den letzten 24 Stunden: {{count}}."
+      },
+      "suspendedUsers": {
+        "title": "Gesperrte Konten",
+        "body": "Derzeit gesperrte Konten: {{count}}."
+      },
+      "pendingApprovals": {
+        "title": "Konten, die auf Freigabe warten",
+        "body": "Inaktive Konten, die vielleicht auf Freigabe warten: {{count}}."
+      },
+      "newRegistrations": {
+        "title": "Neue Registrierungen",
+        "body": "Neue Konten diese Woche: {{count}}."
+      }
+    },
+    "users": {
+      "subtitle": "Alle Konten suchen, filtern und verwalten.",
+      "create": "Neuer Benutzer",
+      "edit": "Benutzer bearbeiten",
+      "empty": "Keine Benutzer gefunden",
+      "emptyHint": "Suchen Sie anders oder löschen Sie die Filter.",
+      "noRoles": "Keine Rollen",
+      "never": "Nie",
+      "back": "Zurück zu den Benutzern",
+      "notFound": "Diesen Benutzer gibt es nicht oder er wurde gelöscht.",
+      "you": "Du",
+      "statusReason": "Grund für den Status",
+      "updated": "Zuletzt aktualisiert",
+      "wordsInProgress": "Wörter in Arbeit",
+      "wordLists": "Kategorien der Wortlisten",
+      "rolesTitle": "Rollen und Zugriff",
+      "effectivePermissions": "Geltende Rechte: {{count}}",
+      "saveRoles": "Rollen speichern",
+      "overrides": "Einzelne Ausnahmen bei Rechten",
+      "noOverrides": "Keine Ausnahmen, der Zugriff kommt nur aus den Rollen.",
+      "allow": "Erlauben",
+      "deny": "Verweigern",
+      "permission": "Recht",
+      "choosePermission": "Recht auswählen…",
+      "effect": "Wirkung",
+      "activity": "Aktivität"
+    },
+    "admins": {
+      "title": "Administratoren",
+      "subtitle": "Konten mit der Rolle Administrator oder Superadmin.",
+      "readOnly": "Sie können Administratoren ansehen. Nur ein Superadmin kann sie anlegen oder ändern.",
+      "create": "Neuer Administrator",
+      "empty": "Keine Administratoren gefunden",
+      "emptyHint": "Legen Sie mit der Schaltfläche oben einen an.",
+      "actions30d": "Aktionen (30 Tage)",
+      "lastActivity": "Letzte Aktivität"
+    },
+    "roles": {
+      "title": "Rollen",
+      "subtitle": "Wählen Sie eine Rolle, um ihre Rechte zu sehen und zu bearbeiten.",
+      "create": "Neue Rolle",
+      "edit": "Rolle bearbeiten",
+      "empty": "Noch keine Rollen",
+      "counts": "Benutzer: {{users}} · Rechte: {{permissions}}",
+      "all": "alle",
+      "noDescription": "Keine Beschreibung",
+      "inUse": "Entfernen Sie diese Rolle bei allen Benutzern, bevor Sie sie löschen.",
+      "superAdmin": "Superadmin",
+      "superAdminNote": "Die Rolle Superadmin hat immer alle Rechte und kann weder umbenannt noch gelöscht werden.",
+      "readOnlyNote": "Sie können diese Rolle ansehen, aber nicht ändern.",
+      "notAllowed": "Sie dürfen diese Rolle nicht zuweisen.",
+      "filterPermissions": "Rechte filtern",
+      "systemOnly": "Nur Superadmin",
+      "name": "Name der Rolle",
+      "description": "Beschreibung",
+      "deleteTitle": "Rolle löschen",
+      "deleteBody": "Rolle „{{name}}“ löschen? Das lässt sich nicht rückgängig machen."
+    },
+    "audit": {
+      "downloadHint": "Verwendet die Filter oben, die neuesten 10.000 Einträge.",
+      "today": "Heute",
+      "yesterday": "Gestern",
+      "title": "Protokoll",
+      "subtitle": "Jede Anmeldung und jede Änderung der Verwaltung, neueste zuerst. Geheime Daten werden nie gespeichert.",
+      "searchPlaceholder": "Benutzer, Ziel, Aktion oder IP…",
+      "action": "Aktion",
+      "allActions": "Alle Aktionen",
+      "result": "Ergebnis",
+      "succeeded": "Erfolg",
+      "failed": "Fehlgeschlagen",
+      "from": "Von",
+      "to": "Bis",
+      "time": "Zeit",
+      "actor": "Ausgeführt von",
+      "target": "Ziel",
+      "ip": "IP-Adresse",
+      "details": "Details",
+      "system": "System",
+      "empty": "Keine Einträge",
+      "emptyHint": "Zu diesen Filtern passt noch nichts.",
+      "filteredByActor": "Aktionen von Benutzer #{{id}}."
+    },
+    "actions": {
+      "user_sign-out": "Überall abgemeldet",
+      "user_unlock": "Anmeldung entsperrt",
+      "security_audit_export": "Protokoll heruntergeladen",
+      "auth_login_success": "Angemeldet",
+      "auth_login_failure": "Anmeldung fehlgeschlagen",
+      "auth_login_blocked": "Anmeldung blockiert",
+      "auth_register": "Registriert",
+      "user_create": "Benutzer angelegt",
+      "user_update": "Benutzer aktualisiert",
+      "user_delete": "Benutzer gelöscht",
+      "user_status_change": "Status geändert",
+      "user_role_assign": "Rolle zugewiesen",
+      "user_role_remove": "Rolle entzogen",
+      "user_permission_assign": "Ausnahme bei Rechten gesetzt",
+      "user_permission_remove": "Ausnahme bei Rechten entfernt",
+      "role_create": "Rolle angelegt",
+      "role_update": "Rolle aktualisiert",
+      "role_delete": "Rolle gelöscht",
+      "role_permission_assign": "Recht zur Rolle hinzugefügt",
+      "role_permission_remove": "Recht aus der Rolle entfernt",
+      "permission_create": "Recht angelegt",
+      "permission_update": "Recht aktualisiert",
+      "permission_delete": "Recht gelöscht",
+      "settings_update": "Einstellungen geändert",
+      "security_access_denied": "Zugriff verweigert"
+    },
+    "settings": {
+      "readOnly": "Sie können die Einstellungen ansehen. Nur ein Superadmin kann sie ändern.",
+      "lastUpdated": "Aktualisiert: {{time}}, @{{user}}",
+      "defaults": "Standardwerte werden verwendet",
+      "announcement": {
+        "title": "Ankündigung",
+        "description": "Eine Nachricht oben auf der Seite der Lernenden.",
+        "enabled": "Ankündigung anzeigen",
+        "enabledHint": "Lernende können sie schließen. Ein geänderter Text erscheint wieder.",
+        "message": "Nachricht"
+      },
+      "general": {
+        "title": "Allgemein",
+        "description": "Name und Standardwerte in der ganzen App.",
+        "appName": "Name der App",
+        "supportEmail": "Support-E-Mail",
+        "defaultLocale": "Standardsprache der Oberfläche"
+      },
+      "platform": {
+        "title": "Plattform",
+        "description": "Verfügbarkeit und Anzeige.",
+        "maintenanceMode": "Wartungsmodus",
+        "maintenanceModeHint": "Sperrt alle außer Superadmins, auch offene Sitzungen.",
+        "maintenanceMessage": "Wartungsnachricht",
+        "defaultPageSize": "Zeilen pro Seite in den Tabellen"
+      },
+      "registration": {
+        "title": "Registrierung",
+        "description": "Offene Registrierung auf der Anmeldeseite.",
+        "enabled": "Registrierung erlauben",
+        "enabledHint": "Zeigt auf der Anmeldeseite einen Link zur Registrierung.",
+        "requireApproval": "Freigabe verlangen",
+        "requireApprovalHint": "Neue Konten bleiben inaktiv, bis ein Administrator sie aktiviert.",
+        "defaultRoleId": "Rolle für neue Konten",
+        "noRole": "Keine Rolle"
+      },
+      "security": {
+        "title": "Sicherheit",
+        "description": "Passwörter, Sperren und Sitzungen.",
+        "minPasswordLength": "Mindestlänge des Passworts",
+        "maxFailedLoginAttempts": "Fehlversuche bis zur Sperre (0 = aus)",
+        "lockoutMinutes": "Dauer der Sperre (Minuten)",
+        "sessionHours": "Dauer der Sitzung (Stunden)"
+      },
+      "notifications": {
+        "title": "Benachrichtigungen",
+        "description": "Was in den Benachrichtigungen der Übersicht erscheint.",
+        "failedLoginAlertThreshold": "Warnen nach so vielen Fehlanmeldungen in 24 Std.",
+        "notifyNewRegistrations": "Neue Registrierungen",
+        "notifySuspensions": "Gesperrte Konten",
+        "notifyPendingApprovals": "Konten, die auf Freigabe warten"
+      }
+    },
+    "security": {
+      "rule": "Nach {{count}} falschen Passwörtern ist die Anmeldung von dieser Adresse {{minutes}} Min. gesperrt.",
+      "ruleOff": "Die Sperre ist aus. Jeder kann unbegrenzt Passwörter ausprobieren.",
+      "change": "In den Einstellungen ändern",
+      "locked": "Vorübergehend gesperrte Konten",
+      "lockedNone": "Zurzeit ist niemand gesperrt.",
+      "everywhere": "Alle neuen Adressen",
+      "failures": "Falsche Passwörter",
+      "lastTry": "Letzter Versuch",
+      "addresses": "Gesperrte Adressen",
+      "unlock": "Entsperren",
+      "byAddress": "Fehlanmeldungen nach Adresse",
+      "byName": "Fehlanmeldungen nach Benutzername",
+      "week": "Letzte 7 Tage",
+      "names": "Ausprobierte Benutzernamen: {{count}}",
+      "noFailures": "Keine Fehlanmeldungen in den letzten 7 Tagen.",
+      "unknown": "Kein solches Konto",
+      "changes": "Wichtige Änderungen",
+      "changesNone": "Noch keine wichtigen Änderungen.",
+      "count": "{{count}}×"
+    },
+    "signOutDialog": {
+      "title": "Auf allen Geräten abmelden",
+      "body": "@{{name}} muss sich auf jedem Gerät neu anmelden. Das Passwort bleibt gleich."
+    },
+    "toast": {
+      "signedOut": "@{{name}} wurde überall abgemeldet.",
+      "unlocked": "@{{name}} kann sich wieder anmelden.",
+      "downloaded": "Das Protokoll wurde heruntergeladen.",
+      "created": "Benutzer @{{name}} angelegt.",
+      "adminCreated": "Administrator @{{name}} angelegt.",
+      "updated": "@{{name}} aktualisiert.",
+      "deleted": "@{{name}} gelöscht.",
+      "activate": "@{{name}} aktiviert.",
+      "deactivate": "@{{name}} deaktiviert.",
+      "suspend": "@{{name}} gesperrt.",
+      "restore": "@{{name}} wiederhergestellt.",
+      "rolesSaved": "Rollen von @{{name}} gespeichert.",
+      "overrideSaved": "Ausnahme bei Rechten gespeichert.",
+      "overrideRemoved": "Ausnahme bei Rechten entfernt.",
+      "roleCreated": "Rolle „{{name}}“ angelegt.",
+      "roleUpdated": "Rolle „{{name}}“ aktualisiert.",
+      "roleDeleted": "Rolle „{{name}}“ gelöscht.",
+      "settingsSaved": "Einstellungen „{{section}}“ gespeichert."
+    },
+    "errors": {
+      "network": "Der Server ist nicht erreichbar. Prüfen Sie, ob er läuft.",
+      "server": "Auf dem Server ist ein Problem aufgetreten. Versuchen Sie es erneut.",
+      "forbidden": "Das dürfen Sie nicht.",
+      "generic": "Etwas ist schiefgegangen.",
+      "loadAccess": "Ihr Zugriff konnte nicht geprüft werden",
+      "noAccess": "Kein Zugriff",
+      "noAccessBody": "Ihr Konto darf diesen Bereich nicht öffnen."
+    },
+    "login": {
+      "waking": "Der Server braucht etwas länger. Wenn er im Ruhezustand war, kann das Aufwachen eine Minute dauern.",
+      "expired": "Deine Sitzung ist abgelaufen. Melde dich erneut an.",
+      "suspended": "Dieses Konto ist gesperrt. Wende dich an die Verwaltung.",
+      "inactive": "Dieses Konto ist noch nicht aktiv. Wende dich an die Verwaltung.",
+      "locked": "Zu viele Fehlversuche. Warte ein paar Minuten und versuche es erneut.",
+      "maintenance": "Die Plattform wird gerade gewartet."
+    }
+  },
+  "words": {
+    "pos": {
+      "noun": "Substantiv",
+      "verb": "Verb",
+      "adjective": "Adjektiv",
+      "adverb": "Adverb",
+      "pronoun": "Pronomen",
+      "preposition": "Präposition",
+      "conjunction": "Konjunktion",
+      "interjection": "Interjektion",
+      "unknown": "nicht festgelegt"
+    },
+    "relation": {
+      "synonym": "Gleiche Bedeutung",
+      "antonym": "Gegenteil",
+      "hypernym": "Allgemeiner",
+      "hyponym": "Spezieller",
+      "seeAlso": "Siehe auch",
+      "partHolonym": "Teil von",
+      "partMeronym": "Hat als Teil",
+      "memberHolonym": "Mitglied von",
+      "memberMeronym": "Hat als Mitglied",
+      "substanceHolonym": "Material von",
+      "substanceMeronym": "Gemacht aus",
+      "troponym": "Eine Art zu",
+      "causeOf": "Verursacht",
+      "entails": "Schließt ein"
+    }
+  },
+  "logs": {
+    "empty": "leer",
+    "yes": "ja",
+    "no": "nein",
+    "operation": {
+      "create": "{{item}} hinzugefügt",
+      "update": "{{item}} geändert",
+      "delete": "{{item}} gelöscht"
+    },
+    "resource": {
+      "word": "Wort",
+      "meaning": "Bedeutung",
+      "translation": "Übersetzung",
+      "pronunciation": "Aussprache",
+      "example": "Beispiel",
+      "collocation": "Wortverbindung",
+      "meaning-phrase": "Wendung",
+      "meaning-domain": "Thema des Wortes",
+      "meaning-property": "Grammatik des Wortes",
+      "meaning-relation": "Verwandtes Wort",
+      "dictionary": "Wörterbuch",
+      "language": "Sprache",
+      "part-of-speech": "Wortart",
+      "relation-rule": "Beziehungsregel",
+      "pronunciation-category": "Art der Aussprache",
+      "property-category": "Grammatikkategorie",
+      "property": "Grammatikmerkmal",
+      "domain": "Thema",
+      "pos-property-category": "Grammatik der Wortart"
+    },
+    "field": {
+      "word": "Wort",
+      "partOfSpeech": "Wortart",
+      "dictionary": "Wörterbuch",
+      "translations": "Übersetzungen",
+      "meanings": "Bedeutungen",
+      "definition": "Definition",
+      "shortMeaning": "Kurze Bedeutung",
+      "level": "Niveau",
+      "notes": "Notiz",
+      "position": "Reihenfolge",
+      "translation": "Übersetzung",
+      "meaning": "Bedeutung",
+      "pronunciation": "Aussprache",
+      "category": "Kategorie",
+      "audio": "Audio",
+      "example": "Beispiel",
+      "usage": "Verwendung",
+      "collocation": "Wortverbindung",
+      "phrase": "Wendung",
+      "domain": "Thema",
+      "property": "Merkmal",
+      "relatedWord": "Verwandtes Wort",
+      "relationType": "Beziehung",
+      "title": "Titel",
+      "description": "Beschreibung",
+      "language": "Sprache",
+      "sourceLanguage": "Ausgangssprache",
+      "targetLanguage": "Zielsprache",
+      "isActive": "Aktiv",
+      "nativeTitle": "Eigener Name",
+      "shortCode": "Code",
+      "isRtl": "Wird von rechts nach links geschrieben",
+      "shortTitle": "Kurztitel",
+      "parent": "Übergeordnetes Thema",
+      "isMutuallyExclusive": "Nur eines zugleich",
+      "sourcePartOfSpeech": "Von Wortart",
+      "targetPartOfSpeech": "Zu Wortart"
+    }
+  },
+  "atlas": {
+    "toDark": "Zum dunklen Design wechseln",
+    "toLight": "Zum hellen Design wechseln"
+  }
+}

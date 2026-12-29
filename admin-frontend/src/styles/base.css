@@ -136,7 +136,7 @@ a {
 }
 
 .nav-link:hover {
-  transform: translateX(2px);
+  transform: translateX(calc(var(--flow) * 2px));
   background: color-mix(in srgb, var(--color-text) 5%, transparent);
   color: var(--color-text);
 }
@@ -265,7 +265,8 @@ a {
 .select-control {
   width: 100%;
   min-height: 44px;
-  padding: 0 34px 0 12px;
+  padding-block: 0;
+  padding-inline: 12px 34px;
   border: 1px solid color-mix(in srgb, var(--color-text) 15%, transparent);
   border-radius: 12px;
   appearance: none;

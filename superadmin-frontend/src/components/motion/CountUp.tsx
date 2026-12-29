@@ -1,11 +1,12 @@
 import { animate, useReducedMotion } from 'motion/react'
 import { useLayoutEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
+import { intlLocale } from '../../i18n/locales'
 
 /** A number that counts to its value, and from the old value to a new one. */
 export function CountUp({ value }: { value: number }) {
   const { i18n } = useTranslation()
-  const locale = i18n.resolvedLanguage === 'en' ? 'en-GB' : 'ru-RU'
+  const locale = intlLocale(i18n.language)
   const isStill = useReducedMotion()
   const element = useRef<HTMLSpanElement>(null)
   const shown = useRef(0)
