@@ -1031,3 +1031,42 @@ button.letter-tile:not(:disabled) {
   }
 
 }
+
+/* In step with the landing page */
+.games-hero h1 {
+  font-size: clamp(72px, 10vw, 148px);
+}
+
+.games-hero .games-hero__race {
+  background: var(--side);
+  color: #fff;
+}
+
+.games-hero__race.players .score-bar {
+  background: rgb(255 255 255 / 0.12);
+}
+
+.solo-games h2 {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 3.4vw, 50px);
+  font-weight: 850;
+}
+
+.solo-games__picture {
+  height: 220px;
+  border-radius: 20px;
+}
+
+.solo-games strong {
+  font-size: 38px;
+  font-weight: 850;
+}
+
+.solo-games ul {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 40px 24px;
+}
+
+.solo-games__picture {
+  height: clamp(200px, 20vw, 270px);
+}

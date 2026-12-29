@@ -93,7 +93,7 @@ export function TranslatorPage() {
         <Input
           aria-label={t('translator.searchLabel')}
           label={t('translator.searchLabel')}
-          leadingIcon={<Search size={18} />}
+          leadingIcon={<Search size={26} />}
           onChange={(event) => setSearch(event.target.value)}
           placeholder={t('translator.searchPlaceholder')}
           type="search"

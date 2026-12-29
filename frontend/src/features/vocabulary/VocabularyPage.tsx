@@ -25,6 +25,7 @@ import {
   listWordListItems,
   listWordLists,
 } from '../../services/vocabulary'
+import { ListCover } from './ListCover'
 
 type CreateKind = 'category' | 'list'
 type ListSort = 'position' | 'name' | 'wordCount'
@@ -247,6 +248,7 @@ export function VocabularyPage() {
         <section aria-label={t('vocabulary.lists')} className="collection-grid">
           {visibleLists.map((list) => (
             <GlassCard className="collection-card" key={list.id}>
+              {canOpenItems && list.wordCount > 0 && <ListCover listId={list.id} />}
               <div className="collection-card__body">
                 <span className="collection-card__category">
                   {list.category?.title ?? t('vocabulary.uncategorized')}
@@ -256,7 +258,6 @@ export function VocabularyPage() {
               </div>
               <div className="collection-card__footer">
                 <span>{t('vocabulary.wordCount', { count: list.wordCount })}</span>
-                <span>{t('vocabulary.listNumber', { id: list.id })}</span>
               </div>
               {canOpenItems && (
                 <button

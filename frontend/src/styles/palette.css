@@ -105,16 +105,12 @@
 }
 
 /* White text and white buttons on the black blocks of light mode. */
-:root:not([data-theme="dark"]) :is(.welcome__hero > div:not(.try, .snow), .home-hero > .deck) {
+:root:not([data-theme="dark"]) .home-hero > .deck {
   --color-text: #ffffff;
   --color-surface: #3a3a3a;
   --color-accent: #ffffff;
   --color-accent-strong: #dedede;
   --color-on-accent: #111111;
-  color: #ffffff;
-}
-
-:root:not([data-theme="dark"]) .welcome__steps b {
   color: #ffffff;
 }
 
@@ -131,10 +127,10 @@
   background: #3a3a3a;
 }
 
-:root:not([data-theme="dark"]) .landing-bars i {
+:root:not([data-theme="dark"]) .showcase__bars i {
   background: #111111;
 }
 
-:root:not([data-theme="dark"]) .welcome__end .button {
+:root:not([data-theme="dark"]) .games-hero__race.players .score-bar__indigo {
   background: #ffffff;
 }

@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { PageHeading } from '../../components/layout/PageHeading'
 import { CountUp } from '../../components/motion/CountUp'
+import { GrowingPearl } from '../../components/motion/GrowingPearl'
 import { PopText } from '../../components/motion/PopText'
 import { Snow } from '../../components/snow/Snow.tsx'
 import { SnowCap } from '../../components/snow/SnowCap'
@@ -174,6 +175,10 @@ export function DashboardPage() {
             <div className="home-section__head">
               <h2>{t('dashboard.vocabularyProgress')}</h2>
               <Link to="/statistics">{t('dashboard.openStatistics')}</Link>
+            </div>
+            <div className="home-pearl">
+              <GrowingPearl share={progress.length ? count('mastered') / progress.length : 0} />
+              <p>{t('welcome.pearlHint')}</p>
             </div>
             <div aria-hidden="true" className="home-bar">
               {shares.map(({ key, value }) =>

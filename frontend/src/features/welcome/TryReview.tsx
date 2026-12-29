@@ -1,3 +1,4 @@
+import * as m from 'motion/react-m'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AnswerChoices } from '../../components/words/AnswerChoices'
@@ -11,6 +12,8 @@ const words = [
   { word: 'morning', ipa: '/ˈmɔːrnɪŋ/', answer: 'ertalab', choices: ['ertalab', 'kecha', 'yoz', 'hafta'] },
   { word: 'peaceful', ipa: '/ˈpiːsfəl/', answer: 'tinch', choices: ['qimmat', 'baland', 'eski', 'tinch'] },
 ]
+
+const turn = { damping: 17, stiffness: 95, type: 'spring' } as const
 
 /** The daily review in small: three words, nothing is saved. */
 export function TryReview() {
@@ -34,7 +37,7 @@ export function TryReview() {
   if (!item || index >= words.length) {
     const known = answers.filter(Boolean).length
     return (
-      <div className="try">
+      <div className="try try--done">
         <ul className="try__results">
           {words.map(({ answer, word }, place) => (
             <li className={answers[place] ? 'is-right' : undefined} key={word}>
@@ -46,7 +49,7 @@ export function TryReview() {
         </ul>
         <div className="try__body">
           <div role="status">
-            <h2>{t('welcome.result', { known, total: words.length })}</h2>
+            <h3>{t('welcome.result', { known, total: words.length })}</h3>
             <p>{t(known === words.length ? 'welcome.resultFull' : 'welcome.resultHint')}</p>
           </div>
           <Button
@@ -67,12 +70,31 @@ export function TryReview() {
 
   return (
     <div className="try">
-      <div className="try__picture" key={item.word}>
-        <WordPicture word={item.word} />
-      </div>
+      <m.div
+        animate={{ opacity: 1, rotateZ: -2, x: 0 }}
+        className="try__scene"
+        initial={{ opacity: 0, rotateZ: 9, x: 160 }}
+        key={item.word}
+        transition={turn}
+      >
+        <m.div
+          animate={{ rotateY: chosen === null ? -14 : 180 }}
+          className="try__card"
+          initial={false}
+          transition={turn}
+        >
+          <div className="try__front">
+            <WordPicture word={item.word} />
+            <strong aria-hidden="true">{item.word}</strong>
+          </div>
+          <div aria-hidden="true" className="try__back">
+            <strong>{chosen !== null && item.answer}</strong>
+          </div>
+        </m.div>
+      </m.div>
       <div className="try__body">
         <p className="try__count">
-          <span>{t('welcome.tryTitle')}</span>
+          <span>{t('welcome.recall')}</span>
           <span>{index + 1} / {words.length}</span>
         </p>
         <div className="try__word">
@@ -84,7 +106,6 @@ export function TryReview() {
           />
           <span className="try__ipa">{item.ipa}</span>
         </div>
-        <p>{t('welcome.recall')}</p>
         <AnswerChoices
           answer={item.answer}
           choices={item.choices}

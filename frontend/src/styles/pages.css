@@ -1,0 +1,355 @@
+/* The learner's pages, in step with the landing page: large words, calm
+   surfaces, round cards and one black pearl. */
+.button,
+.topbar-search,
+.nav-link,
+.nav-marker > span,
+.icon-button,
+.quiz-answers button,
+.collection-card__open,
+.deck__next {
+  border-radius: 10px;
+}
+
+.page-stack {
+  gap: clamp(24px, 3vw, 40px);
+}
+
+.page-heading__title,
+.profile-hero h1,
+.first-words h1 {
+  font-size: clamp(56px, 7.4vw, 108px);
+  font-weight: 850;
+  letter-spacing: -0.01em;
+  line-height: 0.88;
+}
+
+.page-heading__description {
+  margin-top: 14px;
+  font-size: 19px;
+}
+
+.home-section__head h2 {
+  font-size: clamp(36px, 3.4vw, 50px);
+  font-weight: 850;
+}
+
+/* The pearl shines from behind the cards. */
+.home-hero > .deck,
+.login-intro {
+  background: #000 url("../assets/pearl/pearl-dark.webp") no-repeat;
+}
+
+.home-hero > .deck {
+  background-position: 50% 50%;
+  background-size: auto 118%;
+}
+
+.login-intro {
+  background-position: 50% calc(100% + 16vh);
+  background-size: auto 88vh;
+}
+
+.home-hero {
+  min-height: 500px;
+}
+
+.login-intro .deck {
+  overflow: visible;
+}
+
+.login-intro {
+  overflow: hidden;
+}
+
+/* Home: the pearl of learned words */
+.home-pearl {
+  display: grid;
+  align-items: center;
+  margin-top: 22px;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 26px;
+}
+
+.home-pearl p {
+  max-width: 24ch;
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.growing-pearl {
+  border: 2px solid var(--color-border-strong);
+  border-radius: 50%;
+}
+
+.growing-pearl img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.home-week__days {
+  height: 210px;
+}
+
+.home-week__days i::after {
+  border-radius: 6px 6px 0 0;
+}
+
+.home-bar span:first-child {
+  border-radius: 8px 0 0 8px;
+}
+
+.home-bar span:last-child {
+  border-radius: 0 8px 8px 0;
+}
+
+.home-words__picture .word-picture,
+.home-words__picture {
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.home-words strong {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 850;
+  line-height: 1;
+}
+
+/* Translator: one large question, then the words. */
+.translator-card.glass-card {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.translator-card .field__label {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+.translator-card .input-control {
+  min-height: 84px;
+  padding-inline: 26px;
+  border-width: 2px;
+  border-color: var(--color-text);
+  border-radius: 18px;
+}
+
+.translator-card .input-control input {
+  font-size: clamp(20px, 2.4vw, 30px);
+  font-weight: 600;
+}
+
+.translator-result__row {
+  min-height: 84px;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr) minmax(0, 1.3fr) 60px 20px;
+}
+
+.translator-result h2 {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 850;
+  line-height: 1;
+}
+
+.translator-result__translations span {
+  font-size: 20px;
+}
+
+.translator-result__picture {
+  width: 60px;
+  height: 60px;
+}
+
+.translator-result__picture .word-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+  transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+}
+
+.translator-result__row:hover .word-picture {
+  transform: rotate(-5deg) scale(1.22);
+}
+
+/* Dictionary */
+.entry .entry__title h2 {
+  font-size: clamp(56px, 7vw, 108px);
+}
+
+.entry .entry__picture + .entry__head h2 {
+  font-size: clamp(56px, 5.6vw, 84px);
+}
+
+.entry__picture,
+.entry__picture > * {
+  border-radius: 20px;
+}
+
+.entry__translation {
+  font-size: clamp(28px, 2.8vw, 38px);
+  font-weight: 700;
+}
+
+.entry__definition,
+.entry__examples {
+  font-size: 18px;
+}
+
+.word-results strong {
+  font-size: 18px;
+  font-weight: 650;
+}
+
+/* My words: every list shows what is in it. */
+.collection-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 22px;
+}
+
+.collection-card {
+  padding: 0 24px 24px;
+}
+
+.list-cover {
+  display: grid;
+  height: 220px;
+  margin: 0 -24px 6px;
+  place-items: center;
+  background: var(--color-surface-strong);
+  perspective: 900px;
+}
+
+.list-cover span {
+  display: grid;
+  overflow: hidden;
+  width: 118px;
+  height: 156px;
+  align-content: end;
+  border-radius: 12px;
+  background: var(--color-surface);
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.2);
+  color: var(--color-text);
+  grid-area: 1 / 1;
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+.list-cover span:has(.word-picture) {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.list-cover span:not(:has(.word-picture)) {
+  align-content: center;
+}
+
+.list-cover .word-picture {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.list-cover b {
+  overflow: hidden;
+  padding: 8px 10px 10px;
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 850;
+  line-height: 1;
+  text-overflow: ellipsis;
+}
+
+.list-cover span:nth-child(1) { z-index: 1; }
+.list-cover span:nth-child(2) { transform: translateX(-34px) rotate(-9deg); }
+.list-cover span:nth-child(3) { transform: translateX(34px) rotate(9deg); }
+
+.collection-card:is(:hover, :focus-within) .list-cover span:nth-child(1) { transform: translateY(-8px) rotateY(-12deg); }
+.collection-card:is(:hover, :focus-within) .list-cover span:nth-child(2) { transform: translateX(-78px) rotate(-15deg); }
+.collection-card:is(:hover, :focus-within) .list-cover span:nth-child(3) { transform: translateX(78px) rotate(15deg); }
+
+.collection-card h2 {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 850;
+  line-height: 1.05;
+}
+
+/* Statistics */
+.activity-summary strong,
+.stat-grid .stat-card strong {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 5.4vw, 80px);
+  font-weight: 850;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+}
+
+.activity-chart__head h2,
+.table-heading h2 {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 850;
+}
+
+.activity-bars {
+  height: 280px;
+}
+
+@media (max-width: 1100px) {
+  .home-pearl {
+    grid-template-columns: 130px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .login-intro {
+    background-position: 50% calc(100% + 60px);
+    background-size: auto 380px;
+  }
+
+  .login-intro .deck {
+    overflow: hidden;
+  }
+
+  .login-tools .icon-button:not(:hover) {
+    color: #fff;
+  }
+
+  .home-hero {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .translator-card .input-control {
+    min-height: 64px;
+    padding-inline: 18px;
+  }
+
+  .translator-result__row {
+    grid-template-columns: minmax(0, 1fr) 60px 20px;
+  }
+
+  .translator-result__picture {
+    align-self: center;
+    grid-row: 1 / 4;
+    grid-column: 2;
+  }
+
+  .translator-result__row > .translator-result__picture {
+    grid-column: 2;
+  }
+
+  .translator-result__arrow {
+    align-self: center;
+    grid-row: 1 / 4;
+    grid-column: 3;
+  }
+}

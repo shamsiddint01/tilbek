@@ -1,5 +1,6 @@
 /* The public landing page: a playable review, features, steps, questions. */
 .welcome {
+  --bar: 76px;
   --gutter: clamp(20px, 5vw, 88px);
 
   min-height: 100vh;
@@ -36,8 +37,13 @@
 .welcome__bar {
   display: flex;
   align-items: center;
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  height: var(--bar);
   justify-content: space-between;
-  padding: 18px var(--gutter);
+  padding-inline: var(--gutter);
+  background: var(--color-page);
   gap: 16px;
 }
 
@@ -83,93 +89,273 @@
   white-space: nowrap;
 }
 
-.welcome__hero {
+/* The story: one 3D stage stays while four panels of text pass over it. */
+.story {
+  position: relative;
+}
+
+/* Time for the cards to sink into the pearl. */
+.story::after {
+  display: block;
+  height: 60svh;
+  content: "";
+}
+
+.story__stage {
+  position: sticky;
+  top: var(--bar);
+  overflow: hidden;
+  height: calc(100svh - var(--bar));
+  margin-bottom: calc(-100svh + var(--bar));
+  container-type: size;
+}
+
+.story__stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  touch-action: pan-y;
+  transition: opacity 0.5s;
+}
+
+/* The picture stands where the 3D pearl will be. */
+.story__stage img {
+  position: absolute;
+  top: 49%;
+  left: 74%;
+  width: min(45.5cqh, 25cqw);
+  height: auto;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.4s 0.3s;
+}
+
+.story__stage[data-ready="true"] canvas {
+  opacity: 1;
+}
+
+.story__stage[data-ready="true"] img {
+  opacity: 0;
+}
+
+.story__panel {
   position: relative;
   display: grid;
-  isolation: isolate;
+  height: calc(100svh - var(--bar));
   align-items: center;
-  background: var(--color-stage);
-  padding: clamp(36px, 7vh, 80px) var(--gutter) clamp(56px, 9vh, 110px);
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
-  gap: clamp(32px, 5vw, 88px);
+  padding-inline: var(--gutter);
+  pointer-events: none;
+  scroll-margin-top: var(--bar);
 }
 
-.welcome__hero h1 {
-  font-size: clamp(56px, 7.4vw, 124px);
+.story__steps {
+  display: contents;
 }
 
-.welcome__hero > div:not(.try, .snow) > p {
-  max-width: 34ch;
-  margin: 26px 0 30px;
+.story__hint {
+  position: absolute;
+  right: 26vw;
+  bottom: 28px;
+  color: var(--color-text-subtle);
+  font-size: 16px;
+  transform: translateX(50%);
+}
+
+.story__steps .story__panel:last-child {
+  position: sticky;
+  top: var(--bar);
+}
+
+.story__text {
+  max-width: min(46vw, 720px);
+  pointer-events: auto;
+}
+
+.welcome h1 {
+  font-size: clamp(56px, min(7.2vw, 13svh), 128px);
+}
+
+.story__text p {
+  max-width: 36ch;
+  margin-top: 24px;
+  color: var(--color-text-muted);
   font-size: clamp(19px, 1.6vw, 23px);
 }
 
-/* The playable review */
+.story__text .welcome__actions {
+  margin-top: 32px;
+}
+
+.story__text b {
+  display: block;
+  margin-bottom: 14px;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 2.4vw, 36px);
+  font-weight: 850;
+  line-height: 1;
+}
+
+.welcome .story__text h3 {
+  font-size: clamp(52px, min(6.6vw, 12svh), 112px);
+  font-weight: 850;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+
+.story__title {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+/* Without movement: a picture, then the steps one under another. */
+.story[data-still="true"]::after {
+  display: none;
+}
+
+.story[data-still="true"] .story__panel {
+  position: static;
+  height: auto;
+  align-items: center;
+  padding-block: clamp(32px, 6vh, 64px);
+  pointer-events: auto;
+}
+
+.story[data-still="true"] > .story__panel:first-child {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 80px);
+}
+
+.story[data-still="true"] .story__title {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: clamp(40px, 8vh, 96px) var(--gutter) 24px;
+  clip-path: none;
+}
+
+.story[data-still="true"] .story__steps h3 {
+  font-size: clamp(36px, 3.4vw, 52px);
+}
+
+.story[data-still="true"] .story__steps {
+  display: grid;
+  padding: 0 var(--gutter) clamp(72px, 13vh, 150px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 64px);
+}
+
+.story[data-still="true"] .story__steps .story__panel {
+  align-items: start;
+  padding: 0;
+}
+
+.story[data-still="true"] .story__steps .story__text {
+  max-width: 100%;
+}
+
+.story__still {
+  width: 100%;
+  height: auto;
+}
+
+.welcome__section {
+  padding: clamp(72px, 13vh, 150px) var(--gutter);
+  scroll-margin-top: var(--bar);
+}
+
+.welcome h3 {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3vw, 44px);
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* The playable review: a card that turns over. */
+.welcome__try {
+  background: var(--side);
+  color: #fff;
+}
+
 .try {
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
-  background: var(--color-surface);
+  display: grid;
+  align-items: center;
+  margin-top: clamp(36px, 7vh, 72px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 7vw, 120px);
 }
 
-.try__picture {
-  overflow: hidden;
-  height: clamp(190px, 32vh, 320px);
+.try__scene {
+  width: min(100%, 50svh, 440px);
+  justify-self: center;
+  perspective: 1400px;
 }
 
-.try__picture .word-picture {
+.try__card {
+  position: relative;
+  aspect-ratio: 1 / 1.24;
+  transform-style: preserve-3d;
+}
+
+.try__front,
+.try__back {
+  position: absolute;
+  display: grid;
+  overflow: hidden;
+  border-radius: 22px;
+  backface-visibility: hidden;
+  background: #fff;
+  color: #111;
+  inset: 0;
+}
+
+.try__front {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.try__front .word-picture {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.try__results {
-  display: grid;
-  margin: 0;
-  padding: clamp(20px, 2.4vw, 34px) clamp(20px, 2.4vw, 34px) 0;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  list-style: none;
+.try__card strong {
+  font-family: var(--font-display);
+  font-weight: 850;
+  line-height: 1;
 }
 
-.try__results li {
-  display: grid;
-  font-size: 17px;
+.try__front strong {
+  padding: 16px 24px 22px;
+  font-size: clamp(44px, 4.4vw, 64px);
 }
 
-.try__results .word-picture {
-  width: 100%;
-  height: auto;
-  margin-bottom: 10px;
-  border-bottom: 6px solid var(--color-learning);
-  aspect-ratio: 1;
-  object-fit: cover;
+.try__back {
+  place-items: center;
+  transform: rotateY(180deg);
 }
 
-.try__results .is-right .word-picture {
-  border-color: var(--color-mastered);
+.try__back strong {
+  font-size: clamp(64px, 7vw, 104px);
 }
 
 .try__body {
   display: grid;
-  min-height: 292px;
-  align-content: space-between;
+  min-height: 330px;
+  align-content: center;
   justify-items: start;
-  padding: clamp(20px, 2.4vw, 34px);
-  gap: 16px;
-}
-
-.try__body h2 {
-  margin-bottom: 14px;
-  font-size: clamp(38px, 3.8vw, 58px);
+  gap: 22px;
 }
 
 .try__count {
   display: flex;
   width: 100%;
   justify-content: space-between;
-  color: var(--color-text-muted);
-  font-size: 16px;
+  color: #d0d0d0;
   font-variant-numeric: tabular-nums;
 }
 
@@ -182,15 +368,14 @@
 
 .try__word strong {
   font-family: var(--font-display);
-  font-size: clamp(62px, 6.4vw, 100px);
+  font-size: clamp(64px, 7.4vw, 118px);
   font-weight: 850;
-  line-height: 0.9;
+  line-height: 0.88;
 }
 
 .try__ipa {
-  color: var(--color-text-muted);
+  color: #d0d0d0;
   font-family: var(--font-ipa);
-  font-size: 17px;
 }
 
 .try .quiz-answers {
@@ -198,7 +383,41 @@
 }
 
 .try .quiz-answers button {
-  min-height: 52px;
+  border-color: #fff;
+  background: transparent;
+  color: #fff;
+  font-size: 20px;
+}
+
+.try .quiz-answers button:hover:not(:disabled) {
+  background: #fff;
+  color: #111;
+}
+
+.try .quiz-answers .is-right {
+  border-color: #3fd29a;
+  color: #3fd29a;
+}
+
+.try .quiz-answers .is-wrong {
+  border-color: #ff8f9f;
+  color: #ff8f9f;
+}
+
+.try .button {
+  border-color: #fff;
+  background: #fff;
+  color: #111;
+}
+
+.try .speaker-button {
+  border-color: #fff;
+  background: transparent;
+  color: #fff;
+}
+
+.welcome__try :focus-visible {
+  outline-color: #fff;
 }
 
 .try__actions {
@@ -210,114 +429,239 @@
 }
 
 .try__actions strong {
-  font-size: 20px;
+  font-size: 22px;
 }
 
-.welcome__section {
-  padding: clamp(64px, 11vh, 128px) var(--gutter) 0;
-  scroll-margin-top: 0;
+.try__body h3 {
+  font-size: clamp(38px, 4vw, 60px);
 }
 
-.feature {
+.try__results {
   display: grid;
-  align-items: center;
-  margin-top: clamp(40px, 7vh, 80px);
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  gap: clamp(28px, 6vw, 104px);
+  margin: 0;
+  padding: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
 }
 
-.feature:nth-of-type(even) {
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+.try__results li {
+  display: grid;
 }
 
-.feature:nth-of-type(even) .feature__text {
-  order: 1;
+.try__results .word-picture {
+  width: 100%;
+  height: auto;
+  margin-bottom: 12px;
+  border-bottom: 6px solid #ffc52e;
+  border-radius: 10px 10px 0 0;
+  aspect-ratio: 1;
+  object-fit: cover;
 }
 
-.welcome h3 {
-  margin: 0 0 12px;
-  font-family: var(--font-display);
-  font-size: clamp(32px, 3vw, 44px);
-  font-weight: 800;
-  line-height: 1;
+.try__results .is-right .word-picture {
+  border-color: #3fd29a;
 }
 
-.feature__text p {
-  max-width: 44ch;
+/* Six levels, six steps up. */
+.welcome__levels > div:first-child p {
+  margin-top: 18px;
   color: var(--color-text-muted);
 }
 
-.feature__picture {
+.stairs {
+  display: grid;
+  align-items: end;
+  margin-top: clamp(36px, 6vh, 64px);
+  grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 88px);
+}
+
+.stairs__steps {
+  display: grid;
+  height: clamp(300px, 52vh, 500px);
+  align-items: end;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.stairs__steps button {
+  position: relative;
+  display: grid;
+  height: calc(28% + var(--step) * 12%);
+  align-items: start;
+  padding: 16px 0 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+  isolation: isolate;
+}
+
+.stairs__steps i {
+  position: absolute;
+  z-index: -1;
+  background: var(--color-surface-strong);
+  inset: 0;
+  transform-origin: 50% 100%;
+  transition: background-color 0.2s;
+}
+
+.stairs__steps button:hover i {
+  background: var(--color-mark);
+}
+
+.stairs__steps .is-open {
+  color: var(--color-on-accent);
+}
+
+.stairs__steps .is-open i,
+.stairs__steps .is-open:hover i {
+  background: var(--color-accent);
+}
+
+.stairs__steps span {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 4.6vw, 76px);
+  font-weight: 850;
+  line-height: 0.9;
+}
+
+.stairs__words {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: 22px;
+  list-style: none;
+}
+
+.stairs__words li {
+  display: grid;
+  transform-origin: 50% 0;
+}
+
+.stairs__words strong {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 4.4vw, 68px);
+  font-weight: 850;
+  line-height: 0.95;
+}
+
+.stairs__words span {
+  color: var(--color-text-muted);
+  font-size: 20px;
+}
+
+#features {
+  padding-top: 0;
+}
+
+.showcase {
+  display: grid;
+  margin-top: clamp(36px, 7vh, 72px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 4vw, 64px);
+}
+
+.showcase article > p {
+  max-width: 46ch;
+  color: var(--color-text-muted);
+}
+
+.showcase article > div {
   overflow: hidden;
-  border-radius: 14px;
+  height: clamp(340px, 54vh, 480px);
+  margin-bottom: 26px;
+  border-radius: 24px;
   background: var(--color-surface-strong);
 }
 
-.feature__picture > .deck {
-  background: var(--silk-saffron);
-}
-
-.feature__picture .deck__next {
-  color: var(--indigo-ink);
-}
-
-.landing-games {
+.showcase__deck {
   display: grid;
-  padding: clamp(16px, 2.4vw, 32px);
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
 }
 
-.landing-games .solo-games__picture {
-  background: var(--indigo-ink);
+.showcase__deck > .deck {
+  background: transparent;
 }
 
-.landing-bars {
+.showcase__deck .deck__next {
+  color: var(--color-text);
+}
+
+.showcase__bars {
   display: flex;
-  height: 380px;
   align-items: end;
-  padding: 44px clamp(20px, 4vw, 56px) 0;
-  gap: clamp(8px, 1.4vw, 20px);
+  padding: 48px clamp(20px, 4vw, 56px) 0;
+  gap: clamp(8px, 1.2vw, 18px);
 }
 
-.landing-bars i {
+.showcase__bars i {
   flex: 1;
   border-radius: 6px 6px 0 0;
   background: var(--color-mastered);
   transform-origin: bottom;
 }
 
-.welcome__steps ol {
-  display: grid;
-  margin: clamp(32px, 5vh, 56px) 0 0;
-  padding: 0;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(24px, 4vw, 64px);
-  list-style: none;
+.welcome__games {
+  overflow: hidden;
+  background: var(--side);
+  color: #fff;
 }
 
-.welcome__steps b {
-  display: grid;
-  width: 60px;
-  height: 60px;
-  margin-bottom: 20px;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--coral);
-  color: var(--indigo-ink);
-  font-family: var(--font-display);
-  font-size: 34px;
-  font-weight: 850;
+.welcome__games > p {
+  max-width: 56ch;
+  margin-top: 20px;
+  color: #d0d0d0;
 }
 
-.welcome__steps p {
-  max-width: 36ch;
-  color: var(--color-text-muted);
+.table {
+  display: grid;
+  margin-top: clamp(40px, 7vh, 72px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.table .solo-games__picture {
+  height: clamp(200px, 21vw, 300px);
+  border-radius: 20px;
+  background: #2b2b2b;
+}
+
+.race {
+  display: grid;
+  align-items: center;
+  margin-top: clamp(56px, 10vh, 104px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: clamp(28px, 6vw, 104px);
+}
+
+.race p {
+  color: #d0d0d0;
+}
+
+.race__lanes {
+  display: grid;
+  gap: 14px;
+}
+
+.race__lanes i {
+  height: clamp(48px, 5vw, 72px);
+  border-radius: 6px;
+  align-content: center;
+  padding-left: 20px;
+  background: #fff;
+  color: #111;
+  font-size: clamp(18px, 1.6vw, 22px);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.race__lanes i + i {
+  background: #5c5c5c;
+  color: #fff;
 }
 
 .welcome__questions {
   display: grid;
-  padding-bottom: clamp(64px, 11vh, 128px);
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
   gap: 32px clamp(28px, 6vw, 104px);
 }
@@ -327,10 +671,27 @@
 }
 
 .welcome__questions summary {
-  padding: 20px 0;
+  padding: 24px 0;
   cursor: pointer;
-  font-size: 20px;
+  font-size: clamp(20px, 1.7vw, 25px);
   font-weight: 650;
+}
+
+/* Browsers that cannot animate to the full height just open it. */
+@supports (interpolate-size: allow-keywords) {
+  .welcome__questions details {
+    interpolate-size: allow-keywords;
+  }
+
+  .welcome__questions details::details-content {
+    overflow: hidden;
+    height: 0;
+    transition: height 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), content-visibility 0.35s allow-discrete;
+  }
+
+  .welcome__questions details[open]::details-content {
+    height: auto;
+  }
 }
 
 .welcome__questions details p {
@@ -341,22 +702,46 @@
 
 .welcome__end {
   display: grid;
-  justify-items: center;
-  padding: clamp(64px, 11vh, 120px) var(--gutter);
-  background: var(--side);
+  overflow: hidden;
+  position: relative;
+  min-height: 86svh;
+  align-content: center;
+  isolation: isolate;
+  justify-items: start;
+  padding: clamp(72px, 13vh, 150px) var(--gutter);
+  background: #000;
   color: #fff;
-  gap: 18px;
-  text-align: center;
+  gap: 20px;
+}
+
+.welcome .welcome__end h2 {
+  max-width: 11ch;
+  font-size: clamp(60px, 9vw, 150px);
+}
+
+.welcome__end p {
+  max-width: 30ch;
+}
+
+/* The grown pearl, larger than the screen can show. */
+.welcome__end img {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: -14vw;
+  width: min(78vw, 1100px);
+  height: auto;
+  transform: translateY(-46%);
 }
 
 .welcome__end .button {
   margin-top: 14px;
-  background: var(--silk-saffron);
-  color: var(--indigo-ink);
+  background: #fff;
+  color: #111;
 }
 
 .welcome__end .button:hover:not(:disabled) {
-  background: #fff;
+  background: #dedede;
 }
 
 .welcome__end :focus-visible {
@@ -391,6 +776,19 @@
   text-underline-offset: 5px;
 }
 
+.welcome__footer details {
+  flex-basis: 100%;
+  color: var(--color-text-muted);
+}
+
+.welcome__footer summary {
+  cursor: pointer;
+}
+
+.welcome__footer .photo-credits a {
+  text-decoration: underline;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html:has(.welcome) {
     scroll-behavior: smooth;
@@ -403,23 +801,87 @@
   }
 }
 
-@media (max-width: 900px) {
-  .welcome__hero,
-  .feature,
-  .feature:nth-of-type(even),
-  .welcome__steps ol,
-  .welcome__questions {
+@media (max-width: 899px) {
+  .try,
+  .stairs,
+  .showcase,
+  .race,
+  .welcome__questions,
+  .story[data-still="true"] .story__steps,
+  .story[data-still="true"] > .story__panel:first-child {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .feature:nth-of-type(even) .feature__text {
-    order: 0;
+  /* The pearl is above, the words are below it. */
+  .story__panel {
+    align-items: end;
+    padding-bottom: clamp(20px, 5svh, 48px);
+  }
+
+  .story__text {
+    max-width: 640px;
+  }
+
+  .story__text p {
+    margin-top: 14px;
+    font-size: 18px;
+  }
+
+  .story__text .welcome__actions {
+    margin-top: 20px;
+  }
+
+  .welcome h1 {
+    font-size: clamp(42px, min(12.4vw, 7.4svh), 84px);
+  }
+
+  .welcome .story__text h3 {
+    font-size: clamp(46px, min(14vw, 9svh), 96px);
+  }
+
+  .story__stage img {
+    top: 25.5%;
+    left: 50%;
+    width: min(45.5cqh, 43.5cqw);
+  }
+
+  .story__hint {
+    display: none;
+  }
+
+  .try {
+    gap: 28px;
+  }
+
+  .try__scene {
+    width: min(54%, 300px);
+  }
+
+  .table {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .welcome__end img {
+    top: auto;
+    right: -30vw;
+    bottom: -46vw;
+    width: 130vw;
+    transform: none;
+  }
+
+  .welcome__end {
+    align-content: start;
   }
 }
 
 @media (max-width: 560px) {
   .welcome__bar .brand-lockup strong {
     display: none;
+  }
+
+  .welcome {
+    --bar: 64px;
   }
 
   .welcome__bar,
@@ -435,36 +897,42 @@
     min-width: 118px;
   }
 
-  .welcome__hero {
-    padding-top: 32px;
+  .try__front strong {
+    padding: 10px 14px 14px;
+    font-size: 32px;
   }
 
-  .try__picture {
-    height: 170px;
+  .try__back strong {
+    font-size: 48px;
   }
 
-  .try__body {
-    min-height: 270px;
+  .try .quiz-answers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .story__text .button {
+    min-height: 50px;
+    padding-inline: 20px;
+  }
+
+  .stairs__steps {
+    height: 280px;
+  }
+
+  .table .solo-games__picture {
+    height: 140px;
+    border-radius: 14px;
+  }
+
+  .table .solo-games__picture > * {
+    zoom: 0.62;
   }
 
   .try__actions .button {
     flex: 1 1 auto;
   }
 
-  .landing-games {
-    padding: 12px;
-    gap: 10px;
-  }
-
-  .landing-games .solo-games__picture {
-    height: 130px;
-  }
-
-  .landing-games .solo-games__picture > * {
-    zoom: 0.62;
-  }
-
-  .landing-bars {
-    height: 260px;
+  .showcase article > div {
+    height: 320px;
   }
 }

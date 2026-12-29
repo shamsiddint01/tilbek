@@ -42,8 +42,8 @@
   --shadow-rgb: 21 20 58;
   --shadow-card: none;
   --shadow-float: 0 18px 44px rgb(21 20 58 / 0.2);
-  --radius-card: 6px;
-  --radius-control: 6px;
+  --radius-card: 22px;
+  --radius-control: 10px;
 
   --silk-indigo: #26229a;
   --silk-pomegranate: #c4144d;

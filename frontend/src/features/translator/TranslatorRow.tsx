@@ -5,6 +5,7 @@ import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ErrorState } from '../../components/ui/ErrorState'
 import { SpeakerButton } from '../../components/ui/SpeakerButton'
+import { WordPicture } from '../../components/words/WordCloth'
 import { hasPicture } from '../../components/words/word-pictures'
 import { getAuthSession } from '../../services/auth-session'
 import type { WordDetailsResponse, WordSearchItem } from '../../services/dictionary'
@@ -74,6 +75,9 @@ export function TranslatorRow({ word }: { word: WordSearchItem }) {
             <span>{t('translator.noTranslation')}</span>
           )}
         </div>
+        <span aria-hidden="true" className="translator-result__picture">
+          <WordPicture word={word.value} />
+        </span>
         {canOpen && (
           <ChevronDown aria-hidden="true" className="translator-result__arrow" size={20} />
         )}

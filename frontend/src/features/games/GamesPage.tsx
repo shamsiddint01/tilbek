@@ -1,6 +1,8 @@
 import * as m from 'motion/react-m'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
+import { PopText } from '../../components/motion/PopText'
+import { Tilt } from '../../components/motion/Tilt'
 import { GlassCard } from '../../components/ui/GlassCard'
 import { usePageTitle } from '../../hooks/usePageTitle'
 import { getAuthSession } from '../../services/auth-session'
@@ -20,7 +22,7 @@ export function GamesPage() {
     <div className="page-stack">
       <GlassCard className="games-hero">
         <div>
-          <h1>{t('games.title')}</h1>
+          <h1><PopText text={t('games.title')} /></h1>
           <h2>{t('games.friends.title')}</h2>
           <p>{t('games.friends.how')}</p>
           <Link className="button button--primary" to="/games/friends">{t('games.friends.go')}</Link>
@@ -50,7 +52,9 @@ export function GamesPage() {
               whileHover="play"
             >
               <Link to={`/games/${key}`}>
-                <span aria-hidden="true" className="solo-games__picture">{picture}</span>
+                <Tilt className="solo-games__tilt">
+                  <span aria-hidden="true" className="solo-games__picture">{picture}</span>
+                </Tilt>
                 <strong>{t(`games.${key}.title`)}</strong>
                 <span>{t(`games.${key}.how`)}</span>
               </Link>
