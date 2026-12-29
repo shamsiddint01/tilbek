@@ -288,7 +288,7 @@ export async function seedDictionary(manager: EntityManager) {
   }
 
   await seedDemoWordDetails(manager, english.id, starterWords);
-  await applyWordContent(manager);
+  await applyWordContent(manager, undefined, { again: true });
 
   for (const dictionary of dictionaryByLevel.values()) {
     dictionary.wordCount = await wordRepository.count({

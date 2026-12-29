@@ -61,6 +61,13 @@ running; on a 1 GB server, build the image elsewhere or add swap first.
    already get the Learner role.
 3. Play one friends game from two phones.
 
+## New and corrected words
+
+Every start brings the words in `src/database/word-content-data.ts` to the
+database, each version once. Text that a person edited stays, and nothing is
+deleted. A word that is new also needs its `pronunciation` in that file. The log
+says how many words changed and which ones were left alone.
+
 ## Visitor addresses
 
 `TRUST_PROXY` is the number of proxies in front of the backend. It is 1 for way

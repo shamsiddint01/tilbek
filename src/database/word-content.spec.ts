@@ -4,13 +4,26 @@ import { wordContent } from './word-content-data';
 describe('wordContent', () => {
   const key = (level: string, word: string) => `${level}:${word.toLowerCase()}`;
 
-  it('lists each word once, and only words that are in the dictionary', () => {
+  it('lists each word once, and new words with their pronunciation', () => {
     const known = new Set(
       additionalVocabulary.map((item) => key(item.level, item.word)),
     );
     const keys = wordContent.map((item) => key(item.level, item.word));
     expect(new Set(keys).size).toBe(keys.length);
-    expect(keys.filter((item) => !known.has(item))).toEqual([]);
+    // A word that is new must bring its pronunciation.
+    expect(
+      wordContent
+        .filter((item) => !known.has(key(item.level, item.word)))
+        .filter((item) => !/^\/.+\/$/.test(item.pronunciation ?? ''))
+        .map((item) => item.word),
+    ).toEqual([]);
+  });
+
+  it('leaves no word with machine-made text', () => {
+    const written = new Set(wordContent.map((item) => key(item.level, item.word)));
+    expect(
+      additionalVocabulary.filter((item) => !written.has(key(item.level, item.word))),
+    ).toEqual([]);
   });
 
   it.each(wordContent.map((item) => [item.word, item] as const))(

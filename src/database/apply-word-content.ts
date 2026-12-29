@@ -12,7 +12,7 @@ async function run() {
       .get(DataSource)
       .transaction((manager) => applyWordContent(manager));
     console.info(
-      `Dictionary content: ${result.updated} words updated, ${result.unchanged} already up to date.`,
+      `Dictionary content: ${result.added} words added, ${result.updated} updated, ${result.unchanged} already up to date.`,
     );
     for (const note of result.skipped) console.info(`Kept as it was: ${note}`);
   } finally {

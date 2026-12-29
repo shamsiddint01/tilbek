@@ -436,4 +436,10 @@ table system_settings {
   updated_by int [null, ref: > users.id]
   updated_at timestamptz [not null, default: `now()`]
 }
+
+table word_content_updates {
+  key varchar(160) [pk, note: 'Level and word, like a2:behavior']
+  content jsonb [not null, note: 'The text from the code that the word already received']
+  applied_at timestamptz [not null, default: `now()`]
+}
 // #endregion

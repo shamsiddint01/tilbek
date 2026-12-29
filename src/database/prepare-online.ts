@@ -20,6 +20,7 @@ import {
 } from '../features/auth/user/password';
 import { Dictionary } from '../features/dictionary/entities/dictionary.entity';
 import { seedDictionary, seedRoles } from './starter-data';
+import { applyWordContent } from './word-content';
 
 const minAdminPasswordLength = 12;
 
@@ -113,6 +114,23 @@ async function assertNoSampleAccounts(manager: EntityManager) {
   }
 }
 
+/** Brings new and corrected words from the code. A problem here must not keep the site offline. */
+export async function updateWords(dataSource: DataSource) {
+  try {
+    const { added, updated, skipped } = await dataSource.transaction((manager) =>
+      applyWordContent(manager),
+    );
+    if (added + updated > 0) {
+      console.info(`Dictionary: ${added} words added, ${updated} updated.`);
+    }
+    if (skipped.length > 0) {
+      console.info(`Dictionary, kept as it was: ${skipped.join('; ')}`);
+    }
+  } catch (error) {
+    console.error('The words could not be updated; the next start tries again.', error);
+  }
+}
+
 async function run() {
   process.env.TYPEORM_SYNCHRONIZE = 'false';
   const app = await NestFactory.createApplicationContext(AppModule, {
@@ -122,6 +140,7 @@ async function run() {
     const dataSource = app.get(DataSource);
     await dataSource.runMigrations();
     await dataSource.transaction((manager) => prepareOnline(manager, process.env));
+    await updateWords(dataSource);
     console.info('The database is ready.');
   } finally {
     await app.close();
