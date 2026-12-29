@@ -15,7 +15,7 @@ const context = (actorId: number) => ({ actorId, ipAddress: null, userAgent: nul
 
 /** Target user 7 currently holds `current`; actor permissions come from the cache. */
 function setup(current: number[], actor: string[], otherSuperAdmins = 1) {
-  const services = fakeServices({ 'permissions:2': new Set(actor) });
+  const services = fakeServices({ 'permissions:2': new Set(actor), 'permissions:7': new Set() });
   const userRoles = current.map((roleId) => ({
     userId: 7,
     roleId,

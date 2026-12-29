@@ -147,6 +147,7 @@ describe('UserPublicController', () => {
     const save = mockPermission('admin', 'manage');
     const { controller } = setup({
       'permissions:2': new Set(['user:assign-permission']),
+      'permissions:7': new Set(),
     });
 
     await expect(

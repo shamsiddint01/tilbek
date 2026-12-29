@@ -3,7 +3,7 @@ import { check } from 'k6';
 import exec from 'k6/execution';
 
 // Run with:
-//   k6 run loadtest.js
+//   k6 run -e TOKEN=<access token from sign-in> loadtest.js
 // Optional overrides:
 //   k6 run -e URL=http://localhost:8888/api/v1/roles/create -e VUS=200 loadtest.js
 const URL = __ENV.URL || 'http://localhost:8888/api/v1/roles/create';
@@ -13,7 +13,7 @@ const TOTAL_REQUESTS = 50000;
 const params = {
   headers: {
     'Content-Type': 'application/json',
-    'Authorization': 'Bearer ' + 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzk2Mzc4MTE5LCJleHAiOjE3OTYzODg5MTl9.UXoGq4cmd4gYWNJPbDc5vmdlyuz5gNO8n_1ymMMHQtA',
+    'Authorization': `Bearer ${__ENV.TOKEN}`,
   },
 };
 

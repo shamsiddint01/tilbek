@@ -3,11 +3,15 @@ import {
   ForbiddenException,
   Injectable,
 } from '@nestjs/common';
-import { EntityManager } from 'typeorm';
+import { EntityManager, In } from 'typeorm';
 import { Role } from '../auth/entities/role.entity';
+import { RolePermission } from '../auth/entities/role-permission.entity';
 import { UserRole } from '../auth/entities/user-role.entity';
 import { UserStatus } from '../../core/database/enums';
-import { superAdminOnlyPermissions } from '../auth/required-permissions';
+import {
+  isStaffPermission,
+  superAdminOnlyPermissions,
+} from '../auth/required-permissions';
 import { AccessService, UserAccess } from './access.service';
 import {
   isAdministratorRoleTitle,
@@ -85,6 +89,15 @@ export class AdminPolicyService {
         'You do not have permission to manage administrator accounts.',
       );
     }
+    if (!actor.isSuperAdmin) {
+      // Whoever sets a password can sign in, so the account must not hold more.
+      const held = await this.access.getAccess(targetId);
+      if (!this.holdsAll(actor, held.permissions)) {
+        throw new ForbiddenException(
+          'You cannot manage an account that has more permissions than you.',
+        );
+      }
+    }
     return target;
   }
 
@@ -106,6 +119,25 @@ export class AdminPolicyService {
         );
       }
     }
+    if (actor.isSuperAdmin || roles.length === 0) return;
+
+    const granted = await RolePermission.find({
+      where: { roleId: In(roles.map(({ id }) => id)) },
+      relations: { permission: true },
+    });
+    const keys = granted.map(({ permission }) => `${permission.resource}:${permission.action}`);
+    if (!this.holdsAll(actor, keys)) {
+      throw new ForbiddenException(
+        'You cannot assign or remove a role that has more permissions than you.',
+      );
+    }
+  }
+
+  /** Learner permissions don't count: staff may manage learners without having them. */
+  private holdsAll(actor: UserAccess, permissions: Iterable<string>): boolean {
+    return [...permissions].every(
+      (key) => actor.permissions.has(key) || !isStaffPermission(key),
+    );
   }
 
   /** Nobody may hand out a permission they do not hold themselves. */

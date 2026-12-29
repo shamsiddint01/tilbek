@@ -26,9 +26,13 @@ export class GameController {
   constructor(private readonly service: GameService) {}
 
   @Get('leaderboard')
+  @ApiBearerAuth('bearer')
+  @ApiUnauthorizedResponse({ description: 'Kirish tokeni yo‘q yoki noto‘g‘ri.' })
   @ApiOperation({ summary: 'Ninja o‘yini yetakchilar jadvali' })
   @ApiOkResponse({ description: 'Eng yaxshi 10 ta o‘yin natijasi.' })
-  listLeaderboard() {
+  listLeaderboard(@Req() request: AuthenticatedRequest) {
+    // Usernames are sign-in names, so visitors must not see them.
+    if (!request.user?.id) throw new UnauthorizedException();
     return this.service.listLeaderboard();
   }
 

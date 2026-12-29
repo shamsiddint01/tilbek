@@ -8,6 +8,7 @@ import { AuthorizationGuard } from './core/guards/authorization.guard';
 import { JwtModule } from '@nestjs/jwt';
 import { jwtConfig } from './core/configs/jwt.config';
 import { AuthenticationGuard } from './core/guards/authentication.guard';
+import { RequestLimitGuard } from './core/guards/request-limit.guard';
 import { CacheModule } from '@nestjs/cache-manager';
 import { LanguageModule } from './features/language/language.module';
 import { DictionaryModule } from './features/dictionary/dictionary.module';
@@ -35,7 +36,7 @@ import { HealthController } from './core/online/health.controller';
       isGlobal: true,
       ttl: 1000 * 60 * 30, // 30 minutes
     }),
-    // Used only where a route asks for it: sign-in and sign-up.
+    // Its guard is used only for sign-in and sign-up; RequestLimitGuard covers every route.
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 30 }]),
     AdminModule,
     AuthModule,
@@ -47,6 +48,8 @@ import { HealthController } from './core/online/health.controller';
   controllers: [HealthController],
   providers: [
     { provide: APP_GUARD, useClass: AuthenticationGuard },
+    // After the sign-in check, so people behind one address are counted apart.
+    { provide: APP_GUARD, useClass: RequestLimitGuard },
     { provide: APP_GUARD, useClass: AuthorizationGuard },
   ],
 })

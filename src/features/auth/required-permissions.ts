@@ -70,3 +70,28 @@ export const superAdminOnlyPermissions = [
   ['setting', 'update'],
   ['admin', 'manage'],
 ] as const;
+
+/** What learners may change: only their own progress and word lists. */
+export const learnerPermissionKeys: ReadonlySet<string> = new Set(
+  ['learning-progress', 'word-list-category', 'word-list', 'word-list-item'].flatMap(
+    (resource) => ['create', 'update', 'delete'].map((action) => `${resource}:${action}`),
+  ),
+);
+
+/** Administrative data is never readable by learners, even via "get-all". */
+export const staffResources: ReadonlySet<string> = new Set([
+  'user',
+  'role',
+  'permission',
+  'audit-log',
+  'setting',
+  'admin-panel',
+  'admin',
+]);
+
+/** True for everything a learner does not normally have. */
+export function isStaffPermission(key: string): boolean {
+  const [resource, action] = key.split(':');
+  if (staffResources.has(resource)) return true;
+  return action !== 'get-all' && action !== 'get-by-id' && !learnerPermissionKeys.has(key);
+}
