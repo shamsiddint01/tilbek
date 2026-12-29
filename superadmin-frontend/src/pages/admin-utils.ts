@@ -60,7 +60,7 @@ const uzTime = (value: Date) =>
   `${String(value.getHours()).padStart(2, '0')}:${String(value.getMinutes()).padStart(2, '0')}`
 
 export function useFormatters() {
-  const { i18n } = useTranslation()
+  const { i18n, t } = useTranslation()
   const uzbek = i18n.resolvedLanguage !== 'en' && i18n.resolvedLanguage !== 'ru'
   const locale = i18n.resolvedLanguage === 'en' ? 'en-GB' : 'ru-RU'
   const dateTime = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' })
@@ -75,6 +75,15 @@ export function useFormatters() {
       return uzbek ? `${uzDate(parsed)}, ${uzTime(parsed)}` : dateTime.format(parsed)
     },
     date: (value: string | null | undefined) => (value ? formatDate(new Date(value)) : '—'),
+    time: (value: string) => uzTime(new Date(value)),
+    /** Today, yesterday or the date. */
+    day: (value: string) => {
+      const parsed = new Date(value)
+      const now = new Date()
+      const midnight = (moment: Date) => new Date(moment.getFullYear(), moment.getMonth(), moment.getDate()).getTime()
+      const past = Math.round((midnight(now) - midnight(parsed)) / 86_400_000)
+      return past === 0 ? t('sa.audit.today') : past === 1 ? t('sa.audit.yesterday') : formatDate(parsed)
+    },
     /** Day and month only, for chart axes. */
     shortDate: (value: string) => {
       const parsed = new Date(value)

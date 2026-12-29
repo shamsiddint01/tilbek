@@ -9,6 +9,8 @@ export const AuditAction = {
   userUpdate: 'user.update',
   userDelete: 'user.delete',
   userStatusChange: 'user.status.change',
+  userSignOut: 'user.sign-out',
+  userUnlock: 'user.unlock',
   userRoleAssign: 'user.role.assign',
   userRoleRemove: 'user.role.remove',
   userPermissionAssign: 'user.permission.assign',
@@ -22,6 +24,7 @@ export const AuditAction = {
   permissionUpdate: 'permission.update',
   permissionDelete: 'permission.delete',
   settingsUpdate: 'settings.update',
+  auditExport: 'security.audit.export',
   accessDenied: 'security.access.denied',
 } as const;
 

@@ -1,4 +1,4 @@
-import { requestJson, requestVoid } from './http'
+import { requestBlob, requestJson, requestVoid } from './http'
 
 export type UserGender = 'male' | 'female'
 
@@ -55,6 +55,11 @@ export interface AuditLogEntry {
   metadata: Record<string, unknown>
   createdAt: string
 }
+
+export type ActivityEntry = Pick<
+  AuditLogEntry,
+  'id' | 'action' | 'actorId' | 'actorUsername' | 'targetLabel' | 'success' | 'createdAt'
+>
 
 export interface AdminNotification {
   id: string
@@ -129,6 +134,7 @@ export interface RolePermissionRow {
 
 export interface SystemSettings {
   general: { appName: string; supportEmail: string; defaultLocale: 'uz' | 'en' | 'ru' }
+  announcement: { enabled: boolean; message: string }
   platform: { maintenanceMode: boolean; maintenanceMessage: string; defaultPageSize: number }
   registration: { enabled: boolean; requireApproval: boolean; defaultRoleId: number | null }
   security: {
@@ -160,6 +166,24 @@ export interface PublicSettings {
   maintenanceMessage: string
   registrationEnabled: boolean
   requireApproval: boolean
+}
+
+export interface SecurityOverview {
+  lockoutMinutes: number
+  maxFailedLoginAttempts: number
+  locked: {
+    id: number
+    username: string
+    firstName: string
+    lastName: string
+    failures: number
+    lastFailureAt: string
+    isLockedEverywhere: boolean
+    addresses: string[]
+  }[]
+  failedByAddress: { ipAddress: string; failures: number; names: number; lastAt: string }[]
+  failedByName: { username: string; failures: number; lastAt: string; exists: boolean }[]
+  changes: ActivityEntry[]
 }
 
 export interface UserListParams {
@@ -238,6 +262,16 @@ export const adminApi = {
       method: 'PUT',
       body: { roleIds },
     }),
+  signOutEverywhere: (id: number) =>
+    requestVoid(`/v1/admin/users/${id}/sign-out`, { method: 'POST' }),
+  unlockUser: (id: number) => requestVoid(`/v1/admin/users/${id}/unlock`, { method: 'POST' }),
+  security: (signal?: AbortSignal) =>
+    requestJson<SecurityOverview>('/v1/admin/security', { signal }),
+  exportAuditLogs: (params: AuditLogParams) =>
+    requestBlob(
+      `/v1/admin/audit-logs/export${toQuery({ ...params, page: undefined, pageSize: undefined })}`,
+      { headers: { Accept: 'text/csv' } },
+    ),
   deleteUser: (id: number) =>
     requestVoid(`/v1/admin/users/${id}`, { method: 'DELETE' }),
   listAdministrators: (params: UserListParams, signal?: AbortSignal) =>

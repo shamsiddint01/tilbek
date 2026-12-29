@@ -5,6 +5,8 @@ import { AdminOverviewService } from './admin-overview.service';
 import { AdminPolicyService } from './admin-policy.service';
 import { AdminUsersService } from './admin-users.service';
 import { AuditLogService } from './audit-log.service';
+import { InsightsService } from './insights.service';
+import { LoginLockService } from './login-lock.service';
 import { PublicSettingsController } from './public-settings.controller';
 import { SettingsService } from './settings.service';
 
@@ -20,14 +22,17 @@ import { SettingsService } from './settings.service';
     AdminPolicyService,
     AuditLogService,
     SettingsService,
+    LoginLockService,
     AdminUsersService,
     AdminOverviewService,
+    InsightsService,
   ],
   exports: [
     AccessService,
     AdminPolicyService,
     AuditLogService,
     SettingsService,
+    LoginLockService,
     AdminUsersService,
   ],
 })

@@ -19,6 +19,7 @@ import { AccessService } from './access.service';
 import { AdminPolicyService } from './admin-policy.service';
 import { AuditLogService } from './audit-log.service';
 import { AuditAction } from './audit-actions';
+import type { AuditActionName } from './audit-actions';
 import { SettingsService } from './settings.service';
 import { RequestContext, requireActorId } from './request-context';
 import {
@@ -324,11 +325,14 @@ export class AdminUsersService {
     }
     if (payload.password) {
       user.password = await hashPassword(payload.password);
+      // Whoever knew the old password must not stay signed in.
+      user.signedOutAt = new Date();
       changed.push('password');
     }
     if (changed.length === 0) return this.findView(id);
 
     await this.save(this.dataSource.manager, user);
+    if (payload.password) await this.access.invalidate(id);
     await this.audit.record({
       action: AuditAction.userUpdate,
       context,
@@ -372,6 +376,38 @@ export class AdminUsersService {
       metadata: { from: previous, to: status, reason: reason || null },
     });
     return this.findView(id);
+  }
+
+  /** Ends every open session of the account, on all devices. */
+  async signOutEverywhere(id: number, context: RequestContext) {
+    const user = await this.findManaged(id, context);
+    await User.update({ id }, { signedOutAt: new Date() });
+    await this.access.invalidate(id);
+    await this.recordOnUser(AuditAction.userSignOut, user, context);
+  }
+
+  /** Lets a person try to sign in again before the lockout time is over. */
+  async unlock(id: number, context: RequestContext) {
+    const user = await this.findManaged(id, context);
+    // The failures before this entry no longer count.
+    await this.recordOnUser(AuditAction.userUnlock, user, context);
+  }
+
+  private async findManaged(id: number, context: RequestContext) {
+    const user = await User.findOneBy({ id });
+    if (!user) throw new NotFoundException('User with given id does not exist.');
+    await this.policy.assertCanManageAccount(requireActorId(context), id, { allowSelf: true });
+    return user;
+  }
+
+  private recordOnUser(action: AuditActionName, user: User, context: RequestContext) {
+    return this.audit.record({
+      action,
+      context,
+      targetType: 'user',
+      targetId: user.id,
+      targetLabel: user.username,
+    });
   }
 
   /** Replaces the user's roles with exactly `roleIds`, atomically. */

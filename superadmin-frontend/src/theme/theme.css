@@ -42,8 +42,8 @@
   --shadow-rgb: 21 20 58;
   --shadow-card: none;
   --shadow-float: 0 18px 44px rgb(21 20 58 / 0.2);
-  --radius-card: 6px;
-  --radius-control: 6px;
+  --radius-card: 22px;
+  --radius-control: 10px;
 
   --silk-indigo: #26229a;
   --silk-pomegranate: #c4144d;
@@ -118,7 +118,8 @@
 
 /* Shell */
 .sidebar {
-  inset: 0 auto 0 0;
+  inset-block: 0;
+  inset-inline: 0 auto;
   width: 256px;
   padding: 24px 26px 20px 14px;
   border: 0;
@@ -128,14 +129,8 @@
   color: #fff;
 }
 
-.sidebar__selvedge {
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: 12px;
-}
-
 .sidebar :focus-visible {
-  outline-color: #f7b21b;
+  outline-color: var(--silk-saffron);
 }
 
 .sidebar .brand-lockup {
@@ -168,6 +163,7 @@
 }
 
 .sidebar__nav {
+  position: relative;
   gap: 2px;
 }
 
@@ -187,9 +183,20 @@
   color: #fff;
 }
 
+.nav-marker,
+.nav-marker > span {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+.nav-marker > span {
+  border-radius: 6px;
+  background: var(--side-active);
+}
+
 .nav-link--active,
 .nav-link--active:hover {
-  background: var(--side-active);
+  background: transparent;
   box-shadow: none;
   color: #fff;
   font-weight: 650;
@@ -200,18 +207,18 @@
 }
 
 .nav-link--active svg {
-  color: #f7b21b;
+  color: var(--silk-saffron);
 }
 
 .nav-link__count {
-  background: #f7b21b;
-  color: #15143a;
+  background: var(--silk-saffron);
+  color: var(--indigo-ink);
   font-size: 14px;
   font-weight: 750;
 }
 
 .app-main {
-  margin-left: 256px;
+  margin-inline-start: 256px;
 }
 
 .topbar {
@@ -421,7 +428,7 @@
 
 body .login-card__heading {
   justify-items: start;
-  text-align: left;
+  text-align: start;
 }
 
 body .login-card :is(h1, h2) {
@@ -449,7 +456,7 @@ body .login-card .button {
   position: absolute;
   z-index: 3;
   top: 18px;
-  right: 18px;
+  inset-inline-end: 18px;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -461,13 +468,14 @@ body .login-card .button {
   }
 
   .app-main {
-    margin-left: 224px;
+    margin-inline-start: 224px;
   }
 }
 
 @media (max-width: 720px) {
   .sidebar {
-    inset: 0 auto 0 0;
+    inset-block: 0;
+  inset-inline: 0 auto;
     width: min(296px, calc(100vw - 54px));
     transform: translateX(-100%);
   }
@@ -477,7 +485,7 @@ body .login-card .button {
   }
 
   .app-main {
-    margin-left: 0;
+    margin-inline-start: 0;
   }
 
   .topbar {
@@ -502,7 +510,7 @@ body .login-card .button {
 @media (max-width: 420px) {
   .topbar__language .language-select {
     width: 112px;
-    padding-left: 10px;
+    padding-inline-start: 10px;
     font-size: 15px;
   }
 

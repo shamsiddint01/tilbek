@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Bell, Globe2, Lock, Save, Server, UserPlus } from 'lucide-react'
+import { Bell, Globe2, Lock, Megaphone, Save, Server, UserPlus } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
@@ -20,6 +20,7 @@ import { useAdminAccess, useErrorMessage, useFormatters } from './admin-utils'
 
 const sections: { key: SettingsSection; icon: LucideIcon }[] = [
   { key: 'general', icon: Globe2 },
+  { key: 'announcement', icon: Megaphone },
   { key: 'platform', icon: Server },
   { key: 'registration', icon: UserPlus },
   { key: 'security', icon: Lock },
@@ -153,6 +154,16 @@ function SettingsCard<K extends SettingsSection>({
           ]}
           value={String(d.defaultLocale)}
         />
+      </>
+    )
+  } else if (section === 'announcement') {
+    fields = (
+      <>
+        {toggle('enabled')}
+        <label className="field">
+          <span className="field__label">{t('sa.settings.announcement.message')}</span>
+          <textarea className="sa-textarea" dir="auto" disabled={!editable} maxLength={280} onChange={(e) => set('message', e.target.value)} required={Boolean(d.enabled)} rows={3} value={String(d.message)} />
+        </label>
       </>
     )
   } else if (section === 'platform') {
