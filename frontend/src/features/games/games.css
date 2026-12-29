@@ -866,7 +866,7 @@ button.letter-tile:not(:disabled) {
 }
 
 .quiz-answers kbd {
-  margin-left: 10px;
+  margin-inline-start: 10px;
   color: var(--color-text-subtle);
   font-family: inherit;
   font-size: 15px;

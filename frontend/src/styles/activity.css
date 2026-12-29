@@ -47,8 +47,8 @@
 }
 
 .activity-today {
-  padding-left: clamp(20px, 3vw, 44px);
-  border-left: 1px solid var(--color-border);
+  padding-inline-start: clamp(20px, 3vw, 44px);
+  border-inline-start: 1px solid var(--color-border);
 }
 
 .activity-start h2 {
@@ -118,7 +118,7 @@
   font-size: 15px;
   font-variant-numeric: tabular-nums;
   line-height: 18px;
-  text-align: right;
+  text-align: end;
 }
 
 .activity-bars {
@@ -254,7 +254,7 @@
   .activity-today {
     padding: 20px 0 0;
     border-top: 1px solid var(--color-border);
-    border-left: 0;
+    border-inline-start: 0;
     grid-column: 1 / -1;
   }
 }

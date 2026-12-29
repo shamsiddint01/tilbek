@@ -117,7 +117,7 @@
   display: inline-block;
   width: 20px;
   height: 25px;
-  margin-right: 8px;
+  margin-inline-end: 8px;
   transform-origin: 50% 90%;
   vertical-align: -4px;
 }

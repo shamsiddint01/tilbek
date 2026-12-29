@@ -6,11 +6,6 @@ export const DashboardPage = lazy(() =>
   })),
 )
 
-export const AdministrationPage = lazy(() =>
-  import('../../features/admin/AdministrationPage').then((module) => ({
-    default: module.AdministrationPage,
-  })),
-)
 
 export const ReviewPage = lazy(() =>
   import('../../features/reviews/ReviewPage').then((module) => ({

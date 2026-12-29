@@ -129,10 +129,10 @@
 .story__stage img {
   position: absolute;
   top: 49%;
-  left: 74%;
+  inset-inline-start: 74%;
   width: min(45.5cqh, 25cqw);
   height: auto;
-  transform: translate(-50%, -50%);
+  transform: translate(calc(-50% * var(--flow)), -50%);
   transition: opacity 0.4s 0.3s;
 }
 
@@ -160,11 +160,11 @@
 
 .story__hint {
   position: absolute;
-  right: 26vw;
+  inset-inline-end: 26vw;
   bottom: 28px;
   color: var(--color-text-subtle);
   font-size: 16px;
-  transform: translateX(50%);
+  transform: translateX(calc(50% * var(--flow)));
 }
 
 .story__steps .story__panel:last-child {
@@ -653,7 +653,7 @@
   height: clamp(48px, 5vw, 72px);
   border-radius: 6px;
   align-content: center;
-  padding-left: 20px;
+  padding-inline-start: 20px;
   background: #fff;
   color: #111;
   font-size: clamp(18px, 1.6vw, 22px);
@@ -734,7 +734,7 @@
   position: absolute;
   z-index: -1;
   top: 50%;
-  right: -14vw;
+  inset-inline-end: -14vw;
   width: min(78vw, 1100px);
   height: auto;
   transform: translateY(-46%);
@@ -847,7 +847,7 @@
 
   .story__stage img {
     top: 25.5%;
-    left: 50%;
+    inset-inline-start: 50%;
     width: min(45.5cqh, 43.5cqw);
   }
 
@@ -870,7 +870,7 @@
 
   .welcome__end img {
     top: auto;
-    right: -30vw;
+    inset-inline-end: -30vw;
     bottom: -46vw;
     width: 130vw;
     transform: none;

@@ -118,9 +118,11 @@
 
 /* Shell */
 .sidebar {
-  inset: 0 auto 0 0;
+  inset-block: 0;
+  inset-inline: 0 auto;
   width: 256px;
-  padding: 24px 26px 20px 14px;
+  padding-block: 24px 20px;
+  padding-inline: 14px 26px;
   border: 0;
   border-radius: 0;
   background: var(--side);
@@ -217,7 +219,7 @@
 }
 
 .app-main {
-  margin-left: 256px;
+  margin-inline-start: 256px;
 }
 
 .topbar {
@@ -427,7 +429,7 @@
 
 body .login-card__heading {
   justify-items: start;
-  text-align: left;
+  text-align: start;
 }
 
 body .login-card :is(h1, h2) {
@@ -455,7 +457,7 @@ body .login-card .button {
   position: absolute;
   z-index: 3;
   top: 18px;
-  right: 18px;
+  inset-inline-end: 18px;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -467,15 +469,16 @@ body .login-card .button {
   }
 
   .app-main {
-    margin-left: 224px;
+    margin-inline-start: 224px;
   }
 }
 
 @media (max-width: 720px) {
   .sidebar {
-    inset: 0 auto 0 0;
+    inset-block: 0;
+    inset-inline: 0 auto;
     width: min(296px, calc(100vw - 54px));
-    transform: translateX(-100%);
+    transform: translateX(calc(-100% * var(--flow)));
   }
 
   .sidebar--open {
@@ -483,7 +486,7 @@ body .login-card .button {
   }
 
   .app-main {
-    margin-left: 0;
+    margin-inline-start: 0;
   }
 
   .topbar {
@@ -508,7 +511,7 @@ body .login-card .button {
 @media (max-width: 420px) {
   .topbar__language .language-select {
     width: 112px;
-    padding-left: 10px;
+    padding-inline-start: 10px;
     font-size: 15px;
   }
 

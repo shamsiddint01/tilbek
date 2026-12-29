@@ -1,5 +1,5 @@
 import * as m from 'motion/react-m'
-import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
+import { useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import {
   Activity,
   ArrowLeftRight,
@@ -27,11 +27,11 @@ import {
 import type { LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import pearlMark from '../../assets/pearl.svg'
-import { isSupportedLocale } from '../../types'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { clearAuthSession, getAuthSession } from '../../services/auth-session'
 import { publicApi } from '../../services/public'
 import { chooseLocale } from '../../i18n'
+import { isSupportedLocale, localeOptions } from '../../i18n/locales'
 import { useReviews } from '../../features/reviews/use-reviews'
 import { ThemeToggle } from '../../theme/ThemeToggle'
 import { pageName } from '../../app/router/page-turn'
@@ -122,10 +122,6 @@ export function AppLayout() {
     if (navigationType !== 'POP') window.scrollTo(0, 0)
     document.documentElement.dataset.page = 'arriving'
   }, [location.pathname, navigationType])
-
-  useEffect(() => {
-    document.documentElement.lang = currentLocale
-  }, [currentLocale])
 
   if (!session) {
     // A friend's invitation has to survive signing in.
@@ -247,11 +243,7 @@ export function AppLayout() {
                 className="language-select"
                 label={t('layout.language')}
                 onChange={(event) => changeLanguage(event.target.value)}
-                options={[
-                  { value: 'uz', label: t('common.languageUz') },
-                  { value: 'en', label: t('common.languageEn') },
-                  { value: 'ru', label: t('common.languageRu') },
-                ]}
+                options={localeOptions}
                 value={currentLocale}
               />
             </div>

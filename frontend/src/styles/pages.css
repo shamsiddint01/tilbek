@@ -98,11 +98,13 @@
 }
 
 .home-bar span:first-child {
-  border-radius: 8px 0 0 8px;
+  border-start-start-radius: 8px;
+  border-end-start-radius: 8px;
 }
 
 .home-bar span:last-child {
-  border-radius: 0 8px 8px 0;
+  border-start-end-radius: 8px;
+  border-end-end-radius: 8px;
 }
 
 .home-words__picture .word-picture,
@@ -267,12 +269,12 @@
 }
 
 .list-cover span:nth-child(1) { z-index: 1; }
-.list-cover span:nth-child(2) { transform: translateX(-34px) rotate(-9deg); }
-.list-cover span:nth-child(3) { transform: translateX(34px) rotate(9deg); }
+.list-cover span:nth-child(2) { transform: translateX(calc(-34px * var(--flow))) rotate(calc(-9deg * var(--flow))); }
+.list-cover span:nth-child(3) { transform: translateX(calc(34px * var(--flow))) rotate(calc(9deg * var(--flow))); }
 
 .collection-card:is(:hover, :focus-within) .list-cover span:nth-child(1) { transform: translateY(-8px) rotateY(-12deg); }
-.collection-card:is(:hover, :focus-within) .list-cover span:nth-child(2) { transform: translateX(-78px) rotate(-15deg); }
-.collection-card:is(:hover, :focus-within) .list-cover span:nth-child(3) { transform: translateX(78px) rotate(15deg); }
+.collection-card:is(:hover, :focus-within) .list-cover span:nth-child(2) { transform: translateX(calc(-78px * var(--flow))) rotate(calc(-15deg * var(--flow))); }
+.collection-card:is(:hover, :focus-within) .list-cover span:nth-child(3) { transform: translateX(calc(78px * var(--flow))) rotate(calc(15deg * var(--flow))); }
 
 .collection-card h2 {
   font-family: var(--font-display);

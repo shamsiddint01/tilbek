@@ -11,6 +11,7 @@ import {
   VolumeX,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { intlLocale } from '../../i18n/locales'
 import { Button } from '../../components/ui/Button'
 import { PageHeading } from '../../components/layout/PageHeading'
 import { Select } from '../../components/ui/Select'
@@ -609,10 +610,10 @@ export function NinjaGamePage() {
                       <td>{index + 1}</td>
                       <th scope="row">{entry.username}</th>
                       <td>{entry.completedJumps}</td>
-                      <td>{entry.score.toLocaleString()}</td>
+                      <td>{entry.score.toLocaleString(intlLocale(i18n.language))}</td>
                       <td>
                         <time dateTime={entry.createdAt}>
-                          {new Intl.DateTimeFormat(i18n.language, {
+                          {new Intl.DateTimeFormat(intlLocale(i18n.language), {
                             dateStyle: 'short',
                             timeStyle: 'short',
                           }).format(new Date(entry.createdAt))}

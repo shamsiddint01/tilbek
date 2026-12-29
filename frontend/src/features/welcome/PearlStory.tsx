@@ -16,7 +16,7 @@ function canMove() {
 
 /** The first screen and the three steps, told by one pearl while the page scrolls. */
 export function PearlStory({ children }: { children: ReactNode }) {
-  const { t } = useTranslation()
+  const { i18n, t } = useTranslation()
   const story = useRef<HTMLElement>(null)
   const wantsCalm = useReducedMotion()
   const [isAble, setIsAble] = useState(canMove)
@@ -26,7 +26,7 @@ export function PearlStory({ children }: { children: ReactNode }) {
 
   return (
     <section className="story" data-still={isStill} ref={story}>
-      {isStill ? null : <PearlStage onFail={fail} story={story} />}
+      {isStill ? null : <PearlStage key={i18n.dir()} onFail={fail} story={story} />}
       <div className="story__panel" data-panel>
         <div className="story__text">{children}</div>
         {isStill ? null : <p className="story__hint">{t('welcome.cardHint')}</p>}

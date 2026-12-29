@@ -31,7 +31,7 @@
   border: 0;
   border-radius: 8px;
   background: transparent;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 }
 
@@ -62,7 +62,7 @@
 }
 
 .word-results small {
-  text-align: right;
+  text-align: end;
 }
 
 .word-results button[aria-current] :is(span, small) {
@@ -155,7 +155,7 @@
 }
 
 .entry__meanings--numbered {
-  padding-left: 1.6em;
+  padding-inline-start: 1.6em;
   list-style: decimal;
 }
 
@@ -187,8 +187,9 @@
   max-width: 62ch;
   gap: 6px;
   margin: 16px 0 0;
-  padding: 0 0 0 14px;
-  border-left: 2px solid color-mix(in srgb, var(--color-text) 30%, transparent);
+  padding-block: 0;
+  padding-inline: 14px 0;
+  border-inline-start: 2px solid color-mix(in srgb, var(--color-text) 30%, transparent);
   color: var(--color-text);
   font-size: 15px;
   line-height: 1.6;
@@ -224,7 +225,7 @@
 
 .entry__relation button {
   min-height: 32px;
-  margin-right: 14px;
+  margin-inline-end: 14px;
   padding: 2px 0;
   border: 0;
   background: none;

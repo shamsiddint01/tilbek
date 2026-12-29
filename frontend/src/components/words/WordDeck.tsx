@@ -19,16 +19,18 @@ const throwDistance = 80
 const throwSpeed = 450
 const throwMs = 550
 
-const place = (index: number) => ({
-  rotate: index * 5 - 5,
+const place = (index: number, flow: number) => ({
+  rotate: (index * 5 - 5) * flow,
   scale: 1 - index * 0.045,
-  x: index * 30,
+  x: index * 30 * flow,
   y: index * -9,
 })
 
 /** Word cards to look through: throw or press the top one and it goes under the others. */
 export function WordDeck({ words }: { words: DeckWord[] }) {
-  const { t } = useTranslation()
+  const { i18n, t } = useTranslation()
+  /** The stack leans the way the language is read. */
+  const flow = i18n.dir() === 'rtl' ? -1 : 1
   const [order, setOrder] = useState(() => words.map(({ id }) => id))
   const [thrown, setThrown] = useState<{ id: number; side: number } | null>(null)
   /** A thrown card stays above the others until it is clear of them. */
@@ -56,7 +58,7 @@ export function WordDeck({ words }: { words: DeckWord[] }) {
       <div aria-hidden="true" className="deck__cards">
         {words.map(({ id, translation, word }, tone) => {
           const index = cards.findIndex((card) => card.id === id)
-          const spot = place(index)
+          const spot = place(index, flow)
           const isThrown = thrown?.id === id && index === cards.length - 1
           const isTop = index === 0
           return (

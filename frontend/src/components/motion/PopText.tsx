@@ -7,6 +7,9 @@ interface PopTextProps {
   delay?: number
 }
 
+/** Letters that join their neighbours: apart they would be other shapes. */
+const joined = /[\p{Script=Arabic}\p{Script=Devanagari}]/u
+
 /** Text that arrives letter by letter or word by word. Screen readers get it whole. */
 export function PopText({ by = 'letter', delay = 0, text }: PopTextProps) {
   const words = text.split(' ')
@@ -15,10 +18,10 @@ export function PopText({ by = 'letter', delay = 0, text }: PopTextProps) {
   return (
     <>
       <span className="sr-only">{text}</span>
-      <span aria-hidden="true" className="pop-text" key={text}>
+      <span aria-hidden="true" className="pop-text" dir="auto" key={text}>
         {words.map((word, index) => (
           <span key={index}>
-            {(by === 'word' ? [word] : [...word]).map((part, place) => (
+            {(by === 'word' || joined.test(word) ? [word] : [...word]).map((part, place) => (
               <m.span
                 animate={{ opacity: 1, rotate: 0, y: 0 }}
                 initial={{ opacity: 0, rotate: by === 'word' ? 5 : 14, y: '0.45em' }}

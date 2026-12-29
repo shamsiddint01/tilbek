@@ -16,7 +16,7 @@
 
 .account-page {
   grid-column: 1 / -1;
-  border-left: 0;
+  border-inline-start: 0;
 }
 
 .account-page .login-card {

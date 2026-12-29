@@ -147,6 +147,7 @@ function DailyChart({ days }: { days: ActivityDay[] }) {
   const { i18n, t } = useTranslation()
   const [active, setActive] = useState<number | null>(null)
   const language = i18n.resolvedLanguage
+  const isRtl = i18n.dir() === 'rtl'
   const top = axisTop(Math.max(...days.map((day) => day.reviews)))
   const shown = active === null ? undefined : days[active]
 
@@ -158,14 +159,14 @@ function DailyChart({ days }: { days: ActivityDay[] }) {
   // The nearest day answers, so nobody has to hit a thin bar.
   const point = (event: PointerEvent<HTMLDivElement>) => {
     const box = event.currentTarget.getBoundingClientRect()
-    const index = Math.floor(((event.clientX - box.left) / box.width) * days.length)
+    const index = Math.floor((isRtl ? box.right - event.clientX : event.clientX - box.left) / box.width * days.length)
     setActive(Math.min(days.length - 1, Math.max(0, index)))
   }
   const move = (event: KeyboardEvent) => {
     const last = days.length - 1
     const next = {
-      ArrowLeft: Math.max(0, (active ?? days.length) - 1),
-      ArrowRight: Math.min(last, (active ?? last - 1) + 1),
+      [isRtl ? 'ArrowRight' : 'ArrowLeft']: Math.max(0, (active ?? days.length) - 1),
+      [isRtl ? 'ArrowLeft' : 'ArrowRight']: Math.min(last, (active ?? last - 1) + 1),
       Home: 0,
       End: last,
     }[event.key]
@@ -223,8 +224,8 @@ function DailyChart({ days }: { days: ActivityDay[] }) {
               role="status"
               style={
                 active < days.length / 2
-                  ? { left: `${((active + 1) / days.length) * 100}%` }
-                  : { right: `${(1 - active / days.length) * 100}%` }
+                  ? { insetInlineStart: `${((active + 1) / days.length) * 100}%` }
+                  : { insetInlineEnd: `${(1 - active / days.length) * 100}%` }
               }
             >
               <strong>{describe(shown)}</strong>
@@ -246,7 +247,7 @@ function DailyChart({ days }: { days: ActivityDay[] }) {
           {days.map((day, index) =>
             // A label for the last day or two would run off the edge.
             index % 7 === 0 && days.length - index > 2 ? (
-              <span key={day.date} style={{ left: `${(index / days.length) * 100}%` }}>
+              <span key={day.date} style={{ insetInlineStart: `${(index / days.length) * 100}%` }}>
                 {formatShortDate(parseDay(day.date), language)}
               </span>
             ) : null,

@@ -132,10 +132,11 @@ export async function createPearlScene(
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, isWide ? 2 : 1.75, sharpness))
     renderer.setSize(wide, high, false)
     camera.aspect = wide / high
-    // The pearl keeps to the right of the text, or above it on a narrow screen.
+    // The pearl keeps beside the text, or above it on a narrow screen.
     const room = (isWide ? 0.5 : 0.87) * camera.aspect
     camera.position.z = Math.max(9.4, (9.4 * 0.89) / room)
-    camera.setViewOffset(wide, high, isWide ? -0.24 * wide : 0, (isWide ? 0.01 : 0.245) * high, wide, high)
+    const aside = getComputedStyle(canvas).direction === 'rtl' ? 0.24 : -0.24
+    camera.setViewOffset(wide, high, isWide ? aside * wide : 0, (isWide ? 0.01 : 0.245) * high, wide, high)
     camera.updateProjectionMatrix()
     // Under the pearl of a narrow screen there are words.
     hasFloor = isWide

@@ -14,8 +14,8 @@
   position: relative;
   width: 224px;
   height: 296px;
-  /* The stack leans to the right, so its middle does too. */
-  margin-right: 84px;
+  /* The stack leans to one side, so its middle does too. */
+  margin-inline-end: 84px;
 }
 
 .deck__card {

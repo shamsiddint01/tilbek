@@ -9,25 +9,13 @@ import { Input } from '../../components/ui/Input'
 import { Loading } from '../../components/ui/Loading'
 import { Select } from '../../components/ui/Select'
 import { usePageTitle } from '../../hooks/usePageTitle'
+import { formatFullDate } from '../../lib/calendar'
 import { ApiError, NetworkError } from '../../services/http'
 import { profileApi } from '../../services/profile'
 import type { Profile, ProfileChanges } from '../../services/profile'
 import type { UserGender } from '../../services/users'
 
 const profileKey = ['profile']
-
-/** Uzbek dates are written by hand: browsers often lack Uzbek month names. */
-function formatDay(value: string, locale: string) {
-  const date = new Date(value)
-  return locale === 'uz'
-    ? [date.getDate(), date.getMonth() + 1].map((part) => String(part).padStart(2, '0')).join('.') +
-        `.${date.getFullYear()}`
-    : date.toLocaleDateString(locale === 'ru' ? 'ru-RU' : 'en-GB', {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-      })
-}
 
 export function ProfilePage() {
   const { t } = useTranslation()
@@ -66,7 +54,7 @@ function ProfileView({ profile }: { profile: Profile }) {
       <GlassCard className="profile-hero">
         <div className="profile-hero__text">
           <h1>{name || `@${profile.username}`}</h1>
-          <p>{t('profile.memberSince', { date: formatDay(profile.createdAt, i18n.language) })}</p>
+          <p>{t('profile.memberSince', { date: formatFullDate(profile.createdAt, i18n.language) })}</p>
         </div>
       </GlassCard>
       <div className="profile-grid">

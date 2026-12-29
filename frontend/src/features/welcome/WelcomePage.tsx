@@ -1,6 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
 import * as m from 'motion/react-m'
-import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Navigate } from 'react-router-dom'
 import pearlMark from '../../assets/pearl.svg'
@@ -12,10 +11,10 @@ import { WordDeck } from '../../components/words/WordDeck'
 import { photoCredits, photoLicence } from '../../components/words/word-pictures'
 import { usePageTitle } from '../../hooks/usePageTitle'
 import { chooseLocale } from '../../i18n'
+import { isSupportedLocale, localeOptions } from '../../i18n/locales'
 import { getAuthSession } from '../../services/auth-session'
 import { publicApi } from '../../services/public'
 import { ThemeToggle } from '../../theme/ThemeToggle'
-import { isSupportedLocale } from '../../types'
 import { miniGames } from '../games/mini-games'
 import '../games/games.css'
 import { LevelStairs } from './LevelStairs'
@@ -45,23 +44,22 @@ const table = {
 }
 
 /** Two friends and one race: only a drawing. */
-const race = [{ key: 'you', left: '4%' }, { key: 'friend', left: '30%' }] as const
+const race = [{ key: 'you', short: '4%' }, { key: 'friend', short: '30%' }] as const
 
 /** What a visitor sees before signing in. */
 export function WelcomePage() {
   const { i18n, t } = useTranslation()
   usePageTitle(t('welcome.pageTitle'))
   const locale = i18n.resolvedLanguage ?? 'uz'
+  // The race runs the way the text is read.
+  const lane = (rest: string) =>
+    i18n.dir() === 'rtl' ? `inset(0 0 0 ${rest} round 6px)` : `inset(0 ${rest} 0 0 round 6px)`
   const settings = useQuery({
     queryKey: ['public-settings'],
     queryFn: ({ signal }) => publicApi.settings(signal),
     staleTime: 5 * 60_000,
     retry: false,
   })
-
-  useEffect(() => {
-    document.documentElement.lang = locale
-  }, [locale])
 
   if (getAuthSession()) return <Navigate replace to="/dashboard" />
 
@@ -91,11 +89,7 @@ export function WelcomePage() {
             onChange={(event) => {
               if (isSupportedLocale(event.target.value)) chooseLocale(event.target.value)
             }}
-            options={[
-              { value: 'uz', label: t('common.languageUz') },
-              { value: 'en', label: t('common.languageEn') },
-              { value: 'ru', label: t('common.languageRu') },
-            ]}
+            options={localeOptions}
             value={locale}
           />
           <SnowToggle />
@@ -191,16 +185,17 @@ export function WelcomePage() {
               aria-hidden="true"
               className="race__lanes"
               initial="rest"
+              key={i18n.dir()}
               viewport={{ amount: 0.8, once: true }}
               whileInView="play"
             >
-              {race.map(({ key, left }, index) => (
+              {race.map(({ key, short }, index) => (
                 <m.i
                   key={key}
                   transition={{ duration: 1.7 + index * 0.25, ease: [0.3, 0.1, 0.2, 1] }}
                   variants={{
-                    play: { clipPath: `inset(0 ${left} 0 0 round 6px)` },
-                    rest: { clipPath: 'inset(0 72% 0 0 round 6px)' },
+                    play: { clipPath: lane(short) },
+                    rest: { clipPath: lane('72%') },
                   }}
                 >
                   {t(`welcome.friends.${key}`)}

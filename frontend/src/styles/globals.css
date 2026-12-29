@@ -57,7 +57,8 @@ a {
 .sidebar {
   position: fixed;
   z-index: 20;
-  inset: 16px auto 16px 16px;
+  inset-block: 16px;
+  inset-inline: 16px auto;
   display: flex;
   width: 260px;
   flex-direction: column;
@@ -151,7 +152,7 @@ a {
 }
 
 .nav-link:hover {
-  transform: translateX(2px);
+  transform: translateX(calc(2px * var(--flow)));
   background: color-mix(in srgb, var(--color-text) 5%, transparent);
   color: var(--color-text);
 }
@@ -167,7 +168,7 @@ a {
   position: absolute;
   top: 11px;
   bottom: 11px;
-  left: -1px;
+  inset-inline-start: -1px;
   width: 2px;
   border-radius: 4px;
   background: var(--color-accent);
@@ -202,7 +203,7 @@ a {
 .sidebar__glow {
   position: absolute;
   top: -35px;
-  right: -25px;
+  inset-inline-end: -25px;
   width: 90px;
   height: 90px;
   border-radius: 50%;
@@ -227,7 +228,7 @@ a {
   display: flex;
   min-height: 100vh;
   flex-direction: column;
-  margin-left: 292px;
+  margin-inline-start: 292px;
 }
 
 .topbar {
@@ -389,7 +390,8 @@ a {
 .select-control {
   width: 100%;
   min-height: 44px;
-  padding: 0 34px 0 12px;
+  padding-block: 0;
+  padding-inline: 12px 34px;
   border: 1px solid color-mix(in srgb, var(--color-text) 15%, transparent);
   border-radius: 12px;
   appearance: none;
@@ -418,7 +420,7 @@ a {
 
 .language-select {
   min-height: 38px;
-  padding-left: 11px;
+  padding-inline-start: 11px;
   border-color: transparent;
   background-color: transparent;
   color: var(--color-text);
@@ -542,7 +544,7 @@ a {
 .content-card__corner-icon {
   position: absolute;
   top: 20px;
-  right: 20px;
+  inset-inline-end: 20px;
   display: grid;
   width: 38px;
   height: 38px;
@@ -772,11 +774,11 @@ a {
 
 .login-page__ambient--one {
   top: -250px;
-  left: 16%;
+  inset-inline-start: 16%;
 }
 
 .login-page__ambient--two {
-  right: -250px;
+  inset-inline-end: -250px;
   bottom: -240px;
   background: color-mix(in srgb, var(--color-text) 10%, transparent);
 }
@@ -898,7 +900,7 @@ a {
   min-height: 100vh;
   place-items: center;
   padding: clamp(20px, 5vw, 72px);
-  border-left: 1px solid color-mix(in srgb, var(--color-text) 7%, transparent);
+  border-inline-start: 1px solid color-mix(in srgb, var(--color-text) 7%, transparent);
   background: linear-gradient(145deg, color-mix(in srgb, var(--color-surface) 18%, transparent), color-mix(in srgb, var(--color-surface) 28%, transparent));
 }
 
@@ -1112,7 +1114,7 @@ a {
 
 .stat-card__caption {
   position: absolute;
-  right: 16px;
+  inset-inline-end: 16px;
   bottom: 17px;
   color: var(--color-text-muted);
   font-size: 15px;
@@ -1372,7 +1374,7 @@ a {
   max-height: 465px;
   gap: 4px;
   overflow: auto;
-  padding-right: 2px;
+  padding-inline-end: 2px;
 }
 
 .word-row {
@@ -1410,7 +1412,7 @@ a {
   border: 0;
   background: transparent;
   color: inherit;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 }
 
@@ -1531,7 +1533,7 @@ a {
 }
 
 .word-detail__title-row .speaker-button {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .speaker-button {
@@ -1611,8 +1613,8 @@ a {
 
 .meaning-item blockquote {
   margin: 10px 0 0;
-  padding-left: 11px;
-  border-left: 2px solid color-mix(in srgb, var(--color-text) 30%, transparent);
+  padding-inline-start: 11px;
+  border-inline-start: 2px solid color-mix(in srgb, var(--color-text) 30%, transparent);
   color: var(--color-text);
   font-size: 15px;
   line-height: 1.6;
@@ -1626,7 +1628,8 @@ a {
 }
 
 .translation-chip {
-  margin: 0 5px 5px 0;
+  margin-block: 0 5px;
+  margin-inline: 0 5px;
   color: var(--color-text);
 }
 
@@ -2222,7 +2225,7 @@ a {
 .help-card__number {
   position: absolute;
   top: 17px;
-  right: 17px;
+  inset-inline-end: 17px;
   color: var(--color-on-accent);
   font-size: 15px;
   font-weight: 650;
@@ -2273,7 +2276,8 @@ a {
 
 .faq-item summary {
   position: relative;
-  padding: 15px 28px 15px 0;
+  padding-block: 15px;
+  padding-inline: 0 28px;
   color: var(--color-text);
   font-size: 15px;
   font-weight: 550;
@@ -2287,7 +2291,7 @@ a {
 
 .faq-item summary::after {
   position: absolute;
-  right: 3px;
+  inset-inline-end: 3px;
   color: var(--color-text-muted);
   content: "+";
   font-size: 17px;
@@ -2382,16 +2386,17 @@ a {
 }
 
 .trainer-note {
-  margin: 13px 0 0 !important;
+  margin-block: 13px 0;
+  margin-inline: !important 0;
   color: var(--color-text) !important;
   font-size: 15px !important;
 }
 
 .trainer-data-note {
   position: absolute;
-  right: 24px;
+  inset-inline-end: 24px;
   bottom: 17px;
-  left: 24px;
+  inset-inline-start: 24px;
   margin: 0;
   color: var(--color-text-muted);
   font-size: 15px;
@@ -2454,7 +2459,7 @@ a {
   background: color-mix(in srgb, var(--color-surface) 64%, transparent);
   color: var(--color-text);
   font-size: 15px;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
 }
@@ -2611,7 +2616,7 @@ a {
   }
 
   .app-main {
-    margin-left: 257px;
+    margin-inline-start: 257px;
   }
 
   .login-page {
@@ -2644,10 +2649,11 @@ a {
 @media (max-width: 720px) {
   .sidebar {
     z-index: 40;
-    inset: 10px auto 10px 10px;
+    inset-block: 10px;
+    inset-inline: 10px auto;
     width: min(285px, calc(100vw - 54px));
     visibility: hidden;
-    transform: translateX(calc(-100% - 16px));
+    transform: translateX(calc((-100% - 16px) * var(--flow)));
     transition:
       transform 220ms ease,
       visibility 220ms ease;
@@ -2668,7 +2674,7 @@ a {
   }
 
   .app-main {
-    margin-left: 0;
+    margin-inline-start: 0;
   }
 
   .topbar {
@@ -2700,7 +2706,7 @@ a {
 
   .language-select {
     max-width: 116px;
-    padding-right: 27px;
+    padding-inline-end: 27px;
     font-size: 15px;
   }
 
@@ -2845,7 +2851,7 @@ a {
   .login-form-wrap {
     min-height: calc(100vh - 89px);
     padding: 28px 20px 36px;
-    border-left: 0;
+    border-inline-start: 0;
     background: transparent;
   }
 
@@ -2861,7 +2867,7 @@ a {
 
   .topbar__language .language-select {
     width: 94px;
-    padding-left: 6px;
+    padding-inline-start: 6px;
     font-size: 15px;
   }
 
@@ -2930,8 +2936,8 @@ a {
   }
 
   .trainer-data-note {
-    right: 16px;
-    left: 16px;
+    inset-inline-end: 16px;
+    inset-inline-start: 16px;
     font-size: 15px;
   }
 
@@ -3071,7 +3077,7 @@ a {
 .dashboard-resume-art {
   position: absolute;
   top: 34px;
-  right: 24px;
+  inset-inline-end: 24px;
   display: grid;
   width: 108px;
   height: 108px;
@@ -4029,7 +4035,8 @@ a {
   gap: 6px 12px;
   overflow: auto;
   margin: 0;
-  padding: 0 5px 0 24px;
+  padding-block: 0;
+  padding-inline: 24px 5px;
 }
 
 .ninja-completed-words li {
@@ -4139,7 +4146,7 @@ a {
   width: 100%;
   border-collapse: collapse;
   font-size: 15px;
-  text-align: left;
+  text-align: start;
 }
 
 .ninja-leaderboard thead {
@@ -4162,7 +4169,7 @@ a {
 }
 
 .ninja-leaderboard thead th:nth-child(3) svg {
-  margin-right: 4px;
+  margin-inline-end: 4px;
   vertical-align: -3px;
 }
 
@@ -4177,7 +4184,7 @@ a {
 
 .ninja-leaderboard tbody th {
   color: var(--color-text);
-  text-align: left;
+  text-align: start;
 }
 
 .ninja-leaderboard__current-player {

@@ -3,7 +3,7 @@ import { LazyMotion, MotionConfig } from 'motion/react'
 import { useEffect } from 'react'
 import type { PropsWithChildren } from 'react'
 import { ApiError, NetworkError } from '../../services/http'
-import i18n, { getStoredLocale } from '../../i18n'
+import i18n, { getStoredLocale, showLocale } from '../../i18n'
 import { publicApi } from '../../services/public'
 
 const queryClient = new QueryClient({
@@ -33,7 +33,7 @@ function PlatformLocale() {
   const locale = data?.defaultLocale
   useEffect(() => {
     if (locale && !getStoredLocale() && i18n.language !== locale) {
-      void i18n.changeLanguage(locale)
+      void showLocale(locale)
     }
   }, [locale])
   return null

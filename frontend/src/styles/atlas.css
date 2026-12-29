@@ -263,7 +263,7 @@
   font-size: 18px;
   font-weight: 600;
   gap: 10px;
-  text-align: left;
+  text-align: start;
 }
 
 .quiz-answers button:hover:not(:disabled) {
@@ -355,7 +355,7 @@
   background: transparent;
   color: var(--color-text);
   cursor: pointer;
-  text-align: left;
+  text-align: start;
 }
 
 .word-ideas button .word-ideas__picture {
@@ -562,7 +562,7 @@
   color: var(--color-text);
   cursor: pointer;
   overflow: hidden;
-  text-align: left;
+  text-align: start;
 }
 
 .first-words__grid button:hover {
@@ -820,7 +820,7 @@
 }
 
 .photo-credits b {
-  margin-right: 8px;
+  margin-inline-end: 8px;
 }
 
 /* Dictionary */
@@ -1041,8 +1041,8 @@
 }
 
 .review-answer__example {
-  border-left: 0;
-  padding-left: 0;
+  border-inline-start: 0;
+  padding-inline-start: 0;
   color: var(--color-text-muted);
   font-size: 18px;
 }
@@ -1181,8 +1181,8 @@
 
 .entry__examples,
 .entry__examples li {
-  padding-left: 0;
-  border-left: 0;
+  padding-inline-start: 0;
+  border-inline-start: 0;
   color: var(--color-text-muted);
   font-size: 18px;
 }
@@ -1267,7 +1267,7 @@
   cursor: pointer;
   font: inherit;
   letter-spacing: inherit;
-  text-align: left;
+  text-align: start;
 }
 
 .translator-result h2 button::after {
@@ -1371,7 +1371,7 @@
 
   .translator-result__metadata,
   .translator-result__translations {
-    padding-left: 48px;
+    padding-inline-start: 48px;
   }
 }
 
@@ -1462,10 +1462,11 @@
 
 .entry__picture {
   width: clamp(160px, 14vw, 210px);
-  margin: 0 0 20px 24px;
+  margin-block: 0 20px;
+  margin-inline: 24px 0;
   aspect-ratio: 1;
   border-radius: 14px;
-  float: right;
+  float: inline-end;
 }
 
 .entry__picture > * {
@@ -1510,7 +1511,7 @@
   position: absolute;
   z-index: 1;
   top: 8px;
-  right: 8px;
+  inset-inline-end: 8px;
   display: grid;
   width: 30px;
   height: 30px;
