@@ -18,9 +18,12 @@ const contentSecurityPolicy = [
   "frame-ancestors 'none'",
 ].join('; ');
 
-export function securityHeaders(_: Request, response: Response, next: NextFunction) {
+/**
+ * Headers that are safe on every response, the API included. They do not depend
+ * on serving the sites, so they stay on however the server is started.
+ */
+export function baselineSecurityHeaders(_: Request, response: Response, next: NextFunction) {
   response.set({
-    'Content-Security-Policy': contentSecurityPolicy,
     'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
     'Strict-Transport-Security': 'max-age=15552000',
@@ -28,6 +31,12 @@ export function securityHeaders(_: Request, response: Response, next: NextFuncti
     'X-Frame-Options': 'DENY',
   });
   next();
+}
+
+/** The baseline headers plus the page policy; used when the HTML sites are served. */
+export function securityHeaders(request: Request, response: Response, next: NextFunction) {
+  response.set('Content-Security-Policy', contentSecurityPolicy);
+  baselineSecurityHeaders(request, response, next);
 }
 
 /** Serves one built website; every page address gets index.html. */

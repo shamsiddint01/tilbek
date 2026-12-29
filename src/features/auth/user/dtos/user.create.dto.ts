@@ -5,9 +5,11 @@ import {
   IsEnum,
   IsOptional,
   IsString,
+  Matches,
   MaxLength,
   MinLength,
 } from "class-validator";
+import { NO_CONTROL_CHARS, NO_CONTROL_CHARS_MESSAGE } from "../../../../core/validators/text";
 
 export class UserCreateDto {
   @IsString()
@@ -25,6 +27,7 @@ export class UserCreateDto {
   @IsString()
   @MinLength(1)
   @MaxLength(64)
+  @Matches(NO_CONTROL_CHARS, { message: `username ${NO_CONTROL_CHARS_MESSAGE}` })
   @ApiProperty({ example: "ada.lovelace" })
   username: string;
 

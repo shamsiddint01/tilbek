@@ -34,7 +34,8 @@ import {
   ApiUnauthorizedResponse,
 } from "@nestjs/swagger";
 import { Throttle, ThrottlerGuard } from "@nestjs/throttler";
-import { IsString, MaxLength, MinLength } from "class-validator";
+import { IsString, Matches, MaxLength, MinLength } from "class-validator";
+import { NO_CONTROL_CHARS, NO_CONTROL_CHARS_MESSAGE } from "../../../core/validators/text";
 import { Permission } from "../entities/permission.entity";
 import { UserCreateDto } from "./dtos/user.create.dto";
 import { UserUpdateDto } from "./dtos/user.update.dto";
@@ -67,6 +68,7 @@ export class UserSignInDto {
   @IsString()
   @MinLength(1)
   @MaxLength(128)
+  @Matches(NO_CONTROL_CHARS, { message: `login ${NO_CONTROL_CHARS_MESSAGE}` })
   login: string;
 
   @ApiProperty({ example: "ExamplePassword123!" })
