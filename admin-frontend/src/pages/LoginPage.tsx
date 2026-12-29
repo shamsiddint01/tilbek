@@ -1,20 +1,24 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { Eye, EyeOff, KeyRound, UserRound } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import pearlMark from '../assets/pearl.svg'
 import { Button } from '../components/ui/Button'
-import { GlassCard } from '../components/ui/GlassCard'
 import { Input } from '../components/ui/Input'
+import { Select } from '../components/ui/Select'
 import { usePageTitle } from '../hooks/usePageTitle'
+import { chooseLocale } from '../i18n'
 import { publicApi } from '../services/admin'
 import { NotAdministratorError, signIn } from '../services/auth'
 import { getAuthSession } from '../services/auth-session'
-import { Atlas } from '../theme/Atlas'
 import { ThemeToggle } from '../theme/ThemeToggle'
 import { ApiError, NetworkError } from '../services/http'
+import { LoginPearl } from './login/LoginPearl'
+
+/** The free server sleeps; after this long the page says why nothing happens. */
+const longWait = 5000
 
 function errorKey(error: unknown) {
   if (error instanceof NotAdministratorError) return 'login.notAdmin' as const
@@ -33,13 +37,16 @@ function errorKey(error: unknown) {
 }
 
 export function LoginPage() {
-  const { t } = useTranslation()
+  const { i18n, t } = useTranslation()
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const [login, setLogin] = useState('')
   const [password, setPassword] = useState('')
   const [passwordVisible, setPasswordVisible] = useState(false)
+  const [stirs, setStirs] = useState(0)
+  const [isSlow, setIsSlow] = useState(false)
   usePageTitle(t('login.title'))
+  // Asking for the settings also wakes the server while the form is filled in.
   const settings = useQuery({
     queryKey: ['public-settings'],
     queryFn: ({ signal }) => publicApi.settings(signal),
@@ -49,6 +56,16 @@ export function LoginPage() {
     mutationFn: signIn,
     onSuccess: () => navigate('/', { replace: true }),
   })
+  const { isPending } = mutation
+
+  useEffect(() => {
+    if (!isPending) return
+    const timer = window.setTimeout(() => setIsSlow(true), longWait)
+    return () => {
+      window.clearTimeout(timer)
+      setIsSlow(false)
+    }
+  }, [isPending])
 
   if (getAuthSession()) return <Navigate replace to="/" />
 
@@ -59,19 +76,31 @@ export function LoginPage() {
 
   return (
     <main className="admin-login">
-      <div className="login-tools">
-        <ThemeToggle />
-      </div>
-      <div className="admin-login__cloth">
-        <Atlas repeat={260} word={settings.data?.appName ?? t('brand')} />
-      </div>
-      <GlassCard className="login-card">
-        <div className="login-card__heading">
-          <img alt="" className="login-card__mark" height="40" src={pearlMark} width="40" />
-          <h1>{t('login.title')}</h1>
-          <p className="login-card__subtitle">{t('login.subtitle')}</p>
+      <LoginPearl isBusy={isPending} stirs={stirs} />
+      <header className="admin-login__bar">
+        <p className="admin-login__brand">
+          <img alt="" height="34" src={pearlMark} width="34" />
+          {settings.data?.appName ?? t('brand')}
+        </p>
+        <div className="admin-login__tools">
+          <Select
+            className="language-select"
+            label={t('layout.language')}
+            onChange={(event) => chooseLocale(event.target.value)}
+            options={[
+              { value: 'uz', label: t('common.languageUz') },
+              { value: 'en', label: t('common.languageEn') },
+              { value: 'ru', label: t('common.languageRu') },
+            ]}
+            value={i18n.language}
+          />
+          <ThemeToggle />
         </div>
-        <form className="login-form" onSubmit={submit}>
+      </header>
+      <div className="admin-login__panel">
+        <h1>{t('login.title')}</h1>
+        <p className="admin-login__lead">{t('login.subtitle')}</p>
+        <form className="login-form" onInput={() => setStirs((count) => count + 1)} onSubmit={submit}>
           <Input
             autoComplete="username"
             label={t('login.username')}
@@ -109,11 +138,12 @@ export function LoginPage() {
               <p className="login-notice" role="status">{t('sa.login.expired')}</p>
             )
           )}
-          <Button className="admin-login__submit" loading={mutation.isPending} type="submit">
+          {isSlow && <p className="login-notice" role="status">{t('sa.login.waking')}</p>}
+          <Button className="admin-login__submit" loading={isPending} type="submit">
             {t('login.submit')}
           </Button>
         </form>
-      </GlassCard>
+      </div>
     </main>
   )
 }
