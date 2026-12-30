@@ -234,6 +234,8 @@
     "muted": "声音已关",
     "mute": "关闭声音",
     "unmute": "打开声音",
+    "fullScreen": "全屏",
+    "exitFullScreen": "退出全屏",
     "gameOverEyebrow": "时间到",
     "gameOverTitle": "你的成绩",
     "finalScore": "最终得分：{{score}}",

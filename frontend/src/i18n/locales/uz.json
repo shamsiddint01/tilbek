@@ -234,6 +234,8 @@
     "muted": "Ovoz o‘chirilgan",
     "mute": "Ovozni o‘chirish",
     "unmute": "Ovozni yoqish",
+    "fullScreen": "Butun ekran",
+    "exitFullScreen": "Butun ekrandan chiqish",
     "gameOverEyebrow": "Vaqt tugadi",
     "gameOverTitle": "Natijangiz",
     "finalScore": "Yakuniy hisob: {{score}}",

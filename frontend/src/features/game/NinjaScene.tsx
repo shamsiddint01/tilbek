@@ -1,5 +1,8 @@
-import { NinjaCharacter } from './NinjaCharacter'
+import { Maximize2, Minimize2 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import type { CSSProperties } from 'react'
+import { useTranslation } from 'react-i18next'
+import { NinjaCharacter } from './NinjaCharacter'
 import type { GamePhase, Planet } from './game-logic'
 import type { NinjaVocabularyPair } from './game-data'
 
@@ -14,6 +17,10 @@ interface NinjaSceneProps {
   enteringLabel: string
   transitioning: boolean
   ninjaLabel: string
+  /** Whether the game fills the screen. */
+  big: boolean
+  onEnlarge: () => void
+  onShrink: () => void
 }
 
 const grassBlades = Array.from({ length: 42 }, (_, index) => ({
@@ -34,8 +41,11 @@ const dust = Array.from({ length: 24 }, (_, index) => ({
 }))
 
 export function NinjaScene({
+  big,
   enteringLabel,
   ninjaLabel,
+  onEnlarge,
+  onShrink,
   phase,
   planet,
   planetLabel,
@@ -45,6 +55,7 @@ export function NinjaScene({
   transitioning,
   word,
 }: NinjaSceneProps) {
+  const { t } = useTranslation()
   const sceneRef = useRef<HTMLDivElement | null>(null)
   const [sceneSize, setSceneSize] = useState({ width: 0, height: 0 })
   const cameraOffset = Math.max(progress * 74 - 60, 0)
@@ -73,14 +84,32 @@ export function NinjaScene({
   return (
     <div
       className={`ninja-scene ninja-scene--${planet}${transitioning ? ' ninja-scene--transitioning' : ''}`}
+      onClick={big ? undefined : onEnlarge}
       ref={sceneRef}
     >
+      <button
+        aria-label={t(big ? 'game.exitFullScreen' : 'game.fullScreen')}
+        className="ninja-scene__resize"
+        onClick={(event) => {
+          event.stopPropagation()
+          if (big) onShrink()
+          else onEnlarge()
+        }}
+        title={t(big ? 'game.exitFullScreen' : 'game.fullScreen')}
+        type="button"
+      >
+        {big ? (
+          <Minimize2 aria-hidden="true" size={22} />
+        ) : (
+          <Maximize2 aria-hidden="true" size={22} />
+        )}
+      </button>
       <div className="ninja-scene__world" key={planet}>
         <svg
           aria-hidden="true"
           className="ninja-scene__landscape"
           preserveAspectRatio="xMidYMid slice"
-          viewBox="0 0 1200 460"
+          viewBox={`${-sceneShift(sceneSize.width, sceneSize.height)} 0 1200 460`}
         >
           <defs>
             <linearGradient id="earth-sky" x1="0" x2="0" y1="0" y2="1">
@@ -145,10 +174,13 @@ export function NinjaScene({
       {word && (
         <div
           className="ninja-scene__word"
-          style={{
-            bottom: `calc(${runnerPosition.bottom}% + clamp(110px, 12vw, 145px))`,
-            left: `${runnerPosition.left}%`,
-          }}
+          style={
+            {
+              '--at': `${runnerPosition.left}%`,
+              bottom: `calc(${runnerPosition.bottom}% + var(--word-lift, clamp(110px, 12vw, 145px)))`,
+              left: `${runnerPosition.left}%`,
+            } as CSSProperties
+          }
         >
           <span>{promptLabel}</span>
           <strong>{word.uzbek.toLocaleUpperCase('uz-UZ')}</strong>
@@ -181,6 +213,13 @@ export function NinjaScene({
   )
 }
 
+/** On a narrow scene the pillars, which stand left of the middle, move to the middle. */
+function sceneShift(width: number, height: number): number {
+  if (width <= 0 || height <= 0) return 0
+  const visible = width / Math.max(width / 1200, height / 460)
+  return Math.min(100, (1200 - visible) / 2)
+}
+
 function projectScenePosition(
   x: number,
   y: number,
@@ -192,7 +231,7 @@ function projectScenePosition(
   }
 
   const scale = Math.max(width / 1200, height / 460)
-  const screenX = x * scale - (1200 * scale - width) / 2
+  const screenX = (x + sceneShift(width, height)) * scale - (1200 * scale - width) / 2
   const screenY = y * scale - (460 * scale - height) / 2
   return {
     left: (screenX / width) * 100,

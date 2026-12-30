@@ -234,6 +234,8 @@
     "muted": "Үн өчүк",
     "mute": "Үндү өчүрүү",
     "unmute": "Үндү күйгүзүү",
+    "fullScreen": "Толук экран",
+    "exitFullScreen": "Толук экрандан чыгуу",
     "gameOverEyebrow": "Убакыт бүттү",
     "gameOverTitle": "Жыйынтыгыңыз",
     "finalScore": "Акыркы упай: {{score}}",

@@ -234,6 +234,8 @@
     "muted": "Sonido desactivado",
     "mute": "Silenciar",
     "unmute": "Activar el sonido",
+    "fullScreen": "Pantalla completa",
+    "exitFullScreen": "Salir de pantalla completa",
     "gameOverEyebrow": "Se acabó el tiempo",
     "gameOverTitle": "Tu resultado",
     "finalScore": "Puntuación final: {{score}}",

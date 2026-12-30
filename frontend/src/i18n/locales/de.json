@@ -234,6 +234,8 @@
     "muted": "Ton aus",
     "mute": "Ton ausschalten",
     "unmute": "Ton einschalten",
+    "fullScreen": "Vollbild",
+    "exitFullScreen": "Vollbild beenden",
     "gameOverEyebrow": "Die Zeit ist um",
     "gameOverTitle": "Dein Ergebnis",
     "finalScore": "Endstand: {{score}}",
