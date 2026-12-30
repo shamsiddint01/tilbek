@@ -139,6 +139,20 @@ export class WordSearchQueryDto {
   pageSize?: number;
 }
 
+export class PracticeSentencesQueryDto {
+  @ApiProperty({ enum: CefrLevel })
+  @IsEnum(CefrLevel)
+  cefrLevel: CefrLevel;
+
+  @ApiPropertyOptional({ minimum: 1, maximum: 20, default: 5 })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(20)
+  count?: number;
+}
+
 export class CreatePronunciationDto {
   @IsInt()
   @Min(1)

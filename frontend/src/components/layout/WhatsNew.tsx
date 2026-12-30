@@ -8,11 +8,12 @@ import { Modal } from '../ui/Modal'
 import './whats-new.css'
 
 /** Change it together with the list below, and everyone sees the message again. */
-const edition = '2026-12-30'
+const edition = '2026-12-30-speaking'
 /** After this day the message is no longer news. */
 const isOld = new Date() > new Date(2027, 0, 31, 23, 59)
 
-const items: { key: 'goal' | 'listening' | 'level' | 'install' | 'dictionary'; to?: string }[] = [
+const items: { key: 'speaking' | 'goal' | 'listening' | 'level' | 'install' | 'dictionary'; to?: string }[] = [
+  { key: 'speaking', to: '/practice' },
   { key: 'goal', to: '/statistics' },
   { key: 'listening', to: '/games/listening' },
   { key: 'level', to: '/level-test' },

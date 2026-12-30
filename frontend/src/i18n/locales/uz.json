@@ -9,7 +9,8 @@
     "statistics": "Statistika",
     "profile": "Mening profilim",
     "help": "Yordam",
-    "reviews": "Takrorlash"
+    "reviews": "Takrorlash",
+    "practice": "Gapirish va eshitish"
   },
   "layout": {
     "workspace": "Ish maydoni",
@@ -446,6 +447,41 @@
       "given": "Sizning javobingiz:"
     }
   },
+  "practice": {
+    "title": "Gapirish va eshitish",
+    "speaking": "Gapirish",
+    "listening": "Eshitish",
+    "speakingHow": "Matnni ovoz chiqarib o‘qing. Boshida 100 ball bo‘ladi, har bir xato ballni kamaytiradi.",
+    "listeningHow": "Eshiting va eshitganingizni yozing. Boshida 100 ball bo‘ladi, har bir xato ballni kamaytiradi.",
+    "kind": "Nimani mashq qilish",
+    "sentences": "Gaplar",
+    "words": "So‘zlar",
+    "read": "O‘qishni boshlash",
+    "stop": "O‘qib bo‘ldim",
+    "again": "Yana o‘qish",
+    "hear": "Eshitish",
+    "pressMic": "Mikrofonni bosing va ovoz chiqarib o‘qing.",
+    "listeningNow": "Eshityapmiz. Ovoz chiqarib o‘qing…",
+    "heard": "Biz eshitganimiz:",
+    "mistakes": "Yana bir qarang:",
+    "extra": "Ortiqcha so‘zlar bor edi.",
+    "perfect": "Xato yo‘q!",
+    "write": "Eshitganingizni yozing",
+    "skip": "O‘tkazib yuborish",
+    "next": "Keyingisi",
+    "average": "Sizning balingiz",
+    "newRound": "Yangi mashq",
+    "privacy": "Ovozingizni brauzer matnga aylantiradi. Ba’zi brauzerlar buning uchun ovozni o‘z serveriga yuboradi. Biz ovozingizni saqlamaymiz. Faqat so‘zlar tekshiriladi, talaffuz ohangi emas.",
+    "unsupported": "Bu brauzer nutqni taniy olmaydi",
+    "unsupportedHint": "Bu sahifani Chrome yoki Safari brauzerida oching. Eshitish mashqi bu brauzerda ham ishlaydi.",
+    "problem": {
+      "blocked": "Mikrofonga ruxsat berilmagan. Brauzer sozlamalarida shu sayt uchun ruxsat bering va qayta urinib ko‘ring.",
+      "noMic": "Mikrofon topilmadi. Mikrofonni ulab, qayta urinib ko‘ring.",
+      "network": "Nutqni tanish xizmatiga ulanib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.",
+      "silent": "Hech narsa eshitilmadi. Mikrofonga yaqinroq kelib, qayta urinib ko‘ring.",
+      "unavailable": "Nutqni tanish bu yerda ishlamayapti. Chrome yoki Safari brauzerida urinib ko‘ring."
+    }
+  },
   "habit": {
     "photoBy": "Surat muallifi: {{author}}",
     "photosQuestion": "So‘zlardagi suratlarni kim olgan?",
@@ -695,6 +731,10 @@
     "bar": "Bu yerda siz uchun yangiliklar bor.",
     "open": "Yangiliklarni ko‘rish",
     "title": "Yangiliklar",
+    "speaking": {
+      "title": "Gapirish va eshitish",
+      "text": "Darajangizga mos tasodifiy matnni ovoz chiqarib o‘qing yoki eshitganingizni yozing. Har biriga 100 ballgacha baho beriladi."
+    },
     "goal": {
       "title": "Kunlik maqsad va nishonlar",
       "text": "Har kuni nechta javob berishni o‘zingiz tanlang. Muntazam mashq uchun nishonlar beriladi, ular “Statistika” bo‘limida."

@@ -9,7 +9,8 @@
     "statistics": "Statistics",
     "profile": "My profile",
     "help": "Help & support",
-    "reviews": "Daily review"
+    "reviews": "Daily review",
+    "practice": "Speaking and listening"
   },
   "layout": {
     "workspace": "Workspace",
@@ -453,6 +454,41 @@
       "given": "Your answer:"
     }
   },
+  "practice": {
+    "title": "Speaking and listening",
+    "speaking": "Speaking",
+    "listening": "Listening",
+    "speakingHow": "Read the text aloud. You start with 100 points, and each mistake takes some away.",
+    "listeningHow": "Listen and write down what you hear. You start with 100 points, and each mistake takes some away.",
+    "kind": "What to practise",
+    "sentences": "Sentences",
+    "words": "Words",
+    "read": "Start reading",
+    "stop": "I have finished",
+    "again": "Read again",
+    "hear": "Hear it",
+    "pressMic": "Press the microphone and read aloud.",
+    "listeningNow": "Listening. Read aloud…",
+    "heard": "We heard:",
+    "mistakes": "Look again at:",
+    "extra": "There were extra words.",
+    "perfect": "No mistakes!",
+    "write": "Write what you hear",
+    "skip": "Skip",
+    "next": "Next",
+    "average": "Your score",
+    "newRound": "New round",
+    "privacy": "The browser turns your voice into text. Some browsers send the sound to their own server for this. We do not save your voice. Only the words are checked, not your accent.",
+    "unsupported": "This browser cannot recognise speech",
+    "unsupportedHint": "Open this page in Chrome or Safari. Listening works in this browser too.",
+    "problem": {
+      "blocked": "The microphone is blocked. Allow it for this site in the browser’s settings and try again.",
+      "noMic": "No microphone was found. Connect one and try again.",
+      "network": "Speech recognition could not connect. Check your internet and try again.",
+      "silent": "We did not hear anything. Move closer to the microphone and try again.",
+      "unavailable": "Speech recognition is not working here. Try Chrome or Safari."
+    }
+  },
   "habit": {
     "photoBy": "Photo by {{author}}",
     "photosQuestion": "Who took the photos of the words?",
@@ -707,6 +743,10 @@
     "bar": "There are new things for you here.",
     "open": "See what’s new",
     "title": "What’s new",
+    "speaking": {
+      "title": "Speaking and listening",
+      "text": "Read random texts of your level aloud, or write down what you hear. Each one gets a score out of 100."
+    },
     "goal": {
       "title": "Daily goal and badges",
       "text": "Choose how many answers you want to give each day. Steady practice earns badges, which are in Statistics."

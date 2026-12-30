@@ -9,7 +9,8 @@
     "statistics": "统计",
     "profile": "我的资料",
     "help": "帮助与支持",
-    "reviews": "每日复习"
+    "reviews": "每日复习",
+    "practice": "口语和听力"
   },
   "layout": {
     "workspace": "工作区",
@@ -446,6 +447,41 @@
       "given": "你的回答："
     }
   },
+  "practice": {
+    "title": "口语和听力",
+    "speaking": "口语",
+    "listening": "听力",
+    "speakingHow": "大声朗读文本。起始分为 100 分，每个错误都会扣分。",
+    "listeningHow": "听录音并写下你听到的内容。起始分为 100 分，每个错误都会扣分。",
+    "kind": "练习内容",
+    "sentences": "句子",
+    "words": "单词",
+    "read": "开始朗读",
+    "stop": "读完了",
+    "again": "再读一次",
+    "hear": "听一听",
+    "pressMic": "按下麦克风，然后大声朗读。",
+    "listeningNow": "正在听，请大声朗读…",
+    "heard": "我们听到的是：",
+    "mistakes": "再看看这些词：",
+    "extra": "有多余的词。",
+    "perfect": "没有错误！",
+    "write": "写下你听到的内容",
+    "skip": "跳过",
+    "next": "下一个",
+    "average": "你的得分",
+    "newRound": "新一轮",
+    "privacy": "浏览器会把你的声音转成文字。有些浏览器会为此把声音发送到自己的服务器。我们不会保存你的声音。只检查单词，不评判口音。",
+    "unsupported": "此浏览器无法识别语音",
+    "unsupportedHint": "请用 Chrome 或 Safari 打开本页。听力练习在此浏览器中也能使用。",
+    "problem": {
+      "blocked": "麦克风被禁止使用。请在浏览器设置中允许本网站使用，然后重试。",
+      "noMic": "没有找到麦克风。请连接麦克风后重试。",
+      "network": "无法连接语音识别服务。请检查网络后重试。",
+      "silent": "我们什么也没听到。请靠近麦克风后重试。",
+      "unavailable": "语音识别在这里无法使用。请试试 Chrome 或 Safari。"
+    }
+  },
   "habit": {
     "photoBy": "摄影：{{author}}",
     "photosQuestion": "单词的照片是谁拍的？",
@@ -695,6 +731,10 @@
     "bar": "这里有给你的新内容。",
     "open": "查看新内容",
     "title": "新内容",
+    "speaking": {
+      "title": "口语和听力",
+      "text": "大声朗读适合你水平的随机文本，或写下你听到的内容。每次满分 100 分。"
+    },
     "goal": {
       "title": "每日目标和徽章",
       "text": "选择每天想回答多少次。坚持练习可以获得徽章，徽章在“统计”中。"

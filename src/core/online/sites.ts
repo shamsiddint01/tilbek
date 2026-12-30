@@ -18,6 +18,8 @@ const contentSecurityPolicy = [
   "frame-ancestors 'none'",
 ].join('; ');
 
+const learnerPermissions = 'camera=(), microphone=(self), geolocation=()';
+
 /**
  * Headers that are safe on every response, the API included. They do not depend
  * on serving the sites, so they stay on however the server is started.
@@ -88,6 +90,8 @@ export function serveSites(app: NestExpressApplication, options: SiteOptions) {
       response.set('X-Robots-Tag', 'noindex, nofollow');
       return staffSite(request, response, next);
     }
+    // The speaking practice needs the microphone. The staff sites do not.
+    response.set('Permissions-Policy', learnerPermissions);
     return learner(request, response, next);
   });
 }

@@ -15,6 +15,7 @@ import {
   ObjectLiteral,
 } from 'typeorm';
 import { handleDatabaseError } from '../../core/database/database-error';
+import { CefrLevel } from '../../core/database/enums';
 import { normalizeValue } from '../../core/database/normalize-value';
 import { Domain } from '../language/entities/domain.entity';
 import { Property } from '../language/entities/property.entity';
@@ -215,6 +216,33 @@ export class DictionaryService {
       ];
     });
     return { items, total, page, pageSize };
+  }
+
+  /** Random example sentences of one level, at most one for each word. */
+  async getPracticeSentences(cefrLevel: CefrLevel, count = 5) {
+    return this.dataSource.query<
+      {
+        exampleId: number;
+        sentence: string;
+        wordId: number;
+        word: string;
+        translation: string | null;
+      }[]
+    >(
+      `SELECT * FROM (
+        SELECT DISTINCT ON (w.id)
+          e.id AS "exampleId", e.value AS sentence, w.id AS "wordId", w.value AS word,
+          (SELECT t.value FROM translations t WHERE t.word_id = w.id
+            ORDER BY t.position, t.id LIMIT 1) AS translation
+        FROM examples e
+        JOIN meanings m ON m.id = e.meaning_id
+        JOIN words w ON w.id = m.word_id
+        WHERE m.cefr_level = $1
+        ORDER BY w.id, RANDOM()
+      ) sentences
+      ORDER BY RANDOM() LIMIT $2`,
+      [cefrLevel, count],
+    );
   }
 
   /** One word with everything the word page shows, in display order. */

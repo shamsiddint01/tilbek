@@ -97,6 +97,16 @@ describe('serveSites', () => {
     expect(learner.text).toContain('learner');
   });
 
+  it('lets only the learner site use the microphone', async () => {
+    const http = await start('admin.example.com');
+    const learner = await http.get('/practice/speaking').expect(200);
+    expect(learner.headers['permissions-policy']).toContain('microphone=(self)');
+    const admin = await http.get('/').set('Host', 'admin.example.com').expect(200);
+    expect(admin.headers['permissions-policy']).toContain('microphone=()');
+    const api = await http.get('/api/ping').expect(200);
+    expect(api.headers['permissions-policy']).toContain('microphone=()');
+  });
+
   it('gives the superadmin site its own host name', async () => {
     const http = await start('admin.example.com', 'super.example.com');
     const superadmin = await http.get('/settings').set('Host', 'super.example.com').expect(200);

@@ -114,3 +114,9 @@ export const FriendsPage = lazy(() =>
     default: module.FriendsPage,
   })),
 )
+
+export const PracticePage = lazy(() =>
+  import('../../features/practice/PracticePage').then((module) => ({
+    default: module.PracticePage,
+  })),
+)
