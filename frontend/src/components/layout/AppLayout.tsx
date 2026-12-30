@@ -138,7 +138,7 @@ export function AppLayout() {
   }, [location.pathname, navigationType])
 
   if (!session) {
-    // A friend's invitation has to survive signing in.
+    // The page that was asked for opens after signing in.
     return <Navigate replace state={{ from: location.pathname + location.search }} to="/login" />
   }
 

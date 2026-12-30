@@ -240,7 +240,6 @@
     "gameOverTitle": "你的成绩",
     "finalScore": "最终得分：{{score}}",
     "correctAnswers": "爬上的柱子：{{correct}}",
-    "completedWords": "完成的单词",
     "retry": "再来一次",
     "dataNote": "游戏时长 {{seconds}} 秒，使用 {{count}} 个不同的单词。每答对一题得 100 分。",
     "leaderboardEyebrow": "最高得分",
@@ -340,14 +339,25 @@
     "nav": "游戏",
     "title": "游戏",
     "all": "所有游戏",
-    "solo": "单人游戏",
+    "more": "更多游戏",
     "words": "单词",
     "mine": "我的单词",
     "level": "级别",
     "again": "再玩一次",
     "next": "下一个单词",
-    "known": "答对的",
-    "missed": "错过的",
+    "right": "正确！",
+    "answerWas": "正确答案：{{answer}}",
+    "review": {
+      "title": "结果分析",
+      "accuracy": "正确率",
+      "right": "正确",
+      "helped": "不是一次答对",
+      "wrong": "错误",
+      "hint": "用了提示",
+      "noAnswer": "未作答",
+      "show": "查看分析",
+      "empty": "这次你没有作答。"
+    },
     "fewWords": "这个级别的单词不够，请选择其他级别。",
     "stars": {
       "title": "冲向星空",
@@ -373,8 +383,7 @@
       "right": "正确：{{word}}",
       "wrong": "顺序不对。点击字母可以收回。",
       "answer": "答案：{{word}}",
-      "done": "你独立拼出了 {{count}} / {{total}} 个单词",
-      "helped": "借助提示拼出的单词标有 X。"
+      "done": "你独立拼出了 {{count}} / {{total}} 个单词"
     },
     "search": {
       "title": "找单词",
@@ -387,52 +396,8 @@
       "wrong": "这不是要找的单词。",
       "count": "已找到：{{count}} / {{total}}",
       "show": "显示单词",
-      "done": "你找到了 {{count}} / {{total}} 个单词"
-    },
-    "friends": {
-      "title": "和朋友一起玩",
-      "how": "每个人得到相同的 10 个单词。答得又对又快的人获胜。",
-      "go": "和朋友一起玩",
-      "apart": "各用各的设备",
-      "apartHint": "开一局游戏，把代码发给朋友。最多 8 人一起玩。",
-      "together": "两个人，一台设备",
-      "togetherHint": "并排坐好。先找到正确答案的人得分。",
-      "demo": "此游戏需要服务器，在演示模式下无法使用。",
-      "open": "开一局游戏",
-      "haveCode": "有代码吗？",
-      "join": "加入",
-      "name": "玩家 {{number}} 的名字",
-      "player": "玩家 {{number}}",
-      "start": "开始",
-      "invite": "邀请朋友",
-      "code": "游戏代码：{{code}}",
-      "copy": "复制链接",
-      "copied": "已复制",
-      "onlyHere": "网站目前只能在这台电脑上打开。要让其他设备上的朋友加入，网站需要先上线。",
-      "needAccount": "朋友打开链接并登录自己的账号。",
-      "players": "{{count}} 位玩家",
-      "you": "你",
-      "host": "开了这局游戏",
-      "needTwo": "至少需要两个人才能开始。",
-      "waitHost": "正在等待 {{name}} 开始。",
-      "leave": "离开游戏",
-      "back": "返回",
-      "away": "未连接",
-      "answered": "已回答",
-      "question": "第 {{current}} 题，共 {{total}} 题",
-      "waitOthers": "你的答案已提交，正在等待其他人。",
-      "right": "正确！",
-      "answerWas": "正确答案：{{answer}}",
-      "point": "{{name}} 得分。",
-      "score": "比分 {{first}} : {{second}}",
-      "youWin": "你赢了！",
-      "wins": "{{name}} 赢了！",
-      "draw": "平局！",
-      "offline": "与服务器的连接已断开，正在重新连接。",
-      "notFound": "没有这局游戏",
-      "notFoundHint": "请检查代码或开一局新游戏。",
-      "cannotJoin": "无法加入",
-      "closed": "游戏已开始或人数已满。请等它结束后重试。"
+      "done": "你找到了 {{count}} / {{total}} 个单词",
+      "wrongTries": "错误尝试：{{count}}"
     },
     "listening": {
       "title": "听音找词",
@@ -584,13 +549,7 @@
     "levelsTitle": "从 A1 到 C2，1000 多个单词",
     "levelsLead": "点击一个级别，看看其中的一些单词。",
     "levels": "级别",
-    "gamesTitle": "五种游戏，还能和朋友比赛",
-    "friends": {
-      "title": "和朋友一起玩",
-      "text": "开一局游戏并发送代码。每个人得到相同的 10 个单词，答得又对又快的人获胜。",
-      "you": "你",
-      "friend": "你的朋友"
-    },
+    "gamesTitle": "五种游戏",
     "nav": {
       "steps": "使用方法",
       "try": "试一试",
@@ -604,7 +563,7 @@
         "text": "从 A1 到 C2 的英语单词，附乌兹别克语译文、发音和级别。有些还配有图片。"
       },
       "games": {
-        "text": "找配对、用字母拼单词、找单词，或和忍者一起攀向星空。也可以和朋友一起玩。"
+        "text": "找配对、用字母拼单词、找单词、听音找词，或和忍者一起攀向星空。结束时可以看到哪些单词答错了。"
       },
       "statistics": {
         "title": "看见自己的进步",

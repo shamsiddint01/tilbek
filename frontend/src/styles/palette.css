@@ -130,7 +130,3 @@
 :root:not([data-theme="dark"]) .showcase__bars i {
   background: #111111;
 }
-
-:root:not([data-theme="dark"]) .games-hero__race.players .score-bar__indigo {
-  background: #ffffff;
-}

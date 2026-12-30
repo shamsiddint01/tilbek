@@ -21,6 +21,8 @@ import './level-test.css'
 
 /** What was asked, and whether it was found. */
 interface Asked extends TestQuestion {
+  /** Empty for "I don't know". */
+  chosen: string
   known: boolean
 }
 
@@ -44,7 +46,7 @@ function Stairs({ at, passed }: { at: number; passed: number }) {
         >
           <span>
             {level.toUpperCase()}
-            {index < passed && <Check aria-label={t('games.known')} size={18} strokeWidth={3} />}
+            {index < passed && <Check aria-label={t('games.review.right')} size={18} strokeWidth={3} />}
           </span>
         </li>
       ))}
@@ -121,7 +123,7 @@ function Questions({ onEnd, round }: { onEnd: (outcome: Outcome) => void; round:
   useEffect(() => {
     if (chosen === null || !question) return
     const timer = window.setTimeout(() => {
-      const all = [...asked, { ...question, known: isRight }]
+      const all = [...asked, { ...question, chosen, known: isRight }]
       const misses = all.slice(all.length - place.index - 1).filter(({ known }) => !known).length
       const isLast = place.index === wordsPerLevel - 1
       const isTop = place.level === testLevels.length - 1
@@ -175,8 +177,8 @@ function Questions({ onEnd, round }: { onEnd: (outcome: Outcome) => void; round:
           {chosen === null
             ? ''
             : isRight
-              ? t('games.friends.right')
-              : t('games.friends.answerWas', { answer: question.translation })}
+              ? t('games.right')
+              : t('games.answerWas', { answer: question.translation })}
         </p>
       </div>
       <Stairs at={place.level} passed={place.level} />
@@ -205,7 +207,12 @@ function Result({ onAgain, outcome }: { onAgain: () => void; outcome: Outcome })
         detail={t('levelTest.resultHint')}
         missed={asked.filter(({ known }) => !known).map(({ id }) => id)}
         title={passedAll ? t('levelTest.passedAll') : t('levelTest.result', { level: level.toUpperCase() })}
-        words={asked}
+        words={asked.map(({ chosen, known, ...word }) => ({
+          ...word,
+          given: known ? undefined : [chosen],
+          givenLang: 'uz',
+          outcome: known ? 'right' : 'wrong',
+        }))}
       >
         {error ? (
           <>

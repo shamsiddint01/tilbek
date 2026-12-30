@@ -72,7 +72,7 @@ describe('serveSites', () => {
 
   it('answers any page address with the learner site and leaves the API alone', async () => {
     const http = await start();
-    const page = await http.get('/games/friends?code=ABCDE').expect(200);
+    const page = await http.get('/games/stars?from=home').expect(200);
     expect(page.text).toContain('learner');
     expect(page.headers['cache-control']).toBe('no-cache');
     expect(page.headers['content-security-policy']).toContain("default-src 'self'");

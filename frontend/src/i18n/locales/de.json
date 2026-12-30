@@ -240,7 +240,6 @@
     "gameOverTitle": "Dein Ergebnis",
     "finalScore": "Endstand: {{score}}",
     "correctAnswers": "Erklommene Säulen: {{correct}}",
-    "completedWords": "Geschaffte Wörter",
     "retry": "Noch einmal",
     "dataNote": "Das Spiel dauert {{seconds}} Sekunden und hat {{count}} verschiedene Wörter. Jede richtige Antwort bringt 100 Punkte.",
     "leaderboardEyebrow": "Beste Ergebnisse",
@@ -343,14 +342,25 @@
     "nav": "Spiele",
     "title": "Spiele",
     "all": "Alle Spiele",
-    "solo": "Allein spielen",
+    "more": "Weitere Spiele",
     "words": "Wörter",
     "mine": "Meine Wörter",
     "level": "Niveau",
     "again": "Noch einmal spielen",
     "next": "Nächstes Wort",
-    "known": "Gefunden",
-    "missed": "Verpasst",
+    "right": "Richtig!",
+    "answerWas": "Die richtige Antwort: {{answer}}",
+    "review": {
+      "title": "Auswertung",
+      "accuracy": "Genauigkeit",
+      "right": "Richtig",
+      "helped": "Nicht sofort",
+      "wrong": "Falsch",
+      "hint": "Mit Hinweis",
+      "noAnswer": "Keine Antwort",
+      "show": "Auswertung ansehen",
+      "empty": "Diesmal hast du keine Antwort gegeben."
+    },
     "fewWords": "Auf diesem Niveau gibt es nicht genug Wörter. Wähle ein anderes.",
     "stars": {
       "title": "Zu den Sternen",
@@ -377,8 +387,7 @@
       "right": "Richtig: {{word}}",
       "wrong": "Die Reihenfolge ist anders. Tippe auf einen Buchstaben, um ihn zurückzunehmen.",
       "answer": "Antwort: {{word}}",
-      "done": "Du hast {{count}} von {{total}} Wörtern ohne Hilfe gebildet",
-      "helped": "Mit Hilfe gebildete Wörter sind mit X markiert."
+      "done": "Du hast {{count}} von {{total}} Wörtern ohne Hilfe gebildet"
     },
     "search": {
       "title": "Wörtersuche",
@@ -392,52 +401,8 @@
       "wrong": "Das ist keines der Wörter.",
       "count": "Gefunden: {{count}} / {{total}}",
       "show": "Wörter zeigen",
-      "done": "Du hast {{count}} von {{total}} Wörtern gefunden"
-    },
-    "friends": {
-      "title": "Mit Freunden spielen",
-      "how": "Alle bekommen dieselben 10 Wörter. Richtige und schnelle Antworten gewinnen.",
-      "go": "Mit Freunden spielen",
-      "apart": "Alle am eigenen Gerät",
-      "apartHint": "Öffne ein Spiel und schick deinen Freunden den Code. Bis zu 8 Personen können mitspielen.",
-      "together": "Zwei Personen, ein Gerät",
-      "togetherHint": "Setzt euch nebeneinander. Wer die richtige Antwort zuerst findet, bekommt den Punkt.",
-      "demo": "Dieses Spiel geht nicht im Demo-Modus, weil es den Server braucht.",
-      "open": "Spiel öffnen",
-      "haveCode": "Hast du einen Code?",
-      "join": "Beitreten",
-      "name": "Name von Spieler {{number}}",
-      "player": "Spieler {{number}}",
-      "start": "Start",
-      "invite": "Lade deine Freunde ein",
-      "code": "Spielcode: {{code}}",
-      "copy": "Link kopieren",
-      "copied": "Kopiert",
-      "onlyHere": "Die Website öffnet sich vorerst nur auf diesem Computer. Sie muss online sein, damit Freunde mit anderen Geräten beitreten können.",
-      "needAccount": "Deine Freunde öffnen den Link und melden sich mit ihrem eigenen Konto an.",
-      "players": "{{count}} Spieler",
-      "you": "du",
-      "host": "hat das Spiel geöffnet",
-      "needTwo": "Zum Start braucht es mindestens zwei Personen.",
-      "waitHost": "Warten, bis {{name}} startet.",
-      "leave": "Spiel verlassen",
-      "back": "Zurück",
-      "away": "nicht verbunden",
-      "answered": "hat geantwortet",
-      "question": "Frage {{current}} von {{total}}",
-      "waitOthers": "Deine Antwort ist da. Warten auf die anderen.",
-      "right": "Richtig!",
-      "answerWas": "Die richtige Antwort: {{answer}}",
-      "point": "Punkt für {{name}}.",
-      "score": "Stand {{first}} : {{second}}",
-      "youWin": "Du gewinnst!",
-      "wins": "{{name}} gewinnt!",
-      "draw": "Unentschieden!",
-      "offline": "Die Verbindung zum Server ist abgebrochen. Sie wird wiederhergestellt.",
-      "notFound": "Dieses Spiel gibt es nicht",
-      "notFoundHint": "Prüfe den Code oder öffne ein neues Spiel.",
-      "cannotJoin": "Beitritt nicht möglich",
-      "closed": "Das Spiel läuft schon oder ist voll. Warte, bis es zu Ende ist, und versuche es erneut."
+      "done": "Du hast {{count}} von {{total}} Wörtern gefunden",
+      "wrongTries": "Falsche Versuche: {{count}}"
     },
     "listening": {
       "title": "Hören und finden",
@@ -593,13 +558,7 @@
     "levelsTitle": "Mehr als 1.000 Wörter, von A1 bis C2",
     "levelsLead": "Tippe auf ein Niveau, um einige seiner Wörter zu sehen.",
     "levels": "Niveaus",
-    "gamesTitle": "Fünf Spiele und ein Rennen mit Freunden",
-    "friends": {
-      "title": "Mit Freunden spielen",
-      "text": "Öffne ein Spiel und schick den Code. Alle bekommen dieselben 10 Wörter, und richtige, schnelle Antworten gewinnen.",
-      "you": "Du",
-      "friend": "Dein Freund"
-    },
+    "gamesTitle": "Fünf Spiele",
     "nav": {
       "steps": "So geht es",
       "try": "Ausprobieren",
@@ -613,7 +572,7 @@
         "text": "Englische Wörter von A1 bis C2 mit usbekischer Übersetzung, Aussprache und Niveau. Manche haben auch ein Bild."
       },
       "games": {
-        "text": "Finde Paare, bilde ein Wort aus seinen Buchstaben, suche Wörter oder klettere mit einem Ninja zu den Sternen. Du kannst auch mit einem Freund spielen."
+        "text": "Finde Paare, bilde ein Wort aus seinen Buchstaben, suche Wörter, höre und finde sie oder klettere mit einem Ninja zu den Sternen. Am Ende siehst du, welche Wörter falsch waren."
       },
       "statistics": {
         "title": "Sieh deinen Fortschritt",

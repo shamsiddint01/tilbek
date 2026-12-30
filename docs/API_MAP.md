@@ -175,14 +175,8 @@ Barcha endpoint’lar bearer token va quyidagi permission’ni talab qiladi. Ser
 |---|---|---|---|
 | `GET /api/v1/game/leaderboard` | Public | — | Ninja o‘yinining eng yaxshi 10 ta natijasi |
 | `POST /api/v1/game/leaderboard` | Kirgan foydalanuvchi | `{ completedJumps: 1..120 }` | Saqlangan natija |
-| `POST /api/v1/game/rooms` | `word:get-all`, `translation:get-all` | optional `level` (`a1`..`c2`) | `201` o‘yin holati va 5 belgili `code` |
-| `POST /api/v1/game/rooms/:code/join` | shu permissionlar | — | O‘yin holati; kod yo‘q `404`, boshlangan yoki to‘lgan `409` |
-| `GET /api/v1/game/rooms/:code` | shu permissionlar | — | O‘yin holati; qo‘shilmagan kishiga `403`. Frontend sekundiga bir marta so‘raydi. |
-| `POST /api/v1/game/rooms/:code/start` | faqat o‘yinni ochgan kishi | — | O‘yin holati |
-| `POST /api/v1/game/rooms/:code/answer` | o‘yinchi | `{ questionIndex, choice: 0..3 }` | O‘yin holati; kechikkan javob `409` |
-| `DELETE /api/v1/game/rooms/:code/players/me` | o‘yinchi | — | `204` |
 
-Do‘stlar bilan o‘yin server xotirasida turadi (jadval yo‘q): server qayta ishga tushsa, ochiq o‘yinlar yopiladi. O‘yinlar so‘z holatini o‘zgartirmaydi.
+O‘yinlar so‘z holatini o‘zgartirmaydi.
 
 ## Frontend sahifalari bo‘yicha mavjud API qamrovi
 

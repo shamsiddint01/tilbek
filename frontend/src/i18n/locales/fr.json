@@ -240,7 +240,6 @@
     "gameOverTitle": "Votre résultat",
     "finalScore": "Score final : {{score}}",
     "correctAnswers": "Piliers franchis : {{correct}}",
-    "completedWords": "Mots terminés",
     "retry": "Recommencer",
     "dataNote": "Le jeu dure {{seconds}} secondes et utilise {{count}} mots différents. Chaque bonne réponse rapporte 100 points.",
     "leaderboardEyebrow": "Meilleurs scores",
@@ -343,14 +342,25 @@
     "nav": "Jeux",
     "title": "Jeux",
     "all": "Tous les jeux",
-    "solo": "Jouer en solo",
+    "more": "Autres jeux",
     "words": "Mots",
     "mine": "Mes mots",
     "level": "Niveau",
     "again": "Rejouer",
     "next": "Mot suivant",
-    "known": "Trouvés",
-    "missed": "Manqués",
+    "right": "Correct !",
+    "answerWas": "La bonne réponse : {{answer}}",
+    "review": {
+      "title": "Analyse du résultat",
+      "accuracy": "Précision",
+      "right": "Juste",
+      "helped": "Pas du premier coup",
+      "wrong": "Faux",
+      "hint": "Avec un indice",
+      "noAnswer": "Pas de réponse",
+      "show": "Voir l’analyse",
+      "empty": "Vous n’avez donné aucune réponse cette fois."
+    },
     "fewWords": "Il n’y a pas assez de mots à ce niveau. Choisissez-en un autre.",
     "stars": {
       "title": "Vers les étoiles",
@@ -377,8 +387,7 @@
       "right": "Correct : {{word}}",
       "wrong": "L’ordre est différent. Appuyez sur une lettre pour la reprendre.",
       "answer": "Réponse : {{word}}",
-      "done": "Vous avez formé {{count}} mots sur {{total}} sans aide",
-      "helped": "Les mots formés avec de l’aide sont marqués d’un X."
+      "done": "Vous avez formé {{count}} mots sur {{total}} sans aide"
     },
     "search": {
       "title": "Mots mêlés",
@@ -392,53 +401,8 @@
       "wrong": "Ce n’est pas l’un des mots.",
       "count": "Trouvés : {{count}} / {{total}}",
       "show": "Montrer les mots",
-      "done": "Vous avez trouvé {{count}} mots sur {{total}}"
-    },
-    "friends": {
-      "title": "Jouer entre amis",
-      "how": "Tout le monde reçoit les 10 mêmes mots. Les réponses justes et rapides gagnent.",
-      "go": "Jouer entre amis",
-      "apart": "Chacun sur son appareil",
-      "apartHint": "Ouvrez une partie et envoyez le code à vos amis. Jusqu’à 8 personnes peuvent jouer.",
-      "together": "Deux personnes, un appareil",
-      "togetherHint": "Asseyez-vous côte à côte. Le premier qui trouve la bonne réponse marque le point.",
-      "demo": "Ce jeu ne fonctionne pas en mode démonstration, car il a besoin du serveur.",
-      "open": "Ouvrir une partie",
-      "haveCode": "Vous avez un code ?",
-      "join": "Rejoindre",
-      "name": "Nom du joueur {{number}}",
-      "player": "Joueur {{number}}",
-      "start": "Commencer",
-      "invite": "Invitez vos amis",
-      "code": "Code de la partie : {{code}}",
-      "copy": "Copier le lien",
-      "copied": "Copié",
-      "onlyHere": "Le site ne s’ouvre pour l’instant que sur cet ordinateur. Il doit être en ligne pour que des amis sur d’autres appareils puissent jouer.",
-      "needAccount": "Vos amis ouvrent le lien et se connectent à leur compte.",
-      "players": "{{count}} joueurs",
-      "players_one": "{{count}} joueur",
-      "you": "vous",
-      "host": "a ouvert la partie",
-      "needTwo": "Il faut au moins deux personnes pour commencer.",
-      "waitHost": "En attente du départ par {{name}}.",
-      "leave": "Quitter la partie",
-      "back": "Retour",
-      "away": "non connecté",
-      "answered": "a répondu",
-      "question": "Question {{current}} sur {{total}}",
-      "waitOthers": "Votre réponse est enregistrée. En attente des autres.",
-      "right": "Correct !",
-      "answerWas": "La bonne réponse : {{answer}}",
-      "point": "Point pour {{name}}.",
-      "score": "Score {{first}} : {{second}}",
-      "youWin": "Vous avez gagné !",
-      "wins": "{{name}} gagne !",
-      "draw": "Égalité !",
-      "offline": "La connexion au serveur est perdue. Reconnexion en cours.",
-      "notFound": "Cette partie n’existe pas",
-      "notFoundHint": "Vérifiez le code ou ouvrez une nouvelle partie.",
-      "cannotJoin": "Vous n’avez pas pu rejoindre",
-      "closed": "La partie a commencé ou est complète. Attendez la fin et réessayez."
+      "done": "Vous avez trouvé {{count}} mots sur {{total}}",
+      "wrongTries": "Essais manqués : {{count}}"
     },
     "listening": {
       "title": "Écoutez et trouvez",
@@ -594,13 +558,7 @@
     "levelsTitle": "Plus de 1 000 mots, de A1 à C2",
     "levelsLead": "Appuyez sur un niveau pour voir quelques-uns de ses mots.",
     "levels": "Niveaux",
-    "gamesTitle": "Cinq jeux et une course entre amis",
-    "friends": {
-      "title": "Jouer entre amis",
-      "text": "Ouvrez une partie et envoyez le code. Tout le monde reçoit les 10 mêmes mots, et les réponses justes et rapides gagnent.",
-      "you": "Vous",
-      "friend": "Votre ami"
-    },
+    "gamesTitle": "Cinq jeux",
     "nav": {
       "steps": "Comment ça marche",
       "try": "Essayer",
@@ -614,7 +572,7 @@
         "text": "Des mots anglais de A1 à C2, avec traduction en ouzbek, prononciation et niveau. Certains ont aussi une image."
       },
       "games": {
-        "text": "Trouvez les paires, formez un mot avec ses lettres, cherchez des mots ou grimpez vers les étoiles avec un ninja. Vous pouvez aussi jouer avec un ami."
+        "text": "Trouvez les paires, formez un mot avec ses lettres, cherchez des mots, écoutez et trouvez ou grimpez vers les étoiles avec un ninja. À la fin, vous voyez sur quels mots vous vous êtes trompé."
       },
       "statistics": {
         "title": "Voyez vos progrès",

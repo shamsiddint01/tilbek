@@ -7,6 +7,12 @@ export type Planet = 'earth' | 'mars' | 'saturn' | 'galaxy'
 export type GameStatus = 'ready' | 'playing' | 'game-over'
 /** After a wrong answer the right one stays on screen for a moment: 'missed'. */
 export type GamePhase = 'idle' | 'jumping' | 'missed'
+/** One answer of the learner, for the analysis after the game. */
+export interface NinjaAnswer {
+  word: NinjaVocabularyPair
+  given: string
+  isRight: boolean
+}
 export type GameFeedback = 'correct' | 'incorrect' | null
 
 export interface NinjaGameState {
@@ -15,6 +21,7 @@ export interface NinjaGameState {
   deck: readonly ChoicePair[]
   currentIndex: number
   completedWords: readonly NinjaVocabularyPair[]
+  answers: readonly NinjaAnswer[]
   score: number
   mistakes: number
   feedback: GameFeedback
@@ -38,6 +45,7 @@ export const initialNinjaGameState: NinjaGameState = {
   deck: [],
   currentIndex: 0,
   completedWords: [],
+  answers: [],
   score: 0,
   mistakes: 0,
   feedback: null,
@@ -110,9 +118,12 @@ export function ninjaGameReducer(
         return state
       }
 
-      if (!isCorrectAnswer(currentWord, action.answer)) {
+      const isRight = isCorrectAnswer(currentWord, action.answer)
+      const answers = [...state.answers, { word: currentWord, given: action.answer, isRight }]
+      if (!isRight) {
         return {
           ...state,
+          answers,
           mistakes: state.mistakes + 1,
           phase: 'missed',
           planetTransition: false,
@@ -123,6 +134,7 @@ export function ninjaGameReducer(
       const completedWords = [...state.completedWords, currentWord]
       return {
         ...state,
+        answers,
         completedWords,
         score: state.score + POINTS_PER_CORRECT_ANSWER,
         phase: 'jumping',

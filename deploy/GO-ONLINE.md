@@ -58,7 +58,6 @@ running; on a 1 GB server, build the image elsewhere or add swap first.
    both `SETUP_ADMIN_` settings.
 2. Learners can't sign up themselves. Make their accounts in the admin site:
    Users, New user. The Learner role is already chosen there.
-3. Play one friends game from two phones.
 
 ## New and corrected words
 
@@ -77,5 +76,6 @@ their address.
 
 ## Limits to know
 
-- Run only one copy of the backend: open games live in its memory.
+- Run only one copy of the backend: it counts requests and sign-in tries in
+  its own memory.
 - There is no "forgot password". A Super Admin sets a new one.

@@ -240,7 +240,6 @@
     "gameOverTitle": "Sonucunuz",
     "finalScore": "Son puan: {{score}}",
     "correctAnswers": "Tırmanılan sütun: {{correct}}",
-    "completedWords": "Tamamlanan kelimeler",
     "retry": "Tekrar dene",
     "dataNote": "Oyun {{seconds}} saniye sürer ve {{count}} farklı kelime kullanır. Her doğru yanıt 100 puandır.",
     "leaderboardEyebrow": "En yüksek puanlar",
@@ -340,14 +339,25 @@
     "nav": "Oyunlar",
     "title": "Oyunlar",
     "all": "Tüm oyunlar",
-    "solo": "Tek başına oyna",
+    "more": "Diğer oyunlar",
     "words": "Kelimeler",
     "mine": "Kelimelerim",
     "level": "Seviye",
     "again": "Tekrar oyna",
     "next": "Sonraki kelime",
-    "known": "Bulunan",
-    "missed": "Kaçırılan",
+    "right": "Doğru!",
+    "answerWas": "Doğru yanıt: {{answer}}",
+    "review": {
+      "title": "Sonuç analizi",
+      "accuracy": "Doğruluk",
+      "right": "Doğru",
+      "helped": "İlk seferde değil",
+      "wrong": "Yanlış",
+      "hint": "İpucuyla",
+      "noAnswer": "Yanıt yok",
+      "show": "Analizi gör",
+      "empty": "Bu sefer hiç yanıt vermediniz."
+    },
     "fewWords": "Bu seviyede yeterli kelime yok. Başka bir seviye seçin.",
     "stars": {
       "title": "Yıldızlara ulaş",
@@ -373,8 +383,7 @@
       "right": "Doğru: {{word}}",
       "wrong": "Sıralama farklı. Geri almak için bir harfe basın.",
       "answer": "Yanıt: {{word}}",
-      "done": "{{total}} kelimeden {{count}} tanesini yardımsız kurdunuz",
-      "helped": "Yardımla kurulan kelimeler X ile işaretlidir."
+      "done": "{{total}} kelimeden {{count}} tanesini yardımsız kurdunuz"
     },
     "search": {
       "title": "Kelime avı",
@@ -387,52 +396,8 @@
       "wrong": "Bu, aranan kelimelerden biri değil.",
       "count": "Bulunan: {{count}} / {{total}}",
       "show": "Kelimeleri göster",
-      "done": "{{total}} kelimeden {{count}} tanesini buldunuz"
-    },
-    "friends": {
-      "title": "Arkadaşlarla oyna",
-      "how": "Herkese aynı 10 kelime gelir. Doğru ve hızlı yanıtlar kazanır.",
-      "go": "Arkadaşlarla oyna",
-      "apart": "Herkes kendi cihazında",
-      "apartHint": "Bir oyun açın ve kodu arkadaşlarınıza gönderin. En fazla 8 kişi oynayabilir.",
-      "together": "İki kişi, tek cihaz",
-      "togetherHint": "Yan yana oturun. Doğru yanıtı ilk bulan puanı alır.",
-      "demo": "Bu oyun sunucu gerektirdiği için demo modunda çalışmaz.",
-      "open": "Oyun aç",
-      "haveCode": "Kodunuz var mı?",
-      "join": "Katıl",
-      "name": "{{number}}. oyuncunun adı",
-      "player": "{{number}}. oyuncu",
-      "start": "Başlat",
-      "invite": "Arkadaşlarınızı davet edin",
-      "code": "Oyun kodu: {{code}}",
-      "copy": "Bağlantıyı kopyala",
-      "copied": "Kopyalandı",
-      "onlyHere": "Site şimdilik yalnızca bu bilgisayarda açılıyor. Diğer cihazlardaki arkadaşların katılması için yayına alınması gerekir.",
-      "needAccount": "Arkadaşlarınız bağlantıyı açıp kendi hesaplarına giriş yapar.",
-      "players": "{{count}} oyuncu",
-      "you": "siz",
-      "host": "oyunu açtı",
-      "needTwo": "Başlamak için en az iki kişi gerekir.",
-      "waitHost": "{{name}} oyununun başlaması bekleniyor.",
-      "leave": "Oyundan çık",
-      "back": "Geri",
-      "away": "bağlı değil",
-      "answered": "yanıtladı",
-      "question": "Soru {{current}} / {{total}}",
-      "waitOthers": "Yanıtınız alındı. Diğerleri bekleniyor.",
-      "right": "Doğru!",
-      "answerWas": "Doğru yanıt: {{answer}}",
-      "point": "Puanı alan: {{name}}.",
-      "score": "Skor {{first}} : {{second}}",
-      "youWin": "Kazandınız!",
-      "wins": "Kazanan: {{name}}!",
-      "draw": "Berabere!",
-      "offline": "Sunucu bağlantısı koptu. Yeniden bağlanılıyor.",
-      "notFound": "Böyle bir oyun yok",
-      "notFoundHint": "Kodu kontrol edin veya yeni bir oyun açın.",
-      "cannotJoin": "Katılamadınız",
-      "closed": "Oyun başladı veya dolu. Bitmesini bekleyip tekrar deneyin."
+      "done": "{{total}} kelimeden {{count}} tanesini buldunuz",
+      "wrongTries": "Yanlış denemeler: {{count}}"
     },
     "listening": {
       "title": "Dinle ve bul",
@@ -584,13 +549,7 @@
     "levelsTitle": "A1’den C2’ye 1.000’den fazla kelime",
     "levelsLead": "Kelimelerinden bazılarını görmek için bir seviyeye basın.",
     "levels": "Seviyeler",
-    "gamesTitle": "Beş oyun ve arkadaşlarla bir yarış",
-    "friends": {
-      "title": "Arkadaşlarla oyna",
-      "text": "Bir oyun açıp kodu gönderin. Herkese aynı 10 kelime gelir; doğru ve hızlı yanıtlar kazanır.",
-      "you": "Siz",
-      "friend": "Arkadaşınız"
-    },
+    "gamesTitle": "Beş oyun",
     "nav": {
       "steps": "Nasıl çalışır",
       "try": "Deneyin",
@@ -604,7 +563,7 @@
         "text": "A1’den C2’ye İngilizce kelimeler; Özbekçe çevirisi, okunuşu ve seviyesiyle. Bazılarının resmi de var."
       },
       "games": {
-        "text": "Çiftleri bulun, harflerden kelime kurun, kelime arayın veya bir ninjayla yıldızlara tırmanın. Bir arkadaşınızla da oynayabilirsiniz."
+        "text": "Çiftleri bulun, harflerden kelime kurun, kelime arayın, dinleyip bulun veya bir ninjayla yıldızlara tırmanın. Sonunda hangi kelimelerde yanıldığınızı görürsünüz."
       },
       "statistics": {
         "title": "Geliştiğinizi görün",

@@ -6,7 +6,6 @@ import { RouteLoading } from './RouteLoading'
 import {
   DashboardPage,
   DictionaryPage,
-  FriendsPage,
   GamesPage,
   HelpPage,
   LearnPage,
@@ -205,11 +204,7 @@ export const router = createBrowserRouter([
       },
       {
         path: 'games/friends',
-        element: (
-          <Suspense fallback={<RouteLoading />}>
-            <FriendsPage />
-          </Suspense>
-        ),
+        element: <Navigate to="/games" replace />,
       },
       {
         path: 'games/ninja',
