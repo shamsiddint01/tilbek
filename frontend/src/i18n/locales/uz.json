@@ -10,7 +10,8 @@
     "profile": "Mening profilim",
     "help": "Yordam",
     "reviews": "Takrorlash",
-    "practice": "Gapirish va eshitish"
+    "practice": "Gapirish va eshitish",
+    "achievements": "Yutuqlar"
   },
   "layout": {
     "workspace": "Ish maydoni",
@@ -660,13 +661,20 @@
     }
   },
   "badges": {
-    "title": "Nishonlar",
-    "hint": "Ular kunlik takrorlashda beriladi.",
+    "title": "Yutuqlar",
+    "hint": "Ular muntazam mashq uchun beriladi.",
     "words": "Birinchi urinishda topilgan so‘zlar",
     "answers": "Takrorlashdagi javoblar",
     "earned": "Olingan sana: {{date}}",
     "progress": "{{value}} / {{goal}}",
-    "new": "Bugungi yangi nishon"
+    "new": "Bugungi yangi yutuq",
+    "all": "Barcha yutuqlar",
+    "next": "Sizga eng yaqinlari",
+    "earnedCount": "Olingan: {{value}} / {{total}}",
+    "game": "O‘yinlarda tugatilgan raundlar",
+    "speaking": "Gapirishda tugatilgan raundlar",
+    "listening": "Eshitishda tugatilgan raundlar",
+    "newNow": "Yangi yutuq"
   },
   "levelTest": {
     "title": "Darajangizni aniqlang",
@@ -698,8 +706,8 @@
       "text": "Darajangizga mos tasodifiy matnni ovoz chiqarib o‘qing yoki eshitganingizni yozing. Har biriga 100 ballgacha baho beriladi."
     },
     "goal": {
-      "title": "Kunlik maqsad va nishonlar",
-      "text": "Har kuni nechta javob berishni o‘zingiz tanlang. Muntazam mashq uchun nishonlar beriladi, ular “Statistika” bo‘limida."
+      "title": "Kunlik maqsad",
+      "text": "Har kuni nechta javob berishni o‘zingiz tanlang."
     },
     "listening": {
       "title": "Eshitish mashqi",
@@ -716,6 +724,10 @@
     "dictionary": {
       "title": "To‘liq lug‘at",
       "text": "Endi har bir so‘zning izohi, misoli va qayta yozilgan o‘zbekcha tarjimasi bor."
+    },
+    "achievements": {
+      "text": "Ular takrorlash, o‘yinlar, gapirish va eshitish uchun beriladi. Bitta sahifada hammasi va sizga eng yaqini ko‘rinadi.",
+      "title": "Yutuqlar"
     }
   },
   "errors": {

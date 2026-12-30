@@ -10,7 +10,8 @@
     "profile": "我的资料",
     "help": "帮助与支持",
     "reviews": "每日复习",
-    "practice": "口语和听力"
+    "practice": "口语和听力",
+    "achievements": "成就"
   },
   "layout": {
     "workspace": "工作区",
@@ -660,13 +661,20 @@
     }
   },
   "badges": {
-    "title": "徽章",
-    "hint": "在每日复习中获得。",
+    "title": "成就",
+    "hint": "坚持练习就能获得。",
     "words": "第一次就答对的单词",
     "answers": "复习中的回答",
     "earned": "获得日期：{{date}}",
     "progress": "{{value}} / {{goal}}",
-    "new": "今天的新徽章"
+    "new": "今天的新成就",
+    "all": "全部成就",
+    "next": "离你最近的",
+    "earnedCount": "已获得：{{value}} / {{total}}",
+    "game": "游戏中完成的回合",
+    "speaking": "口语中完成的回合",
+    "listening": "听力中完成的回合",
+    "newNow": "新成就"
   },
   "levelTest": {
     "title": "测一测你的级别",
@@ -698,8 +706,8 @@
       "text": "大声朗读适合你水平的随机文本，或写下你听到的内容。每次满分 100 分。"
     },
     "goal": {
-      "title": "每日目标和徽章",
-      "text": "选择每天想回答多少次。坚持练习可以获得徽章，徽章在“统计”中。"
+      "title": "每日目标",
+      "text": "选择每天想回答多少次。"
     },
     "listening": {
       "title": "听力练习",
@@ -716,6 +724,10 @@
     "dictionary": {
       "title": "完整的词典",
       "text": "现在每个单词都有释义、例句和重新编写的乌兹别克语译文。"
+    },
+    "achievements": {
+      "text": "在复习、游戏、口语和听力中都能获得。一个页面显示全部成就，以及离你最近的那个。",
+      "title": "成就"
     }
   },
   "errors": {

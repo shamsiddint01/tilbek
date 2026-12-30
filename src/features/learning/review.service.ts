@@ -7,10 +7,12 @@ import { DataSource, In } from 'typeorm';
 import { LearningStatus } from '../../core/database/enums';
 import { Word } from '../dictionary/entities/word.entity';
 import { UserWordProgress } from './entities/user-word-progress.entity';
+import { FinishedRound } from './entities/finished-round.entity';
 import { WordReview } from './entities/word-review.entity';
 import { activityStart, isoDate, summarizeActivity } from './activity';
 import type { ReviewedWord } from './activity';
-import { listBadges } from './badges';
+import { badgeGoals, listBadges } from './badges';
+import type { RoundActivity, RoundDay } from './badges';
 import { isTranslation, reviewChoices } from './review-choices';
 import { nextReview } from './review-schedule';
 
@@ -141,7 +143,7 @@ export class ReviewService {
       [timeZone],
     );
     const from = activityStart(today);
-    const [reviews, stopped, forgotten] = await Promise.all([
+    const [reviews, stopped, forgotten, rounds] = await Promise.all([
       this.dataSource.query<ReviewedWord[]>(
         `SELECT (reviewed_at AT TIME ZONE $2)::date - DATE '1970-01-01' AS day,
           word_id AS "wordId", review_step AS "reviewStep", is_correct AS "isCorrect"
@@ -181,6 +183,11 @@ export class ReviewService {
         ORDER BY wrong DESC, reviews, word.value LIMIT 5`,
         [userId, timeZone, from],
       ),
+      this.dataSource.query<RoundDay[]>(
+        `SELECT (finished_at AT TIME ZONE $2)::date - DATE '1970-01-01' AS day, activity
+        FROM finished_rounds WHERE user_id = $1 ORDER BY finished_at, id`,
+        [userId, timeZone],
+      ),
     ]);
     const { streakRecords, ...summary } = summarizeActivity(
       reviews,
@@ -191,12 +198,33 @@ export class ReviewService {
     return {
       ...summary,
       days: summary.days.map(({ day, ...rest }) => ({ date: isoDate(day), ...rest })),
-      badges: listBadges(reviews, streakRecords).map((badge) => ({
+      badges: listBadges(reviews, streakRecords, rounds).map((badge) => ({
         ...badge,
         earnedOn: badge.earnedOn === null ? null : isoDate(badge.earnedOn),
       })),
       forgotten,
     };
+  }
+
+  /**
+   * Counts a finished round, and says which badge it earned. A second round within
+   * ten seconds is the same one sent twice, because nobody plays that fast.
+   */
+  async finishRound(userId: number, activity: RoundActivity) {
+    return this.dataSource.transaction(async (manager) => {
+      // One request of a learner at a time, so that two can't both find no earlier round.
+      await manager.query('SELECT 1 FROM users WHERE id = $1 FOR NO KEY UPDATE', [userId]);
+      const rounds = manager.getRepository(FinishedRound);
+      const [{ isRepeat }] = await manager.query<{ isRepeat: boolean }[]>(
+        `SELECT EXISTS (SELECT 1 FROM finished_rounds WHERE user_id = $1
+          AND finished_at > now() - interval '10 seconds') AS "isRepeat"`,
+        [userId],
+      );
+      if (!isRepeat) await rounds.insert({ userId, activity });
+      const value = await rounds.countBy({ userId, activity });
+      const earned = badgeGoals[activity].find((goal) => goal === value) ?? null;
+      return { value, earned };
+    });
   }
 
   /**

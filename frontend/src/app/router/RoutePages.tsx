@@ -49,6 +49,12 @@ export const VocabularyPage = lazy(() =>
   })),
 )
 
+export const AchievementsPage = lazy(() =>
+  import('../../features/progress/AchievementsPage').then((module) => ({
+    default: module.AchievementsPage,
+  })),
+)
+
 export const ProgressPage = lazy(() =>
   import('../../features/progress/ProgressPage').then((module) => ({
     default: module.ProgressPage,

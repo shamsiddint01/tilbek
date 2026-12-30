@@ -13,6 +13,8 @@ import {
   MinLength,
 } from "class-validator";
 import { CefrLevel } from "../../../core/database/enums";
+import { roundActivities } from "../badges";
+import type { RoundActivity } from "../badges";
 
 export const dailyGoals = [5, 10, 20, 30];
 
@@ -59,6 +61,12 @@ export class AnswerReviewDto {
   @MaxLength(64)
   @ApiPropertyOptional({ example: 'Asia/Samarkand', default: 'UTC' })
   timeZone?: string;
+}
+
+export class FinishRoundDto {
+  @IsIn(roundActivities)
+  @ApiProperty({ enum: roundActivities, example: 'game' })
+  activity: RoundActivity;
 }
 
 export class LearnerSettingsDto {

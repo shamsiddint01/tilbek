@@ -10,7 +10,6 @@ import { formatLongDate, formatShortDate, parseDay } from '../../lib/calendar'
 import { getAuthSession } from '../../services/auth-session'
 import { getActivity } from '../../services/progress'
 import type { ActivityDay, ActivityResponse } from '../../services/progress'
-import { Badges } from '../progress/Badges'
 import { useReviews } from '../reviews/use-reviews'
 import { errorText } from '../../lib/error-text'
 
@@ -58,7 +57,6 @@ export function ActivityOverview() {
         <Summary activity={activity.data} />
         {activity.data.longestStreak > 0 && <DailyChart days={activity.data.days} />}
       </GlassCard>
-      {activity.data.longestStreak > 0 && <Badges badges={activity.data.badges} />}
       {activity.data.forgotten.length > 0 && (
         <Forgotten words={activity.data.forgotten} />
       )}

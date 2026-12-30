@@ -595,8 +595,8 @@
     "open": "Yenilikleri gör",
     "title": "Yenilikler",
     "goal": {
-      "title": "Günlük hedef ve rozetler",
-      "text": "Her gün kaç cevap vermek istediğinizi seçin. Düzenli çalışma rozet kazandırır, rozetler İstatistikler bölümündedir."
+      "title": "Günlük hedef",
+      "text": "Her gün kaç cevap vermek istediğinizi seçin."
     },
     "listening": {
       "title": "Dinleme alıştırması",
@@ -613,6 +613,10 @@
     "dictionary": {
       "title": "Eksiksiz sözlük",
       "text": "Artık her kelimenin bir tanımı, bir örneği ve yeniden yazılmış Özbekçe çevirisi var."
+    },
+    "achievements": {
+      "text": "Bunları tekrarda, oyunlarda, konuşmada ve dinlemede kazanırsınız. Tek bir sayfa hepsini ve size en yakın olanı gösterir.",
+      "title": "Başarılar"
     }
   }
 }

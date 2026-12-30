@@ -595,8 +595,8 @@
     "open": "Voir les nouveautés",
     "title": "Nouveautés",
     "goal": {
-      "title": "Objectif du jour et badges",
-      "text": "Choisissez combien de réponses donner chaque jour. La régularité rapporte des badges, visibles dans Statistiques."
+      "title": "Objectif du jour",
+      "text": "Choisissez combien de réponses donner chaque jour."
     },
     "listening": {
       "title": "Exercice d’écoute",
@@ -613,6 +613,10 @@
     "dictionary": {
       "title": "Un dictionnaire complet",
       "text": "Chaque mot a maintenant une définition, un exemple et une traduction ouzbèke réécrite."
+    },
+    "achievements": {
+      "text": "Vous les gagnez dans les révisions, les jeux, l’oral et l’écoute. Une page les montre tous, et celui qui est le plus proche.",
+      "title": "Succès"
     }
   }
 }

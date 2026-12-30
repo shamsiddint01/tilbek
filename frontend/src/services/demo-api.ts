@@ -3,8 +3,8 @@ import { demoWordDetails } from '../../../src/database/demo-word-details-data'
 import { isTranslation, reviewChoices } from '../../../src/features/learning/review-choices'
 import { nextInterval } from '../../../src/features/learning/review-intervals'
 import { getAuthSession } from './auth-session'
-import { addDemoReview, demoActivity } from './demo-activity'
-import type { LearnerSettings } from './progress'
+import { addDemoReview, addDemoRound, demoActivity } from './demo-activity'
+import type { LearnerSettings, RoundActivity } from './progress'
 import type {
   WordDetailsResponse,
   WordRelation,
@@ -1007,6 +1007,10 @@ export async function handleDemoRequest(
       },
       201,
     )
+  }
+
+  if (path === 'v1/learning/rounds' && method === 'POST') {
+    return response(addDemoRound(activeUserId(), payload.activity as RoundActivity), 201)
   }
 
   if (path === 'v1/learning/settings' && method === 'PATCH') {

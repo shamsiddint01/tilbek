@@ -514,8 +514,8 @@
     "open": "Ver las novedades",
     "title": "Novedades",
     "goal": {
-      "title": "Objetivo diario e insignias",
-      "text": "Elige cuántas respuestas quieres dar cada día. La práctica constante da insignias, que están en Estadísticas."
+      "title": "Objetivo diario",
+      "text": "Elige cuántas respuestas quieres dar cada día."
     },
     "listening": {
       "title": "Práctica de escucha",
@@ -532,6 +532,10 @@
     "dictionary": {
       "title": "Un diccionario completo",
       "text": "Cada palabra tiene ahora una definición, un ejemplo y una traducción al uzbeko reescrita."
+    },
+    "achievements": {
+      "text": "Se ganan en los repasos, los juegos, la expresión oral y la escucha. Una página los muestra todos y cuál tienes más cerca.",
+      "title": "Logros"
     }
   }
 }

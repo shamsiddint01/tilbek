@@ -11,7 +11,7 @@ const edition = '2026-12-30'
 /** After this day the message is no longer news. */
 const isOld = new Date() > new Date(2027, 0, 31, 23, 59)
 
-const items = ['goal', 'listening', 'level', 'dictionary', 'install'] as const
+const items = ['goal', 'achievements', 'listening', 'level', 'dictionary', 'install'] as const
 
 /** Tells everyone once, in their own language, what was added. Closed for each account on this browser. */
 export function WhatsNew() {

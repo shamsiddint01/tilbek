@@ -595,8 +595,8 @@
     "open": "Neues ansehen",
     "title": "Neuigkeiten",
     "goal": {
-      "title": "Tagesziel und Abzeichen",
-      "text": "Wähle, wie viele Antworten du jeden Tag geben willst. Für regelmäßiges Üben gibt es Abzeichen, sie stehen in der Statistik."
+      "title": "Tagesziel",
+      "text": "Wähle, wie viele Antworten du jeden Tag geben willst."
     },
     "listening": {
       "title": "Hörübung",
@@ -613,6 +613,10 @@
     "dictionary": {
       "title": "Ein vollständiges Wörterbuch",
       "text": "Jedes Wort hat jetzt eine Definition, ein Beispiel und eine neu geschriebene usbekische Übersetzung."
+    },
+    "achievements": {
+      "text": "Du bekommst sie bei Wiederholungen, Spielen, Sprechen und Hören. Eine Seite zeigt alle und welcher dir am nächsten ist.",
+      "title": "Erfolge"
     }
   }
 }

@@ -13,6 +13,7 @@ import {
   Menu,
   RotateCcw,
   Search,
+  Trophy,
   UserRound,
   X,
 } from 'lucide-react'
@@ -48,6 +49,7 @@ type NavigationKey =
   | 'vocabulary'
   | 'reviews'
   | 'statistics'
+  | 'achievements'
   | 'translator'
   | 'games'
   | 'practice'
@@ -67,6 +69,7 @@ const navigationItems: NavigationItem[] = [
   { to: '/reviews', label: 'reviews', icon: RotateCcw },
   { to: '/vocabulary', label: 'vocabulary', icon: Bookmark },
   { to: '/statistics', label: 'statistics', icon: Activity },
+  { to: '/achievements', label: 'achievements', icon: Trophy },
   { to: '/practice', label: 'practice', icon: Mic },
   { to: '/games', label: 'games', icon: Gamepad2 },
   { to: '/profile', label: 'profile', icon: UserRound },

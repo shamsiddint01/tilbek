@@ -19,6 +19,7 @@ import {
   AnswerReviewDto,
   CreateWordListCategoryDto,
   CreateWordListDto,
+  FinishRoundDto,
   LearnerSettingsDto,
   ReviewQueryDto,
   SaveProgressDto,
@@ -107,6 +108,14 @@ export class LearningController {
       dto.answer,
       dto.timeZone,
     );
+  }
+
+  @Post("learning/rounds")
+  @Requires("learning-progress:update")
+  @ApiOperation({ summary: "Tugatilgan o‘yin yoki mashqni yutuqlar uchun hisoblash" })
+  @ApiCreatedResponse({ description: "`{ value, earned }`: jami soni va shu bilan olingan yutuq." })
+  finishRound(@Req() request: AuthenticatedRequest, @Body() dto: FinishRoundDto) {
+    return this.reviews.finishRound(request.user.id, dto.activity);
   }
 
   @Get("learning/settings")

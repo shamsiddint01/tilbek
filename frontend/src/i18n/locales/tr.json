@@ -10,7 +10,8 @@
     "profile": "Profilim",
     "help": "Yardım ve destek",
     "reviews": "Günlük tekrar",
-    "practice": "Konuşma ve dinleme"
+    "practice": "Konuşma ve dinleme",
+    "achievements": "Başarılar"
   },
   "layout": {
     "workspace": "Çalışma alanı",
@@ -660,13 +661,20 @@
     }
   },
   "badges": {
-    "title": "Rozetler",
-    "hint": "Bunları günlük tekrarda kazanırsınız.",
+    "title": "Başarılar",
+    "hint": "Bunları düzenli çalışarak kazanırsınız.",
     "words": "İlk denemede bulunan kelimeler",
     "answers": "Tekrarlardaki cevaplar",
     "earned": "Kazanıldı: {{date}}",
     "progress": "{{value}} / {{goal}}",
-    "new": "Bugünün yeni rozeti"
+    "new": "Bugünün yeni başarısı",
+    "all": "Tüm başarılar",
+    "next": "Size en yakın olanlar",
+    "earnedCount": "Kazanılan: {{value}} / {{total}}",
+    "game": "Oyunlarda biten turlar",
+    "speaking": "Konuşmada biten turlar",
+    "listening": "Dinlemede biten turlar",
+    "newNow": "Yeni başarı"
   },
   "levelTest": {
     "title": "Seviyenizi bulun",
@@ -698,8 +706,8 @@
       "text": "Seviyene uygun rastgele metinleri yüksek sesle oku ya da duyduğunu yaz. Her biri 100 üzerinden puanlanır."
     },
     "goal": {
-      "title": "Günlük hedef ve rozetler",
-      "text": "Her gün kaç cevap vermek istediğinizi seçin. Düzenli çalışma rozet kazandırır, rozetler İstatistikler bölümündedir."
+      "title": "Günlük hedef",
+      "text": "Her gün kaç cevap vermek istediğinizi seçin."
     },
     "listening": {
       "title": "Dinleme alıştırması",
@@ -716,6 +724,10 @@
     "dictionary": {
       "title": "Eksiksiz sözlük",
       "text": "Artık her kelimenin bir tanımı, bir örneği ve yeniden yazılmış Özbekçe çevirisi var."
+    },
+    "achievements": {
+      "text": "Bunları tekrarda, oyunlarda, konuşmada ve dinlemede kazanırsınız. Tek bir sayfa hepsini ve size en yakın olanı gösterir.",
+      "title": "Başarılar"
     }
   },
   "errors": {
