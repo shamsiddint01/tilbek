@@ -39,6 +39,7 @@ function LettersRound({ onAgain, words }: { onAgain: () => void; words: GameWord
       <GlassCard className="game-table">
         <GameResult
           celebrate={missed.length * 2 <= words.length}
+          counts={missed.length < words.length}
           missed={missed}
           onAgain={onAgain}
           title={t('games.letters.done', { count: words.length - missed.length, total: words.length })}

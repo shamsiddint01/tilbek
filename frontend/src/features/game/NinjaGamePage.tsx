@@ -17,6 +17,7 @@ import { intlLocale } from '../../i18n/locales'
 import { Button } from '../../components/ui/Button'
 import { PageHeading } from '../../components/layout/PageHeading'
 import { Select } from '../../components/ui/Select'
+import { FinishedRound } from '../progress/FinishedRound'
 import { usePageTitle } from '../../hooks/usePageTitle'
 import { getAuthSession } from '../../services/auth-session'
 import {
@@ -541,6 +542,7 @@ export function NinjaGamePage() {
               <h3 id="ninja-result-title">{t('game.gameOverTitle')}</h3>
               <p>{t('game.finalScore', { score: game.score })}</p>
               <p>{t('game.correctAnswers', { correct: progress })}</p>
+              {game.answers.length > 0 && <FinishedRound activity="game" />}
               <Button onClick={startGame} type="button">
                 {t('game.retry')}
                 <ArrowRight aria-hidden="true" size={16} />
