@@ -11,7 +11,9 @@ import { ListeningItem } from './ListeningItem'
 import type { PracticeItem, PracticeKind } from './practice-items'
 import type { Skill } from './PracticePage'
 import { goodScore } from './score'
+import type { Checked } from './score'
 import { SpeakingItem } from './SpeakingItem'
+import { MarkedText } from './Verdict'
 
 interface PracticeRoundProps {
   items: PracticeItem[]
@@ -22,9 +24,10 @@ interface PracticeRoundProps {
 
 export function PracticeRound({ items, kind, onAgain, skill }: PracticeRoundProps) {
   const { t } = useTranslation()
-  /** One score for every text that is done. */
-  const [scores, setScores] = useState<number[]>([])
-  const item = items[scores.length]
+  /** The answer to every text that is done; null for a skipped one. */
+  const [answers, setAnswers] = useState<(Checked | null)[]>([])
+  const scores = answers.map((answer) => answer?.score ?? 0)
+  const item = items[answers.length]
 
   if (!item) {
     const average = Math.round(scores.reduce((sum, score) => sum + score, 0) / scores.length)
@@ -47,7 +50,23 @@ export function PracticeRound({ items, kind, onAgain, skill }: PracticeRoundProp
               <li key={wordId} style={{ '--index': index } as CSSProperties}>
                 <b className={scores[index] < goodScore ? 'is-low' : undefined}>{scores[index]}</b>
                 <div>
-                  <p dir="ltr" lang="en">{text}</p>
+                  {answers[index] ? (
+                    <MarkedText checked={answers[index]} />
+                  ) : (
+                    <p dir="ltr" lang="en">{text}</p>
+                  )}
+                  {scores[index] < 100 && (
+                    <p>
+                      {answers[index]?.given ? (
+                        <>
+                          {skill === 'speaking' ? t('practice.heard') : t('games.listening.given')}{' '}
+                          <bdi lang="en">{answers[index].given}</bdi>
+                        </>
+                      ) : (
+                        t('practice.skipped')
+                      )}
+                    </p>
+                  )}
                   <p>
                     {kind === 'sentences' && <span lang="en">{word}: </span>}
                     <span lang="uz">{translation}</span>
@@ -64,12 +83,12 @@ export function PracticeRound({ items, kind, onAgain, skill }: PracticeRoundProp
   const Item = skill === 'speaking' ? SpeakingItem : ListeningItem
   return (
     <GlassCard className="game-table">
-      <p className="game-count"><bdi dir="ltr">{scores.length + 1} / {items.length}</bdi></p>
+      <p className="game-count"><bdi dir="ltr">{answers.length + 1} / {items.length}</bdi></p>
       <Item
         item={item}
         key={item.wordId}
         kind={kind}
-        onDone={(score) => setScores([...scores, score])}
+        onDone={(answer) => setAnswers([...answers, answer])}
       />
     </GlassCard>
   )
