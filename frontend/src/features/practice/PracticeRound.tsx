@@ -8,6 +8,7 @@ import { GlassCard } from '../../components/ui/GlassCard'
 import { cn } from '../../lib/cn'
 import { AddMissed } from '../games/AddMissed'
 import { ListeningItem } from './ListeningItem'
+import { FinishedRound } from '../progress/FinishedRound'
 import type { PracticeItem, PracticeKind } from './practice-items'
 import type { Skill } from './PracticePage'
 import { goodScore } from './score'
@@ -41,6 +42,7 @@ export function PracticeRound({ items, kind, onAgain, skill }: PracticeRoundProp
               <CountUp value={average} /> <small>/ 100</small>
             </h2>
           </div>
+          {answers.some(Boolean) && <FinishedRound activity={skill} />}
           <div className="game-result__actions">
             <Button autoFocus onClick={onAgain}>{t('practice.newRound')}</Button>
             <AddMissed wordIds={items.filter((_, index) => scores[index] < goodScore).map(({ wordId }) => wordId)} />

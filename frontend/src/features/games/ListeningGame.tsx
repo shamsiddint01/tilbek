@@ -59,6 +59,7 @@ function ListeningRound({ mode, onAgain, onMode, pool }: ListeningRoundProps) {
       <GlassCard className="game-table">
         <GameResult
           celebrate={missed.length * 2 <= words.length}
+          counts={missed.length < words.length}
           missed={missed}
           onAgain={onAgain}
           title={t('review.result', { known: words.length - missed.length, total: words.length })}

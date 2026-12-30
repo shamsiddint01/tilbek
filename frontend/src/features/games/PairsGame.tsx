@@ -82,6 +82,7 @@ function PairsBoard({ onAgain, words }: { onAgain: () => void; words: GameWord[]
         <GameResult
           accuracy={words.length / moves}
           celebrate
+          counts
           detail={t('games.pairs.best', { count: pairCount })}
           onAgain={onAgain}
           title={t('games.pairs.done', { count: moves })}

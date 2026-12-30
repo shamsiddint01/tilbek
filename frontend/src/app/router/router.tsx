@@ -4,6 +4,7 @@ import { AppLayout } from '../../components/layout/AppLayout'
 import { turnPages } from './page-turn'
 import { RouteLoading } from './RouteLoading'
 import {
+  AchievementsPage,
   DashboardPage,
   DictionaryPage,
   GamesPage,
@@ -127,6 +128,14 @@ export const router = createBrowserRouter([
         element: (
           <Suspense fallback={<RouteLoading />}>
             <ProgressPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'achievements',
+        element: (
+          <Suspense fallback={<RouteLoading />}>
+            <AchievementsPage />
           </Suspense>
         ),
       },

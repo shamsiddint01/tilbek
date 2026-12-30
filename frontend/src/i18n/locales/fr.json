@@ -10,7 +10,8 @@
     "profile": "Mon profil",
     "help": "Aide et assistance",
     "reviews": "Révision du jour",
-    "practice": "Parler et écouter"
+    "practice": "Parler et écouter",
+    "achievements": "Succès"
   },
   "layout": {
     "workspace": "Espace de travail",
@@ -670,13 +671,20 @@
     }
   },
   "badges": {
-    "title": "Badges",
-    "hint": "Vous les gagnez dans la révision du jour.",
+    "title": "Succès",
+    "hint": "Vous les gagnez en vous exerçant régulièrement.",
     "words": "Mots trouvés du premier coup",
     "answers": "Réponses dans les révisions",
     "earned": "Obtenu le {{date}}",
     "progress": "{{value}} sur {{goal}}",
-    "new": "Nouveau badge du jour"
+    "new": "Nouveau succès du jour",
+    "all": "Tous les succès",
+    "next": "Les plus proches",
+    "earnedCount": "Obtenus : {{value}} sur {{total}}",
+    "game": "Parties terminées dans les jeux",
+    "speaking": "Séries terminées à l’oral",
+    "listening": "Séries terminées à l’écoute",
+    "newNow": "Nouveau succès"
   },
   "levelTest": {
     "title": "Trouvez votre niveau",
@@ -708,8 +716,8 @@
       "text": "Lisez à voix haute des textes de votre niveau choisis au hasard, ou écrivez ce que vous entendez. Chacun est noté sur 100."
     },
     "goal": {
-      "title": "Objectif du jour et badges",
-      "text": "Choisissez combien de réponses donner chaque jour. La régularité rapporte des badges, visibles dans Statistiques."
+      "title": "Objectif du jour",
+      "text": "Choisissez combien de réponses donner chaque jour."
     },
     "listening": {
       "title": "Exercice d’écoute",
@@ -726,6 +734,10 @@
     "dictionary": {
       "title": "Un dictionnaire complet",
       "text": "Chaque mot a maintenant une définition, un exemple et une traduction ouzbèke réécrite."
+    },
+    "achievements": {
+      "text": "Vous les gagnez dans les révisions, les jeux, l’oral et l’écoute. Une page les montre tous, et celui qui est le plus proche.",
+      "title": "Succès"
     }
   },
   "errors": {

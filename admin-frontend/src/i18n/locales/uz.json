@@ -595,8 +595,8 @@
     "open": "Yangiliklarni ko‘rish",
     "title": "Yangiliklar",
     "goal": {
-      "title": "Kunlik maqsad va nishonlar",
-      "text": "Har kuni nechta javob berishni o‘zingiz tanlang. Muntazam mashq uchun nishonlar beriladi, ular “Statistika” bo‘limida."
+      "title": "Kunlik maqsad",
+      "text": "Har kuni nechta javob berishni o‘zingiz tanlang."
     },
     "listening": {
       "title": "Eshitish mashqi",
@@ -613,6 +613,10 @@
     "dictionary": {
       "title": "To‘liq lug‘at",
       "text": "Endi har bir so‘zning izohi, misoli va qayta yozilgan o‘zbekcha tarjimasi bor."
+    },
+    "achievements": {
+      "text": "Ular takrorlash, o‘yinlar, gapirish va eshitish uchun beriladi. Bitta sahifada hammasi va sizga eng yaqini ko‘rinadi.",
+      "title": "Yutuqlar"
     }
   }
 }

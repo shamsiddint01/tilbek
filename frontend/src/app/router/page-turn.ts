@@ -11,6 +11,7 @@ const chapters = [
   'learn',
   'level-test',
   'statistics',
+  'achievements',
   'practice',
   'games',
   'profile',

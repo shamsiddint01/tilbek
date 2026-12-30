@@ -49,7 +49,8 @@ export interface ActivityDay {
   state: 'reviewed' | 'free' | 'missed' | 'none' | 'open'
 }
 
-export type BadgeKind = 'streak' | 'words' | 'answers'
+export type RoundActivity = 'game' | 'speaking' | 'listening'
+export type BadgeKind = 'streak' | 'words' | 'answers' | RoundActivity
 
 export interface Badge {
   kind: BadgeKind
@@ -132,6 +133,13 @@ export function answerReview(
       timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
     },
   })
+}
+
+/** Counts a finished round. `earned` is the goal of the badge that this round earned. */
+export function finishRound(
+  activity: RoundActivity,
+): Promise<{ value: number; earned: number | null }> {
+  return requestJson('/v1/learning/rounds', { method: 'POST', body: { activity } })
 }
 
 export function getLearnerSettings(signal?: AbortSignal): Promise<LearnerSettings> {

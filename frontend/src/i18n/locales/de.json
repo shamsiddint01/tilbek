@@ -10,7 +10,8 @@
     "profile": "Mein Profil",
     "help": "Hilfe und Support",
     "reviews": "Tägliche Wiederholung",
-    "practice": "Sprechen und Hören"
+    "practice": "Sprechen und Hören",
+    "achievements": "Erfolge"
   },
   "layout": {
     "workspace": "Arbeitsbereich",
@@ -670,13 +671,20 @@
     }
   },
   "badges": {
-    "title": "Abzeichen",
-    "hint": "Du bekommst sie in der täglichen Wiederholung.",
+    "title": "Erfolge",
+    "hint": "Du bekommst sie für regelmäßiges Üben.",
     "words": "Beim ersten Versuch gefundene Wörter",
     "answers": "Antworten in Wiederholungen",
     "earned": "Erhalten am {{date}}",
     "progress": "{{value}} von {{goal}}",
-    "new": "Neues Abzeichen heute"
+    "new": "Neuer Erfolg heute",
+    "all": "Alle Erfolge",
+    "next": "Bald geschafft",
+    "earnedCount": "Erreicht: {{value}} von {{total}}",
+    "game": "Beendete Runden in Spielen",
+    "speaking": "Beendete Runden beim Sprechen",
+    "listening": "Beendete Runden beim Hören",
+    "newNow": "Neuer Erfolg"
   },
   "levelTest": {
     "title": "Finde dein Niveau",
@@ -708,8 +716,8 @@
       "text": "Lies zufällige Texte deines Niveaus laut vor oder schreib auf, was du hörst. Für jeden gibt es bis zu 100 Punkte."
     },
     "goal": {
-      "title": "Tagesziel und Abzeichen",
-      "text": "Wähle, wie viele Antworten du jeden Tag geben willst. Für regelmäßiges Üben gibt es Abzeichen, sie stehen in der Statistik."
+      "title": "Tagesziel",
+      "text": "Wähle, wie viele Antworten du jeden Tag geben willst."
     },
     "listening": {
       "title": "Hörübung",
@@ -726,6 +734,10 @@
     "dictionary": {
       "title": "Ein vollständiges Wörterbuch",
       "text": "Jedes Wort hat jetzt eine Definition, ein Beispiel und eine neu geschriebene usbekische Übersetzung."
+    },
+    "achievements": {
+      "text": "Du bekommst sie bei Wiederholungen, Spielen, Sprechen und Hören. Eine Seite zeigt alle und welcher dir am nächsten ist.",
+      "title": "Erfolge"
     }
   },
   "errors": {

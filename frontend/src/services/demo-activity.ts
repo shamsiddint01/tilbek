@@ -1,6 +1,7 @@
 import { activityStart, isoDate, summarizeActivity } from '../../../src/features/learning/activity'
 import type { ReviewedWord } from '../../../src/features/learning/activity'
-import { listBadges } from '../../../src/features/learning/badges'
+import { badgeGoals, listBadges } from '../../../src/features/learning/badges'
+import type { RoundActivity, RoundDay } from '../../../src/features/learning/badges'
 import { nextInterval } from '../../../src/features/learning/review-intervals'
 
 function today(): number {
@@ -43,6 +44,15 @@ export function addDemoReview(
   historyOf(userId).push({ ...review, day: today() })
 }
 
+const rounds = new Map<number, RoundDay[]>()
+
+export function addDemoRound(userId: number, activity: RoundActivity) {
+  const all = [...(rounds.get(userId) ?? []), { activity, day: today() }]
+  rounds.set(userId, all)
+  const value = all.filter((round) => round.activity === activity).length
+  return { value, earned: badgeGoals[activity].find((goal) => goal === value) ?? null }
+}
+
 export function demoActivity(
   userId: number,
   tracked: ReadonlySet<number>,
@@ -65,7 +75,7 @@ export function demoActivity(
   return {
     ...streaks,
     days: days.map(({ day, ...rest }) => ({ date: isoDate(day), ...rest })),
-    badges: listBadges(history, streakRecords).map((badge) => ({
+    badges: listBadges(history, streakRecords, rounds.get(userId) ?? []).map((badge) => ({
       ...badge,
       earnedOn: badge.earnedOn === null ? null : isoDate(badge.earnedOn),
     })),

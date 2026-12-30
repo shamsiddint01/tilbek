@@ -141,6 +141,7 @@ function SearchBoard({ onAgain, words }: { onAgain: () => void; words: GameWord[
       {isDone && (
         <GameResult
           celebrate={found.length * 2 >= words.length}
+          counts={found.length > 0}
           detail={wrongTries > 0 ? t('games.search.wrongTries', { count: wrongTries }) : undefined}
           missed={words.filter(({ id }) => !found.includes(id)).map(({ id }) => id)}
           onAgain={onAgain}

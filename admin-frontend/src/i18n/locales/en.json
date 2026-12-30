@@ -595,8 +595,8 @@
     "open": "See what’s new",
     "title": "What’s new",
     "goal": {
-      "title": "Daily goal and badges",
-      "text": "Choose how many answers you want to give each day. Steady practice earns badges, which are in Statistics."
+      "title": "Daily goal",
+      "text": "Choose how many answers you want to give each day."
     },
     "listening": {
       "title": "Listening practice",
@@ -613,6 +613,10 @@
     "dictionary": {
       "title": "A complete dictionary",
       "text": "Every word now has a definition, an example and a rewritten Uzbek translation."
+    },
+    "achievements": {
+      "text": "You earn them in reviews, games, speaking and listening. One page shows them all, and which one is closest to you.",
+      "title": "Achievements"
     }
   }
 }

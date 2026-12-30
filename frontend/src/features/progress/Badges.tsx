@@ -1,16 +1,21 @@
 import type { CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 import { GlassCard } from '../../components/ui/GlassCard'
 import { cn } from '../../lib/cn'
 import { formatFullDate, parseDay } from '../../lib/calendar'
 import type { Badge, BadgeKind } from '../../services/progress'
 import { intlLocale } from '../../i18n/locales'
+import { badgePages } from './next-badges'
 import './badges.css'
 
 const kinds = {
   streak: 'activity.streak',
   words: 'badges.words',
   answers: 'badges.answers',
+  game: 'badges.game',
+  speaking: 'badges.speaking',
+  listening: 'badges.listening',
 } as const satisfies Record<BadgeKind, string>
 
 const useNumber = () => {
@@ -24,7 +29,7 @@ function Medal({ badge }: { badge: Badge }) {
   return (
     <span
       aria-hidden="true"
-      className={cn('medal', `medal--${badge.kind}`, badge.earnedOn && 'is-earned')}
+      className={cn('medal', `medal--${badge.kind}`, badge.earnedOn !== null && 'is-earned')}
       style={{ '--share': badge.value / badge.goal } as CSSProperties}
     >
       <b>{number(badge.goal)}</b>
@@ -39,12 +44,14 @@ export function Badges({ badges }: { badges: Badge[] }) {
   return (
     <GlassCard className="badges">
       <div className="badges__head">
-        <h2>{t('badges.title')}</h2>
+        <h2>{t('badges.all')}</h2>
         <p>{t('badges.hint')}</p>
       </div>
       {(Object.keys(kinds) as BadgeKind[]).map((kind) => (
         <section aria-labelledby={`badges-${kind}`} key={kind}>
-          <h3 id={`badges-${kind}`}>{t(kinds[kind])}</h3>
+          <h3 id={`badges-${kind}`}>
+            <Link to={badgePages[kind]}>{t(kinds[kind])}</Link>
+          </h3>
           <ol>
             {badges.filter((badge) => badge.kind === kind).map((badge) => (
               <li key={badge.goal}>
@@ -66,16 +73,46 @@ export function Badges({ badges }: { badges: Badge[] }) {
   )
 }
 
+/** The badges that are closest, each with the page where it is earned. */
+export function NextBadges({ badges }: { badges: Badge[] }) {
+  const { t } = useTranslation()
+  const number = useNumber()
+  return (
+    <ul className="next-badges">
+      {badges.map((badge) => (
+        <li key={badge.kind}>
+          <Link to={badgePages[badge.kind]}>
+            <Medal badge={badge} />
+            <span>
+              <strong>{t(kinds[badge.kind])}</strong>
+              <small>
+                {t('badges.progress', { value: number(badge.value), goal: number(badge.goal) })}
+              </small>
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 /** The badges of today, at the end of a review. */
 export function NewBadges({ badges, today }: { badges: Badge[]; today: string }) {
   const { t } = useTranslation()
-  const earned = badges.filter(({ earnedOn }) => earnedOn === today)
-  if (earned.length === 0) return null
+  // Rounds of games and practice show theirs at their own end.
+  const earned = badges.filter(
+    ({ earnedOn, kind }) => earnedOn === today && badgePages[kind] === '/reviews',
+  )
+  return earned.length > 0 && <EarnedBadges badges={earned} title={t('badges.new')} />
+}
+
+export function EarnedBadges({ badges, title }: { badges: Badge[]; title: string }) {
+  const { t } = useTranslation()
   return (
     <div className="new-badges">
-      <h3>{t('badges.new')}</h3>
+      <h3>{title}</h3>
       <ul>
-        {earned.map((badge) => (
+        {badges.map((badge) => (
           <li key={`${badge.kind}-${badge.goal}`}>
             <Medal badge={badge} />
             <span className="sr-only">{badge.goal} </span>

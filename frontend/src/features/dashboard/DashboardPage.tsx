@@ -28,6 +28,7 @@ import { useReviews } from '../reviews/use-reviews'
 import { FirstWords } from './FirstWords'
 import { WordOfDay } from './WordOfDay'
 import { ThisWeek } from './ThisWeek'
+import { NextAchievements } from '../progress/NextAchievements'
 import { errorText } from '../../lib/error-text'
 
 /** Cards that fit next to the heading. */
@@ -203,6 +204,8 @@ export function DashboardPage() {
           <ThisWeek />
         </div>
       )}
+
+      {canReadProgress && <NextAchievements />}
 
       <WordOfDay canAdd={canSaveProgress} tracked={new Set(progress.map(({ wordId }) => wordId))} />
 

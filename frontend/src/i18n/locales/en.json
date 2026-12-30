@@ -10,7 +10,8 @@
     "profile": "My profile",
     "help": "Help & support",
     "reviews": "Daily review",
-    "practice": "Speaking and listening"
+    "practice": "Speaking and listening",
+    "achievements": "Achievements"
   },
   "layout": {
     "workspace": "Workspace",
@@ -671,13 +672,20 @@
     }
   },
   "badges": {
-    "title": "Badges",
-    "hint": "You earn them in Daily review.",
+    "title": "Achievements",
+    "hint": "You earn them with steady practice.",
     "words": "Words found at the first attempt",
     "answers": "Answers in reviews",
     "earned": "Earned {{date}}",
     "progress": "{{value}} of {{goal}}",
-    "new": "New badge today"
+    "new": "New achievement today",
+    "all": "All achievements",
+    "next": "Closest to you",
+    "earnedCount": "Earned: {{value}} of {{total}}",
+    "game": "Finished rounds in games",
+    "speaking": "Finished rounds in speaking",
+    "listening": "Finished rounds in listening",
+    "newNow": "New achievement"
   },
   "levelTest": {
     "title": "Find your level",
@@ -709,8 +717,8 @@
       "text": "Read random texts of your level aloud, or write down what you hear. Each one gets a score out of 100."
     },
     "goal": {
-      "title": "Daily goal and badges",
-      "text": "Choose how many answers you want to give each day. Steady practice earns badges, which are in Statistics."
+      "title": "Daily goal",
+      "text": "Choose how many answers you want to give each day."
     },
     "listening": {
       "title": "Listening practice",
@@ -727,6 +735,10 @@
     "dictionary": {
       "title": "A complete dictionary",
       "text": "Every word now has a definition, an example and a rewritten Uzbek translation."
+    },
+    "achievements": {
+      "text": "You earn them in reviews, games, speaking and listening. One page shows them all, and which one is closest to you.",
+      "title": "Achievements"
     }
   },
   "errors": {

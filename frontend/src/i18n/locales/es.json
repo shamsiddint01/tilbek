@@ -10,7 +10,8 @@
     "profile": "Mi perfil",
     "help": "Ayuda y soporte",
     "reviews": "Repaso diario",
-    "practice": "Hablar y escuchar"
+    "practice": "Hablar y escuchar",
+    "achievements": "Logros"
   },
   "layout": {
     "workspace": "Espacio de trabajo",
@@ -671,13 +672,20 @@
     }
   },
   "badges": {
-    "title": "Insignias",
-    "hint": "Se ganan en el repaso diario.",
+    "title": "Logros",
+    "hint": "Se ganan con la práctica constante.",
     "words": "Palabras encontradas al primer intento",
     "answers": "Respuestas en los repasos",
     "earned": "Conseguida el {{date}}",
     "progress": "{{value}} de {{goal}}",
-    "new": "Nueva insignia de hoy"
+    "new": "Nuevo logro de hoy",
+    "all": "Todos los logros",
+    "next": "Los más cercanos",
+    "earnedCount": "Conseguidos: {{value}} de {{total}}",
+    "game": "Rondas terminadas en juegos",
+    "speaking": "Rondas terminadas de expresión oral",
+    "listening": "Rondas terminadas de escucha",
+    "newNow": "Nuevo logro"
   },
   "levelTest": {
     "title": "Descubre tu nivel",
@@ -709,8 +717,8 @@
       "text": "Lee en voz alta textos al azar de tu nivel o escribe lo que oyes. Cada uno se puntúa sobre 100."
     },
     "goal": {
-      "title": "Objetivo diario e insignias",
-      "text": "Elige cuántas respuestas quieres dar cada día. La práctica constante da insignias, que están en Estadísticas."
+      "title": "Objetivo diario",
+      "text": "Elige cuántas respuestas quieres dar cada día."
     },
     "listening": {
       "title": "Práctica de escucha",
@@ -727,6 +735,10 @@
     "dictionary": {
       "title": "Un diccionario completo",
       "text": "Cada palabra tiene ahora una definición, un ejemplo y una traducción al uzbeko reescrita."
+    },
+    "achievements": {
+      "text": "Se ganan en los repasos, los juegos, la expresión oral y la escucha. Una página los muestra todos y cuál tienes más cerca.",
+      "title": "Logros"
     }
   },
   "errors": {
