@@ -1,7 +1,6 @@
 import {
   BadRequestException,
   ConflictException,
-  ForbiddenException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -30,7 +29,6 @@ import {
   AdminUserCreateDto,
   AdminUserListQueryDto,
   AdminUserUpdateDto,
-  RegisterDto,
 } from './dtos/admin-user.dto';
 
 export interface RoleSummary {
@@ -246,62 +244,6 @@ export class AdminUsersService {
       metadata: { roles: roles.map((role) => role.title), status },
     });
     return this.findView(user.id);
-  }
-
-  /** Public self-registration, governed by the registration settings. */
-  async register(payload: RegisterDto, context: RequestContext) {
-    const registration = await this.settings.get('registration');
-    if (!registration.enabled) {
-      throw new ForbiddenException('Registration is currently closed.');
-    }
-    if ((await this.settings.get('platform')).maintenanceMode) {
-      throw new ForbiddenException('The platform is under maintenance.');
-    }
-    await this.assertPasswordPolicy(payload.password);
-    const role = registration.defaultRoleId
-      ? await Role.findOneBy({ id: registration.defaultRoleId })
-      : null;
-    if (role && isAdministratorRoleTitle(role.title)) {
-      throw new BadRequestException('Registration is misconfigured.');
-    }
-
-    const status = registration.requireApproval
-      ? UserStatus.inactive
-      : UserStatus.active;
-    const user = await this.dataSource.transaction(async (manager) => {
-      await this.assertUsernameFree(payload.username, null, manager);
-      const saved = await this.save(
-        manager,
-        manager.getRepository(User).create({
-          ...payload,
-          profileImage: null,
-          password: await hashPassword(payload.password),
-          status,
-          statusReason: registration.requireApproval ? 'Awaiting approval' : null,
-          statusChangedAt: registration.requireApproval ? new Date() : null,
-        }),
-      );
-      if (role) {
-        await manager.getRepository(UserRole).insert({ userId: saved.id, roleId: role.id });
-      }
-      return saved;
-    });
-
-    await this.audit.record({
-      action: AuditAction.register,
-      context: { ...context, actorId: user.id },
-      actorUsername: user.username,
-      targetType: 'user',
-      targetId: user.id,
-      targetLabel: user.username,
-      metadata: { status, role: role?.title ?? null },
-    });
-    return {
-      id: user.id,
-      username: user.username,
-      status,
-      requiresApproval: registration.requireApproval,
-    };
   }
 
   async update(id: number, payload: AdminUserUpdateDto, context: RequestContext) {

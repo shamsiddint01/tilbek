@@ -63,10 +63,7 @@ export function WelcomePage() {
 
   if (getAuthSession()) return <Navigate replace to="/dashboard" />
 
-  const canRegister = settings.data?.registrationEnabled ?? false
-  const start = canRegister ? (
-    <Link className="button button--primary" to="/register"><SnowCap />{t('welcome.register')}</Link>
-  ) : (
+  const start = (
     <Link className="button button--primary" to="/login"><SnowCap />{t('welcome.signIn')}</Link>
   )
 
@@ -220,7 +217,7 @@ export function WelcomePage() {
             ))}
             <details>
               <summary>{t('welcome.questions.account.title')}</summary>
-              <p>{t(`welcome.questions.account.${canRegister ? 'open' : 'closed'}`)}</p>
+              <p>{t('welcome.questions.account.text')}</p>
             </details>
           </div>
         </section>

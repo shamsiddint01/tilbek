@@ -182,10 +182,6 @@
         "title": "Gesperrte Konten",
         "body": "Derzeit gesperrte Konten: {{count}}."
       },
-      "pendingApprovals": {
-        "title": "Konten, die auf Freigabe warten",
-        "body": "Inaktive Konten, die vielleicht auf Freigabe warten: {{count}}."
-      },
       "newRegistrations": {
         "title": "Neue Registrierungen",
         "body": "Neue Konten diese Woche: {{count}}."
@@ -326,16 +322,6 @@
         "maintenanceMessage": "Wartungsnachricht",
         "defaultPageSize": "Zeilen pro Seite in den Tabellen"
       },
-      "registration": {
-        "title": "Registrierung",
-        "description": "Offene Registrierung auf der Anmeldeseite.",
-        "enabled": "Registrierung erlauben",
-        "enabledHint": "Zeigt auf der Anmeldeseite einen Link zur Registrierung.",
-        "requireApproval": "Freigabe verlangen",
-        "requireApprovalHint": "Neue Konten bleiben inaktiv, bis ein Administrator sie aktiviert.",
-        "defaultRoleId": "Rolle für neue Konten",
-        "noRole": "Keine Rolle"
-      },
       "security": {
         "title": "Sicherheit",
         "description": "Passwörter, Sperren und Sitzungen.",
@@ -349,8 +335,7 @@
         "description": "Was in den Benachrichtigungen der Übersicht erscheint.",
         "failedLoginAlertThreshold": "Warnen nach so vielen Fehlanmeldungen in 24 Std.",
         "notifyNewRegistrations": "Neue Registrierungen",
-        "notifySuspensions": "Gesperrte Konten",
-        "notifyPendingApprovals": "Konten, die auf Freigabe warten"
+        "notifySuspensions": "Gesperrte Konten"
       }
     },
     "security": {

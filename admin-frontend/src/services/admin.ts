@@ -138,8 +138,6 @@ export interface PublicSettings {
   defaultLocale: 'uz' | 'en' | 'ru'
   maintenanceMode: boolean
   maintenanceMessage: string
-  registrationEnabled: boolean
-  requireApproval: boolean
 }
 
 export interface UserListParams {

@@ -260,26 +260,3 @@ export class AuditLogQueryDto extends PaginationQueryDto {
   @IsDateString()
   to?: string;
 }
-
-export class RegisterDto {
-  @ApiProperty() @IsString() @Transform(trim) @MinLength(1) @MaxLength(32)
-  firstName: string;
-
-  @ApiProperty() @IsString() @Transform(trim) @MinLength(1) @MaxLength(32)
-  lastName: string;
-
-  @ApiProperty() @IsString() @Transform(trim) @MinLength(3) @MaxLength(64)
-  username: string;
-
-  @ApiProperty({ enum: Gender }) @IsEnum(Gender)
-  gender: Gender;
-
-  @ApiProperty({ example: '2000-01-01' }) @IsDateString()
-  birthDate: string;
-
-  @ApiProperty() @IsString() @MinLength(1) @MaxLength(128)
-  password: string;
-
-  @ApiProperty() @IsString() @Transform(trim) @MinLength(1) @MaxLength(32)
-  phoneNumber: string;
-}

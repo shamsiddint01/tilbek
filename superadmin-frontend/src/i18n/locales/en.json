@@ -182,10 +182,6 @@
         "title": "Suspended accounts",
         "body": "{{count}} account(s) are currently suspended."
       },
-      "pendingApprovals": {
-        "title": "Accounts awaiting approval",
-        "body": "{{count}} inactive account(s) may be waiting for approval."
-      },
       "newRegistrations": {
         "title": "New registrations",
         "body": "{{count}} new account(s) this week."
@@ -326,16 +322,6 @@
         "maintenanceMessage": "Maintenance message",
         "defaultPageSize": "Rows per page in admin tables"
       },
-      "registration": {
-        "title": "Registration",
-        "description": "Public self-sign-up on the login page.",
-        "enabled": "Allow registration",
-        "enabledHint": "Shows a sign-up link on the login page.",
-        "requireApproval": "Require approval",
-        "requireApprovalHint": "New accounts stay inactive until an admin activates them.",
-        "defaultRoleId": "Role for new accounts",
-        "noRole": "No role"
-      },
       "security": {
         "title": "Security",
         "description": "Passwords, lockouts and sessions.",
@@ -349,8 +335,7 @@
         "description": "What appears in the dashboard notification panel.",
         "failedLoginAlertThreshold": "Alert after this many failed sign-ins in 24h",
         "notifyNewRegistrations": "New registrations",
-        "notifySuspensions": "Suspended accounts",
-        "notifyPendingApprovals": "Accounts awaiting approval"
+        "notifySuspensions": "Suspended accounts"
       }
     },
     "security": {

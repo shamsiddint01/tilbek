@@ -1,10 +1,9 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger';
 import {
   IsBoolean,
   IsEmail,
   IsIn,
   IsInt,
-  IsOptional,
   IsString,
   Max,
   MaxLength,
@@ -16,7 +15,6 @@ import {
 export const SETTINGS_SECTIONS = [
   'general',
   'platform',
-  'registration',
   'security',
   'notifications',
   'announcement',
@@ -59,22 +57,6 @@ export class PlatformSettingsDto {
   defaultPageSize: number;
 }
 
-export class RegistrationSettingsDto {
-  @ApiProperty({ description: 'Allow public self-registration.' })
-  @IsBoolean()
-  enabled: boolean;
-
-  @ApiProperty({ description: 'New accounts start inactive until approved.' })
-  @IsBoolean()
-  requireApproval: boolean;
-
-  @ApiPropertyOptional({ nullable: true, description: 'Role given to new accounts.' })
-  @IsOptional()
-  @IsInt()
-  @Min(1)
-  defaultRoleId: number | null;
-}
-
 export class SecuritySettingsDto {
   @ApiProperty({ minimum: 6, maximum: 128 })
   @IsInt()
@@ -115,10 +97,6 @@ export class NotificationSettingsDto {
   @ApiProperty()
   @IsBoolean()
   notifySuspensions: boolean;
-
-  @ApiProperty()
-  @IsBoolean()
-  notifyPendingApprovals: boolean;
 }
 
 export class AnnouncementSettingsDto {
@@ -135,7 +113,6 @@ export class AnnouncementSettingsDto {
 export interface SystemSettings {
   general: GeneralSettingsDto;
   platform: PlatformSettingsDto;
-  registration: RegistrationSettingsDto;
   security: SecuritySettingsDto;
   notifications: NotificationSettingsDto;
   announcement: AnnouncementSettingsDto;
@@ -144,7 +121,6 @@ export interface SystemSettings {
 export const SETTINGS_DTOS = {
   general: GeneralSettingsDto,
   platform: PlatformSettingsDto,
-  registration: RegistrationSettingsDto,
   security: SecuritySettingsDto,
   notifications: NotificationSettingsDto,
   announcement: AnnouncementSettingsDto,
@@ -153,7 +129,6 @@ export const SETTINGS_DTOS = {
 export const DEFAULT_SETTINGS: SystemSettings = {
   general: { appName: 'BlackPearl', supportEmail: '', defaultLocale: 'uz' },
   platform: { maintenanceMode: false, maintenanceMessage: '', defaultPageSize: 20 },
-  registration: { enabled: false, requireApproval: true, defaultRoleId: null },
   security: {
     minPasswordLength: 8,
     maxFailedLoginAttempts: 5,
@@ -164,7 +139,6 @@ export const DEFAULT_SETTINGS: SystemSettings = {
     failedLoginAlertThreshold: 5,
     notifyNewRegistrations: true,
     notifySuspensions: true,
-    notifyPendingApprovals: true,
   },
   announcement: { enabled: false, message: '' },
 };

@@ -16,7 +16,6 @@ const openRoutes = [
   'GET v1/profile', // signed in
   'GET v1/settings/public',
   'PATCH v1/profile', // signed in
-  'POST v1/auth/register',
   'POST v1/game/leaderboard', // signed in
   'POST v1/profile/password', // signed in
   'POST v1/users/sign-in',

@@ -182,10 +182,6 @@
         "title": "정지된 계정",
         "body": "현재 정지된 계정 {{count}}개."
       },
-      "pendingApprovals": {
-        "title": "승인 대기 계정",
-        "body": "비활성 계정 {{count}}개가 승인을 기다리고 있을 수 있습니다."
-      },
       "newRegistrations": {
         "title": "신규 가입",
         "body": "이번 주 새 계정 {{count}}개."
@@ -344,16 +340,6 @@
         "maintenanceMessage": "점검 메시지",
         "defaultPageSize": "관리 표의 페이지당 행 수"
       },
-      "registration": {
-        "title": "가입",
-        "description": "로그인 페이지에서 누구나 가입할 수 있는 기능입니다.",
-        "enabled": "가입 허용",
-        "enabledHint": "로그인 페이지에 가입 링크를 표시합니다.",
-        "requireApproval": "승인 필요",
-        "requireApprovalHint": "새 계정은 관리자가 활성화할 때까지 비활성 상태입니다.",
-        "defaultRoleId": "새 계정의 역할",
-        "noRole": "역할 없음"
-      },
       "security": {
         "title": "보안",
         "description": "비밀번호, 잠금, 세션입니다.",
@@ -367,8 +353,7 @@
         "description": "개요 페이지의 알림에 표시할 내용입니다.",
         "failedLoginAlertThreshold": "24시간 동안 로그인 실패가 이 횟수를 넘으면 알림",
         "notifyNewRegistrations": "신규 가입",
-        "notifySuspensions": "정지된 계정",
-        "notifyPendingApprovals": "승인 대기 계정"
+        "notifySuspensions": "정지된 계정"
       }
     },
     "toast": {

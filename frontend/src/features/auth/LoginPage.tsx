@@ -199,14 +199,8 @@ export function LoginPage() {
             </Button>
           </form>
 
-          {publicSettings.data?.registrationEnabled && (
-            <p className="login-register">
-              {t('account.register.prompt')} <Link to="/register">{t('account.register.link')}</Link>
-            </p>
-          )}
-
           {publicSettings.data?.supportEmail && (
-            <p className="login-register">
+            <p className="login-help">
               {t('account.login.support')}{' '}
               <a href={`mailto:${publicSettings.data.supportEmail}`}>{publicSettings.data.supportEmail}</a>
             </p>

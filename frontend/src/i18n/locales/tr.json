@@ -285,17 +285,6 @@
       "inactive": "Bu hesap henüz etkin değil. Yöneticiyle iletişime geçin.",
       "locked": "Çok fazla başarısız deneme. Birkaç dakika bekleyip tekrar deneyin.",
       "maintenance": "Platform bakımda."
-    },
-    "register": {
-      "title": "Hesap oluştur",
-      "subtitle": "Katılın ve kelime bilginizi geliştirmeye başlayın.",
-      "prompt": "Hesabınız yok mu?",
-      "link": "Hesap oluşturun",
-      "submit": "Hesap oluştur",
-      "closed": "Kayıt şu anda kapalı.",
-      "pending": "Hesabınız oluşturuldu ve yönetici onayını bekliyor.",
-      "done": "Hesabınız hazır. Şimdi giriş yapabilirsiniz.",
-      "toLogin": "Girişe dön"
     }
   },
   "activity": {
@@ -541,7 +530,6 @@
     "title": "İngilizce kelimeleri öğrenin ve unutmayın",
     "lead": "Kelime seçin, günde bir kez çevirilerini bulun ve oyunlarda pekiştirin. Unuttuklarınızı site geri getirir.",
     "signIn": "Giriş yap",
-    "register": "Hesap oluştur",
     "language": "Dil",
     "tryTitle": "Şimdi üç kelime deneyin",
     "recall": "Bu kelimenin Özbekçesi nedir?",
@@ -617,8 +605,7 @@
       },
       "account": {
         "title": "Nasıl hesap alırım?",
-        "open": "“Hesap oluştur” düğmesine basıp bilgilerinizi doldurun.",
-        "closed": "Şimdilik yeni hesapları yönetici açıyor. Hesabınız varsa “Giriş yap” düğmesine basın."
+        "text": "Yeni hesapları yönetici açıyor. Hesabınız varsa “Giriş yap” düğmesine basın."
       }
     },
     "endTitle": "İlk kelimenizi bugün öğrenin",

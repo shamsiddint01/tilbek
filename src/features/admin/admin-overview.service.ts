@@ -148,7 +148,7 @@ export class AdminOverviewService {
     newUsers7d: number;
     superAdmins: number;
   }): Promise<AdminNotification[]> {
-    const { notifications, platform, registration } = await this.settings.getAll();
+    const { notifications, platform } = await this.settings.getAll();
     const items: AdminNotification[] = [];
 
     if (platform.maintenanceMode) {
@@ -185,19 +185,6 @@ export class AdminOverviewService {
         title: 'suspendedUsers',
         message: String(stats.suspendedUsers),
         link: '/users?status=suspended',
-      });
-    }
-    if (
-      notifications.notifyPendingApprovals &&
-      registration.requireApproval &&
-      stats.inactiveUsers > 0
-    ) {
-      items.push({
-        id: 'pending-approvals',
-        severity: 'info',
-        title: 'pendingApprovals',
-        message: String(stats.inactiveUsers),
-        link: '/users?status=inactive',
       });
     }
     if (notifications.notifyNewRegistrations && stats.newUsers7d > 0) {

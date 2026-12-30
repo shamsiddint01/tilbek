@@ -285,17 +285,6 @@
       "inactive": "This account is not active yet. Contact an administrator.",
       "locked": "Too many failed attempts. Please wait a few minutes and try again.",
       "maintenance": "The platform is under maintenance."
-    },
-    "register": {
-      "title": "Create an account",
-      "subtitle": "Join and start building your vocabulary.",
-      "prompt": "No account yet?",
-      "link": "Create one",
-      "submit": "Create account",
-      "closed": "Registration is currently closed.",
-      "pending": "Your account was created and is waiting for an administrator to approve it.",
-      "done": "Your account is ready. You can sign in now.",
-      "toLogin": "Back to sign in"
     }
   },
   "activity": {
@@ -552,7 +541,6 @@
     "title": "Learn English words and keep them",
     "lead": "Choose words, find their translations once a day, and practise them in games. The site brings back the ones you forget.",
     "signIn": "Sign in",
-    "register": "Create an account",
     "language": "Language",
     "tryTitle": "Try three words now",
     "recall": "What is this word in Uzbek?",
@@ -628,8 +616,7 @@
       },
       "account": {
         "title": "How do I get an account?",
-        "open": "Press “Create an account” and fill in your details.",
-        "closed": "For now, an administrator opens new accounts. If you have one, press “Sign in”."
+        "text": "An administrator opens new accounts. If you have one, press “Sign in”."
       }
     },
     "endTitle": "Learn your first word today",

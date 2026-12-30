@@ -285,17 +285,6 @@
       "inactive": "Ce compte n’est pas encore actif. Contactez un administrateur.",
       "locked": "Trop de tentatives échouées. Attendez quelques minutes et réessayez.",
       "maintenance": "La plateforme est en maintenance."
-    },
-    "register": {
-      "title": "Créer un compte",
-      "subtitle": "Rejoignez-nous et enrichissez votre vocabulaire.",
-      "prompt": "Pas encore de compte ?",
-      "link": "Créez-en un",
-      "submit": "Créer un compte",
-      "closed": "Les inscriptions sont fermées pour le moment.",
-      "pending": "Votre compte est créé et attend l’approbation d’un administrateur.",
-      "done": "Votre compte est prêt. Vous pouvez vous connecter.",
-      "toLogin": "Retour à la connexion"
     }
   },
   "activity": {
@@ -551,7 +540,6 @@
     "title": "Apprenez des mots anglais et retenez-les",
     "lead": "Choisissez des mots, trouvez leur traduction une fois par jour et entraînez-vous dans les jeux. Le site vous ramène ceux que vous oubliez.",
     "signIn": "Se connecter",
-    "register": "Créer un compte",
     "language": "Langue",
     "tryTitle": "Essayez trois mots maintenant",
     "recall": "Comment dit-on ce mot en ouzbek ?",
@@ -627,8 +615,7 @@
       },
       "account": {
         "title": "Comment obtenir un compte ?",
-        "open": "Appuyez sur « Créer un compte » et remplissez vos informations.",
-        "closed": "Pour le moment, un administrateur ouvre les nouveaux comptes. Si vous en avez un, appuyez sur « Se connecter »."
+        "text": "Un administrateur ouvre les nouveaux comptes. Si vous en avez un, appuyez sur « Se connecter »."
       }
     },
     "endTitle": "Apprenez votre premier mot aujourd’hui",

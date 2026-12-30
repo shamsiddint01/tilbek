@@ -285,17 +285,6 @@
       "inactive": "Esta cuenta aún no está activa. Contacta con un administrador.",
       "locked": "Demasiados intentos fallidos. Espera unos minutos e inténtalo de nuevo.",
       "maintenance": "La plataforma está en mantenimiento."
-    },
-    "register": {
-      "title": "Crear una cuenta",
-      "subtitle": "Únete y empieza a ampliar tu vocabulario.",
-      "prompt": "¿Aún no tienes cuenta?",
-      "link": "Crea una",
-      "submit": "Crear una cuenta",
-      "closed": "El registro está cerrado por ahora.",
-      "pending": "Tu cuenta se ha creado y espera la aprobación de un administrador.",
-      "done": "Tu cuenta está lista. Ya puedes iniciar sesión.",
-      "toLogin": "Volver al inicio de sesión"
     }
   },
   "activity": {
@@ -552,7 +541,6 @@
     "title": "Aprende palabras en inglés y no las olvides",
     "lead": "Elige palabras, encuentra su traducción una vez al día y practícalas en juegos. El sitio te devuelve las que olvidas.",
     "signIn": "Iniciar sesión",
-    "register": "Crear una cuenta",
     "language": "Idioma",
     "tryTitle": "Prueba tres palabras ahora",
     "recall": "¿Cómo se dice esta palabra en uzbeko?",
@@ -628,8 +616,7 @@
       },
       "account": {
         "title": "¿Cómo consigo una cuenta?",
-        "open": "Pulsa «Crear una cuenta» y rellena tus datos.",
-        "closed": "Por ahora, un administrador abre las cuentas nuevas. Si ya tienes una, pulsa «Iniciar sesión»."
+        "text": "Las cuentas nuevas las abre un administrador. Si ya tienes una, pulsa «Iniciar sesión»."
       }
     },
     "endTitle": "Aprende hoy tu primera palabra",

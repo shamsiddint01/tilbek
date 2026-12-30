@@ -215,6 +215,7 @@ function UsersList() {
 
       <UserFormModal
         canAssignRole={canAssignRoleFor(isSuperAdmin, can('admin:manage'))}
+        defaultRoleIds={roles.filter((role) => role.title === 'Learner').map((role) => role.id)}
         error={createMutation.isError ? errorMessage(createMutation.error) : null}
         onClose={() => {
           setCreating(false)
