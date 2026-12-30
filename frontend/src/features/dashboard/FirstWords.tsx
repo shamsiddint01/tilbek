@@ -17,6 +17,7 @@ import { WordPicture } from '../../components/words/WordCloth'
 import { byPicture } from '../../components/words/word-pictures'
 import { cn } from '../../lib/cn'
 import { useLearnerSettings } from './learner-settings'
+import { errorText } from '../../lib/error-text'
 
 const levels = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2']
 
@@ -95,7 +96,7 @@ export function FirstWords({ first = false }: { first?: boolean }) {
         <Loading label={t('common.loading')} />
       ) : words.isError ? (
         <ErrorState
-          description={words.error.message}
+          description={errorText(words.error)}
           onRetry={() => void words.refetch()}
           title={t('common.loadError')}
         />
@@ -166,7 +167,7 @@ export function FirstWords({ first = false }: { first?: boolean }) {
         >
           {t('welcome.first.others')}
         </Button>
-        {start.isError && <p role="alert">{start.error.message}</p>}
+        {start.isError && <p role="alert">{errorText(start.error)}</p>}
       </div>
     </GlassCard>
   )

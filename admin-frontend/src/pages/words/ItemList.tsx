@@ -19,6 +19,8 @@ export interface ListItem {
 }
 
 interface ItemListProps {
+  /** `h2` where the list stands on its own card. */
+  heading?: 'h2' | 'h3'
   title: string
   items: ListItem[]
   fields?: FieldSpec[]
@@ -29,7 +31,7 @@ interface ItemListProps {
 }
 
 /** One section of a word: its items, each editable in place, and a way to add more. */
-export function ItemList({ addLabel, fields = [], items, onAdd, renderAdd, title }: ItemListProps) {
+export function ItemList({ addLabel, fields = [], heading: Heading = 'h3', items, onAdd, renderAdd, title }: ItemListProps) {
   const { t } = useTranslation()
   const [open, setOpen] = useState<string | null>(null)
   const close = () => setOpen(null)
@@ -37,7 +39,7 @@ export function ItemList({ addLabel, fields = [], items, onAdd, renderAdd, title
 
   return (
     <section className="wd-section">
-      <h3>{title}</h3>
+      <Heading>{title}</Heading>
       {items.length > 0 && (
         <ul className="wd-items">
           {items.map((item) => (

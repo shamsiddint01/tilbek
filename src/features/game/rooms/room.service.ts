@@ -1,9 +1,10 @@
 import {
   ConflictException,
   ForbiddenException,
+  HttpException,
+  HttpStatus,
   Injectable,
   NotFoundException,
-  ServiceUnavailableException,
   UnauthorizedException,
 } from '@nestjs/common';
 import { randomInt } from 'node:crypto';
@@ -49,7 +50,7 @@ export class RoomService {
     this.dropIdle(now);
     this.leaveAll(userId);
     if (this.rooms.size >= maxRooms) {
-      throw new ServiceUnavailableException('Too many games are open. Try again later.');
+      throw new HttpException('Too many games are open. Try again later.', HttpStatus.TOO_MANY_REQUESTS);
     }
     const room = createRoom(this.newCode(), level ?? null, user, now);
     this.rooms.set(room.code, room);

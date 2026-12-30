@@ -4,6 +4,7 @@ import { GlassCard } from '../../components/ui/GlassCard'
 import { cn } from '../../lib/cn'
 import { formatFullDate, parseDay } from '../../lib/calendar'
 import type { Badge, BadgeKind } from '../../services/progress'
+import { intlLocale } from '../../i18n/locales'
 import './badges.css'
 
 const kinds = {
@@ -15,7 +16,7 @@ const kinds = {
 const useNumber = () => {
   const { i18n } = useTranslation()
   // Latin digits everywhere, like the rest of the site; only the separators change.
-  return (value: number) => new Intl.NumberFormat(i18n.language, { numberingSystem: 'latn' }).format(value)
+  return (value: number) => new Intl.NumberFormat(intlLocale(i18n.language), { numberingSystem: 'latn' }).format(value)
 }
 
 function Medal({ badge }: { badge: Badge }) {

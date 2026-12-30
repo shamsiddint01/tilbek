@@ -33,8 +33,6 @@
     "invalidCredentials": "Login yoki parol noto‘g‘ri.",
     "invalidRequest": "Login va parol ma’lumotlarini tekshiring.",
     "forbidden": "Ushbu akkauntga kirish uchun ruxsat yo‘q.",
-    "serverError": "Serverda vaqtinchalik xatolik. Keyinroq qayta urinib ko‘ring.",
-    "networkError": "Backend bilan bog‘lanib bo‘lmadi. Server ishlayotganini tekshiring.",
     "genericError": "Kirish amalga oshmadi. Qayta urinib ko‘ring.",
     "usernameRequired": "Loginni kiriting.",
     "passwordRequired": "Parolni kiriting.",
@@ -717,5 +715,13 @@
       "title": "To‘liq lug‘at",
       "text": "Endi har bir so‘zning izohi, misoli va qayta yozilgan o‘zbekcha tarjimasi bor."
     }
+  },
+  "errors": {
+    "network": "Serverga ulanib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.",
+    "server": "Serverda vaqtinchalik xatolik. Keyinroq qayta urinib ko‘ring.",
+    "busy": "So‘rovlar juda ko‘p. Bir daqiqadan keyin qayta urinib ko‘ring.",
+    "forbidden": "Bu amal uchun ruxsatingiz yo‘q.",
+    "notFound": "Bu ma’lumot topilmadi. Ehtimol, u o‘chirilgan.",
+    "generic": "Amalni bajarib bo‘lmadi. Qayta urinib ko‘ring."
   }
 }

@@ -21,6 +21,7 @@ import { Atlas } from '../../theme/Atlas'
 import { DailyGoal } from '../dashboard/DailyGoal'
 import { NewBadges } from '../progress/Badges'
 import { canReview, daysUntil, useInDays, useReviews } from './use-reviews'
+import { errorText } from '../../lib/error-text'
 
 export function ReviewPage() {
   const { t } = useTranslation()
@@ -73,7 +74,7 @@ function Reviews() {
     return (
       <GlassCard className="content-card">
         <ErrorState
-          description={queue.error.message}
+          description={errorText(queue.error)}
           onRetry={() => void queue.refetch()}
           title={t('common.loadError')}
         />
@@ -174,7 +175,7 @@ function Session({ items, onContinue, remaining }: SessionProps) {
         </div>
         <Card
           chosen={chosen}
-          error={answer.error?.message}
+          error={answer.error ? errorText(answer.error) : undefined}
           isLast={index === items.length - 1}
           item={item}
           key={item.wordId}

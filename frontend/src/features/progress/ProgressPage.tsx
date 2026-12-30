@@ -14,6 +14,7 @@ import { usePageTitle } from '../../hooks/usePageTitle'
 import { listProgress } from '../../services/progress'
 import { ActivityOverview } from '../activity/ActivityOverview'
 import { reviewOrder, useReviewDate } from '../reviews/use-reviews'
+import { errorText } from '../../lib/error-text'
 
 type ProgressFilter = 'all' | 'new' | 'learning' | 'mastered'
 
@@ -47,7 +48,7 @@ export function ProgressPage() {
         <PageHeading description={t('progress.subtitle')} title={t('progress.title')} />
         <GlassCard className="content-card">
           <ErrorState
-            description={error.message}
+            description={errorText(error)}
             onRetry={() => void progressQuery.refetch()}
             title={t('common.loadError')}
           />

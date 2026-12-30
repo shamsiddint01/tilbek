@@ -3,6 +3,7 @@ import { getAuthSession } from '../../services/auth-session'
 import { saveLearnerSettings } from '../../services/progress'
 import type { LearnerSettings } from '../../services/progress'
 import { useLearnerSettings } from './learner-settings'
+import { errorText } from '../../lib/error-text'
 
 export const goalOptions = [5, 10, 20, 30]
 
@@ -29,6 +30,6 @@ export function useDailyGoal() {
   return {
     goal: data?.dailyGoal ?? browserGoal() ?? goalOptions[0],
     setGoal: mutate,
-    error: error?.message,
+    error: error ? errorText(error) : undefined,
   }
 }

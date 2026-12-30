@@ -144,7 +144,7 @@ export class RolePublicController {
     const previous = { title: role.title, description: role.description };
     if (context.actorId !== null) {
       await this.policy.assertCanModifyRole(context.actorId, role, "update");
-      if (payload.title !== undefined) {
+      if (payload.title != null) {
         // Renaming a role into an administrator role is an escalation too.
         await this.policy.assertCanModifyRole(
           context.actorId,

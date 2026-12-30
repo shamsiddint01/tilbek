@@ -13,6 +13,7 @@ import { usePageTitle } from '../../hooks/usePageTitle'
 import { getAuthSession } from '../../services/auth-session'
 import { searchWords } from '../../services/dictionary'
 import { TranslatorRow } from './TranslatorRow'
+import { errorText } from '../../lib/error-text'
 
 export function TranslatorPage() {
   const { t } = useTranslation()
@@ -74,7 +75,7 @@ export function TranslatorPage() {
         />
         <GlassCard className="content-card">
           <ErrorState
-            description={contentQuery.error.message}
+            description={errorText(contentQuery.error)}
             onRetry={() => void contentQuery.refetch()}
             title={t('common.loadError')}
           />

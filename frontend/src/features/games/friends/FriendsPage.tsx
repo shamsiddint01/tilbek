@@ -16,6 +16,8 @@ import { gameLevels } from '../game-words'
 import type { GameLevel } from '../game-words'
 import { RoomGame } from './RoomGame'
 import { SameScreenGame } from './SameScreenGame'
+import { errorText } from '../../../lib/error-text'
+import { ApiError } from '../../../services/http'
 import '../games.css'
 
 const levels = gameLevels.filter((level) => level !== 'mine')
@@ -97,7 +99,7 @@ function OpenOrJoin({ onRoom }: { onRoom: (code: string) => void }) {
         <LevelSelect level={level} onLevel={setLevel} />
         <Button loading={open.isPending} onClick={() => open.mutate()}>{t('games.friends.open')}</Button>
       </div>
-      {open.isError && <p role="alert">{open.error.message}</p>}
+      {open.isError && <p role="alert">{open.error instanceof ApiError && open.error.status === 409 ? t('games.fewWords') : errorText(open.error)}</p>}
       <form className="friends-row" onSubmit={join}>
         <Input
           autoCapitalize="characters"

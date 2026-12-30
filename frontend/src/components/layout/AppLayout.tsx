@@ -101,6 +101,14 @@ export function AppLayout() {
     location.pathname === '/dictionary'
       ? new URLSearchParams(location.search).get('search') ?? ''
       : ''
+  // The field keeps its own text, because the address changes too slowly to type
+  // into. Another page, a search made there and the back button come from the address.
+  const [typed, setTyped] = useState(searchValue)
+  const [seenPlace, setSeenPlace] = useState(location.key)
+  if (location.key !== seenPlace) {
+    setSeenPlace(location.key)
+    if (navigationType === 'POP' || !location.state?.fromTopbar) setTyped(searchValue)
+  }
   const activeLocale = i18n.resolvedLanguage ?? i18n.language
   const currentLocale = isSupportedLocale(activeLocale) ? activeLocale : 'uz'
   const session = getAuthSession()
@@ -133,7 +141,7 @@ export function AppLayout() {
 
   function submitSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const query = searchValue.trim()
+    const query = typed.trim()
     navigate(query ? `/dictionary?search=${encodeURIComponent(query)}` : '/dictionary')
   }
 
@@ -164,7 +172,6 @@ export function AppLayout() {
         id="primary-navigation"
       >
         <Link
-          aria-label={t('brand')}
           className="brand-lockup"
           onClick={closeMenus}
           to="/dashboard"
@@ -230,14 +237,16 @@ export function AppLayout() {
               <input
                 aria-label={t('layout.search')}
                 onChange={(event) => {
+                  setTyped(event.target.value)
                   const query = event.target.value.trim()
                   navigate(query ? `/dictionary?search=${encodeURIComponent(query)}` : '/dictionary', {
                     replace: true,
+                    state: { fromTopbar: true },
                   })
                 }}
                 placeholder={t('layout.searchPlaceholder')}
                 type="search"
-                value={searchValue}
+                value={typed}
               />
             </form>
             <div className="topbar__language">

@@ -691,6 +691,7 @@ button.letter-tile:not(:disabled) {
 /* Starting a game with friends */
 .friends-start {
   display: grid;
+  overflow: hidden;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
 }
 

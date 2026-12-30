@@ -27,13 +27,15 @@ export function isSupportedLocale(value: string): value is LocaleCode {
 
 /**
  * The name to give the browser for numbers and dates. Arabic and Persian use the
- * digits that the texts have; browsers have no Kyrgyz or Tajik, whose numbers look
- * like the Russian ones.
+ * digits that the texts have; browsers often lack Uzbek, Kazakh, Kyrgyz and Tajik,
+ * whose numbers look like the Russian ones.
  */
 export function intlLocale(locale?: string): string | undefined {
   const names: Record<string, string> = {
     ar: 'ar-u-nu-latn',
     fa: 'fa-u-ca-gregory-nu-latn',
+    uz: 'ru',
+    kk: 'ru',
     ky: 'ru',
     tg: 'ru',
   }

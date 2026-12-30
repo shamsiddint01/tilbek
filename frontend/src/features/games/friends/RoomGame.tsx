@@ -18,6 +18,7 @@ import { GameResult } from '../GameResult'
 import { CountUp } from '../../../components/motion/CountUp'
 import { answerMotion } from '../../../components/motion/answer-motion'
 import { ScoreBar } from './ScoreBar'
+import { errorText } from '../../../lib/error-text'
 
 const bestPerQuestion = 150
 
@@ -81,7 +82,7 @@ export function RoomGame({ code, onLeave }: { code: string; onLeave: () => void 
     return room.isError ? (
       <GlassCard className="content-card">
         <ErrorState
-          description={room.error.message}
+          description={errorText(room.error)}
           onRetry={() => void room.refetch()}
           title={t('common.loadError')}
         />
@@ -111,7 +112,7 @@ export function RoomGame({ code, onLeave }: { code: string; onLeave: () => void 
   return (
     <div className="page-stack">
       {room.isError && <p className="room-offline" role="status">{t('games.friends.offline')}</p>}
-      {start.isError && <p className="room-offline" role="alert">{start.error.message}</p>}
+      {start.isError && <p className="room-offline" role="alert">{errorText(start.error)}</p>}
       {state.phase === 'lobby' && (
         <GlassCard className="lobby">
           <Invitation code={state.code} />

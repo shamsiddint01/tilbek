@@ -28,6 +28,7 @@ import { useReviews } from '../reviews/use-reviews'
 import { FirstWords } from './FirstWords'
 import { WordOfDay } from './WordOfDay'
 import { ThisWeek } from './ThisWeek'
+import { errorText } from '../../lib/error-text'
 
 /** Cards that fit next to the heading. */
 const deckSize = 5
@@ -78,7 +79,7 @@ export function DashboardPage() {
         <PageHeading description={date} title={t('dashboard.greeting')} />
         <GlassCard className="content-card">
           <ErrorState
-            description={overview.error.message}
+            description={errorText(overview.error)}
             onRetry={() => void overview.refetch()}
             title={t('common.loadError')}
           />

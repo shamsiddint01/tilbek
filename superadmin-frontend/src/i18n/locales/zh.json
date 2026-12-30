@@ -24,7 +24,7 @@
     "invalidRequest": "请检查用户名和密码后重试。",
     "forbidden": "此账号不允许登录。",
     "serverError": "服务器出错，请稍后重试。",
-    "networkError": "无法连接服务器，请确认它正在运行。",
+    "networkError": "无法连接服务器。请检查网络后重试。",
     "genericError": "登录失败，请重试。",
     "title": "超级管理后台",
     "subtitle": "使用超级管理员账号登录。",
@@ -384,13 +384,17 @@
       "settingsSaved": "已保存“{{section}}”设置。"
     },
     "errors": {
-      "network": "无法连接服务器。请检查它是否在运行。",
+      "network": "无法连接服务器。请检查网络后重试。",
       "server": "服务器出现问题。请重试。",
       "forbidden": "您无权执行此操作。",
       "generic": "出了点问题。",
       "loadAccess": "无法检查您的访问权限",
       "noAccess": "无权访问",
-      "noAccessBody": "您的账号无权打开此栏目。"
+      "noAccessBody": "您的账号无权打开此栏目。",
+      "usernameTaken": "该用户名已被使用，请换一个。",
+      "passwordShort": "密码至少需要 {{count}} 个字符。",
+      "notFound": "未找到该内容，它可能已被删除。",
+      "lastSuperAdmin": "必须至少保留一名有效的 Super Admin。"
     },
     "login": {
       "waking": "服务器响应较慢。如果它处于休眠状态，唤醒可能需要一分钟。",

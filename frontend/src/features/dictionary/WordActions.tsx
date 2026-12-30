@@ -7,6 +7,7 @@ import { Select } from '../../components/ui/Select'
 import { listProgress, saveProgress } from '../../services/progress'
 import { useReviewDate } from '../reviews/use-reviews'
 import { addWordListItem, listWordLists } from '../../services/vocabulary'
+import { errorText } from '../../lib/error-text'
 
 interface WordActionsProps {
   permissions: readonly string[]
@@ -104,7 +105,7 @@ export function WordActions({ permissions, wordId }: WordActionsProps) {
       )}
       {error && (
         <p className="inline-error" role="alert">
-          {error.message}
+          {errorText(error)}
         </p>
       )}
       {listMutation.isSuccess && (

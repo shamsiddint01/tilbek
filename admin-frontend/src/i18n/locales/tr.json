@@ -24,7 +24,7 @@
     "invalidRequest": "Kullanıcı adını ve şifreyi kontrol edip tekrar deneyin.",
     "forbidden": "Bu hesabın giriş yapmasına izin verilmiyor.",
     "serverError": "Sunucuda bir hata oluştu. Lütfen daha sonra tekrar deneyin.",
-    "networkError": "Sunucuya bağlanılamadı. Çalıştığından emin olun.",
+    "networkError": "Sunucuya ulaşılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.",
     "genericError": "Giriş yapılamadı. Lütfen tekrar deneyin.",
     "title": "Yönetim paneli",
     "subtitle": "Yönetici hesabınızla giriş yapın.",
@@ -375,13 +375,17 @@
       "settingsSaved": "“{{section}}” ayarları kaydedildi."
     },
     "errors": {
-      "network": "Sunucuya ulaşılamıyor. Çalıştığını kontrol edin.",
+      "network": "Sunucuya ulaşılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.",
       "server": "Sunucuda bir sorun oluştu. Lütfen tekrar deneyin.",
       "forbidden": "Bunu yapma izniniz yok.",
       "generic": "Bir şeyler ters gitti.",
       "loadAccess": "Erişiminiz kontrol edilemedi",
       "noAccess": "Erişim yok",
-      "noAccessBody": "Hesabınızın bu bölümü açma izni yok."
+      "noAccessBody": "Hesabınızın bu bölümü açma izni yok.",
+      "usernameTaken": "Bu kullanıcı adı alınmış. Başka bir ad seçin.",
+      "passwordShort": "Şifre en az {{count}} karakter olmalıdır.",
+      "notFound": "Bu bulunamadı. Silinmiş olabilir.",
+      "lastSuperAdmin": "En az bir etkin Super Admin kalmalıdır."
     },
     "login": {
       "waking": "Sunucunun yanıtı gecikiyor. Uykudaysa uyanması bir dakika sürebilir.",

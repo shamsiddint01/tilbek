@@ -92,7 +92,7 @@
   min-width: 0;
 }
 
-.wd-section h3 {
+.wd-section :is(h2, h3) {
   margin: 0 0 6px;
   color: var(--color-text);
   font-family: var(--font-display);

@@ -85,7 +85,7 @@ function Shell() {
         <button aria-label={t('layout.closeMenu')} className="mobile-scrim" onClick={() => setMenuOpen(false)} type="button" />
       )}
       <aside className={`sidebar${menuOpen ? ' sidebar--open' : ''}`} id="admin-navigation">
-        <Link aria-label={t('brand')} className="brand-lockup" onClick={() => setMenuOpen(false)} to="/">
+        <Link className="brand-lockup" onClick={() => setMenuOpen(false)} to="/">
           <img alt="" className="brand-lockup__mark" height="40" src={pearlMark} width="40" />
           <span className="brand-lockup__text">
             <strong>{settings.data?.appName || t('brand')}</strong>

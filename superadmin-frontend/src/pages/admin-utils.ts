@@ -35,12 +35,19 @@ export function useAdminAccess() {
 }
 
 export function useErrorMessage() {
-  const { t } = useTranslation()
+  const { i18n, t } = useTranslation()
   return (error: unknown): string => {
     if (error instanceof NetworkError) return t('sa.errors.network')
     if (error instanceof ApiError) {
-      if (error.status === 403) return error.message || t('sa.errors.forbidden')
       if (error.status >= 500) return t('sa.errors.server')
+      // The server writes in English; the messages people meet have their own texts.
+      const shortest = /^Password must be at least (\d+)/.exec(error.message)?.[1]
+      if (shortest) return t('sa.errors.passwordShort', { count: Number(shortest) })
+      if (/username already exists/.test(error.message)) return t('sa.errors.usernameTaken')
+      if (/active Super Admin must remain/.test(error.message)) return t('sa.errors.lastSuperAdmin')
+      if (i18n.language === 'en') return error.message
+      if (error.status === 403) return t('sa.errors.forbidden')
+      if (error.status === 404) return t('sa.errors.notFound')
       return error.message
     }
     return error instanceof Error ? error.message : t('sa.errors.generic')

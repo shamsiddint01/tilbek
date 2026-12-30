@@ -16,6 +16,7 @@ import { saveLearnerSettings } from '../../services/progress'
 import { GameResult } from '../games/GameResult'
 import { loadQuestions, missesAllowed, testLevels, wordsPerLevel } from './level-test'
 import type { TestLevel, TestQuestion } from './level-test'
+import { errorText } from '../../lib/error-text'
 import './level-test.css'
 
 /** What was asked, and whether it was found. */
@@ -138,7 +139,7 @@ function Questions({ onEnd, round }: { onEnd: (outcome: Outcome) => void; round:
   if (questions.isError) {
     return (
       <ErrorState
-        description={questions.error.message}
+        description={errorText(questions.error)}
         onRetry={() => void questions.refetch()}
         title={t('common.loadError')}
       />
@@ -208,7 +209,7 @@ function Result({ onAgain, outcome }: { onAgain: () => void; outcome: Outcome })
       >
         {error ? (
           <>
-            <p className="inline-error" role="alert">{error.message}</p>
+            <p className="inline-error" role="alert">{errorText(error)}</p>
             <Button loading={isPending} onClick={() => mutate()} variant="secondary">
               {t('common.retry')}
             </Button>

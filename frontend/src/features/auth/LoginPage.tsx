@@ -83,7 +83,7 @@ export function LoginPage() {
       navigate(state?.from ?? '/dashboard', { replace: true })
     } catch (error) {
       if (error instanceof NetworkError) {
-        setLoginError(t('login.networkError'))
+        setLoginError(t('errors.network'))
       } else if (error instanceof ApiError && error.status === 401) {
         setLoginError(t('login.invalidCredentials'))
       } else if (error instanceof ApiError && error.status === 400) {
@@ -101,7 +101,7 @@ export function LoginPage() {
       } else if (error instanceof ApiError && error.status === 503) {
         setLoginError(error.message || t('account.login.maintenance'))
       } else if (error instanceof ApiError && error.status >= 500) {
-        setLoginError(t('login.serverError'))
+        setLoginError(t('errors.server'))
       } else {
         setLoginError(t('login.genericError'))
       }
@@ -116,7 +116,7 @@ export function LoginPage() {
       </div>
       <section className="login-intro">
         <Snow />
-        <Link aria-label={t('brand')} className="brand-lockup login-brand" to="/">
+        <Link className="brand-lockup login-brand" to="/">
           <img alt="" className="brand-lockup__mark" height="42" src={pearlMark} width="42" />
           <span className="brand-lockup__text">
             <strong>{t('brand')}</strong>
@@ -130,7 +130,7 @@ export function LoginPage() {
       <div className="login-form-wrap">
         <GlassCard className="login-card">
           <div className="login-card__heading">
-            <h2>{t('login.title')}</h2>
+            <h1>{t('login.title')}</h1>
             <p className="login-card__subtitle">{t('login.subtitle')}</p>
           </div>
 

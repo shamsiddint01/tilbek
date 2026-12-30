@@ -183,6 +183,7 @@ function WordEditor({ word }: { word: WordDetails }) {
       <GlassCard className="sa-card">
         <ItemList
           addLabel={t('words.addPronunciation')}
+          heading="h2"
           fields={[
             { key: 'value', label: t('words.pronunciation'), required: true, maxLength: 128 },
             { key: 'categoryId', label: t('words.kind'), required: true, options: categoryOptions },

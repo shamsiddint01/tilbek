@@ -1297,6 +1297,11 @@ a.sa-identity:hover strong {
 }
 
 @media (max-width: 720px) {
+  /* The title and the numbers lie on the pearl here. */
+  .ov-hero__pearl {
+    opacity: 0.5;
+  }
+
   [dir="rtl"] .sidebar:not(.sidebar--open) {
     transform: translateX(100%);
   }

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '../../components/ui/Button'
 import { getAuthSession } from '../../services/auth-session'
 import { saveProgress } from '../../services/progress'
+import { errorText } from '../../lib/error-text'
 
 /** Sends a game's missed words to the daily review. */
 export function AddMissed({ wordIds }: { wordIds: number[] }) {
@@ -25,7 +26,7 @@ export function AddMissed({ wordIds }: { wordIds: number[] }) {
       <Button loading={add.isPending} onClick={() => add.mutate()} type="button" variant="secondary">
         {t('habit.addMissed', { count: wordIds.length })}
       </Button>
-      {add.isError && <p role="alert">{add.error.message}</p>}
+      {add.isError && <p role="alert">{errorText(add.error)}</p>}
     </>
   )
 }
