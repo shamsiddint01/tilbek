@@ -9,7 +9,8 @@
     "statistics": "Estadísticas",
     "profile": "Mi perfil",
     "help": "Ayuda y soporte",
-    "reviews": "Repaso diario"
+    "reviews": "Repaso diario",
+    "practice": "Hablar y escuchar"
   },
   "layout": {
     "workspace": "Espacio de trabajo",
@@ -453,6 +454,41 @@
       "given": "Tu respuesta:"
     }
   },
+  "practice": {
+    "title": "Hablar y escuchar",
+    "speaking": "Hablar",
+    "listening": "Escuchar",
+    "speakingHow": "Lee el texto en voz alta. Empiezas con 100 puntos y cada error te quita algunos.",
+    "listeningHow": "Escucha y escribe lo que oyes. Empiezas con 100 puntos y cada error te quita algunos.",
+    "kind": "Qué practicar",
+    "sentences": "Frases",
+    "words": "Palabras",
+    "read": "Empezar a leer",
+    "stop": "He terminado",
+    "again": "Leer otra vez",
+    "hear": "Oírlo",
+    "pressMic": "Pulsa el micrófono y lee en voz alta.",
+    "listeningNow": "Escuchando. Lee en voz alta…",
+    "heard": "Hemos oído:",
+    "mistakes": "Vuelve a mirar:",
+    "extra": "Había palabras de más.",
+    "perfect": "¡Sin errores!",
+    "write": "Escribe lo que oyes",
+    "skip": "Saltar",
+    "next": "Siguiente",
+    "average": "Tu puntuación",
+    "newRound": "Nueva ronda",
+    "privacy": "El navegador convierte tu voz en texto. Algunos navegadores envían el sonido a su propio servidor para hacerlo. No guardamos tu voz. Solo se comprueban las palabras, no tu acento.",
+    "unsupported": "Este navegador no puede reconocer la voz",
+    "unsupportedHint": "Abre esta página en Chrome o Safari. La parte de escuchar también funciona en este navegador.",
+    "problem": {
+      "blocked": "El micrófono está bloqueado. Permítelo para este sitio en los ajustes del navegador e inténtalo de nuevo.",
+      "noMic": "No se ha encontrado ningún micrófono. Conecta uno e inténtalo de nuevo.",
+      "network": "No se pudo conectar con el reconocimiento de voz. Comprueba tu conexión e inténtalo de nuevo.",
+      "silent": "No hemos oído nada. Acércate al micrófono e inténtalo de nuevo.",
+      "unavailable": "El reconocimiento de voz no funciona aquí. Prueba con Chrome o Safari."
+    }
+  },
   "habit": {
     "photoBy": "Foto de {{author}}",
     "photosQuestion": "¿Quién hizo las fotos de las palabras?",
@@ -707,6 +743,10 @@
     "bar": "Aquí hay novedades para ti.",
     "open": "Ver las novedades",
     "title": "Novedades",
+    "speaking": {
+      "title": "Hablar y escuchar",
+      "text": "Lee en voz alta textos al azar de tu nivel o escribe lo que oyes. Cada uno se puntúa sobre 100."
+    },
     "goal": {
       "title": "Objetivo diario e insignias",
       "text": "Elige cuántas respuestas quieres dar cada día. La práctica constante da insignias, que están en Estadísticas."

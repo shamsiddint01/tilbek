@@ -9,7 +9,8 @@
     "statistics": "Statistik",
     "profile": "Mein Profil",
     "help": "Hilfe und Support",
-    "reviews": "Tägliche Wiederholung"
+    "reviews": "Tägliche Wiederholung",
+    "practice": "Sprechen und Hören"
   },
   "layout": {
     "workspace": "Arbeitsbereich",
@@ -451,6 +452,41 @@
       "given": "Deine Antwort:"
     }
   },
+  "practice": {
+    "title": "Sprechen und Hören",
+    "speaking": "Sprechen",
+    "listening": "Hören",
+    "speakingHow": "Lies den Text laut vor. Du beginnst mit 100 Punkten, jeder Fehler kostet Punkte.",
+    "listeningHow": "Hör zu und schreib auf, was du hörst. Du beginnst mit 100 Punkten, jeder Fehler kostet Punkte.",
+    "kind": "Was du übst",
+    "sentences": "Sätze",
+    "words": "Wörter",
+    "read": "Vorlesen beginnen",
+    "stop": "Ich bin fertig",
+    "again": "Noch einmal lesen",
+    "hear": "Anhören",
+    "pressMic": "Drück auf das Mikrofon und lies laut vor.",
+    "listeningNow": "Wir hören zu. Lies laut vor…",
+    "heard": "Wir haben gehört:",
+    "mistakes": "Sieh dir das noch einmal an:",
+    "extra": "Es gab zusätzliche Wörter.",
+    "perfect": "Keine Fehler!",
+    "write": "Schreib auf, was du hörst",
+    "skip": "Überspringen",
+    "next": "Weiter",
+    "average": "Deine Punktzahl",
+    "newRound": "Neue Runde",
+    "privacy": "Der Browser wandelt deine Stimme in Text um. Manche Browser senden den Ton dafür an ihren eigenen Server. Wir speichern deine Stimme nicht. Geprüft werden nur die Wörter, nicht dein Akzent.",
+    "unsupported": "Dieser Browser kann keine Sprache erkennen",
+    "unsupportedHint": "Öffne diese Seite in Chrome oder Safari. Der Hörteil funktioniert auch in diesem Browser.",
+    "problem": {
+      "blocked": "Das Mikrofon ist gesperrt. Erlaube es für diese Seite in den Browsereinstellungen und versuch es noch einmal.",
+      "noMic": "Es wurde kein Mikrofon gefunden. Schließ eins an und versuch es noch einmal.",
+      "network": "Die Spracherkennung ist nicht erreichbar. Prüf dein Internet und versuch es noch einmal.",
+      "silent": "Wir haben nichts gehört. Geh näher ans Mikrofon und versuch es noch einmal.",
+      "unavailable": "Die Spracherkennung funktioniert hier nicht. Versuch es mit Chrome oder Safari."
+    }
+  },
   "habit": {
     "photoBy": "Foto von {{author}}",
     "photosQuestion": "Wer hat die Fotos zu den Wörtern gemacht?",
@@ -705,6 +741,10 @@
     "bar": "Hier gibt es Neues für dich.",
     "open": "Neues ansehen",
     "title": "Neuigkeiten",
+    "speaking": {
+      "title": "Sprechen und Hören",
+      "text": "Lies zufällige Texte deines Niveaus laut vor oder schreib auf, was du hörst. Für jeden gibt es bis zu 100 Punkte."
+    },
     "goal": {
       "title": "Tagesziel und Abzeichen",
       "text": "Wähle, wie viele Antworten du jeden Tag geben willst. Für regelmäßiges Üben gibt es Abzeichen, sie stehen in der Statistik."

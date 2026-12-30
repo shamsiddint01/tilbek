@@ -889,6 +889,26 @@ export async function handleDemoRequest(
     if (path === 'v1/meanings') return response(meanings)
     if (path === 'v1/translations') return response(translations)
     if (path === 'v1/examples') return response(examples)
+    if (path === 'v1/examples/practice') {
+      const ofLevel = meanings
+        .filter((item) => item.cefrLevel === params.get('cefrLevel'))
+        .map((meaning) => ({ meaning, order: Math.random() }))
+        .sort((left, right) => left.order - right.order)
+      return response(
+        ofLevel.slice(0, Number(params.get('count') ?? 5)).flatMap(({ meaning }) => {
+          const example = examples.find((item) => item.meaningId === meaning.id)
+          const word = words.find((item) => item.id === meaning.wordId)
+          if (!example || !word) return []
+          return [{
+            exampleId: example.id,
+            sentence: example.value,
+            wordId: word.id,
+            word: word.value,
+            translation: translations.find((item) => item.wordId === word.id)?.value ?? null,
+          }]
+        }),
+      )
+    }
     if (path === 'v1/pronunciations') return response(pronunciations)
     if (path === 'v1/learning/progress') {
       return response(

@@ -118,6 +118,7 @@ So‘z qidirish va to‘liq ma’lumot:
 |---|---|---|
 | `GET /api/v1/words/search` | `word:get-all` va `translation:get-all`; query: `search` (so‘z yoki tarjimadagi istalgan so‘zning boshlanishi), `progress` (`none` yoki `practised`), `random=true`, `dictionaryId`, `partOfSpeechId`, `cefrLevel`, `page` (1), `pageSize` (20, ko‘pi 100) | `{ items, total, page, pageSize }`; har bir so‘zda `partOfSpeech`, `translations`, `definition`, `cefrLevel` va `pronunciation` bor; aniq moslik birinchi |
 | `GET /api/v1/words/:id/details` | `word:get-by-id` va `pronunciation`, `meaning`, `example`, `translation`, `collocation`, `meaning-phrase`, `meaning-domain`, `meaning-property`, `meaning-relation` uchun `get-all` | So‘z, `dictionary`, `partOfSpeech`, `pronunciations`, `meanings[]` (`examples`, `translations`, `collocations`, `phrases`, `domains`, `properties`, `relations`) |
+| `GET /api/v1/examples/practice?cefrLevel=a1&count=5` | `example`, `word`, `translation` uchun `get-all` | Darajaga mos tasodifiy gaplar: `[{ exampleId, sentence, wordId, word, translation }]`, har bir so‘zdan bittadan (`count` 1–20) |
 
 `relations[]` elementi: `direction` (`outgoing` yoki `incoming`), `relationType`, `meaningId`, `meaning`, `wordId`, `word`.
 

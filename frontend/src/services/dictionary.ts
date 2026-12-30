@@ -154,6 +154,24 @@ export function searchWords(
   return requestJson(`/v1/words/search?${params}`, { signal })
 }
 
+export interface PracticeSentence {
+  exampleId: number
+  sentence: string
+  wordId: number
+  word: string
+  translation: string | null
+}
+
+/** Random example sentences of one level, at most one for each word. */
+export function listPracticeSentences(
+  cefrLevel: string,
+  count: number,
+  signal?: AbortSignal,
+): Promise<PracticeSentence[]> {
+  const params = new URLSearchParams({ cefrLevel, count: String(count) })
+  return requestJson(`/v1/examples/practice?${params}`, { signal })
+}
+
 export function getWordDetails(
   id: number,
   signal?: AbortSignal,

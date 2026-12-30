@@ -47,6 +47,7 @@ import {
   UpdatePronunciationDto,
   UpdateTranslationDto,
   UpdateWordDto,
+  PracticeSentencesQueryDto,
   WordSearchQueryDto,
 } from "./dtos/dictionary.dto";
 import { DictionaryService } from "./dictionary.service";
@@ -317,6 +318,17 @@ export class DictionaryController {
   @ApiOkResponse({ description: "Misollar ro‘yxati." })
   listExamples() {
     return this.service.list(Example);
+  }
+
+  // Declared before "examples/:id" so that "practice" is not read as an ID.
+  @Get("examples/practice")
+  @Requires("example:get-all", "word:get-all", "translation:get-all")
+  @ApiOperation({ summary: "Darajaga mos tasodifiy gaplarni olish" })
+  @ApiOkResponse({
+    description: "`[{ exampleId, sentence, wordId, word, translation }]`, har bir so‘zdan bittadan.",
+  })
+  getPracticeSentences(@Query() query: PracticeSentencesQueryDto) {
+    return this.service.getPracticeSentences(query.cefrLevel, query.count);
   }
 
   @Get("examples/:id")

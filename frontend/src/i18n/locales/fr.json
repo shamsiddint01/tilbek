@@ -9,7 +9,8 @@
     "statistics": "Statistiques",
     "profile": "Mon profil",
     "help": "Aide et assistance",
-    "reviews": "Révision du jour"
+    "reviews": "Révision du jour",
+    "practice": "Parler et écouter"
   },
   "layout": {
     "workspace": "Espace de travail",
@@ -452,6 +453,41 @@
       "given": "Votre réponse :"
     }
   },
+  "practice": {
+    "title": "Parler et écouter",
+    "speaking": "Parler",
+    "listening": "Écouter",
+    "speakingHow": "Lisez le texte à voix haute. Vous commencez avec 100 points et chaque erreur en retire.",
+    "listeningHow": "Écoutez et écrivez ce que vous entendez. Vous commencez avec 100 points et chaque erreur en retire.",
+    "kind": "Que travailler",
+    "sentences": "Phrases",
+    "words": "Mots",
+    "read": "Commencer à lire",
+    "stop": "J’ai terminé",
+    "again": "Relire",
+    "hear": "Écouter le texte",
+    "pressMic": "Appuyez sur le micro et lisez à voix haute.",
+    "listeningNow": "Nous écoutons. Lisez à voix haute…",
+    "heard": "Nous avons entendu :",
+    "mistakes": "À revoir :",
+    "extra": "Il y avait des mots en trop.",
+    "perfect": "Aucune erreur !",
+    "write": "Écrivez ce que vous entendez",
+    "skip": "Passer",
+    "next": "Suivant",
+    "average": "Votre score",
+    "newRound": "Nouvelle série",
+    "privacy": "Le navigateur transforme votre voix en texte. Pour cela, certains navigateurs envoient le son à leur propre serveur. Nous n’enregistrons pas votre voix. Seuls les mots sont vérifiés, pas votre accent.",
+    "unsupported": "Ce navigateur ne reconnaît pas la parole",
+    "unsupportedHint": "Ouvrez cette page dans Chrome ou Safari. La partie écoute fonctionne aussi dans ce navigateur.",
+    "problem": {
+      "blocked": "Le micro est bloqué. Autorisez-le pour ce site dans les réglages du navigateur, puis réessayez.",
+      "noMic": "Aucun micro n’a été trouvé. Branchez-en un, puis réessayez.",
+      "network": "Impossible de joindre la reconnaissance vocale. Vérifiez votre connexion, puis réessayez.",
+      "silent": "Nous n’avons rien entendu. Rapprochez-vous du micro, puis réessayez.",
+      "unavailable": "La reconnaissance vocale ne fonctionne pas ici. Essayez Chrome ou Safari."
+    }
+  },
   "habit": {
     "photoBy": "Photo de {{author}}",
     "photosQuestion": "Qui a pris les photos des mots ?",
@@ -706,6 +742,10 @@
     "bar": "Il y a des nouveautés pour vous ici.",
     "open": "Voir les nouveautés",
     "title": "Nouveautés",
+    "speaking": {
+      "title": "Parler et écouter",
+      "text": "Lisez à voix haute des textes de votre niveau choisis au hasard, ou écrivez ce que vous entendez. Chacun est noté sur 100."
+    },
     "goal": {
       "title": "Objectif du jour et badges",
       "text": "Choisissez combien de réponses donner chaque jour. La régularité rapporte des badges, visibles dans Statistiques."

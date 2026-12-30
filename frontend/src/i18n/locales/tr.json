@@ -9,7 +9,8 @@
     "statistics": "İstatistikler",
     "profile": "Profilim",
     "help": "Yardım ve destek",
-    "reviews": "Günlük tekrar"
+    "reviews": "Günlük tekrar",
+    "practice": "Konuşma ve dinleme"
   },
   "layout": {
     "workspace": "Çalışma alanı",
@@ -446,6 +447,41 @@
       "given": "Cevabınız:"
     }
   },
+  "practice": {
+    "title": "Konuşma ve dinleme",
+    "speaking": "Konuşma",
+    "listening": "Dinleme",
+    "speakingHow": "Metni yüksek sesle oku. 100 puanla başlarsın, her hata puanını azaltır.",
+    "listeningHow": "Dinle ve duyduğunu yaz. 100 puanla başlarsın, her hata puanını azaltır.",
+    "kind": "Ne çalışılsın",
+    "sentences": "Cümleler",
+    "words": "Kelimeler",
+    "read": "Okumaya başla",
+    "stop": "Bitirdim",
+    "again": "Tekrar oku",
+    "hear": "Dinle",
+    "pressMic": "Mikrofona bas ve yüksek sesle oku.",
+    "listeningNow": "Dinliyoruz. Yüksek sesle oku…",
+    "heard": "Duyduğumuz:",
+    "mistakes": "Bunlara tekrar bak:",
+    "extra": "Fazladan kelimeler vardı.",
+    "perfect": "Hiç hata yok!",
+    "write": "Duyduğunu yaz",
+    "skip": "Geç",
+    "next": "Sonraki",
+    "average": "Puanın",
+    "newRound": "Yeni tur",
+    "privacy": "Sesini tarayıcı metne çevirir. Bazı tarayıcılar bunun için sesi kendi sunucusuna gönderir. Sesini kaydetmeyiz. Yalnızca kelimeler kontrol edilir, aksanın değil.",
+    "unsupported": "Bu tarayıcı konuşmayı tanıyamıyor",
+    "unsupportedHint": "Bu sayfayı Chrome veya Safari’de aç. Dinleme bu tarayıcıda da çalışır.",
+    "problem": {
+      "blocked": "Mikrofon engellenmiş. Tarayıcı ayarlarından bu site için izin ver ve tekrar dene.",
+      "noMic": "Mikrofon bulunamadı. Bir mikrofon bağla ve tekrar dene.",
+      "network": "Konuşma tanımaya bağlanılamadı. İnternetini kontrol et ve tekrar dene.",
+      "silent": "Hiçbir şey duymadık. Mikrofona yaklaş ve tekrar dene.",
+      "unavailable": "Konuşma tanıma burada çalışmıyor. Chrome veya Safari’yi dene."
+    }
+  },
   "habit": {
     "photoBy": "Fotoğraf: {{author}}",
     "photosQuestion": "Kelimelerin fotoğraflarını kim çekti?",
@@ -695,6 +731,10 @@
     "bar": "Burada sizin için yenilikler var.",
     "open": "Yenilikleri gör",
     "title": "Yenilikler",
+    "speaking": {
+      "title": "Konuşma ve dinleme",
+      "text": "Seviyene uygun rastgele metinleri yüksek sesle oku ya da duyduğunu yaz. Her biri 100 üzerinden puanlanır."
+    },
     "goal": {
       "title": "Günlük hedef ve rozetler",
       "text": "Her gün kaç cevap vermek istediğinizi seçin. Düzenli çalışma rozet kazandırır, rozetler İstatistikler bölümündedir."

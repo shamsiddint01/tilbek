@@ -16,6 +16,7 @@ import {
   LoginPage,
   NinjaGamePage,
   PairsGame,
+  PracticePage,
   ProfilePage,
   ProgressPage,
   ReviewPage,
@@ -133,6 +134,26 @@ export const router = createBrowserRouter([
       {
         path: 'trainer',
         element: <Navigate to="/games" replace />,
+      },
+      {
+        path: 'practice',
+        element: <Navigate to="/practice/speaking" replace />,
+      },
+      {
+        path: 'practice/speaking',
+        element: (
+          <Suspense fallback={<RouteLoading />}>
+            <PracticePage skill="speaking" />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'practice/listening',
+        element: (
+          <Suspense fallback={<RouteLoading />}>
+            <PracticePage skill="listening" />
+          </Suspense>
+        ),
       },
       {
         path: 'games',

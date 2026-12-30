@@ -9,6 +9,7 @@ import {
   Gamepad2,
   LayoutDashboard,
   LogOut,
+  Mic,
   Menu,
   RotateCcw,
   Search,
@@ -49,6 +50,7 @@ type NavigationKey =
   | 'statistics'
   | 'translator'
   | 'games'
+  | 'practice'
   | 'profile'
   | 'help'
 
@@ -65,6 +67,7 @@ const navigationItems: NavigationItem[] = [
   { to: '/reviews', label: 'reviews', icon: RotateCcw },
   { to: '/vocabulary', label: 'vocabulary', icon: Bookmark },
   { to: '/statistics', label: 'statistics', icon: Activity },
+  { to: '/practice', label: 'practice', icon: Mic },
   { to: '/games', label: 'games', icon: Gamepad2 },
   { to: '/profile', label: 'profile', icon: UserRound },
   { to: '/help', label: 'help', icon: CircleHelp },
