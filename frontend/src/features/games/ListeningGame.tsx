@@ -12,6 +12,7 @@ import { speak, useEnglishVoice } from '../../lib/speech'
 import { GameFrame } from './GameFrame'
 import { GameResult } from './GameResult'
 import type { GameWord } from './game-words'
+import type { ReviewWord } from './RoundReview'
 import { isSameWord, similarWords } from './listening-words'
 
 const roundLength = 10
@@ -45,9 +46,15 @@ function ListeningRound({ mode, onAgain, onMode, pool }: ListeningRoundProps) {
   const { t } = useTranslation()
   const words = pool.slice(0, roundLength)
   const [index, setIndex] = useState(0)
-  const [missed, setMissed] = useState<number[]>([])
+  /** What was heard, by word: empty where there was no answer. */
+  const [answers, setAnswers] = useState<string[]>([])
 
   if (index === words.length) {
+    const review = words.map((word, place): ReviewWord => {
+      const isRight = isSameWord(answers[place], word.english)
+      return { ...word, given: isRight ? undefined : [answers[place]], outcome: isRight ? 'right' : 'wrong' }
+    })
+    const missed = review.filter(({ outcome }) => outcome === 'wrong').map(({ id }) => id)
     return (
       <GlassCard className="game-table">
         <GameResult
@@ -55,7 +62,7 @@ function ListeningRound({ mode, onAgain, onMode, pool }: ListeningRoundProps) {
           missed={missed}
           onAgain={onAgain}
           title={t('review.result', { known: words.length - missed.length, total: words.length })}
-          words={words}
+          words={review}
         />
       </GlassCard>
     )
@@ -84,7 +91,7 @@ function ListeningRound({ mode, onAgain, onMode, pool }: ListeningRoundProps) {
       <ListeningWord
         key={word.id}
         mode={mode}
-        onMissed={() => setMissed((ids) => [...ids, word.id])}
+        onAnswer={(value) => setAnswers((given) => [...given, value])}
         onNext={() => setIndex(index + 1)}
         pool={pool}
         word={word}
@@ -95,13 +102,13 @@ function ListeningRound({ mode, onAgain, onMode, pool }: ListeningRoundProps) {
 
 interface ListeningWordProps {
   mode: Mode
-  onMissed: () => void
+  onAnswer: (value: string) => void
   onNext: () => void
   pool: GameWord[]
   word: GameWord
 }
 
-function ListeningWord({ mode, onMissed, onNext, pool, word }: ListeningWordProps) {
+function ListeningWord({ mode, onAnswer, onNext, pool, word }: ListeningWordProps) {
   const { t } = useTranslation()
   const hasVoice = useEnglishVoice()
   const [choices] = useState(() => similarWords(word, pool))
@@ -125,7 +132,7 @@ function ListeningWord({ mode, onMissed, onNext, pool, word }: ListeningWordProp
   function give(value: string) {
     if (answer !== null || !value.trim()) return
     setAnswer(value)
-    if (!isSameWord(value, word.english)) onMissed()
+    onAnswer(value)
   }
 
   return (
@@ -207,7 +214,7 @@ function ListeningWord({ mode, onMissed, onNext, pool, word }: ListeningWordProp
         <p role="status">
           {answer !== null && (
             <>
-              {isRight ? t('games.friends.right') : t('welcome.missed')}
+              {isRight ? t('games.right') : t('welcome.missed')}
               {!isRight && answer && (
                 <span className="listening__given">
                   {t('games.listening.given')} <s lang="en">{answer}</s>
@@ -218,7 +225,7 @@ function ListeningWord({ mode, onMissed, onNext, pool, word }: ListeningWordProp
         </p>
         <div>
           {answer === null ? (
-            <Button onClick={() => { setAnswer(''); onMissed() }} type="button" variant="ghost">
+            <Button onClick={() => { setAnswer(''); onAnswer('') }} type="button" variant="ghost">
               {t('games.letters.skip')}
             </Button>
           ) : (

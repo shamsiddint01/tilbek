@@ -29,6 +29,8 @@ import { CountUp } from '../../components/motion/CountUp'
 import { NinjaAnswers } from './NinjaAnswers'
 import { NinjaScene } from './NinjaScene'
 import { useFullScreen } from './use-full-screen'
+import { AddMissed } from '../games/AddMissed'
+import { RoundReview } from '../games/RoundReview'
 import '../games/games.css'
 import {
   GAME_DURATION_SECONDS,
@@ -77,6 +79,7 @@ export function NinjaGamePage() {
   const [savingScore, setSavingScore] = useState(false)
   const stage = useFullScreen()
   const hudRef = useRef<HTMLDivElement | null>(null)
+  const reviewRef = useRef<HTMLDivElement | null>(null)
   const audioContextRef = useRef<AudioContext | null>(null)
   const mutedRef = useRef(muted)
   const mountedRef = useRef(true)
@@ -280,6 +283,18 @@ export function NinjaGamePage() {
     dispatch({ type: 'answer', answer: choice })
   }
 
+  /** The analysis is below the game, so it shows only outside the full screen. */
+  function showReview() {
+    stage.close()
+    window.setTimeout(() => {
+      reviewRef.current?.scrollIntoView({ block: 'start' })
+      reviewRef.current?.focus({ preventScroll: true })
+    }, 300)
+  }
+
+  const missedIds = [
+    ...new Set(game.answers.filter(({ isRight }) => !isRight).map(({ word }) => Number(word.id))),
+  ]
   const planetLabel = t(`game.planets.${planet}`)
 
   return (
@@ -530,28 +545,34 @@ export function NinjaGamePage() {
                 {t('game.retry')}
                 <ArrowRight aria-hidden="true" size={16} />
               </Button>
+              {stage.big && (
+                <Button onClick={showReview} type="button" variant="secondary">
+                  {t('games.review.show')}
+                </Button>
+              )}
             </div>
           )}
         </div>
 
-        {isComplete && progress > 0 && (
-          <section
-            aria-label={t('game.completedWords')}
-            className="ninja-completed-words"
-          >
-            <div className="ninja-completed-words__heading">
-              <h3>{t('game.completedWords')}</h3>
-              <span>{progress}</span>
+        {isComplete && (
+          <div className="ninja-review" ref={reviewRef} tabIndex={-1}>
+            {game.answers.length > 0 ? (
+              <RoundReview
+                words={game.answers.map(({ given, isRight, word }) => ({
+                  id: Number(word.id),
+                  english: word.english,
+                  translation: word.uzbek,
+                  given: isRight ? undefined : [given],
+                  outcome: isRight ? 'right' : 'wrong',
+                }))}
+              />
+            ) : (
+              <p>{t('games.review.empty')}</p>
+            )}
+            <div className="game-result__actions">
+              <AddMissed key={game.answers.length} wordIds={missedIds} />
             </div>
-            <ol>
-              {game.completedWords.map((word, index) => (
-                <li key={`${word.id}-${index}`}>
-                  <span>{word.uzbek}</span>
-                  <strong>{word.english}</strong>
-                </li>
-              ))}
-            </ol>
-          </section>
+          </div>
         )}
 
         {(savingScore || scoreSaveError) && (

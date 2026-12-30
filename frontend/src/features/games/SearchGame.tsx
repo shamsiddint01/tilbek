@@ -7,6 +7,7 @@ import { cn } from '../../lib/cn'
 import { GameFrame } from './GameFrame'
 import { GameResult } from './GameResult'
 import type { GameWord } from './game-words'
+import type { ReviewWord } from './RoundReview'
 import { gridSize, hideWords, lineBetween, spotKey } from './word-search'
 import type { Spot } from './word-search'
 
@@ -39,6 +40,7 @@ function SearchBoard({ onAgain, words }: { onAgain: () => void; words: GameWord[
   const [end, setEnd] = useState<Spot | null>(null)
   const [focus, setFocus] = useState<Spot>({ row: 0, column: 0 })
   const [isWrong, setIsWrong] = useState(false)
+  const [wrongTries, setWrongTries] = useState(0)
   const [isShown, setIsShown] = useState(false)
   const grid = useRef<HTMLDivElement>(null)
   /** The press that chose the first letter must not end the line on its own. */
@@ -60,6 +62,7 @@ function SearchBoard({ onAgain, words }: { onAgain: () => void; words: GameWord[
       setMarked([...marked, ...spots.map(spotKey)])
       setLatest(spots.map(spotKey))
     }
+    if (!hit) setWrongTries(wrongTries + 1)
     setIsWrong(!hit)
     setStart(null)
     setEnd(null)
@@ -138,10 +141,14 @@ function SearchBoard({ onAgain, words }: { onAgain: () => void; words: GameWord[
       {isDone && (
         <GameResult
           celebrate={found.length * 2 >= words.length}
+          detail={wrongTries > 0 ? t('games.search.wrongTries', { count: wrongTries }) : undefined}
           missed={words.filter(({ id }) => !found.includes(id)).map(({ id }) => id)}
           onAgain={onAgain}
           title={t('games.search.done', { count: found.length, total: words.length })}
-          words={words}
+          words={words.map((word): ReviewWord => ({
+            ...word,
+            outcome: found.includes(word.id) ? 'right' : 'wrong',
+          }))}
         />
       )}
       <div className="search">

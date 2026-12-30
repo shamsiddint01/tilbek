@@ -9,10 +9,10 @@ const stars = [
 /** Tops of the pillars, from the first to the highest. */
 const pillars = [126, 108, 88, 66]
 
-/** The ninja on the answer pillars, on the way to Saturn. */
-export function StarsPicture() {
+/** The ninja on the answer pillars, on the way to Saturn. `end` keeps the highest pillar in a narrow frame. */
+export function StarsPicture({ end = false }: { end?: boolean }) {
   return (
-    <svg className="mini-stars" preserveAspectRatio="xMidYMax slice" viewBox="0 0 300 168">
+    <svg className="mini-stars" preserveAspectRatio={end ? 'xMaxYMax slice' : 'xMidYMax slice'} viewBox="0 0 300 168">
       <defs>
         <linearGradient id="mini-stars-sky" x1="0" x2="0" y1="0" y2="1">
           <stop offset="0" stopColor="var(--indigo-ink)" />

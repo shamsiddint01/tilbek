@@ -240,7 +240,6 @@
     "gameOverTitle": "Natijangiz",
     "finalScore": "Yakuniy hisob: {{score}}",
     "correctAnswers": "Sakrab chiqqan ustunlaringiz: {{correct}}",
-    "completedWords": "Bajarilgan so‘zlar",
     "retry": "Qayta urinish",
     "dataNote": "O‘yin {{seconds}} soniya davom etadi. {{count}} ta noyob so‘zdan foydalaniladi; to‘g‘ri javob 100 ball beradi.",
     "leaderboardEyebrow": "Eng yuqori natijalar",
@@ -340,14 +339,25 @@
     "nav": "O‘yinlar",
     "title": "O‘yinlar",
     "all": "Barcha o‘yinlar",
-    "solo": "Bir o‘zingiz o‘ynang",
+    "more": "Boshqa o‘yinlar",
     "words": "So‘zlar",
     "mine": "Mening so‘zlarim",
     "level": "Daraja",
     "again": "Yana o‘ynash",
     "next": "Keyingi so‘z",
-    "known": "Topildi",
-    "missed": "Topilmadi",
+    "right": "To‘g‘ri!",
+    "answerWas": "To‘g‘ri javob: {{answer}}",
+    "review": {
+      "title": "Natija tahlili",
+      "accuracy": "Aniqlik",
+      "right": "To‘g‘ri",
+      "helped": "Birdaniga emas",
+      "wrong": "Xato",
+      "hint": "Yordam bilan",
+      "noAnswer": "Javob berilmadi",
+      "show": "Tahlilni ko‘rish",
+      "empty": "Bu safar birorta ham javob bermadingiz."
+    },
     "fewWords": "Bu daraja uchun so‘z yetarli emas. Boshqa darajani tanlang.",
     "stars": {
       "title": "Yulduzlar sari",
@@ -373,8 +383,7 @@
       "right": "To‘g‘ri: {{word}}",
       "wrong": "Harflar tartibi boshqacha. Ortiqcha harfni bosib, qaytarib oling.",
       "answer": "Javob: {{word}}",
-      "done": "{{total}} ta so‘zdan {{count}} tasini yordamsiz tuzdingiz",
-      "helped": "Yordam bilan tuzilgan so‘zlar X bilan belgilangan."
+      "done": "{{total}} ta so‘zdan {{count}} tasini yordamsiz tuzdingiz"
     },
     "search": {
       "title": "So‘z qidirish",
@@ -387,52 +396,8 @@
       "wrong": "Bu qidirilayotgan so‘z emas.",
       "count": "Topildi: {{count}} / {{total}}",
       "show": "So‘zlarni ko‘rsatish",
-      "done": "{{total}} ta so‘zdan {{count}} tasini topdingiz"
-    },
-    "friends": {
-      "title": "Do‘stlar bilan o‘ynash",
-      "how": "Hammaga bir xil 10 ta so‘z beriladi. To‘g‘ri va tez javob bergan yutadi.",
-      "go": "Do‘stlar bilan o‘ynash",
-      "apart": "Har kim o‘z qurilmasida",
-      "apartHint": "O‘yin oching va kodni do‘stlaringizga yuboring. 8 kishigacha o‘ynash mumkin.",
-      "together": "Bitta qurilmada ikki kishi",
-      "togetherHint": "Yonma-yon o‘tirib o‘ynang. To‘g‘ri javobni birinchi topgan ochko oladi.",
-      "demo": "Namoyish rejimida bu o‘yin ishlamaydi, chunki u serverga ulanishi kerak.",
-      "open": "O‘yin ochish",
-      "haveCode": "Kodingiz bormi?",
-      "join": "Qo‘shilish",
-      "name": "{{number}}-o‘yinchining ismi",
-      "player": "{{number}}-o‘yinchi",
-      "start": "Boshlash",
-      "invite": "Do‘stlaringizni chaqiring",
-      "code": "O‘yin kodi: {{code}}",
-      "copy": "Havolani nusxalash",
-      "copied": "Nusxalandi",
-      "onlyHere": "Sayt hozir faqat shu kompyuterda ochiladi. Boshqa qurilmadagi do‘stlar qo‘shilishi uchun uni internetga joylash kerak.",
-      "needAccount": "Do‘stlaringiz havolani ochib, o‘z hisobiga kiradi.",
-      "players": "{{count}} ta o‘yinchi",
-      "you": "siz",
-      "host": "o‘yinni ochgan",
-      "needTwo": "Boshlash uchun kamida ikki kishi kerak.",
-      "waitHost": "{{name}} boshlashini kutyapmiz.",
-      "leave": "O‘yindan chiqish",
-      "back": "Orqaga",
-      "away": "aloqada emas",
-      "answered": "javob berdi",
-      "question": "{{total}} ta savoldan {{current}}-savol",
-      "waitOthers": "Javobingiz qabul qilindi. Boshqalarni kutyapmiz.",
-      "right": "To‘g‘ri!",
-      "answerWas": "To‘g‘ri javob: {{answer}}",
-      "point": "Ochko {{name}} hisobiga.",
-      "score": "Hisob {{first}} : {{second}}",
-      "youWin": "Siz yutdingiz!",
-      "wins": "{{name}} yutdi!",
-      "draw": "Durang!",
-      "offline": "Server bilan aloqa uzildi. Qayta ulanyapmiz.",
-      "notFound": "Bunday o‘yin yo‘q",
-      "notFoundHint": "Kodni tekshiring yoki yangi o‘yin oching.",
-      "cannotJoin": "Qo‘shilib bo‘lmadi",
-      "closed": "O‘yin boshlangan yoki joy qolmagan. O‘yin tugashini kutib, qayta kiring."
+      "done": "{{total}} ta so‘zdan {{count}} tasini topdingiz",
+      "wrongTries": "Xato urinishlar: {{count}}"
     },
     "listening": {
       "title": "Eshitib top",
@@ -584,13 +549,7 @@
     "levelsTitle": "A1 dan C2 gacha mingdan ortiq so‘z",
     "levelsLead": "Darajani bosing va unda uchraydigan so‘zlarni ko‘ring.",
     "levels": "Darajalar",
-    "gamesTitle": "Beshta o‘yin va do‘stlar bilan poyga",
-    "friends": {
-      "title": "Do‘stlar bilan o‘ynang",
-      "text": "O‘yin oching va kodni yuboring. Hammaga bir xil 10 ta so‘z beriladi, to‘g‘ri va tez javob bergan yutadi.",
-      "you": "Siz",
-      "friend": "Do‘stingiz"
-    },
+    "gamesTitle": "Beshta o‘yin",
     "nav": {
       "steps": "Qanday ishlaydi",
       "try": "Sinab ko‘ring",
@@ -604,7 +563,7 @@
         "text": "A1 dan C2 gacha inglizcha so‘zlar: o‘zbekcha tarjimasi, talaffuzi va darajasi bilan. Ba’zi so‘zlarda rasm ham bor."
       },
       "games": {
-        "text": "Juftini toping, harflardan so‘z tuzing, so‘z qidiring yoki ninja bilan yulduzlarga chiqing. Do‘stingiz bilan ham o‘ynash mumkin."
+        "text": "Juftini toping, harflardan so‘z tuzing, so‘z qidiring, eshitib toping yoki ninja bilan yulduzlarga chiqing. O‘yin oxirida qaysi so‘zlar xato bo‘lganini ko‘rasiz."
       },
       "statistics": {
         "title": "O‘sishingiz ko‘rinib turadi",

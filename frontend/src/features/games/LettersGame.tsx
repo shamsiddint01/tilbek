@@ -11,6 +11,7 @@ import { GameFrame } from './GameFrame'
 import { GameResult } from './GameResult'
 import { shuffle } from './game-words'
 import type { GameWord } from './game-words'
+import type { ReviewWord } from './RoundReview'
 
 const wordCount = 8
 const flight = { damping: 26, stiffness: 420, type: 'spring' } as const
@@ -27,18 +28,28 @@ export function LettersGame() {
 function LettersRound({ onAgain, words }: { onAgain: () => void; words: GameWord[] }) {
   const { t } = useTranslation()
   const [index, setIndex] = useState(0)
-  const [missed, setMissed] = useState<number[]>([])
+  const [helped, setHelped] = useState<number[]>([])
+  const [shown, setShown] = useState<number[]>([])
+  /** Wrong spellings, by word. */
+  const [wrong, setWrong] = useState<Record<number, string[]>>({})
+  const missed = words.map(({ id }) => id).filter((id) => helped.includes(id) || shown.includes(id))
 
   if (index === words.length) {
     return (
       <GlassCard className="game-table">
         <GameResult
           celebrate={missed.length * 2 <= words.length}
-          detail={missed.length > 0 ? t('games.letters.helped') : undefined}
           missed={missed}
           onAgain={onAgain}
           title={t('games.letters.done', { count: words.length - missed.length, total: words.length })}
-          words={words}
+          words={words.map((word): ReviewWord => ({
+            ...word,
+            given: wrong[word.id],
+            hint: helped.includes(word.id),
+            outcome: shown.includes(word.id)
+              ? 'wrong'
+              : helped.includes(word.id) || wrong[word.id] ? 'helped' : 'right',
+          }))}
         />
       </GlassCard>
     )
@@ -52,8 +63,15 @@ function LettersRound({ onAgain, words }: { onAgain: () => void; words: GameWord
       </p>
       <LettersWord
         key={word.id}
-        onHelp={() => setMissed((ids) => (ids.includes(word.id) ? ids : [...ids, word.id]))}
+        onHelp={() => setHelped((ids) => (ids.includes(word.id) ? ids : [...ids, word.id]))}
         onNext={() => setIndex(index + 1)}
+        onShow={() => setShown((ids) => [...ids, word.id])}
+        onWrong={(spelling) =>
+          setWrong((all) => {
+            const tried = all[word.id] ?? []
+            return tried.includes(spelling) ? all : { ...all, [word.id]: [...tried, spelling] }
+          })
+        }
         word={word}
       />
     </GlassCard>
@@ -71,10 +89,12 @@ function mix(answer: string) {
 interface LettersWordProps {
   word: GameWord
   onHelp: () => void
+  onShow: () => void
+  onWrong: (spelling: string) => void
   onNext: () => void
 }
 
-function LettersWord({ onHelp, onNext, word }: LettersWordProps) {
+function LettersWord({ onHelp, onNext, onShow, onWrong, word }: LettersWordProps) {
   const { t } = useTranslation()
   const answer = word.english.toLowerCase()
   const [tiles] = useState(() => mix(answer))
@@ -88,7 +108,10 @@ function LettersWord({ onHelp, onNext, word }: LettersWordProps) {
   const isOver = isRight || isShown
 
   function put(tile: number) {
-    if (!isOver && !isFull && !picked.includes(tile)) setPicked([...picked, tile])
+    if (isOver || isFull || picked.includes(tile)) return
+    setPicked([...picked, tile])
+    const spelling = typed + tiles[tile]
+    if (spelling.length === answer.length && spelling !== answer) onWrong(spelling)
   }
 
   /** Keeps the right start of the word and adds its next letter. */
@@ -204,7 +227,7 @@ function LettersWord({ onHelp, onNext, word }: LettersWordProps) {
               <Button
                 onClick={() => {
                   setIsShown(true)
-                  onHelp()
+                  onShow()
                 }}
                 variant="ghost"
               >

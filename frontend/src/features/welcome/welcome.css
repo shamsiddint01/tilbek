@@ -636,40 +636,6 @@
   zoom: 0.8;
 }
 
-.race {
-  display: grid;
-  align-items: center;
-  margin-top: clamp(56px, 10vh, 104px);
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
-  gap: clamp(28px, 6vw, 104px);
-}
-
-.race p {
-  color: #d0d0d0;
-}
-
-.race__lanes {
-  display: grid;
-  gap: 14px;
-}
-
-.race__lanes i {
-  height: clamp(48px, 5vw, 72px);
-  border-radius: 6px;
-  align-content: center;
-  padding-inline-start: 20px;
-  background: #fff;
-  color: #111;
-  font-size: clamp(18px, 1.6vw, 22px);
-  font-style: normal;
-  font-weight: 700;
-}
-
-.race__lanes i + i {
-  background: #5c5c5c;
-  color: #fff;
-}
-
 .welcome__questions {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
@@ -815,7 +781,6 @@
   .try,
   .stairs,
   .showcase,
-  .race,
   .welcome__questions,
   .story[data-still="true"] .story__steps,
   .story[data-still="true"] > .story__panel:first-child {

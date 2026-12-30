@@ -98,7 +98,6 @@
 @media (max-width: 420px) {
   :root:root:is(:lang(ar), :lang(fa), :lang(hi), :lang(kk), :lang(ky), :lang(tg)) {
     .page-heading__title { font-size: 44px; }
-    .friends-start h2 { font-size: 34px; }
   }
 }
 

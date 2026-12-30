@@ -43,17 +43,11 @@ const table = {
   rest: { rotateX: 52 },
 }
 
-/** Two friends and one race: only a drawing. */
-const race = [{ key: 'you', short: '4%' }, { key: 'friend', short: '30%' }] as const
-
 /** What a visitor sees before signing in. */
 export function WelcomePage() {
   const { i18n, t } = useTranslation()
   usePageTitle(t('welcome.pageTitle'))
   const locale = i18n.resolvedLanguage ?? 'uz'
-  // The race runs the way the text is read.
-  const lane = (rest: string) =>
-    i18n.dir() === 'rtl' ? `inset(0 0 0 ${rest} round 6px)` : `inset(0 ${rest} 0 0 round 6px)`
   const settings = useQuery({
     queryKey: ['public-settings'],
     queryFn: ({ signal }) => publicApi.settings(signal),
@@ -173,33 +167,6 @@ export function WelcomePage() {
               </m.span>
             ))}
           </m.div>
-          <div className="race">
-            <div>
-              <h3>{t('welcome.friends.title')}</h3>
-              <p>{t('welcome.friends.text')}</p>
-            </div>
-            <m.div
-              aria-hidden="true"
-              className="race__lanes"
-              initial="rest"
-              key={i18n.dir()}
-              viewport={{ amount: 0.8, once: true }}
-              whileInView="play"
-            >
-              {race.map(({ key, short }, index) => (
-                <m.i
-                  key={key}
-                  transition={{ duration: 1.7 + index * 0.25, ease: [0.3, 0.1, 0.2, 1] }}
-                  variants={{
-                    play: { clipPath: lane(short) },
-                    rest: { clipPath: lane('72%') },
-                  }}
-                >
-                  {t(`welcome.friends.${key}`)}
-                </m.i>
-              ))}
-            </m.div>
-          </div>
         </section>
 
         <section

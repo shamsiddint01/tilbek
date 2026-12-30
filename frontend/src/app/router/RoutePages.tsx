@@ -109,12 +109,6 @@ export const SearchGame = lazy(() =>
   })),
 )
 
-export const FriendsPage = lazy(() =>
-  import('../../features/games/friends/FriendsPage').then((module) => ({
-    default: module.FriendsPage,
-  })),
-)
-
 export const PracticePage = lazy(() =>
   import('../../features/practice/PracticePage').then((module) => ({
     default: module.PracticePage,

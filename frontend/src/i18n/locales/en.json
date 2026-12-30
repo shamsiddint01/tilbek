@@ -240,7 +240,6 @@
     "gameOverTitle": "Your result",
     "finalScore": "Final score: {{score}}",
     "correctAnswers": "Pillars climbed: {{correct}}",
-    "completedWords": "Completed words",
     "retry": "Retry",
     "dataNote": "The game lasts {{seconds}} seconds and uses {{count}} unique words. Correct answers earn 100 points.",
     "leaderboardEyebrow": "Top scores",
@@ -344,14 +343,25 @@
     "nav": "Games",
     "title": "Games",
     "all": "All games",
-    "solo": "Play alone",
+    "more": "More games",
     "words": "Words",
     "mine": "My words",
     "level": "Level",
     "again": "Play again",
     "next": "Next word",
-    "known": "Found",
-    "missed": "Missed",
+    "right": "Correct!",
+    "answerWas": "The right answer: {{answer}}",
+    "review": {
+      "title": "How it went",
+      "accuracy": "Accuracy",
+      "right": "Right",
+      "helped": "Not at once",
+      "wrong": "Wrong",
+      "hint": "With a hint",
+      "noAnswer": "No answer",
+      "show": "See the analysis",
+      "empty": "You gave no answers this time."
+    },
     "fewWords": "There are not enough words at this level. Choose another one.",
     "stars": {
       "title": "Reach the stars",
@@ -378,8 +388,7 @@
       "right": "Correct: {{word}}",
       "wrong": "The order is different. Press a letter to take it back.",
       "answer": "Answer: {{word}}",
-      "done": "You built {{count}} of {{total}} words without help",
-      "helped": "Words built with help are marked with an X."
+      "done": "You built {{count}} of {{total}} words without help"
     },
     "search": {
       "title": "Word search",
@@ -393,53 +402,8 @@
       "wrong": "That is not one of the words.",
       "count": "Found: {{count}} / {{total}}",
       "show": "Show the words",
-      "done": "You found {{count}} of {{total}} words"
-    },
-    "friends": {
-      "title": "Play with friends",
-      "how": "Everyone gets the same 10 words. The right and quick answers win.",
-      "go": "Play with friends",
-      "apart": "Each on their own device",
-      "apartHint": "Open a game and send the code to your friends. Up to 8 people can play.",
-      "together": "Two people, one device",
-      "togetherHint": "Sit side by side. The first to find the right answer gets the point.",
-      "demo": "This game does not work in demo mode, because it needs the server.",
-      "open": "Open a game",
-      "haveCode": "Do you have a code?",
-      "join": "Join",
-      "name": "Name of player {{number}}",
-      "player": "Player {{number}}",
-      "start": "Start",
-      "invite": "Invite your friends",
-      "code": "Game code: {{code}}",
-      "copy": "Copy the link",
-      "copied": "Copied",
-      "onlyHere": "The site opens only on this computer for now. It has to go online before friends on other devices can join.",
-      "needAccount": "Your friends open the link and sign in to their own accounts.",
-      "players": "{{count}} players",
-      "players_one": "{{count}} player",
-      "you": "you",
-      "host": "opened the game",
-      "needTwo": "At least two people are needed to start.",
-      "waitHost": "Waiting for {{name}} to start.",
-      "leave": "Leave the game",
-      "back": "Back",
-      "away": "not connected",
-      "answered": "answered",
-      "question": "Question {{current}} of {{total}}",
-      "waitOthers": "Your answer is in. Waiting for the others.",
-      "right": "Correct!",
-      "answerWas": "The right answer: {{answer}}",
-      "point": "Point for {{name}}.",
-      "score": "Score {{first}} : {{second}}",
-      "youWin": "You win!",
-      "wins": "{{name}} wins!",
-      "draw": "It’s a draw!",
-      "offline": "The connection to the server was lost. Reconnecting.",
-      "notFound": "There is no such game",
-      "notFoundHint": "Check the code or open a new game.",
-      "cannotJoin": "You could not join",
-      "closed": "The game has started or is full. Wait until it ends and try again."
+      "done": "You found {{count}} of {{total}} words",
+      "wrongTries": "Wrong tries: {{count}}"
     },
     "listening": {
       "title": "Listen and find",
@@ -595,13 +559,7 @@
     "levelsTitle": "More than 1,000 words, from A1 to C2",
     "levelsLead": "Press a level to see some of its words.",
     "levels": "Levels",
-    "gamesTitle": "Five games, and a race with friends",
-    "friends": {
-      "title": "Play with friends",
-      "text": "Open a game and send the code. Everyone gets the same 10 words, and the right, quick answers win.",
-      "you": "You",
-      "friend": "Your friend"
-    },
+    "gamesTitle": "Five games",
     "nav": {
       "steps": "How it works",
       "try": "Try it",
@@ -615,7 +573,7 @@
         "text": "English words from A1 to C2, with Uzbek translations, pronunciation and level. Some of them have a picture too."
       },
       "games": {
-        "text": "Find the pairs, build a word from its letters, search for words, or climb to the stars with a ninja. You can play with a friend too."
+        "text": "Find the pairs, build a word from its letters, search for words, listen and find, or climb to the stars with a ninja. At the end you see which words went wrong."
       },
       "statistics": {
         "title": "See yourself improve",

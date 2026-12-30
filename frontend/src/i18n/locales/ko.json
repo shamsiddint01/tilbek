@@ -240,7 +240,6 @@
     "gameOverTitle": "내 결과",
     "finalScore": "최종 점수: {{score}}",
     "correctAnswers": "오른 기둥: {{correct}}",
-    "completedWords": "완료한 단어",
     "retry": "다시 하기",
     "dataNote": "게임은 {{seconds}}초 동안 진행되며 서로 다른 단어 {{count}}개를 사용합니다. 정답마다 100점을 얻습니다.",
     "leaderboardEyebrow": "최고 점수",
@@ -340,14 +339,25 @@
     "nav": "게임",
     "title": "게임",
     "all": "모든 게임",
-    "solo": "혼자 하기",
+    "more": "다른 게임",
     "words": "단어",
     "mine": "내 단어",
     "level": "수준",
     "again": "다시 하기",
     "next": "다음 단어",
-    "known": "맞힘",
-    "missed": "놓침",
+    "right": "정답!",
+    "answerWas": "정답: {{answer}}",
+    "review": {
+      "title": "결과 분석",
+      "accuracy": "정확도",
+      "right": "정답",
+      "helped": "한 번에 못 맞힘",
+      "wrong": "오답",
+      "hint": "힌트 사용",
+      "noAnswer": "답 없음",
+      "show": "분석 보기",
+      "empty": "이번에는 답을 하나도 하지 않았습니다."
+    },
     "fewWords": "이 수준에는 단어가 부족합니다. 다른 수준을 고르세요.",
     "stars": {
       "title": "별까지 올라가기",
@@ -373,8 +383,7 @@
       "right": "정답: {{word}}",
       "wrong": "순서가 다릅니다. 글자를 누르면 되돌릴 수 있습니다.",
       "answer": "답: {{word}}",
-      "done": "도움 없이 {{total}}개 중 {{count}}개를 만들었습니다",
-      "helped": "도움을 받아 만든 단어에는 X 표시가 있습니다."
+      "done": "도움 없이 {{total}}개 중 {{count}}개를 만들었습니다"
     },
     "search": {
       "title": "단어 찾기",
@@ -387,52 +396,8 @@
       "wrong": "찾는 단어가 아닙니다.",
       "count": "찾음: {{count}} / {{total}}",
       "show": "단어 보기",
-      "done": "{{total}}개 중 {{count}}개를 찾았습니다"
-    },
-    "friends": {
-      "title": "친구와 하기",
-      "how": "모두 같은 단어 10개를 받습니다. 정확하고 빠른 답이 이깁니다.",
-      "go": "친구와 하기",
-      "apart": "각자 자기 기기에서",
-      "apartHint": "게임을 열고 코드를 친구에게 보내세요. 최대 8명까지 할 수 있습니다.",
-      "together": "두 사람, 기기 하나",
-      "togetherHint": "나란히 앉으세요. 정답을 먼저 찾는 사람이 점수를 얻습니다.",
-      "demo": "이 게임은 서버가 필요해서 데모 모드에서는 할 수 없습니다.",
-      "open": "게임 열기",
-      "haveCode": "코드가 있나요?",
-      "join": "참가",
-      "name": "플레이어 {{number}}의 이름",
-      "player": "플레이어 {{number}}",
-      "start": "시작",
-      "invite": "친구 초대하기",
-      "code": "게임 코드: {{code}}",
-      "copy": "링크 복사",
-      "copied": "복사됨",
-      "onlyHere": "지금은 이 컴퓨터에서만 사이트가 열립니다. 다른 기기의 친구가 참가하려면 사이트를 온라인에 올려야 합니다.",
-      "needAccount": "친구가 링크를 열고 자기 계정으로 로그인합니다.",
-      "players": "{{count}}명",
-      "you": "나",
-      "host": "게임을 연 사람",
-      "needTwo": "시작하려면 두 명 이상이 필요합니다.",
-      "waitHost": "{{name}} 님이 시작하기를 기다리는 중입니다.",
-      "leave": "게임 나가기",
-      "back": "뒤로",
-      "away": "연결 안 됨",
-      "answered": "답함",
-      "question": "문제 {{current}} / {{total}}",
-      "waitOthers": "답이 등록되었습니다. 다른 사람을 기다리는 중입니다.",
-      "right": "정답!",
-      "answerWas": "정답: {{answer}}",
-      "point": "{{name}} 님 득점.",
-      "score": "점수 {{first}} : {{second}}",
-      "youWin": "이겼습니다!",
-      "wins": "{{name}} 님 승리!",
-      "draw": "무승부!",
-      "offline": "서버와 연결이 끊어졌습니다. 다시 연결하는 중입니다.",
-      "notFound": "그런 게임이 없습니다",
-      "notFoundHint": "코드를 확인하거나 새 게임을 여세요.",
-      "cannotJoin": "참가하지 못했습니다",
-      "closed": "게임이 이미 시작되었거나 자리가 없습니다. 끝난 뒤에 다시 시도하세요."
+      "done": "{{total}}개 중 {{count}}개를 찾았습니다",
+      "wrongTries": "틀린 시도: {{count}}"
     },
     "listening": {
       "title": "듣고 찾기",
@@ -584,13 +549,7 @@
     "levelsTitle": "A1부터 C2까지 1,000개가 넘는 단어",
     "levelsLead": "수준을 누르면 단어 몇 개를 볼 수 있습니다.",
     "levels": "수준",
-    "gamesTitle": "다섯 가지 게임, 그리고 친구와의 대결",
-    "friends": {
-      "title": "친구와 하기",
-      "text": "게임을 열고 코드를 보내세요. 모두 같은 단어 10개를 받고, 정확하고 빠른 답이 이깁니다.",
-      "you": "나",
-      "friend": "친구"
-    },
+    "gamesTitle": "다섯 가지 게임",
     "nav": {
       "steps": "이용 방법",
       "try": "해 보기",
@@ -604,7 +563,7 @@
         "text": "A1부터 C2까지의 영어 단어에 우즈베크어 번역, 발음, 수준이 있습니다. 그림이 있는 단어도 있습니다."
       },
       "games": {
-        "text": "짝을 찾고, 글자로 단어를 만들고, 단어를 찾거나, 닌자와 함께 별까지 올라가세요. 친구와 함께 할 수도 있습니다."
+        "text": "짝을 찾고, 글자로 단어를 만들고, 단어를 찾고, 듣고 맞히거나, 닌자와 함께 별까지 올라가세요. 끝나면 어떤 단어를 틀렸는지 볼 수 있습니다."
       },
       "statistics": {
         "title": "늘어 가는 실력 보기",

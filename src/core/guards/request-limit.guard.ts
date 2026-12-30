@@ -11,7 +11,7 @@ import type { Request, Response } from 'express';
 
 const minute = 60_000;
 
-/** A game with friends asks once a second, so one person needs well over 60. */
+/** A page can ask for several things at once, so one person needs well over 60. */
 export const signedInPerMinute = 300;
 /** A whole class may share one address. */
 export const anonymousPerMinute = 600;

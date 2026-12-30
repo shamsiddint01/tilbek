@@ -240,7 +240,6 @@
     "gameOverTitle": "Tu resultado",
     "finalScore": "Puntuación final: {{score}}",
     "correctAnswers": "Columnas superadas: {{correct}}",
-    "completedWords": "Palabras completadas",
     "retry": "Reintentar",
     "dataNote": "El juego dura {{seconds}} segundos y usa {{count}} palabras distintas. Cada acierto vale 100 puntos.",
     "leaderboardEyebrow": "Mejores puntuaciones",
@@ -344,14 +343,25 @@
     "nav": "Juegos",
     "title": "Juegos",
     "all": "Todos los juegos",
-    "solo": "Jugar en solitario",
+    "more": "Más juegos",
     "words": "Palabras",
     "mine": "Mis palabras",
     "level": "Nivel",
     "again": "Jugar otra vez",
     "next": "Siguiente palabra",
-    "known": "Acertadas",
-    "missed": "Falladas",
+    "right": "¡Correcto!",
+    "answerWas": "La respuesta correcta: {{answer}}",
+    "review": {
+      "title": "Análisis del resultado",
+      "accuracy": "Precisión",
+      "right": "Bien",
+      "helped": "No a la primera",
+      "wrong": "Mal",
+      "hint": "Con una pista",
+      "noAnswer": "Sin respuesta",
+      "show": "Ver el análisis",
+      "empty": "Esta vez no diste ninguna respuesta."
+    },
     "fewWords": "No hay suficientes palabras en este nivel. Elige otro.",
     "stars": {
       "title": "Llega a las estrellas",
@@ -378,8 +388,7 @@
       "right": "Correcto: {{word}}",
       "wrong": "El orden es distinto. Pulsa una letra para devolverla.",
       "answer": "Respuesta: {{word}}",
-      "done": "Formaste {{count}} de {{total}} palabras sin ayuda",
-      "helped": "Las palabras formadas con ayuda llevan una X."
+      "done": "Formaste {{count}} de {{total}} palabras sin ayuda"
     },
     "search": {
       "title": "Sopa de letras",
@@ -393,53 +402,8 @@
       "wrong": "Esa no es una de las palabras.",
       "count": "Encontradas: {{count}} / {{total}}",
       "show": "Mostrar las palabras",
-      "done": "Encontraste {{count}} de {{total}} palabras"
-    },
-    "friends": {
-      "title": "Juega con amigos",
-      "how": "Todos reciben las mismas 10 palabras. Ganan las respuestas correctas y rápidas.",
-      "go": "Jugar con amigos",
-      "apart": "Cada uno en su dispositivo",
-      "apartHint": "Abre una partida y envía el código a tus amigos. Pueden jugar hasta 8 personas.",
-      "together": "Dos personas, un dispositivo",
-      "togetherHint": "Sentaos juntos. Quien encuentre antes la respuesta correcta gana el punto.",
-      "demo": "Este juego no funciona en modo de prueba porque necesita el servidor.",
-      "open": "Abrir una partida",
-      "haveCode": "¿Tienes un código?",
-      "join": "Unirse",
-      "name": "Nombre del jugador {{number}}",
-      "player": "Jugador {{number}}",
-      "start": "Empezar",
-      "invite": "Invita a tus amigos",
-      "code": "Código de la partida: {{code}}",
-      "copy": "Copiar el enlace",
-      "copied": "Copiado",
-      "onlyHere": "Por ahora el sitio solo se abre en este ordenador. Tiene que estar en línea para que se unan amigos desde otros dispositivos.",
-      "needAccount": "Tus amigos abren el enlace e inician sesión en sus cuentas.",
-      "players": "{{count}} jugadores",
-      "players_one": "{{count}} jugador",
-      "you": "tú",
-      "host": "abrió la partida",
-      "needTwo": "Se necesitan al menos dos personas para empezar.",
-      "waitHost": "Esperando a que {{name}} empiece.",
-      "leave": "Salir de la partida",
-      "back": "Volver",
-      "away": "sin conexión",
-      "answered": "respondió",
-      "question": "Pregunta {{current}} de {{total}}",
-      "waitOthers": "Tu respuesta está enviada. Esperando a los demás.",
-      "right": "¡Correcto!",
-      "answerWas": "La respuesta correcta: {{answer}}",
-      "point": "Punto para {{name}}.",
-      "score": "Marcador {{first}} : {{second}}",
-      "youWin": "¡Has ganado!",
-      "wins": "¡Gana {{name}}!",
-      "draw": "¡Empate!",
-      "offline": "Se perdió la conexión con el servidor. Volviendo a conectar.",
-      "notFound": "Esa partida no existe",
-      "notFoundHint": "Revisa el código o abre una partida nueva.",
-      "cannotJoin": "No has podido unirte",
-      "closed": "La partida ya empezó o está llena. Espera a que termine e inténtalo de nuevo."
+      "done": "Encontraste {{count}} de {{total}} palabras",
+      "wrongTries": "Intentos fallidos: {{count}}"
     },
     "listening": {
       "title": "Escucha y encuentra",
@@ -595,13 +559,7 @@
     "levelsTitle": "Más de 1000 palabras, de A1 a C2",
     "levelsLead": "Pulsa un nivel para ver algunas de sus palabras.",
     "levels": "Niveles",
-    "gamesTitle": "Cinco juegos y una carrera con amigos",
-    "friends": {
-      "title": "Juega con amigos",
-      "text": "Abre una partida y envía el código. Todos reciben las mismas 10 palabras, y ganan las respuestas correctas y rápidas.",
-      "you": "Tú",
-      "friend": "Tu amigo"
-    },
+    "gamesTitle": "Cinco juegos",
     "nav": {
       "steps": "Cómo funciona",
       "try": "Pruébalo",
@@ -615,7 +573,7 @@
         "text": "Palabras inglesas de A1 a C2, con traducción al uzbeko, pronunciación y nivel. Algunas también tienen imagen."
       },
       "games": {
-        "text": "Encuentra las parejas, forma una palabra con sus letras, busca palabras o sube a las estrellas con un ninja. También puedes jugar con un amigo."
+        "text": "Encuentra las parejas, forma una palabra con sus letras, busca palabras, escucha y encuentra o sube a las estrellas con un ninja. Al final ves en qué palabras fallaste."
       },
       "statistics": {
         "title": "Mira cómo mejoras",

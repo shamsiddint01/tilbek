@@ -9,6 +9,7 @@ import { GameFrame } from './GameFrame'
 import { GameResult } from './GameResult'
 import { shuffle } from './game-words'
 import type { GameWord } from './game-words'
+import type { ReviewWord } from './RoundReview'
 
 const pairCount = 6
 const lookMs = 1200
@@ -37,6 +38,8 @@ function PairsBoard({ onAgain, words }: { onAgain: () => void; words: GameWord[]
   const [open, setOpen] = useState<number[]>([])
   const [found, setFound] = useState<number[]>([])
   const [moves, setMoves] = useState(0)
+  /** Cards that were wrongly turned over with the first one, by the word of the first one. */
+  const [wrong, setWrong] = useState<Record<number, string[]>>({})
 
   // Two cards that do not match stay open for a moment.
   useEffect(() => {
@@ -57,6 +60,11 @@ function PairsBoard({ onAgain, words }: { onAgain: () => void; words: GameWord[]
       setOpen([])
     } else {
       setOpen([open[0], index])
+      const { wordId } = cards[open[0]]
+      const tried = wrong[wordId] ?? []
+      if (!tried.includes(cards[index].text)) {
+        setWrong({ ...wrong, [wordId]: [...tried, cards[index].text] })
+      }
     }
   }
 
@@ -72,11 +80,16 @@ function PairsBoard({ onAgain, words }: { onAgain: () => void; words: GameWord[]
     <GlassCard className="game-table">
       {isDone && (
         <GameResult
+          accuracy={words.length / moves}
           celebrate
           detail={t('games.pairs.best', { count: pairCount })}
           onAgain={onAgain}
           title={t('games.pairs.done', { count: moves })}
-          words={words}
+          words={words.map((word): ReviewWord => ({
+            ...word,
+            given: wrong[word.id],
+            outcome: wrong[word.id] ? 'helped' : 'right',
+          }))}
         />
       )}
       {!isDone && (
