@@ -182,10 +182,6 @@
         "title": "Cuentas suspendidas",
         "body": "Cuentas suspendidas ahora: {{count}}."
       },
-      "pendingApprovals": {
-        "title": "Cuentas pendientes de aprobación",
-        "body": "Cuentas inactivas que quizá esperan aprobación: {{count}}."
-      },
       "newRegistrations": {
         "title": "Registros nuevos",
         "body": "Cuentas nuevas esta semana: {{count}}."
@@ -326,16 +322,6 @@
         "maintenanceMessage": "Mensaje de mantenimiento",
         "defaultPageSize": "Filas por página en las tablas"
       },
-      "registration": {
-        "title": "Registro",
-        "description": "Registro abierto en la página de acceso.",
-        "enabled": "Permitir el registro",
-        "enabledHint": "Muestra un enlace de registro en la página de acceso.",
-        "requireApproval": "Exigir aprobación",
-        "requireApprovalHint": "Las cuentas nuevas quedan inactivas hasta que un administrador las active.",
-        "defaultRoleId": "Rol de las cuentas nuevas",
-        "noRole": "Sin rol"
-      },
       "security": {
         "title": "Seguridad",
         "description": "Contraseñas, bloqueos y sesiones.",
@@ -349,8 +335,7 @@
         "description": "Lo que aparece en las notificaciones del resumen.",
         "failedLoginAlertThreshold": "Avisar tras este número de accesos fallidos en 24 h",
         "notifyNewRegistrations": "Registros nuevos",
-        "notifySuspensions": "Cuentas suspendidas",
-        "notifyPendingApprovals": "Cuentas pendientes de aprobación"
+        "notifySuspensions": "Cuentas suspendidas"
       }
     },
     "security": {

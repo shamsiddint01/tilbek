@@ -182,10 +182,6 @@
         "title": "Comptes suspendus",
         "body": "Comptes actuellement suspendus : {{count}}."
       },
-      "pendingApprovals": {
-        "title": "Comptes en attente d’approbation",
-        "body": "Comptes inactifs peut-être en attente d’approbation : {{count}}."
-      },
       "newRegistrations": {
         "title": "Nouvelles inscriptions",
         "body": "Nouveaux comptes cette semaine : {{count}}."
@@ -326,16 +322,6 @@
         "maintenanceMessage": "Message de maintenance",
         "defaultPageSize": "Lignes par page dans les tableaux"
       },
-      "registration": {
-        "title": "Inscription",
-        "description": "Inscription libre sur la page de connexion.",
-        "enabled": "Autoriser l’inscription",
-        "enabledHint": "Affiche un lien d’inscription sur la page de connexion.",
-        "requireApproval": "Exiger une approbation",
-        "requireApprovalHint": "Les nouveaux comptes restent inactifs jusqu’à leur activation par un administrateur.",
-        "defaultRoleId": "Rôle des nouveaux comptes",
-        "noRole": "Aucun rôle"
-      },
       "security": {
         "title": "Sécurité",
         "description": "Mots de passe, verrouillage et sessions.",
@@ -349,8 +335,7 @@
         "description": "Ce qui apparaît dans les notifications de la vue d’ensemble.",
         "failedLoginAlertThreshold": "Alerter après ce nombre d’échecs de connexion en 24 h",
         "notifyNewRegistrations": "Nouvelles inscriptions",
-        "notifySuspensions": "Comptes suspendus",
-        "notifyPendingApprovals": "Comptes en attente d’approbation"
+        "notifySuspensions": "Comptes suspendus"
       }
     },
     "security": {

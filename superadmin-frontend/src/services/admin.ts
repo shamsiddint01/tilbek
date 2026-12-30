@@ -136,7 +136,6 @@ export interface SystemSettings {
   general: { appName: string; supportEmail: string; defaultLocale: 'uz' | 'en' | 'ru' }
   announcement: { enabled: boolean; message: string }
   platform: { maintenanceMode: boolean; maintenanceMessage: string; defaultPageSize: number }
-  registration: { enabled: boolean; requireApproval: boolean; defaultRoleId: number | null }
   security: {
     minPasswordLength: number
     maxFailedLoginAttempts: number
@@ -147,7 +146,6 @@ export interface SystemSettings {
     failedLoginAlertThreshold: number
     notifyNewRegistrations: boolean
     notifySuspensions: boolean
-    notifyPendingApprovals: boolean
   }
 }
 
@@ -164,8 +162,6 @@ export interface PublicSettings {
   defaultLocale: 'uz' | 'en' | 'ru'
   maintenanceMode: boolean
   maintenanceMessage: string
-  registrationEnabled: boolean
-  requireApproval: boolean
 }
 
 export interface SecurityOverview {

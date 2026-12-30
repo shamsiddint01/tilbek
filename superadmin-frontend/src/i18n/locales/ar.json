@@ -182,10 +182,6 @@
         "title": "حسابات موقوفة",
         "body": "الحسابات الموقوفة حاليًا: {{count}}."
       },
-      "pendingApprovals": {
-        "title": "حسابات بانتظار الموافقة",
-        "body": "حسابات غير نشطة قد تنتظر الموافقة: {{count}}."
-      },
       "newRegistrations": {
         "title": "تسجيلات جديدة",
         "body": "الحسابات الجديدة هذا الأسبوع: {{count}}."
@@ -326,16 +322,6 @@
         "maintenanceMessage": "رسالة الصيانة",
         "defaultPageSize": "عدد الصفوف في صفحات جداول الإدارة"
       },
-      "registration": {
-        "title": "التسجيل",
-        "description": "التسجيل الذاتي للجميع من صفحة الدخول.",
-        "enabled": "السماح بالتسجيل",
-        "enabledHint": "يُظهر رابط التسجيل في صفحة الدخول.",
-        "requireApproval": "اشتراط الموافقة",
-        "requireApprovalHint": "تبقى الحسابات الجديدة غير نشطة حتى يفعّلها مدير.",
-        "defaultRoleId": "دور الحسابات الجديدة",
-        "noRole": "بلا دور"
-      },
       "security": {
         "title": "الأمان",
         "description": "كلمات المرور والقفل والجلسات.",
@@ -349,8 +335,7 @@
         "description": "ما يظهر في لوحة الإشعارات.",
         "failedLoginAlertThreshold": "التنبيه بعد هذا العدد من محاولات الدخول الفاشلة خلال 24 ساعة",
         "notifyNewRegistrations": "تسجيلات جديدة",
-        "notifySuspensions": "حسابات موقوفة",
-        "notifyPendingApprovals": "حسابات بانتظار الموافقة"
+        "notifySuspensions": "حسابات موقوفة"
       }
     },
     "security": {

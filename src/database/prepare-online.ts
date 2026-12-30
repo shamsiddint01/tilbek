@@ -2,8 +2,6 @@ import { NestFactory } from '@nestjs/core';
 import { DataSource, EntityManager, In } from 'typeorm';
 import { AppModule } from '../app.module';
 import { Gender, UserStatus } from '../core/database/enums';
-import { SystemSetting } from '../features/admin/entities/system-setting.entity';
-import { DEFAULT_SETTINGS } from '../features/admin/dtos/settings.dto';
 import { SUPER_ADMIN_ROLE } from '../features/admin/admin-roles';
 import { Permission } from '../features/auth/entities/permission.entity';
 import { Role } from '../features/auth/entities/role.entity';
@@ -34,7 +32,7 @@ export async function prepareOnline(
 ) {
   await assertNoSampleAccounts(manager);
 
-  const { learnerRole, superAdminRole } = await ensureRoles(manager);
+  const { superAdminRole } = await ensureRoles(manager);
 
   if (!(await manager.exists(Dictionary))) {
     await seedDictionary(manager);
@@ -67,18 +65,6 @@ export async function prepareOnline(
     );
     await manager.insert(UserRole, { userId: user.id, roleId: superAdminRole.id });
     console.info('The first Super Admin account is ready.');
-  }
-
-  // New learners need the Learner role to see any words. Sign-up stays closed
-  // until a Super Admin opens it in Settings.
-  if (!(await manager.existsBy(SystemSetting, { key: 'registration' }))) {
-    await manager.save(
-      manager.create(SystemSetting, {
-        key: 'registration',
-        value: { ...DEFAULT_SETTINGS.registration, defaultRoleId: learnerRole.id },
-        updatedBy: null,
-      }),
-    );
   }
 }
 

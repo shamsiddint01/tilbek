@@ -55,12 +55,6 @@ export const ProgressPage = lazy(() =>
   })),
 )
 
-export const RegisterPage = lazy(() =>
-  import('../../features/auth/RegisterPage').then((module) => ({
-    default: module.RegisterPage,
-  })),
-)
-
 export const ProfilePage = lazy(() =>
   import('../../features/profile/ProfilePage').then((module) => ({
     default: module.ProfilePage,

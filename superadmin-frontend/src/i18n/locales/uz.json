@@ -182,10 +182,6 @@
         "title": "Bloklangan akkauntlar",
         "body": "Hozir {{count}} ta akkaunt bloklangan."
       },
-      "pendingApprovals": {
-        "title": "Tasdiq kutayotgan akkauntlar",
-        "body": "{{count}} ta nofaol akkaunt tasdiq kutayotgan bo‘lishi mumkin."
-      },
       "newRegistrations": {
         "title": "Yangi ro‘yxatdan o‘tishlar",
         "body": "Bu hafta {{count}} ta yangi akkaunt."
@@ -326,16 +322,6 @@
         "maintenanceMessage": "Texnik ishlar xabari",
         "defaultPageSize": "Boshqaruv jadvallarida qatorlar soni"
       },
-      "registration": {
-        "title": "Ro‘yxatdan o‘tish",
-        "description": "Kirish sahifasida ochiq ro‘yxatdan o‘tish.",
-        "enabled": "Ro‘yxatdan o‘tishga ruxsat",
-        "enabledHint": "Kirish sahifasida ro‘yxatdan o‘tish havolasini ko‘rsatadi.",
-        "requireApproval": "Tasdiq talab qilish",
-        "requireApprovalHint": "Yangi akkauntlar administrator faollashtirmaguncha nofaol qoladi.",
-        "defaultRoleId": "Yangi akkauntlar uchun rol",
-        "noRole": "Rolsiz"
-      },
       "security": {
         "title": "Xavfsizlik",
         "description": "Parollar, bloklash va seanslar.",
@@ -349,8 +335,7 @@
         "description": "Bosh paneldagi bildirishnomalarda nimalar chiqishi.",
         "failedLoginAlertThreshold": "24 soatda shuncha muvaffaqiyatsiz kirishdan keyin ogohlantirish",
         "notifyNewRegistrations": "Yangi ro‘yxatdan o‘tishlar",
-        "notifySuspensions": "Bloklangan akkauntlar",
-        "notifyPendingApprovals": "Tasdiq kutayotgan akkauntlar"
+        "notifySuspensions": "Bloklangan akkauntlar"
       }
     },
     "security": {

@@ -56,9 +56,8 @@ running; on a 1 GB server, build the image elsewhere or add swap first.
 
 1. Sign in to the superadmin site with the account from step 2 above, then remove
    both `SETUP_ADMIN_` settings.
-2. Settings, Registration: sign-up is closed. Open it when friends should make
-   their own accounts. With approval on, you let each person in. New accounts
-   already get the Learner role.
+2. Learners can't sign up themselves. Make their accounts in the admin site:
+   Users, New user. The Learner role is already chosen there.
 3. Play one friends game from two phones.
 
 ## New and corrected words

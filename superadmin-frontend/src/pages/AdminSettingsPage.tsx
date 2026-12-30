@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Bell, Globe2, Lock, Megaphone, Save, Server, UserPlus } from 'lucide-react'
+import { Bell, Globe2, Lock, Megaphone, Save, Server } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
@@ -26,7 +26,6 @@ const sections: { key: SettingsSection; icon: LucideIcon }[] = [
   { key: 'general', icon: Globe2 },
   { key: 'announcement', icon: Megaphone },
   { key: 'platform', icon: Server },
-  { key: 'registration', icon: UserPlus },
   { key: 'security', icon: Lock },
   { key: 'notifications', icon: Bell },
 ]
@@ -45,11 +44,6 @@ function Settings() {
   const { isSuperAdmin, can } = useAdminAccess()
   usePageTitle(t('sa.tabs.settings'))
   const query = useQuery({ queryKey: ['admin-settings'], queryFn: ({ signal }) => adminApi.getSettings(signal) })
-  const rolesQuery = useQuery({
-    queryKey: ['admin-roles'],
-    queryFn: ({ signal }) => adminApi.listRoles(signal),
-    enabled: can('role:get-all'),
-  })
 
   if (query.isPending) return <Loading label={t('common.loading')} />
   if (query.isError) {
@@ -72,7 +66,6 @@ function Settings() {
             // Remount with fresh values whenever the saved settings change.
             key={`${key}:${JSON.stringify(query.data.values[key])}`}
             meta={query.data.meta[key]}
-            roles={(rolesQuery.data ?? []).filter((role) => !role.isAdministrator)}
             section={key}
             values={query.data.values[key]}
           />
@@ -88,14 +81,12 @@ function SettingsCard<K extends SettingsSection>({
   meta,
   icon: Icon,
   editable,
-  roles,
 }: {
   section: K
   values: SystemSettings[K]
   meta: { updatedAt: string | null; updatedBy: string | null }
   icon: LucideIcon
   editable: boolean
-  roles: { id: number; title: string }[]
 }) {
   const { t: translate } = useTranslation()
   // Keys here are built from the section name at runtime.
@@ -177,20 +168,6 @@ function SettingsCard<K extends SettingsSection>({
         {num('defaultPageSize', 10, 100)}
       </>
     )
-  } else if (section === 'registration') {
-    fields = (
-      <>
-        {toggle('enabled')}
-        {toggle('requireApproval')}
-        <Select
-          disabled={!editable}
-          label={t('sa.settings.registration.defaultRoleId')}
-          onChange={(e) => set('defaultRoleId', e.target.value ? Number(e.target.value) : null)}
-          options={[{ value: '', label: t('sa.settings.registration.noRole') }, ...roles.map((role) => ({ value: String(role.id), label: role.title }))]}
-          value={d.defaultRoleId ? String(d.defaultRoleId) : ''}
-        />
-      </>
-    )
   } else if (section === 'security') {
     fields = (
       <>
@@ -206,7 +183,6 @@ function SettingsCard<K extends SettingsSection>({
         {num('failedLoginAlertThreshold', 1, 1000)}
         {toggle('notifyNewRegistrations')}
         {toggle('notifySuspensions')}
-        {toggle('notifyPendingApprovals')}
       </>
     )
   }

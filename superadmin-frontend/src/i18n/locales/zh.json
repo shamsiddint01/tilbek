@@ -182,10 +182,6 @@
         "title": "已停用的账号",
         "body": "目前有 {{count}} 个账号已停用。"
       },
-      "pendingApprovals": {
-        "title": "等待批准的账号",
-        "body": "有 {{count}} 个未激活账号可能在等待批准。"
-      },
       "newRegistrations": {
         "title": "新注册",
         "body": "本周新增 {{count}} 个账号。"
@@ -326,16 +322,6 @@
         "maintenanceMessage": "维护消息",
         "defaultPageSize": "管理表格每页行数"
       },
-      "registration": {
-        "title": "注册",
-        "description": "登录页上的公开自助注册。",
-        "enabled": "允许注册",
-        "enabledHint": "在登录页显示注册链接。",
-        "requireApproval": "需要批准",
-        "requireApprovalHint": "新账号在管理员激活前保持未激活状态。",
-        "defaultRoleId": "新账号的角色",
-        "noRole": "无角色"
-      },
       "security": {
         "title": "安全",
         "description": "密码、锁定与会话。",
@@ -349,8 +335,7 @@
         "description": "概览页通知中显示的内容。",
         "failedLoginAlertThreshold": "24 小时内登录失败达到此次数后提醒",
         "notifyNewRegistrations": "新注册",
-        "notifySuspensions": "已停用的账号",
-        "notifyPendingApprovals": "等待批准的账号"
+        "notifySuspensions": "已停用的账号"
       }
     },
     "security": {

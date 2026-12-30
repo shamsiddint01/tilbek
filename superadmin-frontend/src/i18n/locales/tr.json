@@ -182,10 +182,6 @@
         "title": "Askıya alınan hesaplar",
         "body": "Şu anda {{count}} hesap askıda."
       },
-      "pendingApprovals": {
-        "title": "Onay bekleyen hesaplar",
-        "body": "{{count}} etkin olmayan hesap onay bekliyor olabilir."
-      },
       "newRegistrations": {
         "title": "Yeni kayıtlar",
         "body": "Bu hafta {{count}} yeni hesap."
@@ -326,16 +322,6 @@
         "maintenanceMessage": "Bakım mesajı",
         "defaultPageSize": "Yönetim tablolarında sayfa başına satır"
       },
-      "registration": {
-        "title": "Kayıt",
-        "description": "Giriş sayfasında herkese açık kayıt.",
-        "enabled": "Kayda izin ver",
-        "enabledHint": "Giriş sayfasında kayıt bağlantısı gösterir.",
-        "requireApproval": "Onay iste",
-        "requireApprovalHint": "Yeni hesaplar bir yönetici etkinleştirene kadar etkin olmaz.",
-        "defaultRoleId": "Yeni hesapların rolü",
-        "noRole": "Rol yok"
-      },
       "security": {
         "title": "Güvenlik",
         "description": "Şifreler, kilitlenme ve oturumlar.",
@@ -349,8 +335,7 @@
         "description": "Paneldeki bildirimlerde ne görüneceği.",
         "failedLoginAlertThreshold": "24 saatte bu kadar başarısız girişten sonra uyar",
         "notifyNewRegistrations": "Yeni kayıtlar",
-        "notifySuspensions": "Askıya alınan hesaplar",
-        "notifyPendingApprovals": "Onay bekleyen hesaplar"
+        "notifySuspensions": "Askıya alınan hesaplar"
       }
     },
     "security": {

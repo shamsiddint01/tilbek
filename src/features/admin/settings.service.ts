@@ -5,7 +5,6 @@ import {
 } from '@nestjs/common';
 import { ClassConstructor, plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
-import { Role } from '../auth/entities/role.entity';
 import { SystemSetting } from './entities/system-setting.entity';
 import {
   DEFAULT_SETTINGS,
@@ -14,7 +13,6 @@ import {
   SettingsSection,
   SystemSettings,
 } from './dtos/settings.dto';
-import { isAdministratorRoleTitle } from './admin-roles';
 
 export interface SettingsMeta {
   updatedAt: Date | null;
@@ -40,8 +38,13 @@ export class SettingsService {
     ) as Record<SettingsSection, SettingsMeta>;
     for (const row of rows) {
       if (!SettingsService.isSection(row.key)) continue;
-      // Merge over defaults so new fields added later get sensible values.
-      Object.assign(settings[row.key], row.value);
+      // Merge over defaults so new fields get sensible values, and leave out
+      // fields that no longer exist: saving them again would be refused.
+      const known = Object.keys(settings[row.key]);
+      Object.assign(
+        settings[row.key],
+        Object.fromEntries(Object.entries(row.value).filter(([key]) => known.includes(key))),
+      );
       meta[row.key] = { updatedAt: row.updatedAt, updatedBy: row.updatedBy };
     }
     this.cached = settings;
@@ -91,9 +94,6 @@ export class SettingsService {
         errors.flatMap((error) => Object.values(error.constraints ?? {})),
       );
     }
-    if (section === 'registration') {
-      await this.assertDefaultRole((next as SystemSettings['registration']).defaultRoleId);
-    }
 
     await SystemSetting.save(
       SystemSetting.create({ key: section, value: next, updatedBy: actorId }),
@@ -105,15 +105,13 @@ export class SettingsService {
 
   /** Settings safe to show before sign-in. */
   async getPublic() {
-    const { announcement, general, platform, registration } = await this.getAll();
+    const { announcement, general, platform } = await this.getAll();
     return {
       appName: general.appName,
       supportEmail: general.supportEmail,
       defaultLocale: general.defaultLocale,
       maintenanceMode: platform.maintenanceMode,
       maintenanceMessage: platform.maintenanceMessage,
-      registrationEnabled: registration.enabled,
-      requireApproval: registration.requireApproval,
       announcement: announcement.enabled ? announcement.message.trim() : '',
     };
   }
@@ -121,18 +119,5 @@ export class SettingsService {
   clearCache() {
     this.cached = null;
     this.meta = null;
-  }
-
-  private async assertDefaultRole(roleId: number | null) {
-    if (roleId === null || roleId === undefined) return;
-    const role = await Role.findOneBy({ id: roleId });
-    if (!role) {
-      throw new BadRequestException('Default role does not exist.');
-    }
-    if (isAdministratorRoleTitle(role.title)) {
-      throw new BadRequestException(
-        'An administrator role cannot be the default role for new accounts.',
-      );
-    }
   }
 }

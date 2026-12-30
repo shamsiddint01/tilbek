@@ -182,10 +182,6 @@
         "title": "حساب‌های معلق",
         "body": "{{count}} حساب اکنون معلق است."
       },
-      "pendingApprovals": {
-        "title": "حساب‌های در انتظار تأیید",
-        "body": "{{count}} حساب غیرفعال شاید در انتظار تأیید باشد."
-      },
       "newRegistrations": {
         "title": "ثبت‌نام‌های جدید",
         "body": "{{count}} حساب جدید در این هفته."
@@ -326,16 +322,6 @@
         "maintenanceMessage": "پیام تعمیر",
         "defaultPageSize": "تعداد سطر در هر صفحهٔ جدول‌های مدیریت"
       },
-      "registration": {
-        "title": "ثبت‌نام",
-        "description": "ثبت‌نام آزاد در صفحهٔ ورود.",
-        "enabled": "اجازهٔ ثبت‌نام",
-        "enabledHint": "پیوند ثبت‌نام را در صفحهٔ ورود نشان می‌دهد.",
-        "requireApproval": "نیاز به تأیید",
-        "requireApprovalHint": "حساب‌های جدید تا وقتی مدیری آن‌ها را فعال کند غیرفعال می‌مانند.",
-        "defaultRoleId": "نقش حساب‌های جدید",
-        "noRole": "بدون نقش"
-      },
       "security": {
         "title": "امنیت",
         "description": "گذرواژه‌ها، قفل شدن و نشست‌ها.",
@@ -349,8 +335,7 @@
         "description": "آنچه در بخش اعلان‌های داشبورد دیده می‌شود.",
         "failedLoginAlertThreshold": "هشدار پس از این تعداد ورود ناموفق در 24 ساعت",
         "notifyNewRegistrations": "ثبت‌نام‌های جدید",
-        "notifySuspensions": "حساب‌های معلق",
-        "notifyPendingApprovals": "حساب‌های در انتظار تأیید"
+        "notifySuspensions": "حساب‌های معلق"
       }
     },
     "security": {

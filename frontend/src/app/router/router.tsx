@@ -16,7 +16,6 @@ import {
   LoginPage,
   NinjaGamePage,
   PairsGame,
-  RegisterPage,
   ProfilePage,
   ProgressPage,
   ReviewPage,
@@ -37,11 +36,7 @@ export const router = createBrowserRouter([
   },
   {
     path: '/register',
-    element: (
-      <Suspense fallback={<RouteLoading />}>
-        <RegisterPage />
-      </Suspense>
-    ),
+    element: <Navigate replace to="/login" />,
   },
   {
     path: '/',

@@ -285,17 +285,6 @@
       "inactive": "Bu akkaunt hali faol emas. Administratorga murojaat qiling.",
       "locked": "Juda ko‘p muvaffaqiyatsiz urinish. Bir necha daqiqadan keyin qayta urinib ko‘ring.",
       "maintenance": "Platformada texnik ishlar olib borilmoqda."
-    },
-    "register": {
-      "title": "Akkaunt yaratish",
-      "subtitle": "Qo‘shiling va lug‘at boyligingizni oshiring.",
-      "prompt": "Akkauntingiz yo‘qmi?",
-      "link": "Ro‘yxatdan o‘ting",
-      "submit": "Akkaunt yaratish",
-      "closed": "Hozircha ro‘yxatdan o‘tish yopiq.",
-      "pending": "Akkauntingiz yaratildi va administrator tasdiqini kutmoqda.",
-      "done": "Akkauntingiz tayyor. Endi tizimga kirishingiz mumkin.",
-      "toLogin": "Kirish sahifasiga qaytish"
     }
   },
   "activity": {
@@ -541,7 +530,6 @@
     "title": "Inglizcha so‘zlarni eslab qoladigan qilib o‘rganing",
     "lead": "So‘z tanlang, kuniga bir marta tarjimasini toping va o‘yinlarda mustahkamlang. Unutgan so‘zlaringizni sayt o‘zi qaytaradi.",
     "signIn": "Kirish",
-    "register": "Hisob ochish",
     "language": "Til",
     "tryTitle": "Hoziroq uchta so‘zni sinab ko‘ring",
     "recall": "Bu so‘z o‘zbekcha nima?",
@@ -617,8 +605,7 @@
       },
       "account": {
         "title": "Hisobni qanday olaman?",
-        "open": "«Hisob ochish» tugmasini bosing va ma’lumotlaringizni kiriting.",
-        "closed": "Hozircha yangi hisoblarni administrator ochadi. Hisobingiz bo‘lsa, «Kirish» tugmasini bosing."
+        "text": "Yangi hisoblarni administrator ochadi. Hisobingiz bo‘lsa, «Kirish» tugmasini bosing."
       }
     },
     "endTitle": "Birinchi so‘zingizni bugun o‘rganing",

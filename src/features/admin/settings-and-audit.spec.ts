@@ -62,12 +62,26 @@ describe('SettingsService', () => {
     expect(save).not.toHaveBeenCalled();
   });
 
-  it('refuses an administrator role as the default for sign-ups', async () => {
-    jest
-      .spyOn(Role, 'findOneBy')
-      .mockResolvedValue(Object.assign(new Role(), { id: 2, title: 'Administrator' }));
-    await expect(
-      new SettingsService().update('registration', { defaultRoleId: 2 }, 5),
-    ).rejects.toMatchObject({ status: 400 });
+  it('ignores saved sections and fields that no longer exist', async () => {
+    jest.spyOn(SystemSetting, 'find').mockResolvedValue([
+      Object.assign(new SystemSetting(), { key: 'registration', value: { enabled: true } }),
+      Object.assign(new SystemSetting(), {
+        key: 'notifications',
+        value: { notifySuspensions: false, notifyPendingApprovals: true },
+      }),
+    ]);
+    const service = new SettingsService();
+    expect(await service.getAll()).not.toHaveProperty('registration');
+    expect(await service.getPublic()).not.toHaveProperty('registrationEnabled');
+    const { next } = await service.update('notifications', { notifyNewRegistrations: false }, 5);
+    expect(next).toEqual({
+      failedLoginAlertThreshold: 5,
+      notifyNewRegistrations: false,
+      notifySuspensions: false,
+    });
+    await expect(service.update('registration', { enabled: true }, 5)).rejects.toMatchObject({
+      status: 404,
+    });
   });
+
 });

@@ -285,17 +285,6 @@
       "inactive": "Dieses Konto ist noch nicht aktiv. Wende dich an die Verwaltung.",
       "locked": "Zu viele Fehlversuche. Warte ein paar Minuten und versuche es erneut.",
       "maintenance": "Die Plattform wird gerade gewartet."
-    },
-    "register": {
-      "title": "Konto erstellen",
-      "subtitle": "Mach mit und baue deinen Wortschatz auf.",
-      "prompt": "Noch kein Konto?",
-      "link": "Konto anlegen",
-      "submit": "Konto erstellen",
-      "closed": "Die Registrierung ist derzeit geschlossen.",
-      "pending": "Dein Konto wurde erstellt und wartet auf die Freigabe durch die Verwaltung.",
-      "done": "Dein Konto ist bereit. Du kannst dich jetzt anmelden.",
-      "toLogin": "Zurück zur Anmeldung"
     }
   },
   "activity": {
@@ -550,7 +539,6 @@
     "title": "Lerne englische Wörter und behalte sie",
     "lead": "Wähle Wörter, finde einmal am Tag ihre Übersetzung und übe sie in Spielen. Die Website bringt dir zurück, was du vergisst.",
     "signIn": "Anmelden",
-    "register": "Konto erstellen",
     "language": "Sprache",
     "tryTitle": "Probiere jetzt drei Wörter",
     "recall": "Wie heißt dieses Wort auf Usbekisch?",
@@ -626,8 +614,7 @@
       },
       "account": {
         "title": "Wie bekomme ich ein Konto?",
-        "open": "Tippe auf „Konto erstellen“ und gib deine Daten ein.",
-        "closed": "Zurzeit legt die Verwaltung neue Konten an. Wenn du eines hast, tippe auf „Anmelden“."
+        "text": "Neue Konten legt die Verwaltung an. Wenn du eines hast, tippe auf „Anmelden“."
       }
     },
     "endTitle": "Lerne heute dein erstes Wort",

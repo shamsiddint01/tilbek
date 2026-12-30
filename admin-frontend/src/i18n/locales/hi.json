@@ -182,10 +182,6 @@
         "title": "निलंबित खाते",
         "body": "अभी निलंबित खाते: {{count}}।"
       },
-      "pendingApprovals": {
-        "title": "मंज़ूरी की प्रतीक्षा में खाते",
-        "body": "मंज़ूरी की प्रतीक्षा में हो सकने वाले निष्क्रिय खाते: {{count}}।"
-      },
       "newRegistrations": {
         "title": "नए पंजीकरण",
         "body": "इस हफ़्ते नए खाते: {{count}}।"
@@ -344,16 +340,6 @@
         "maintenanceMessage": "रखरखाव संदेश",
         "defaultPageSize": "एडमिन तालिकाओं में प्रति पेज पंक्तियाँ"
       },
-      "registration": {
-        "title": "पंजीकरण",
-        "description": "साइन इन पेज पर सबके लिए खुला पंजीकरण।",
-        "enabled": "पंजीकरण की अनुमति दें",
-        "enabledHint": "साइन इन पेज पर पंजीकरण का लिंक दिखाता है।",
-        "requireApproval": "मंज़ूरी ज़रूरी",
-        "requireApprovalHint": "एडमिन के सक्रिय करने तक नए खाते निष्क्रिय रहते हैं।",
-        "defaultRoleId": "नए खातों की भूमिका",
-        "noRole": "कोई भूमिका नहीं"
-      },
       "security": {
         "title": "सुरक्षा",
         "description": "पासवर्ड, लॉक और सत्र।",
@@ -367,8 +353,7 @@
         "description": "सारांश पेज की सूचनाओं में क्या दिखे।",
         "failedLoginAlertThreshold": "24 घंटे में इतने विफल साइन इन के बाद चेतावनी",
         "notifyNewRegistrations": "नए पंजीकरण",
-        "notifySuspensions": "निलंबित खाते",
-        "notifyPendingApprovals": "मंज़ूरी की प्रतीक्षा में खाते"
+        "notifySuspensions": "निलंबित खाते"
       }
     },
     "toast": {
