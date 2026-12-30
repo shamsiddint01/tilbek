@@ -194,6 +194,17 @@
   overflow-wrap: anywhere;
 }
 
+.practice-list .practice-text {
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.practice-list .practice-word {
+  text-decoration-thickness: 2px;
+}
+
 .practice-list p + p {
   color: var(--color-text-muted);
   font-size: 16px;

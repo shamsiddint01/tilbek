@@ -13,18 +13,18 @@ import { MarkedText, Verdict } from './Verdict'
 interface PracticeItemProps {
   item: PracticeItem
   kind: PracticeKind
-  onDone: (score: number) => void
+  onDone: (answer: Checked | null) => void
 }
 
 /** The learner reads the text aloud, as often as they like. The best reading counts. */
 export function SpeakingItem({ item, kind, onDone }: PracticeItemProps) {
   const { t } = useTranslation()
   const [checked, setChecked] = useState<Checked | null>(null)
-  const [best, setBest] = useState(0)
+  const [best, setBest] = useState<Checked | null>(null)
   const { draft, isListening, problem, start, stop } = useRecognition((guesses) => {
     const result = checkBest(item.text, guesses)
     setChecked(result)
-    setBest((score) => Math.max(score, result.score))
+    setBest((earlier) => (earlier && earlier.score >= result.score ? earlier : result))
   })
   useEffect(() => () => window.speechSynthesis?.cancel(), [])
 

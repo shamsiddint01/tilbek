@@ -12,7 +12,7 @@ import { MarkedText, Verdict } from './Verdict'
 interface ListeningItemProps {
   item: PracticeItem
   kind: PracticeKind
-  onDone: (score: number) => void
+  onDone: (answer: Checked | null) => void
 }
 
 /** The learner hears the text, as often as they like, and writes it down once. */
@@ -98,7 +98,7 @@ export function ListeningItem({ item, kind, onDone }: ListeningItemProps) {
         <div>
           {checked ? (
             // The key makes it a new button, or it would not take the focus.
-            <Button autoFocus key="next" onClick={() => onDone(checked.score)} type="button">
+            <Button autoFocus key="next" onClick={() => onDone(checked)} type="button">
               {t('practice.next')}
             </Button>
           ) : (
