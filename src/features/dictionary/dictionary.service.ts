@@ -599,8 +599,8 @@ export class DictionaryService {
     }
   }
 
-  private normalizeRequired(value: string | undefined, maxLength?: number) {
-    if (value === undefined) {
+  private normalizeRequired(value: string | null | undefined, maxLength?: number) {
+    if (value === undefined || value === null) {
       throw new BadRequestException('A value is required.');
     }
     const normalized = normalizeValue(value);

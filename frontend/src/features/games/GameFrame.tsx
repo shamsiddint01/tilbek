@@ -12,6 +12,7 @@ import { Select } from '../../components/ui/Select'
 import { usePageTitle } from '../../hooks/usePageTitle'
 import { gameLevels, loadGameWords } from './game-words'
 import type { GameLevel, GameWord } from './game-words'
+import { errorText } from '../../lib/error-text'
 import './games.css'
 
 interface GameFrameProps {
@@ -59,7 +60,7 @@ export function GameFrame({ children, fits, game, wordCount }: GameFrameProps) {
       ) : words.isError ? (
         <GlassCard className="content-card">
           <ErrorState
-            description={words.error.message}
+            description={errorText(words.error)}
             onRetry={() => void words.refetch()}
             title={t('common.loadError')}
           />

@@ -33,8 +33,6 @@
     "invalidCredentials": "Kullanıcı adı veya şifre yanlış.",
     "invalidRequest": "Kullanıcı adını ve şifreyi kontrol edip tekrar deneyin.",
     "forbidden": "Bu hesabın giriş yapmasına izin verilmiyor.",
-    "serverError": "Sunucuda bir hata oluştu. Lütfen daha sonra tekrar deneyin.",
-    "networkError": "Sunucuya bağlanılamadı. Çalıştığından emin olun.",
     "genericError": "Giriş yapılamadı. Lütfen tekrar deneyin.",
     "usernameRequired": "Kullanıcı adınızı girin.",
     "passwordRequired": "Şifrenizi girin.",
@@ -717,5 +715,13 @@
       "title": "Eksiksiz sözlük",
       "text": "Artık her kelimenin bir tanımı, bir örneği ve yeniden yazılmış Özbekçe çevirisi var."
     }
+  },
+  "errors": {
+    "network": "Sunucuya ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene.",
+    "server": "Sunucuda bir hata oluştu. Lütfen daha sonra tekrar deneyin.",
+    "busy": "Çok fazla istek var. Bir dakika bekleyip tekrar dene.",
+    "forbidden": "Bunu yapma iznin yok.",
+    "notFound": "Bu bulunamadı. Silinmiş olabilir.",
+    "generic": "İşlem yapılamadı. Tekrar dene."
   }
 }

@@ -3,7 +3,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import typeormConfig from './core/configs/typeorm.config';
 import { AuthModule } from './features/auth/auth.module';
-import { APP_GUARD } from '@nestjs/core';
+import { APP_FILTER, APP_GUARD } from '@nestjs/core';
+import { DatabaseErrorFilter } from './core/database/database-error';
 import { AuthorizationGuard } from './core/guards/authorization.guard';
 import { JwtModule } from '@nestjs/jwt';
 import { jwtConfig } from './core/configs/jwt.config';
@@ -48,6 +49,7 @@ import { HealthController } from './core/online/health.controller';
   ],
   controllers: [HealthController],
   providers: [
+    { provide: APP_FILTER, useClass: DatabaseErrorFilter },
     { provide: APP_GUARD, useClass: AuthenticationGuard },
     // After the sign-in check, so people behind one address are counted apart.
     { provide: APP_GUARD, useClass: RequestLimitGuard },

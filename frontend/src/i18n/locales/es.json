@@ -33,8 +33,6 @@
     "invalidCredentials": "El nombre de usuario o la contraseña no son correctos.",
     "invalidRequest": "Revisa el nombre de usuario y la contraseña e inténtalo de nuevo.",
     "forbidden": "Esta cuenta no puede iniciar sesión.",
-    "serverError": "Hubo un error en el servidor. Inténtalo más tarde.",
-    "networkError": "No se pudo conectar con el servidor. Comprueba que esté funcionando.",
     "genericError": "No se pudo iniciar sesión. Inténtalo de nuevo.",
     "usernameRequired": "Escribe tu nombre de usuario.",
     "passwordRequired": "Escribe tu contraseña.",
@@ -729,5 +727,13 @@
       "title": "Un diccionario completo",
       "text": "Cada palabra tiene ahora una definición, un ejemplo y una traducción al uzbeko reescrita."
     }
+  },
+  "errors": {
+    "network": "No se pudo conectar con el servidor. Comprueba tu conexión a internet e inténtalo de nuevo.",
+    "server": "Hubo un error en el servidor. Inténtalo más tarde.",
+    "busy": "Demasiadas solicitudes. Espera un minuto e inténtalo de nuevo.",
+    "forbidden": "No tienes permiso para hacer esto.",
+    "notFound": "No se ha encontrado. Puede que se haya eliminado.",
+    "generic": "No ha funcionado. Inténtalo de nuevo."
   }
 }

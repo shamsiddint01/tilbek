@@ -11,6 +11,7 @@ import { saveProgress } from '../../services/progress'
 import { WordPicture } from '../../components/words/WordCloth'
 import { hasPicture } from '../../components/words/word-pictures'
 import { cn } from '../../lib/cn'
+import { errorText } from '../../lib/error-text'
 
 interface WordOfDayProps {
   /** Words the learner already has; they need no "add" button. */
@@ -89,7 +90,7 @@ export function WordOfDay({ canAdd, tracked }: WordOfDayProps) {
           >
             {t('habit.openWord')}
           </Link>
-          {add.isError && <span role="alert">{add.error.message}</span>}
+          {add.isError && <span role="alert">{errorText(add.error)}</span>}
         </div>
       </div>
     </GlassCard>

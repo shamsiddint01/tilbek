@@ -33,8 +33,6 @@
     "invalidCredentials": "Le nom d’utilisateur ou le mot de passe est incorrect.",
     "invalidRequest": "Vérifiez le nom d’utilisateur et le mot de passe, puis réessayez.",
     "forbidden": "Ce compte n’est pas autorisé à se connecter.",
-    "serverError": "Le serveur a rencontré une erreur. Réessayez plus tard.",
-    "networkError": "Connexion au serveur impossible. Vérifiez qu’il fonctionne.",
     "genericError": "La connexion a échoué. Réessayez.",
     "usernameRequired": "Saisissez votre nom d’utilisateur.",
     "passwordRequired": "Saisissez votre mot de passe.",
@@ -728,5 +726,13 @@
       "title": "Un dictionnaire complet",
       "text": "Chaque mot a maintenant une définition, un exemple et une traduction ouzbèke réécrite."
     }
+  },
+  "errors": {
+    "network": "Connexion au serveur impossible. Vérifiez votre connexion internet et réessayez.",
+    "server": "Le serveur a rencontré une erreur. Réessayez plus tard.",
+    "busy": "Trop de demandes. Attendez une minute et réessayez.",
+    "forbidden": "Vous n’avez pas le droit de faire cela.",
+    "notFound": "Introuvable. L’élément a peut-être été supprimé.",
+    "generic": "L’opération a échoué. Réessayez."
   }
 }

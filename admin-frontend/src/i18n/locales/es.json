@@ -24,7 +24,7 @@
     "invalidRequest": "Revisa el nombre de usuario y la contraseña e inténtalo de nuevo.",
     "forbidden": "Esta cuenta no puede iniciar sesión.",
     "serverError": "Hubo un error en el servidor. Inténtalo más tarde.",
-    "networkError": "No se pudo conectar con el servidor. Comprueba que esté funcionando.",
+    "networkError": "No se pudo conectar con el servidor. Comprueba tu conexión a internet e inténtalo de nuevo.",
     "genericError": "No se pudo iniciar sesión. Inténtalo de nuevo.",
     "title": "Panel de administración",
     "subtitle": "Inicia sesión con tu cuenta de administrador.",
@@ -375,13 +375,17 @@
       "settingsSaved": "Ajustes de «{{section}}» guardados."
     },
     "errors": {
-      "network": "No se puede conectar con el servidor. Comprueba que esté en marcha.",
+      "network": "No se pudo conectar con el servidor. Comprueba tu conexión a internet e inténtalo de nuevo.",
       "server": "El servidor tuvo un problema. Inténtalo de nuevo.",
       "forbidden": "No tienes permiso para hacer esto.",
       "generic": "Algo salió mal.",
       "loadAccess": "No se pudo comprobar tu acceso",
       "noAccess": "Sin acceso",
-      "noAccessBody": "Tu cuenta no tiene permiso para abrir esta sección."
+      "noAccessBody": "Tu cuenta no tiene permiso para abrir esta sección.",
+      "usernameTaken": "Este nombre de usuario ya está en uso. Elige otro.",
+      "passwordShort": "La contraseña debe tener al menos {{count}} caracteres.",
+      "notFound": "No se ha encontrado. Puede que se haya eliminado.",
+      "lastSuperAdmin": "Debe quedar al menos un Super Admin activo."
     },
     "login": {
       "waking": "El servidor tarda en responder. Si estaba en reposo, puede tardar un minuto en activarse.",

@@ -84,6 +84,8 @@ export function WordDeck({ words }: { words: DeckWord[] }) {
                 }
               }}
               onTap={isTop ? () => throwTop(1) : undefined}
+              // Motion makes a pressable card a keyboard stop; the button below does its work.
+              tabIndex={-1}
               style={{ zIndex: flying === id ? cards.length + 1 : cards.length - index }}
               transition={
                 isThrown

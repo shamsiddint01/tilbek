@@ -24,7 +24,7 @@
     "invalidRequest": "Check the username and password and try again.",
     "forbidden": "This account is not allowed to sign in.",
     "serverError": "The server encountered an error. Please try again later.",
-    "networkError": "Could not connect to the backend. Check that it is running.",
+    "networkError": "Could not reach the server. Check your internet connection and try again.",
     "genericError": "Sign-in failed. Please try again.",
     "title": "Superadmin panel",
     "subtitle": "Sign in with your superadmin account.",
@@ -384,13 +384,17 @@
       "settingsSaved": "{{section}} settings saved."
     },
     "errors": {
-      "network": "Cannot reach the server. Check that the backend is running.",
+      "network": "Could not reach the server. Check your internet connection and try again.",
       "server": "The server ran into a problem. Please try again.",
       "forbidden": "You are not allowed to do this.",
       "generic": "Something went wrong.",
       "loadAccess": "Could not check your access",
       "noAccess": "No access",
-      "noAccessBody": "Your account does not have permission to open this section."
+      "noAccessBody": "Your account does not have permission to open this section.",
+      "usernameTaken": "This username is taken. Choose another one.",
+      "passwordShort": "The password must have at least {{count}} characters.",
+      "notFound": "This was not found. It may have been deleted.",
+      "lastSuperAdmin": "At least one active Super Admin must remain."
     },
     "login": {
       "waking": "The server is taking a while to answer. If it was asleep, waking it can take a minute.",

@@ -12,6 +12,7 @@ import type { WordDetailsResponse, WordSearchItem } from '../../services/diction
 import { WordActions } from '../dictionary/WordActions'
 import { WordEntry } from '../dictionary/WordEntry'
 import { canReadWordDetails, useWordDetails } from '../dictionary/word-details'
+import { errorText } from '../../lib/error-text'
 
 /** Only a translation is saved: no explanation, example or anything else. */
 const isBare = ({ meanings }: WordDetailsResponse) =>
@@ -94,7 +95,7 @@ export function TranslatorRow({ word }: { word: WordSearchItem }) {
           >
             {details.isError ? (
               <ErrorState
-                description={details.error.message}
+                description={errorText(details.error)}
                 onRetry={() => void details.refetch()}
                 title={t('common.loadError')}
               />

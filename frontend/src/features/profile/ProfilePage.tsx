@@ -129,7 +129,7 @@ function DetailsForm({ form, onChange, profile }: DetailsFormProps) {
         </div>
         {save.isError && (
           <p className="login-notice login-notice--error" role="alert">
-            {save.error instanceof NetworkError ? t('login.networkError') : t('profile.errors.invalid')}
+            {save.error instanceof NetworkError ? t('errors.network') : t('profile.errors.invalid')}
           </p>
         )}
         <div className="profile-form__end">
@@ -195,7 +195,7 @@ function PasswordForm({ minLength, username }: { minLength: number; username: st
         {change.isError && status !== 403 && (
           <p className="login-notice login-notice--error" role="alert">
             {change.error instanceof NetworkError
-              ? t('login.networkError')
+              ? t('errors.network')
               : status === 429
                 ? t('account.login.locked')
                 : t('login.genericError')}

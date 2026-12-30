@@ -24,7 +24,7 @@
     "invalidRequest": "Login va parol ma’lumotlarini tekshiring.",
     "forbidden": "Ushbu akkauntga kirish uchun ruxsat yo‘q.",
     "serverError": "Serverda vaqtinchalik xatolik. Keyinroq qayta urinib ko‘ring.",
-    "networkError": "Backend bilan bog‘lanib bo‘lmadi. Server ishlayotganini tekshiring.",
+    "networkError": "Serverga ulanib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.",
     "genericError": "Kirish amalga oshmadi. Qayta urinib ko‘ring.",
     "title": "Boshqaruv paneli",
     "subtitle": "Administrator akkauntingiz bilan kiring.",
@@ -375,13 +375,17 @@
       "settingsSaved": "{{section}} sozlamalari saqlandi."
     },
     "errors": {
-      "network": "Serverga ulanib bo‘lmadi. Backend ishlayotganini tekshiring.",
+      "network": "Serverga ulanib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.",
       "server": "Serverda xatolik yuz berdi. Qayta urinib ko‘ring.",
       "forbidden": "Bu amalga ruxsatingiz yo‘q.",
       "generic": "Nimadir noto‘g‘ri ketdi.",
       "loadAccess": "Kirish huquqingizni tekshirib bo‘lmadi",
       "noAccess": "Kirish yo‘q",
-      "noAccessBody": "Akkauntingizda bu bo‘limni ochish uchun ruxsat yo‘q."
+      "noAccessBody": "Akkauntingizda bu bo‘limni ochish uchun ruxsat yo‘q.",
+      "usernameTaken": "Bu foydalanuvchi nomi band. Boshqasini tanlang.",
+      "passwordShort": "Parol kamida {{count}} ta belgidan iborat bo‘lishi kerak.",
+      "notFound": "Bu ma’lumot topilmadi. Ehtimol, u o‘chirilgan.",
+      "lastSuperAdmin": "Kamida bitta faol Super Admin qolishi kerak."
     },
     "login": {
       "waking": "Server javobi kechikmoqda. U uyqu holatida bo‘lgan bo‘lsa, uyg‘onishi bir daqiqacha davom etishi mumkin.",

@@ -27,6 +27,7 @@ import { WordActions } from './WordActions'
 import { WordEntry } from './WordEntry'
 import { WordIdeas } from './WordIdeas'
 import { canReadWordDetails, useWordDetails } from './word-details'
+import { errorText } from '../../lib/error-text'
 
 /** The word list and the entry stack below this width. */
 const stackedLayout = '(max-width: 720px)'
@@ -137,7 +138,7 @@ export function DictionaryPage() {
             <Loading label={t('common.loading')} />
           ) : wordsQuery.isError ? (
             <ErrorState
-              description={wordsQuery.error.message}
+              description={errorText(wordsQuery.error)}
               onRetry={() => void wordsQuery.refetch()}
               title={t('common.loadError')}
             />
@@ -211,7 +212,7 @@ export function DictionaryPage() {
               <Loading label={t('common.loading')} />
             ) : detailsQuery.isError ? (
               <ErrorState
-                description={detailsQuery.error.message}
+                description={errorText(detailsQuery.error)}
                 onRetry={() => void detailsQuery.refetch()}
                 title={t('common.loadError')}
               />

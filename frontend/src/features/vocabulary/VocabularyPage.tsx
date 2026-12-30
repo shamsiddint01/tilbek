@@ -26,6 +26,7 @@ import {
   listWordLists,
 } from '../../services/vocabulary'
 import { ListCover } from './ListCover'
+import { errorText } from '../../lib/error-text'
 
 type CreateKind = 'category' | 'list'
 type ListSort = 'position' | 'name' | 'wordCount'
@@ -154,7 +155,7 @@ export function VocabularyPage() {
         <PageHeading description={t('vocabulary.subtitle')} title={t('vocabulary.title')} />
         <GlassCard className="content-card">
           <ErrorState
-            description={firstError.message}
+            description={errorText(firstError)}
             onRetry={() => {
               void Promise.all([
                 categoriesQuery.refetch(),
@@ -314,7 +315,7 @@ export function VocabularyPage() {
             />
           )}
           {mutationError && (
-            <p className="inline-error" role="alert">{mutationError.message}</p>
+            <p className="inline-error" role="alert">{errorText(mutationError)}</p>
           )}
           <div className="modal-form__actions">
             <Button onClick={closeDialog} type="button" variant="ghost">
@@ -335,7 +336,7 @@ export function VocabularyPage() {
         {itemsQuery.isPending && <Loading label={t('common.loading')} />}
         {itemsQuery.isError && (
           <ErrorState
-            description={itemsQuery.error.message}
+            description={errorText(itemsQuery.error)}
             onRetry={() => void itemsQuery.refetch()}
             title={t('common.loadError')}
           />
@@ -400,7 +401,7 @@ export function VocabularyPage() {
         description={t(deleteTarget?.kind === 'word'
           ? 'vocabulary.confirmRemoveWord'
           : 'vocabulary.confirmDeleteList')}
-        error={removeCollectionContent.error?.message}
+        error={removeCollectionContent.error ? errorText(removeCollectionContent.error) : undefined}
         loading={removeCollectionContent.isPending}
         onCancel={() => {
           setDeleteTarget(null)

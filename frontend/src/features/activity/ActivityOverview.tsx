@@ -12,6 +12,7 @@ import { getActivity } from '../../services/progress'
 import type { ActivityDay, ActivityResponse } from '../../services/progress'
 import { Badges } from '../progress/Badges'
 import { useReviews } from '../reviews/use-reviews'
+import { errorText } from '../../lib/error-text'
 
 const required = [
   'learning-progress:get-all',
@@ -43,7 +44,7 @@ export function ActivityOverview() {
     return (
       <GlassCard className="activity-card">
         <ErrorState
-          description={activity.error.message}
+          description={errorText(activity.error)}
           onRetry={() => void activity.refetch()}
           title={t('common.loadError')}
         />
@@ -96,12 +97,12 @@ function Summary({ activity }: { activity: ActivityResponse }) {
   return (
     <div className="activity-summary">
       <div>
-        <h3>{t('activity.streak')}</h3>
+        <h2>{t('activity.streak')}</h2>
         <strong>{t('activity.days', { count: currentStreak })}</strong>
         <p>{t('activity.longest', { days: t('activity.days', { count: longestStreak }) })}</p>
       </div>
       <div>
-        <h3>{t('activity.thisWeek')}</h3>
+        <h2>{t('activity.thisWeek')}</h2>
         <strong>{thisWeek.reviews}</strong>
         <p>
           {difference === 0
@@ -112,7 +113,7 @@ function Summary({ activity }: { activity: ActivityResponse }) {
         </p>
       </div>
       <div>
-        <h3>{t('activity.remembered')}</h3>
+        <h2>{t('activity.remembered')}</h2>
         <strong>{all.reviews > 0 ? `${Math.round((all.correct / all.reviews) * 100)}%` : '–'}</strong>
         <p>{t('activity.ofAnswers', { count: all.reviews })}</p>
       </div>

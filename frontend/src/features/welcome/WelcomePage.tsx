@@ -70,7 +70,7 @@ export function WelcomePage() {
   return (
     <div className="welcome">
       <header className="welcome__bar">
-        <Link className="brand-lockup" to="/">
+        <Link aria-label={settings.data?.appName || t('brand')} className="brand-lockup" to="/">
           <img alt="" className="brand-lockup__mark" height="40" src={pearlMark} width="40" />
           <strong>{settings.data?.appName || t('brand')}</strong>
         </Link>

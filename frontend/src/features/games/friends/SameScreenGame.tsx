@@ -15,6 +15,7 @@ import type { GameLevel } from '../game-words'
 import { GameResult } from '../GameResult'
 import { answerMotion } from '../../../components/motion/answer-motion'
 import { ScoreBar } from './ScoreBar'
+import { errorText } from '../../../lib/error-text'
 
 const questionCount = 10
 const answerShownMs = 2200
@@ -55,7 +56,7 @@ export function SameScreenGame({ level, names, onLeave }: SameScreenGameProps) {
     return (
       <GlassCard className="content-card">
         <ErrorState
-          description={questions.error.message}
+          description={errorText(questions.error)}
           onRetry={() => void questions.refetch()}
           title={t('common.loadError')}
         />

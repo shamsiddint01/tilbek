@@ -24,7 +24,7 @@
     "invalidRequest": "Prüfe Benutzername und Passwort und versuche es erneut.",
     "forbidden": "Dieses Konto darf sich nicht anmelden.",
     "serverError": "Auf dem Server ist ein Fehler aufgetreten. Versuche es später erneut.",
-    "networkError": "Keine Verbindung zum Server. Prüfe, ob er läuft.",
+    "networkError": "Keine Verbindung zum Server. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
     "genericError": "Anmeldung fehlgeschlagen. Versuche es erneut.",
     "title": "Superadmin-Bereich",
     "subtitle": "Melden Sie sich mit Ihrem Superadmin-Konto an.",
@@ -384,13 +384,17 @@
       "settingsSaved": "Einstellungen „{{section}}“ gespeichert."
     },
     "errors": {
-      "network": "Der Server ist nicht erreichbar. Prüfen Sie, ob er läuft.",
+      "network": "Keine Verbindung zum Server. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
       "server": "Auf dem Server ist ein Problem aufgetreten. Versuchen Sie es erneut.",
       "forbidden": "Das dürfen Sie nicht.",
       "generic": "Etwas ist schiefgegangen.",
       "loadAccess": "Ihr Zugriff konnte nicht geprüft werden",
       "noAccess": "Kein Zugriff",
-      "noAccessBody": "Ihr Konto darf diesen Bereich nicht öffnen."
+      "noAccessBody": "Ihr Konto darf diesen Bereich nicht öffnen.",
+      "usernameTaken": "Dieser Benutzername ist vergeben. Wählen Sie einen anderen.",
+      "passwordShort": "Das Passwort muss mindestens {{count}} Zeichen haben.",
+      "notFound": "Das wurde nicht gefunden. Vielleicht wurde es gelöscht.",
+      "lastSuperAdmin": "Mindestens ein aktiver Super Admin muss bleiben."
     },
     "login": {
       "waking": "Der Server braucht etwas länger. Wenn er im Ruhezustand war, kann das Aufwachen eine Minute dauern.",

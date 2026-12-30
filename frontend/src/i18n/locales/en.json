@@ -33,8 +33,6 @@
     "invalidCredentials": "The username or password is incorrect.",
     "invalidRequest": "Check the username and password and try again.",
     "forbidden": "This account is not allowed to sign in.",
-    "serverError": "The server encountered an error. Please try again later.",
-    "networkError": "Could not connect to the backend. Check that it is running.",
     "genericError": "Sign-in failed. Please try again.",
     "usernameRequired": "Enter your username.",
     "passwordRequired": "Enter your password.",
@@ -729,5 +727,13 @@
       "title": "A complete dictionary",
       "text": "Every word now has a definition, an example and a rewritten Uzbek translation."
     }
+  },
+  "errors": {
+    "network": "Could not reach the server. Check your internet connection and try again.",
+    "server": "The server encountered an error. Please try again later.",
+    "busy": "Too many requests. Wait a minute and try again.",
+    "forbidden": "You are not allowed to do this.",
+    "notFound": "This was not found. It may have been deleted.",
+    "generic": "That did not work. Please try again."
   }
 }

@@ -2,6 +2,7 @@ import { useEffect, useEffectEvent, useMemo, useReducer, useRef, useState } from
 import type { RefObject } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import {
+  ArrowLeft,
   ArrowRight,
   Gamepad2,
   Settings2,
@@ -11,6 +12,7 @@ import {
   VolumeX,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 import { intlLocale } from '../../i18n/locales'
 import { Button } from '../../components/ui/Button'
 import { PageHeading } from '../../components/layout/PageHeading'
@@ -26,6 +28,7 @@ import { Celebrate } from '../../components/motion/Celebrate'
 import { CountUp } from '../../components/motion/CountUp'
 import { NinjaAnswers } from './NinjaAnswers'
 import { NinjaScene } from './NinjaScene'
+import '../games/games.css'
 import {
   GAME_DURATION_SECONDS,
   dealWords,
@@ -42,6 +45,7 @@ import {
 } from './game-vocabulary'
 import type { GameCefrFilter } from './game-vocabulary'
 import { playGameSound } from './game-audio'
+import { errorText } from '../../lib/error-text'
 import './ninja.css'
 
 const jumpAnimationDuration = 650
@@ -125,9 +129,7 @@ export function NinjaGamePage() {
       .catch((error: unknown) => {
         if (!active) return
         setLeaderboardStatus('error')
-        setLeaderboardError(
-          error instanceof Error ? error.message : 'Could not load scores.',
-        )
+        setLeaderboardError(errorText(error))
       })
 
     return () => {
@@ -230,9 +232,7 @@ export function NinjaGamePage() {
       })
       .catch((error: unknown) => {
         if (!mountedRef.current) return
-        setScoreSaveError(
-          error instanceof Error ? error.message : 'Could not save your score.',
-        )
+        setScoreSaveError(errorText(error))
       })
       .finally(() => {
         if (mountedRef.current) setSavingScore(false)
@@ -282,6 +282,10 @@ export function NinjaGamePage() {
 
   return (
     <div className="page-stack ninja-game-page">
+      <Link className="game-back" to="/games">
+        <ArrowLeft aria-hidden="true" size={18} />
+        {t('games.all')}
+      </Link>
       <PageHeading
         description={t('game.subtitle')}
         title={t('game.title')}
@@ -301,7 +305,6 @@ export function NinjaGamePage() {
             </div>
           </div>
           <button
-            aria-label={muted ? t('game.unmute') : t('game.mute')}
             aria-pressed={!muted}
             className="ninja-mute-button"
             onClick={() => setMuted((value) => !value)}
@@ -385,9 +388,7 @@ export function NinjaGamePage() {
               <div className="ninja-game-settings__message" role="alert">
                 <p>{t('game.vocabularyLoadError')}</p>
                 <p>
-                  {vocabularyQuery.error instanceof Error
-                    ? vocabularyQuery.error.message
-                    : t('common.loadError')}
+                  {errorText(vocabularyQuery.error)}
                 </p>
                 <Button
                   onClick={() => void vocabularyQuery.refetch()}
@@ -583,7 +584,7 @@ export function NinjaGamePage() {
               {t('game.leaderboardEmpty')}
             </p>
           ) : (
-            <div className="ninja-leaderboard__table-wrap">
+            <div className="ninja-leaderboard__table-wrap" tabIndex={0}>
               <table>
                 <thead>
                   <tr>
