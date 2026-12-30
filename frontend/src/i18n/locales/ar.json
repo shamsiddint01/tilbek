@@ -234,6 +234,8 @@
     "muted": "الصوت متوقف",
     "mute": "كتم الصوت",
     "unmute": "تشغيل الصوت",
+    "fullScreen": "ملء الشاشة",
+    "exitFullScreen": "الخروج من ملء الشاشة",
     "gameOverEyebrow": "انتهى الوقت",
     "gameOverTitle": "نتيجتك",
     "finalScore": "النتيجة النهائية: {{score}}",

@@ -234,6 +234,8 @@
     "muted": "صدا خاموش",
     "mute": "خاموش کردن صدا",
     "unmute": "روشن کردن صدا",
+    "fullScreen": "تمام‌صفحه",
+    "exitFullScreen": "خروج از حالت تمام‌صفحه",
     "gameOverEyebrow": "زمان تمام شد",
     "gameOverTitle": "نتیجهٔ شما",
     "finalScore": "امتیاز نهایی: {{score}}",

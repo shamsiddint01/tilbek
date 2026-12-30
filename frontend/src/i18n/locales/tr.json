@@ -234,6 +234,8 @@
     "muted": "Ses kapalı",
     "mute": "Sesi kapat",
     "unmute": "Sesi aç",
+    "fullScreen": "Tam ekran",
+    "exitFullScreen": "Tam ekrandan çık",
     "gameOverEyebrow": "Süre doldu",
     "gameOverTitle": "Sonucunuz",
     "finalScore": "Son puan: {{score}}",

@@ -28,6 +28,7 @@ import { Celebrate } from '../../components/motion/Celebrate'
 import { CountUp } from '../../components/motion/CountUp'
 import { NinjaAnswers } from './NinjaAnswers'
 import { NinjaScene } from './NinjaScene'
+import { useFullScreen } from './use-full-screen'
 import '../games/games.css'
 import {
   GAME_DURATION_SECONDS,
@@ -74,6 +75,7 @@ export function NinjaGamePage() {
   const [leaderboardError, setLeaderboardError] = useState('')
   const [scoreSaveError, setScoreSaveError] = useState('')
   const [savingScore, setSavingScore] = useState(false)
+  const stage = useFullScreen()
   const hudRef = useRef<HTMLDivElement | null>(null)
   const audioContextRef = useRef<AudioContext | null>(null)
   const mutedRef = useRef(muted)
@@ -416,116 +418,121 @@ export function NinjaGamePage() {
           </section>
         )}
 
-        <div className="ninja-game-hud" ref={hudRef}>
-          <div className="ninja-game-hud__stats">
-            <div className="ninja-hud-stat">
-              <span>{t('game.height')}</span>
-              <strong><span className="ninja-hud-pop" key={progress}>{progress}</span></strong>
+        <div className={stage.big ? 'ninja-stage is-big' : 'ninja-stage'} ref={stage.ref}>
+          <div className="ninja-game-hud" ref={hudRef}>
+            <div className="ninja-game-hud__stats">
+              <div className="ninja-hud-stat">
+                <span>{t('game.height')}</span>
+                <strong><span className="ninja-hud-pop" key={progress}>{progress}</span></strong>
+              </div>
+              <div className="ninja-hud-stat">
+                <span>{t('game.timeLeft')}</span>
+                <strong className={visibleTimeLeft <= 5 && game.status === 'playing' ? 'ninja-time-low' : ''}>
+                  {visibleTimeLeft}s
+                </strong>
+              </div>
+              <div className="ninja-hud-stat">
+                <span>{t('game.score')}</span>
+                <strong><CountUp value={game.score} /></strong>
+              </div>
+              <div className="ninja-hud-planet">
+                <span>{t('game.currentPlanet')}</span>
+                <strong>{planetLabel}</strong>
+              </div>
             </div>
-            <div className="ninja-hud-stat">
-              <span>{t('game.timeLeft')}</span>
-              <strong className={visibleTimeLeft <= 5 && game.status === 'playing' ? 'ninja-time-low' : ''}>
-                {visibleTimeLeft}s
-              </strong>
-            </div>
-            <div className="ninja-hud-stat">
-              <span>{t('game.score')}</span>
-              <strong><CountUp value={game.score} /></strong>
-            </div>
-            <div className="ninja-hud-planet">
-              <span>{t('game.currentPlanet')}</span>
-              <strong>{planetLabel}</strong>
-            </div>
-          </div>
-          <div
-            aria-label={t('game.timeLeft')}
-            aria-valuemax={durationSeconds}
-            aria-valuemin={0}
-            aria-valuenow={visibleTimeLeft}
-            className="ninja-progress-track"
-            role="progressbar"
-          >
-            <span style={{ width: `${progressPercent}%` }} />
-          </div>
-        </div>
-
-        <NinjaScene
-          enteringLabel={t('game.enteringPlanet')}
-          ninjaLabel={t('game.ninja')}
-          phase={game.phase}
-          planet={planet}
-          planetLabel={planetLabel}
-          progress={progress}
-          promptLabel={t('game.translateFromUzbek')}
-          running={game.status === 'playing' && game.phase === 'idle'}
-          transitioning={game.planetTransition}
-          word={game.status === 'playing' ? currentWord : undefined}
-        />
-
-        {game.status === 'ready' && (
-          <div className="ninja-game-ready">
-            <div>
-              <p className="panel-eyebrow">{t('game.readyEyebrow')}</p>
-              <h3>{t('game.readyTitle', { seconds: durationSeconds })}</h3>
-              <p>
-                {t('game.readyDescription', {
-                  seconds: durationSeconds,
-                  count: gameDeck.length,
-                })}
-              </p>
-            </div>
-            <Button
-              disabled={
-                !canLoadVocabulary ||
-                gameDeck.length === 0 ||
-                vocabularyQuery.isPending ||
-                Boolean(vocabularyQuery.error)
-              }
-              onClick={startGame}
-              type="button"
+            <div
+              aria-label={t('game.timeLeft')}
+              aria-valuemax={durationSeconds}
+              aria-valuemin={0}
+              aria-valuenow={visibleTimeLeft}
+              className="ninja-progress-track"
+              role="progressbar"
             >
-              {t('game.start')}
-              <ArrowRight aria-hidden="true" size={16} />
-            </Button>
+              <span style={{ width: `${progressPercent}%` }} />
+            </div>
           </div>
-        )}
 
-        {game.status === 'playing' && currentWord && (
-          <>
-            <NinjaAnswers
-              answer={currentWord.english}
-              choices={currentWord.choices}
-              chosen={chosen}
-              key={`${game.currentIndex}-${currentWord.id}`}
-              onChoose={chooseAnswer}
-            />
-            <p aria-live="polite" className="ninja-answer-note">
-              {game.feedback === 'correct'
-                ? t('game.correctFeedback')
-                : game.feedback === 'incorrect'
-                  ? t('game.incorrectFeedback', { answer: currentWord.english })
-                  : t('game.keyboardNote')}
-            </p>
-          </>
-        )}
+          <NinjaScene
+            big={stage.big}
+            enteringLabel={t('game.enteringPlanet')}
+            ninjaLabel={t('game.ninja')}
+            onEnlarge={stage.open}
+            onShrink={stage.close}
+            phase={game.phase}
+            planet={planet}
+            planetLabel={planetLabel}
+            progress={progress}
+            promptLabel={t('game.translateFromUzbek')}
+            running={game.status === 'playing' && game.phase === 'idle'}
+            transitioning={game.planetTransition}
+            word={game.status === 'playing' ? currentWord : undefined}
+          />
 
-        {isComplete && (
-          <div
-            aria-labelledby="ninja-result-title"
-            className="ninja-game-result"
-            role="status"
-          >
-            {progress > 0 && <Celebrate />}
-            <p className="panel-eyebrow">{t('game.gameOverEyebrow')}</p>
-            <h3 id="ninja-result-title">{t('game.gameOverTitle')}</h3>
-            <p>{t('game.finalScore', { score: game.score })}</p>
-            <p>{t('game.correctAnswers', { correct: progress })}</p>
-            <Button onClick={startGame} type="button">
-              {t('game.retry')}
-              <ArrowRight aria-hidden="true" size={16} />
-            </Button>
-          </div>
-        )}
+          {game.status === 'ready' && (
+            <div className="ninja-game-ready">
+              <div>
+                <p className="panel-eyebrow">{t('game.readyEyebrow')}</p>
+                <h3>{t('game.readyTitle', { seconds: durationSeconds })}</h3>
+                <p>
+                  {t('game.readyDescription', {
+                    seconds: durationSeconds,
+                    count: gameDeck.length,
+                  })}
+                </p>
+              </div>
+              <Button
+                disabled={
+                  !canLoadVocabulary ||
+                  gameDeck.length === 0 ||
+                  vocabularyQuery.isPending ||
+                  Boolean(vocabularyQuery.error)
+                }
+                onClick={startGame}
+                type="button"
+              >
+                {t('game.start')}
+                <ArrowRight aria-hidden="true" size={16} />
+              </Button>
+            </div>
+          )}
+
+          {game.status === 'playing' && currentWord && (
+            <>
+              <NinjaAnswers
+                answer={currentWord.english}
+                choices={currentWord.choices}
+                chosen={chosen}
+                key={`${game.currentIndex}-${currentWord.id}`}
+                onChoose={chooseAnswer}
+              />
+              <p aria-live="polite" className="ninja-answer-note">
+                {game.feedback === 'correct'
+                  ? t('game.correctFeedback')
+                  : game.feedback === 'incorrect'
+                    ? t('game.incorrectFeedback', { answer: currentWord.english })
+                    : t('game.keyboardNote')}
+              </p>
+            </>
+          )}
+
+          {isComplete && (
+            <div
+              aria-labelledby="ninja-result-title"
+              className="ninja-game-result"
+              role="status"
+            >
+              {progress > 0 && <Celebrate />}
+              <p className="panel-eyebrow">{t('game.gameOverEyebrow')}</p>
+              <h3 id="ninja-result-title">{t('game.gameOverTitle')}</h3>
+              <p>{t('game.finalScore', { score: game.score })}</p>
+              <p>{t('game.correctAnswers', { correct: progress })}</p>
+              <Button onClick={startGame} type="button">
+                {t('game.retry')}
+                <ArrowRight aria-hidden="true" size={16} />
+              </Button>
+            </div>
+          )}
+        </div>
 
         {isComplete && progress > 0 && (
           <section

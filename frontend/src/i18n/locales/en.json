@@ -234,6 +234,8 @@
     "muted": "Sound off",
     "mute": "Mute sound",
     "unmute": "Turn sound on",
+    "fullScreen": "Full screen",
+    "exitFullScreen": "Exit full screen",
     "gameOverEyebrow": "Time is up",
     "gameOverTitle": "Your result",
     "finalScore": "Final score: {{score}}",

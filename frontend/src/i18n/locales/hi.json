@@ -234,6 +234,8 @@
     "muted": "आवाज़ बंद",
     "mute": "आवाज़ बंद करें",
     "unmute": "आवाज़ चालू करें",
+    "fullScreen": "पूरी स्क्रीन",
+    "exitFullScreen": "पूरी स्क्रीन से बाहर निकलें",
     "gameOverEyebrow": "समय समाप्त",
     "gameOverTitle": "आपका परिणाम",
     "finalScore": "अंतिम अंक: {{score}}",

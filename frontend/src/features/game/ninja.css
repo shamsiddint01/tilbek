@@ -169,3 +169,140 @@
     font-size: 22px;
   }
 }
+
+/* The time, the scene and the answers. A click on the scene makes them fill the screen. */
+.ninja-stage {
+  display: grid;
+  gap: 18px;
+}
+
+.ninja-stage:not(.is-big) .ninja-scene {
+  cursor: zoom-in;
+}
+
+.ninja-scene__resize {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid #07313a;
+  border-radius: 6px;
+  background: #fbfaff;
+  color: #07313a;
+  cursor: pointer;
+  inset-block-end: 12px;
+  inset-inline-end: 12px;
+  place-items: center;
+}
+
+.ninja-scene__resize:hover {
+  background: #ffc52e;
+}
+
+:root:has(.ninja-stage.is-big) {
+  overflow: hidden;
+}
+
+/* The page stands under the menu; the large game goes over it. */
+.page-paper:has(.ninja-stage.is-big) {
+  position: relative;
+  z-index: 100;
+}
+
+.ninja-stage.is-big {
+  position: fixed;
+  z-index: 100;
+  display: flex;
+  overflow: auto;
+  width: 100%;
+  height: 100dvh;
+  flex-direction: column;
+  padding: clamp(10px, 2dvh, 24px) clamp(12px, 3vw, 40px);
+  background: var(--color-surface);
+  gap: clamp(8px, 1.8dvh, 18px);
+  inset: 0;
+  overscroll-behavior: contain;
+}
+
+.ninja-stage.is-big > * {
+  flex: none;
+  margin-block: 0;
+}
+
+.ninja-stage.is-big .ninja-scene {
+  height: auto;
+  min-height: 170px;
+  flex: 1 1 0;
+  container-type: size;
+}
+
+.ninja-stage.is-big .ninja-scene__runner {
+  width: clamp(50px, 24cqh, 190px);
+}
+
+/* The word moves with the ninja but never leaves the scene. */
+.ninja-stage.is-big .ninja-scene__word {
+  --word-lift: calc(clamp(50px, 24cqh, 190px) * 1.36);
+  width: max-content;
+  max-width: min(520px, 80%);
+  animation-name: ninja-word-pop-big;
+  transform: translateX(calc(-1 * var(--at)));
+}
+
+@keyframes ninja-word-pop-big {
+  from {
+    opacity: 0;
+    transform: translate(calc(-1 * var(--at)), 9px) scale(0.96);
+  }
+}
+
+.ninja-stage.is-big .ninja-scene__word::after {
+  left: clamp(12px, calc(var(--at) - 6px), calc(100% - 26px));
+}
+
+.ninja-stage.is-big .ninja-scene__word strong {
+  font-size: clamp(18px, 7cqh, 44px);
+}
+
+@container (max-height: 260px) {
+  .ninja-stage.is-big .ninja-scene__word {
+    padding-block: 6px;
+  }
+
+  .ninja-stage.is-big .ninja-scene__word span {
+    display: none;
+  }
+}
+
+/* A phone on its side: everything in one row each. */
+@media (max-height: 500px) {
+  .ninja-stage.is-big .ninja-answers {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .ninja-stage.is-big .ninja-answers button {
+    min-height: 48px;
+    padding-block: 2px;
+  }
+
+  .ninja-stage.is-big .ninja-answer-note {
+    display: none;
+  }
+
+  .ninja-stage.is-big .ninja-game-hud {
+    gap: 6px;
+  }
+
+  .ninja-stage.is-big .ninja-game-hud__stats > * {
+    display: flex;
+    align-items: baseline;
+    padding: 0;
+    gap: 8px;
+  }
+
+  .ninja-stage.is-big .ninja-game-hud__stats strong {
+    font-size: 22px;
+  }
+}

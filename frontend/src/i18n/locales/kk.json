@@ -234,6 +234,8 @@
     "muted": "Дыбыс өшірулі",
     "mute": "Дыбысты өшіру",
     "unmute": "Дыбысты қосу",
+    "fullScreen": "Толық экран",
+    "exitFullScreen": "Толық экраннан шығу",
     "gameOverEyebrow": "Уақыт бітті",
     "gameOverTitle": "Нәтижеңіз",
     "finalScore": "Соңғы ұпай: {{score}}",

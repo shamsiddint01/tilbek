@@ -234,6 +234,8 @@
     "muted": "Садо хомӯш",
     "mute": "Хомӯш кардани садо",
     "unmute": "Фаъол кардани садо",
+    "fullScreen": "Экрани пурра",
+    "exitFullScreen": "Баромадан аз экрани пурра",
     "gameOverEyebrow": "Вақт тамом шуд",
     "gameOverTitle": "Натиҷаи шумо",
     "finalScore": "Холи ниҳоӣ: {{score}}",

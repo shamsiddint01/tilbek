@@ -234,6 +234,8 @@
     "muted": "Звук выключен",
     "mute": "Выключить звук",
     "unmute": "Включить звук",
+    "fullScreen": "Во весь экран",
+    "exitFullScreen": "Выйти из полноэкранного режима",
     "gameOverEyebrow": "Время вышло",
     "gameOverTitle": "Ваш результат",
     "finalScore": "Итоговый счёт: {{score}}",
